@@ -1,7 +1,7 @@
 name: Validate Lightcone Studio
 on:
   push:
-    branches: [main, studio/evidence-spine]
+    branches: [main, studio/evidence-spine, studio/agent-discovery]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -24,7 +24,25 @@ jobs:
       - name: Install pinned test tools only
         run: npm install --no-save --package-lock=false --ignore-scripts ajv@8.17.1 playwright@1.56.1
       - name: Validate schema
-        run: node tests/schema.mjs
+        run: |
+          node tests/schema.mjs
+          node --test tests/cleanroom.test.mjs
+      - name: Read currently deployed public Pages (nonblocking, not the candidate)
+        run: |
+          node --input-type=module <<'JS'
+          const homepage='https://svyable.github.io/lightcone/';
+          try {
+            const r=await fetch(homepage,{signal:AbortSignal.timeout(15000)});
+            if(!r.ok) throw Error('HTTP '+r.status);
+            const html=await r.text();
+            if(!html.includes('href="./lightcone.json"')) throw Error('Manifest anchor absent');
+            const u=new URL('./lightcone.json',homepage),m=await fetch(u,{signal:AbortSignal.timeout(15000)});
+            if(!m.ok) throw Error('Manifest HTTP '+m.status);
+            const data=await m.json();
+            if(data.protocol!=='lightcone')throw Error('Unknown protocol');
+            console.log('LIVE_BASE_PAGES_DISCOVERABLE',homepage,data.schemaVersion);
+          } catch(e) { console.log('LIVE_BASE_PAGES_UNAVAILABLE',e.message); }
+          JS
       - name: Install browser
         run: npx playwright install --with-deps chromium
       - name: Test actual desktop and mobile static entry point
