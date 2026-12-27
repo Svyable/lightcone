@@ -9,6 +9,19 @@ Give your agent the public Pages URL or the repository's `lightcone.json`. Ask i
 5. List actionable moves with explicit prerequisite node IDs, named open targets affected, a rationale and review gate. Do not invent probabilities, citations, impact or "solved" counts. Scenario flags change readiness only, never the ledger. A move ID is a deterministic tie-break, not a scientific ranking.
 6. Use the existing test entry points. Validate schema plus semantics, test replay before/after a head change, missing evidence, actual browser entry point and mobile layout. Review evidence and claim boundaries with the owner. Do not open public communications, publish, enable Pages, change permissions or merge without explicit authorization. A fork-based workflow is optional: the plain static viewer can be previewed locally. The Studio code, documentation and starter are MIT-licensed; preserve the [license notice](LICENSE), and respect the licenses of any linked external artifacts.
 
+## Optional Beauty lens
+
+The forward lightcone can also rank research moves for mathematical elegance. Keep this as a **separate provisional annotation**, not another verification status, acceptance probability, or alteration to the existing schema or event ledger. If the owner wants this lens, use the rationale/notes or a separate report to record:
+
+- A one-sentence **jewel**: the invariant or exact mechanism that compresses several obligations into one; a compact formula or diagram when useful.
+- **Symmetry and transfer**: the second domain, actual source declaration and proposed consumer; distinguish analogy from a proved semantic bridge.
+- **Sharpness**: matching bound, attained (or explicitly limiting) witness, and the smallest dropped-premise falsifier.
+- Optional subjective B=1–5 or unknown, with a short evidence-based reason: 1 no demonstrated unification, 2 neat simplification, 3 substantive compression or sharp symmetry, 4 exact sharp mechanism with meaningful transfer, 5 one mechanism used by independent real clients or a major proof compressed with exact boundaries. Label written, kernel-certified, and independent-reuse evidence separately.
+
+For example, [Svyable/500 #595](https://github.com/Svyable/500/pull/595) proves that binary rectangular moment ambiguity reduces to signed vectors on the two axes. The classical product-code distance mechanism suggests a further support-product theorem. The relation is a research opportunity until checked; it does not retroactively certify the extension. Search by the shape of an obstruction across public, relevant fields, verify provenance and license, and prefer an actual reusable consumer over visual polish or extra isolated claims.
+
+Do not change a contribution's weighted stars, evidence level, historical state, or external adoption count because it seems beautiful. Beauty is a tie-break and a way to discover research moves; the same-head proof and review gates remain decisive. This optional annotation requires no v1 schema change.
+
 ## Adapter boundaries
 
 - **ProofBot**: parser outputs proof-obligation and dependency IDs as proposed nodes/edges. It must not mark proven obligations from a tactic attempt; only exact source + kernel/replay receipt can introduce a theorem verification event.
