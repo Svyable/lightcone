@@ -1,0 +1,3 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true});try{const page=await browser.newPage();let errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:4173/experiments/unit/dist/index.html');await page.getByText('Sven’s proof lightcone',{exact:true}).waitFor({timeout:15000});await page.getByText(/Actual CRT attaining witness.*VERIFIED THEOREM.*Draft/).waitFor({timeout:15000});assert.deepEqual(errors,[]);await page.screenshot({path:'artifacts/unit-runtime.png',fullPage:true});console.log('Unit generated runtime renders title and actual verified status')}finally{await browser.close()}

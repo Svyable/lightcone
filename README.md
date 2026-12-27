@@ -1,2 +1,33 @@
-# lightcone
-Improve your lightcone
+# Lightcone Studio
+
+A portable, static, evidence-backed research graph. The first fixture records the evolution of Sven's Erdős #650 work: an archival threshold theorem, an abstract sharp bound, an actual-window transport and a CRT attaining witness, with the shorter structural proof explicitly still a target.
+
+## Run locally
+
+Node 22.22.2 or newer:
+
+```sh
+node scripts/serve.mjs
+# http://127.0.0.1:4173/
+node --test tests/model.test.mjs
+```
+
+No packages, accounts, server state or CDN needed for the viewer. The server above is just a local static preview. GitHub Pages can serve the root directory; this draft does not enable Pages, publish a deployment or change repository settings. The UI has a UTC event slider, dependency links, claim inspector, scenario-only next moves and an agent onboarding prompt.
+
+## Use it for your own research
+
+Read [lightcone.json](lightcone.json), [AGENT-GUIDE.md](AGENT-GUIDE.md), the [schema](schema/lightcone.schema.json) and [starter](data/starter.json). Fork the repo when you choose, replace `data/ledger.json` with your own validated public ledger, change the title/owner, and run the same tests. Preview an empty starter with `?data=starter`. The manifest's links are relative to the Pages path. Do not include secrets/private chats.
+
+Snapshot receipts live in `data/ledger.json`; the event ledger, not a mutable status field, determines visible claims as of a selected time. An exact head change resets verification for that node. A PR open, successful proof, native CI, local merge, and external acceptance are different events. A local merge is never treated as external acceptance. The archived first-failure result is distinguished from the ongoing shorter Book-proof project.
+
+The optional [Unit experiment](experiments/unit/README.md) generates a static Unit snapshot from the same data. The plain viewer never loads Unit.
+
+## Checks
+
+The core workflow tests same ledger/starter schema and negative controls, then runs the actual viewer in Chromium at 1400×900 and 390×844 with all non-local network requests blocked. Unit interoperability has a **separate optional workflow**; consult its actual build/runtime receipt, not this document, for success. The evidence ledger is a dated snapshot, not live GitHub polling. Bring new sources explicitly through append-only records with validation and review.
+
+No historical novelty or priority conclusion is implied by this dashboard.
+
+## Reuse terms
+
+The repository currently has no explicit license file. The starter and protocol are intended to help owners create their own ledgers; obtain the owner’s permission or an approved license before redistributing repository code outside the permissions GitHub grants. No license is selected on the owner’s behalf.
