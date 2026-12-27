@@ -27,3 +27,7 @@ The optional [Unit experiment](experiments/unit/README.md) generates a static Un
 The core workflow tests same ledger/starter schema and negative controls, then runs the actual viewer in Chromium at 1400×900 and 390×844 with all non-local network requests blocked. Unit interoperability has a **separate optional workflow**; consult its actual build/runtime receipt, not this document, for success. The evidence ledger is a dated snapshot, not live GitHub polling. Bring new sources explicitly through append-only records with validation and review.
 
 No historical novelty or priority conclusion is implied by this dashboard.
+
+## Reuse terms
+
+The repository currently has no explicit license file. The starter and protocol are intended to help owners create their own ledgers; obtain the owner’s permission or an approved license before redistributing repository code outside the permissions GitHub grants. No license is selected on the owner’s behalf.

@@ -1,7 +1,7 @@
 name: Optional Unit interoperability experiment
 on:
   push:
-    branches: [studio/evidence-spine]
+    branches: [main, studio/evidence-spine]
     paths: ['experiments/unit/**', '.github/workflows/unit-experiment.yml', 'data/ledger.json', 'model.mjs']
   pull_request:
     paths: ['experiments/unit/**', '.github/workflows/unit-experiment.yml', 'data/ledger.json', 'model.mjs']
@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   build-runtime:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

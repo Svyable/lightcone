@@ -1,14 +1,14 @@
 name: Validate Lightcone Studio
 on:
   push:
-    branches: [studio/evidence-spine]
+    branches: [main, studio/evidence-spine]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
