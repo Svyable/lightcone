@@ -30,4 +30,4 @@ No historical novelty or priority conclusion is implied by this dashboard.
 
 ## Reuse terms
 
-The repository currently has no explicit license file. The starter and protocol are intended to help owners create their own ledgers; obtain the owner’s permission or an approved license before redistributing repository code outside the permissions GitHub grants. No license is selected on the owner’s behalf.
+Lightcone Studio’s own code, documentation, schema and starter are available under the [MIT License](LICENSE). Keep the copyright and permission notice with copies or substantial portions. Linked third-party research, repositories and tools retain their own licenses and attribution; this license does not grant additional rights to those materials.
