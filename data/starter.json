@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Your lightcone",
+  "description": "Add evidence-backed nodes and timestamped events. No claims have been imported yet.",
+  "owner": "your-name",
+  "snapshotAt": "2026-12-27T00:00:00Z",
+  "nodes": [],
+  "edges": [],
+  "events": [],
+  "evidence": [],
+  "moves": []
+}

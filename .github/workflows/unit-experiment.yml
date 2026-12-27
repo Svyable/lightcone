@@ -1,0 +1,52 @@
+name: Optional Unit interoperability experiment
+on:
+  push:
+    branches: [studio/evidence-spine]
+    paths: ['experiments/unit/**', '.github/workflows/unit-experiment.yml', 'data/ledger.json', 'model.mjs']
+  pull_request:
+    paths: ['experiments/unit/**', '.github/workflows/unit-experiment.yml', 'data/ledger.json', 'model.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.2'
+      - name: Regenerate and install exact Unit package
+        run: |
+          set -euo pipefail
+          node experiments/unit/generate.mjs --check
+          npm install --no-save --package-lock=false @_unit/unit@1.0.170 playwright@1.56.1
+          test "$(node -p 'require("./node_modules/@_unit/unit/package.json").version')" = "1.0.170"
+          npx --no-install unit --version
+      - name: Run documented Unit build
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/unit/dist
+          npx --no-install unit build experiments/unit/lightcone.unit -o experiments/unit/dist
+          test -s experiments/unit/dist/index.js
+          cp experiments/unit/runtime.html experiments/unit/dist/index.html
+      - name: Verify actual generated browser runtime
+        run: |
+          set -euo pipefail
+          npx playwright install --with-deps chromium
+          mkdir -p artifacts
+          node scripts/serve.mjs >unit-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
+          node experiments/unit/runtime-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-experiment
+          path: |
+            experiments/unit/dist/
+            artifacts/
+            unit-server.log
+          if-no-files-found: ignore

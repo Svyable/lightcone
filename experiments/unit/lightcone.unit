@@ -1,0 +1,216 @@
+{
+  "spec": {
+    "name": "Lightcone evidence snapshot",
+    "units": {
+      "row0": {
+        "id": "9988a56e-6bee-46c8-864c-e351d84bc7e2",
+        "input": {
+          "value": {
+            "constant": true,
+            "data": "\"Sven’s proof lightcone\""
+          },
+          "style": {
+            "constant": true,
+            "data": "{fontSize:'16px',padding:'12px',fontFamily:'sans-serif',color:'#222',background:'#edf3ff',margin:'4px'}"
+          }
+        },
+        "output": {
+          "div": {
+            "ignored": true
+          }
+        },
+        "metadata": {
+          "position": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "row1": {
+        "id": "9988a56e-6bee-46c8-864c-e351d84bc7e2",
+        "input": {
+          "value": {
+            "constant": true,
+            "data": "\"Archival first-failure theorem | VERIFIED THEOREM | Landed locally\""
+          },
+          "style": {
+            "constant": true,
+            "data": "{fontSize:'16px',padding:'12px',fontFamily:'sans-serif',color:'#222',background:'#edf3ff',margin:'4px'}"
+          }
+        },
+        "output": {
+          "div": {
+            "ignored": true
+          }
+        },
+        "metadata": {
+          "position": {
+            "x": 0,
+            "y": 100
+          }
+        }
+      },
+      "row2": {
+        "id": "9988a56e-6bee-46c8-864c-e351d84bc7e2",
+        "input": {
+          "value": {
+            "constant": true,
+            "data": "\"Saturated translate cut | VERIFIED THEOREM | Landed locally\""
+          },
+          "style": {
+            "constant": true,
+            "data": "{fontSize:'16px',padding:'12px',fontFamily:'sans-serif',color:'#222',background:'#edf3ff',margin:'4px'}"
+          }
+        },
+        "output": {
+          "div": {
+            "ignored": true
+          }
+        },
+        "metadata": {
+          "position": {
+            "x": 0,
+            "y": 200
+          }
+        }
+      },
+      "row3": {
+        "id": "9988a56e-6bee-46c8-864c-e351d84bc7e2",
+        "input": {
+          "value": {
+            "constant": true,
+            "data": "\"Sharp separated-cell maximum | VERIFIED THEOREM | Landed locally\""
+          },
+          "style": {
+            "constant": true,
+            "data": "{fontSize:'16px',padding:'12px',fontFamily:'sans-serif',color:'#222',background:'#edf3ff',margin:'4px'}"
+          }
+        },
+        "output": {
+          "div": {
+            "ignored": true
+          }
+        },
+        "metadata": {
+          "position": {
+            "x": 0,
+            "y": 300
+          }
+        }
+      },
+      "row4": {
+        "id": "9988a56e-6bee-46c8-864c-e351d84bc7e2",
+        "input": {
+          "value": {
+            "constant": true,
+            "data": "\"Actual center-single cap | VERIFIED THEOREM | Draft\""
+          },
+          "style": {
+            "constant": true,
+            "data": "{fontSize:'16px',padding:'12px',fontFamily:'sans-serif',color:'#222',background:'#edf3ff',margin:'4px'}"
+          }
+        },
+        "output": {
+          "div": {
+            "ignored": true
+          }
+        },
+        "metadata": {
+          "position": {
+            "x": 0,
+            "y": 400
+          }
+        }
+      },
+      "row5": {
+        "id": "9988a56e-6bee-46c8-864c-e351d84bc7e2",
+        "input": {
+          "value": {
+            "constant": true,
+            "data": "\"Actual CRT attaining witness | VERIFIED THEOREM | Draft\""
+          },
+          "style": {
+            "constant": true,
+            "data": "{fontSize:'16px',padding:'12px',fontFamily:'sans-serif',color:'#222',background:'#edf3ff',margin:'4px'}"
+          }
+        },
+        "output": {
+          "div": {
+            "ignored": true
+          }
+        },
+        "metadata": {
+          "position": {
+            "x": 0,
+            "y": 500
+          }
+        }
+      },
+      "row6": {
+        "id": "9988a56e-6bee-46c8-864c-e351d84bc7e2",
+        "input": {
+          "value": {
+            "constant": true,
+            "data": "\"Unrestricted structural Book proof | OPEN TARGET | Not landed\""
+          },
+          "style": {
+            "constant": true,
+            "data": "{fontSize:'16px',padding:'12px',fontFamily:'sans-serif',color:'#222',background:'#edf3ff',margin:'4px'}"
+          }
+        },
+        "output": {
+          "div": {
+            "ignored": true
+          }
+        },
+        "metadata": {
+          "position": {
+            "x": 0,
+            "y": 600
+          }
+        }
+      }
+    },
+    "merges": {},
+    "inputs": {},
+    "outputs": {},
+    "render": true,
+    "component": {
+      "children": [
+        "row0",
+        "row1",
+        "row2",
+        "row3",
+        "row4",
+        "row5",
+        "row6"
+      ],
+      "subComponents": {
+        "row0": {
+          "children": []
+        },
+        "row1": {
+          "children": []
+        },
+        "row2": {
+          "children": []
+        },
+        "row3": {
+          "children": []
+        },
+        "row4": {
+          "children": []
+        },
+        "row5": {
+          "children": []
+        },
+        "row6": {
+          "children": []
+        }
+      },
+      "defaultWidth": 600,
+      "defaultHeight": 700
+    },
+    "type": "`U`&`C`&`G`"
+  }
+}

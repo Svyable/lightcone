@@ -1,0 +1,13 @@
+{
+  "protocol": "lightcone",
+  "schemaVersion": "1.0.0",
+  "description": "Portable public evidence graph with event-sourced claims.",
+  "ledger": "./data/ledger.json",
+  "schema": "./schema/lightcone.schema.json",
+  "types": "./schema/ledger.d.ts",
+  "starter": "./data/starter.json",
+  "guide": "./AGENT-GUIDE.md",
+  "viewer": "./index.html",
+  "unitFixture": "./experiments/unit/lightcone.unit",
+  "policy": "Read explicit user instructions and public verified sources only; never infer acceptance or post/change settings automatically."
+}

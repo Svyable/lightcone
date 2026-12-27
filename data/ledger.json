@@ -1,0 +1,731 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Sven’s proof lightcone",
+  "description": "Evidence-backed evolution of the Erdős #650 structural proof spine.",
+  "owner": "Svyable",
+  "snapshotAt": "2026-12-27T00:11:24Z",
+  "nodes": [
+    {
+      "id": "archive",
+      "title": "Archival first-failure theorem",
+      "summary": "Archive closes threshold 17",
+      "statement": "For unrestricted open-3N matching, perfect matching is guaranteed exactly through m≤16; first failure is 17.",
+      "scope": "Archival finite kernel-tree proof, not the shorter structural Book proof and not original open-2N problem.",
+      "kind": "theorem",
+      "repository": "Svyable/erdos-650",
+      "sourcePath": "research/f3-kernel-trees/FullThreshold.lean",
+      "declaration": "KernelClosure.unrestricted_threshold; KernelClosure.perfect_iff",
+      "pr": 183
+    },
+    {
+      "id": "fiber15",
+      "title": "Saturated translate cut",
+      "summary": "15 cells impossible",
+      "statement": "With four left marks, five sum labels, six right marks and distinct differences, fifteen selected cells are impossible; the result transports to actual center-single rows.",
+      "scope": "Exact (4,5,6) band inventory only.",
+      "kind": "theorem",
+      "repository": "Svyable/erdos-650",
+      "sourcePath": "research/f3-book/Fiber456.lean",
+      "declaration": "F3Book.window_456_fifteen",
+      "pr": 186
+    },
+    {
+      "id": "abstract13",
+      "title": "Sharp separated-cell maximum",
+      "summary": "Abstract maximum = 13",
+      "statement": "With four separated left marks, five sums, six right marks, and injective differences, at most 13 selected cells; explicit abstract witness attains 13.",
+      "scope": "Separated natural cell model, no common-origin window assumption.",
+      "kind": "theorem",
+      "repository": "Svyable/erdos-650",
+      "sourcePath": "research/f3-book/Fiber456Sharp.lean",
+      "declaration": "F3Book.Sharp456.fiber_456_at_most13; F3Book.Sharp456.sharp_witness",
+      "pr": 187
+    },
+    {
+      "id": "window13",
+      "title": "Actual center-single cap",
+      "summary": "Actual cap 13; ≥3 exceptions",
+      "statement": "The complete common-origin open 3N window with exact (4,5,6) bands admits at most 13 nonaligned center-single rows, so a sixteen-row family needs at least three exceptions.",
+      "scope": "Aligned endpoint not a CenterSingle row; exceptions need not all be double rows.",
+      "kind": "theorem",
+      "repository": "Svyable/erdos-650",
+      "sourcePath": "research/f3-book/Fiber456Window.lean",
+      "declaration": "F3Book.window_456_at_most13; F3Book.window_456_at_least_three_exceptions",
+      "pr": 188
+    },
+    {
+      "id": "attain13",
+      "title": "Actual CRT attaining witness",
+      "summary": "13 actually attained",
+      "statement": "There exists an actual open 3N common-origin window with 13 center-single rows, exactly 15 marks and band counts (4,5,6). N=2,386,231; quotient checks prove the exact full union without enumerating the large window.",
+      "scope": "Not a deficient family and not a complete structural proof.",
+      "kind": "theorem",
+      "repository": "Svyable/erdos-650",
+      "sourcePath": "research/f3-book/Fiber456Witness.lean",
+      "declaration": "F3Book.Sharp456Window.sharp_actual_witness",
+      "pr": 189
+    },
+    {
+      "id": "book",
+      "title": "Unrestricted structural Book proof",
+      "summary": "Open structural compression",
+      "statement": "Derive the unrestricted threshold 17 via structural geometry and complete mixed-profile eliminations, without relying on the archival case tree.",
+      "scope": "Research target, not an open underlying mathematical claim: the archival threshold is certified separately. Remaining structural profile work is not asserted closed.",
+      "kind": "open_target",
+      "repository": "Svyable/erdos-650",
+      "sourcePath": "",
+      "declaration": "",
+      "pr": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "fiber15",
+      "to": "window13",
+      "kind": "dependency",
+      "detail": "Actual center-triple extraction from #186."
+    },
+    {
+      "from": "abstract13",
+      "to": "window13",
+      "kind": "dependency",
+      "detail": "Sharp separated-cell theorem consumed by actual adapter."
+    },
+    {
+      "from": "window13",
+      "to": "attain13",
+      "kind": "dependency",
+      "detail": "Witness source imports exact actual bound module; together establish sharpness."
+    },
+    {
+      "from": "window13",
+      "to": "book",
+      "kind": "partial",
+      "detail": "Eliminates 14+2 ordinary/mixed inventory, not complete mixed proof."
+    },
+    {
+      "from": "attain13",
+      "to": "book",
+      "kind": "partial",
+      "detail": "Shows cap tight, not deficient or whole threshold closure."
+    },
+    {
+      "from": "archive",
+      "to": "book",
+      "kind": "context",
+      "detail": "Same underlying threshold, different proof objective; not mathematical dependence."
+    }
+  ],
+  "events": [
+    {
+      "id": "archive-pr_opened",
+      "node": "archive",
+      "kind": "pr_opened",
+      "at": "2026-12-26T03:19:59Z",
+      "head": "438070f65dea6e73dd2a065357cb670f527d99f4",
+      "evidence": [
+        "archive-pr"
+      ],
+      "note": "PR opened; historical draft state not inferred."
+    },
+    {
+      "id": "archive-native_ci_passed",
+      "node": "archive",
+      "kind": "native_ci_passed",
+      "at": "2026-12-26T03:34:56Z",
+      "head": "438070f65dea6e73dd2a065357cb670f527d99f4",
+      "evidence": [
+        "archive-native"
+      ],
+      "note": "Native project CI success at exact proof head."
+    },
+    {
+      "id": "archive-kernel_verified",
+      "node": "archive",
+      "kind": "kernel_verified",
+      "at": "2026-12-26T03:37:20Z",
+      "head": "438070f65dea6e73dd2a065357cb670f527d99f4",
+      "evidence": [
+        "archive-source",
+        "archive-focused_ci",
+        "archive-replay",
+        "archive-axiom_audit"
+      ],
+      "note": "Exact warning-fatal focused build, independent replay and named standard-only audits."
+    },
+    {
+      "id": "archive-merged_local",
+      "node": "archive",
+      "kind": "merged_local",
+      "at": "2026-12-26T03:51:39Z",
+      "head": "438070f65dea6e73dd2a065357cb670f527d99f4",
+      "evidence": [
+        "archive-merge"
+      ],
+      "note": "Merged into Svyable repository main; not external upstream acceptance."
+    },
+    {
+      "id": "fiber15-introduced",
+      "node": "fiber15",
+      "kind": "introduced",
+      "at": "2026-12-26T20:14:00Z",
+      "head": "9a5351be25ff1dcd0c14e900b6426ffb73f31667",
+      "evidence": [
+        "fiber15-source"
+      ],
+      "note": "First exact source/verification receipt in this dataset."
+    },
+    {
+      "id": "fiber15-kernel_verified",
+      "node": "fiber15",
+      "kind": "kernel_verified",
+      "at": "2026-12-26T20:14:00Z",
+      "head": "9a5351be25ff1dcd0c14e900b6426ffb73f31667",
+      "evidence": [
+        "fiber15-source",
+        "fiber15-focused_ci",
+        "fiber15-replay",
+        "fiber15-axiom_audit"
+      ],
+      "note": "Exact warning-fatal focused build, independent replay and named standard-only audits."
+    },
+    {
+      "id": "fiber15-pr_opened",
+      "node": "fiber15",
+      "kind": "pr_opened",
+      "at": "2026-12-26T20:14:17Z",
+      "head": "9a5351be25ff1dcd0c14e900b6426ffb73f31667",
+      "evidence": [
+        "fiber15-pr"
+      ],
+      "note": "PR opened; historical draft state not inferred."
+    },
+    {
+      "id": "fiber15-native_ci_passed",
+      "node": "fiber15",
+      "kind": "native_ci_passed",
+      "at": "2026-12-26T20:19:06Z",
+      "head": "9a5351be25ff1dcd0c14e900b6426ffb73f31667",
+      "evidence": [
+        "fiber15-native"
+      ],
+      "note": "Native project CI success at exact proof head."
+    },
+    {
+      "id": "fiber15-merged_local",
+      "node": "fiber15",
+      "kind": "merged_local",
+      "at": "2026-12-26T20:21:09Z",
+      "head": "9a5351be25ff1dcd0c14e900b6426ffb73f31667",
+      "evidence": [
+        "fiber15-merge"
+      ],
+      "note": "Merged into Svyable repository main; not external upstream acceptance."
+    },
+    {
+      "id": "abstract13-introduced",
+      "node": "abstract13",
+      "kind": "introduced",
+      "at": "2026-12-26T22:08:30Z",
+      "head": "ea7f7393b2bfa122e6430bf8b0cbfdb13970d088",
+      "evidence": [
+        "abstract13-source"
+      ],
+      "note": "First exact source/verification receipt in this dataset."
+    },
+    {
+      "id": "abstract13-kernel_verified",
+      "node": "abstract13",
+      "kind": "kernel_verified",
+      "at": "2026-12-26T22:08:30Z",
+      "head": "ea7f7393b2bfa122e6430bf8b0cbfdb13970d088",
+      "evidence": [
+        "abstract13-source",
+        "abstract13-focused_ci",
+        "abstract13-replay",
+        "abstract13-axiom_audit"
+      ],
+      "note": "Exact warning-fatal focused build, independent replay and named standard-only audits."
+    },
+    {
+      "id": "abstract13-draft_opened",
+      "node": "abstract13",
+      "kind": "draft_opened",
+      "at": "2026-12-26T22:10:27Z",
+      "head": "ea7f7393b2bfa122e6430bf8b0cbfdb13970d088",
+      "evidence": [
+        "abstract13-pr"
+      ],
+      "note": "Draft PR opened; proof and native CI are separate gates."
+    },
+    {
+      "id": "abstract13-native_ci_passed",
+      "node": "abstract13",
+      "kind": "native_ci_passed",
+      "at": "2026-12-26T22:14:52Z",
+      "head": "ea7f7393b2bfa122e6430bf8b0cbfdb13970d088",
+      "evidence": [
+        "abstract13-native"
+      ],
+      "note": "Native project CI success at exact proof head."
+    },
+    {
+      "id": "abstract13-merged_local",
+      "node": "abstract13",
+      "kind": "merged_local",
+      "at": "2026-12-26T22:16:18Z",
+      "head": "ea7f7393b2bfa122e6430bf8b0cbfdb13970d088",
+      "evidence": [
+        "abstract13-merge"
+      ],
+      "note": "Merged into Svyable repository main; not external upstream acceptance."
+    },
+    {
+      "id": "window13-draft_opened",
+      "node": "window13",
+      "kind": "draft_opened",
+      "at": "2026-12-26T23:02:30Z",
+      "head": "9c85398c305717bc4183ab797548662853d789e9",
+      "evidence": [
+        "window13-pr"
+      ],
+      "note": "Draft PR opened; proof and native CI are separate gates."
+    },
+    {
+      "id": "window13-head_revised",
+      "node": "window13",
+      "kind": "head_revised",
+      "at": "2026-12-26T23:05:07Z",
+      "head": "2f60d00d2f75d69263a24187ac8e8271fd61e8f8",
+      "evidence": [
+        "window13-revision"
+      ],
+      "note": "Focused run started on revised exact head; prior head not verified."
+    },
+    {
+      "id": "window13-kernel_verified",
+      "node": "window13",
+      "kind": "kernel_verified",
+      "at": "2026-12-26T23:06:35Z",
+      "head": "2f60d00d2f75d69263a24187ac8e8271fd61e8f8",
+      "evidence": [
+        "window13-source",
+        "window13-focused_ci",
+        "window13-replay",
+        "window13-axiom_audit"
+      ],
+      "note": "Exact warning-fatal focused build, independent replay and named standard-only audits."
+    },
+    {
+      "id": "window13-native_ci_passed",
+      "node": "window13",
+      "kind": "native_ci_passed",
+      "at": "2026-12-26T23:10:37Z",
+      "head": "2f60d00d2f75d69263a24187ac8e8271fd61e8f8",
+      "evidence": [
+        "window13-native"
+      ],
+      "note": "Native project CI success at exact proof head."
+    },
+    {
+      "id": "attain13-draft_opened",
+      "node": "attain13",
+      "kind": "draft_opened",
+      "at": "2026-12-27T00:06:57Z",
+      "head": "0a264735351a4af7ee6717b8cdd769031380b21b",
+      "evidence": [
+        "attain13-pr"
+      ],
+      "note": "Draft PR opened; proof and native CI are separate gates."
+    },
+    {
+      "id": "book-introduced",
+      "node": "book",
+      "kind": "introduced",
+      "at": "2026-12-27T00:06:57Z",
+      "head": null,
+      "evidence": [
+        "book-scope"
+      ],
+      "note": "Structural proof target tracked separately; no completion event."
+    },
+    {
+      "id": "attain13-kernel_verified",
+      "node": "attain13",
+      "kind": "kernel_verified",
+      "at": "2026-12-27T00:08:19Z",
+      "head": "0a264735351a4af7ee6717b8cdd769031380b21b",
+      "evidence": [
+        "attain13-source",
+        "attain13-focused_ci",
+        "attain13-replay",
+        "attain13-axiom_audit"
+      ],
+      "note": "Exact warning-fatal focused build, independent replay and named standard-only audits."
+    },
+    {
+      "id": "attain13-native_ci_passed",
+      "node": "attain13",
+      "kind": "native_ci_passed",
+      "at": "2026-12-27T00:11:24Z",
+      "head": "0a264735351a4af7ee6717b8cdd769031380b21b",
+      "evidence": [
+        "attain13-native"
+      ],
+      "note": "Native project CI success at exact proof head."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "archive-pr",
+      "kind": "pull_request",
+      "url": "https://github.com/Svyable/erdos-650/pull/183",
+      "at": "2026-12-26T03:19:59Z",
+      "head": "438070f65dea6e73dd2a065357cb670f527d99f4",
+      "detail": "GitHub created_at; opening is not verification."
+    },
+    {
+      "id": "archive-source",
+      "kind": "source",
+      "url": "https://github.com/Svyable/erdos-650/blob/438070f65dea6e73dd2a065357cb670f527d99f4/research/f3-kernel-trees/FullThreshold.lean",
+      "at": "2026-12-26T03:37:20Z",
+      "head": "438070f65dea6e73dd2a065357cb670f527d99f4",
+      "detail": "KernelClosure.unrestricted_threshold; KernelClosure.perfect_iff"
+    },
+    {
+      "id": "archive-focused_ci",
+      "kind": "focused_ci",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/51890585348/job/160430861150",
+      "at": "2026-12-26T03:37:20Z",
+      "head": "438070f65dea6e73dd2a065357cb670f527d99f4",
+      "detail": "Archival replay of open 3N first failure at 17 SUCCESS",
+      "run": 51890585348,
+      "result": "success"
+    },
+    {
+      "id": "archive-replay",
+      "kind": "replay",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/51890585348/job/160430861150",
+      "at": "2026-12-26T03:37:20Z",
+      "head": "438070f65dea6e73dd2a065357cb670f527d99f4",
+      "detail": "replaying FullThreshold",
+      "run": 51890585348,
+      "result": "success"
+    },
+    {
+      "id": "archive-axiom_audit",
+      "kind": "axiom_audit",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/51890585348/job/160430861150",
+      "at": "2026-12-26T03:37:20Z",
+      "head": "438070f65dea6e73dd2a065357cb670f527d99f4",
+      "detail": "AXIOM_AUDIT_PASS 10 required, 183 audited, standard axioms only",
+      "run": 51890585348,
+      "result": "success"
+    },
+    {
+      "id": "archive-native",
+      "kind": "native_ci",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/51890585334",
+      "at": "2026-12-26T03:34:56Z",
+      "head": "438070f65dea6e73dd2a065357cb670f527d99f4",
+      "detail": "Verify Lean proof SUCCESS",
+      "result": "success",
+      "run": 51890585334
+    },
+    {
+      "id": "archive-merge",
+      "kind": "local_merge",
+      "url": "https://github.com/Svyable/erdos-650/commit/c376916d1748bad9cebdfa2a27cb1b58ae44084f",
+      "at": "2026-12-26T03:51:39Z",
+      "head": "438070f65dea6e73dd2a065357cb670f527d99f4",
+      "detail": "GitHub merged_at; merge commit c376916d1748bad9cebdfa2a27cb1b58ae44084f"
+    },
+    {
+      "id": "fiber15-pr",
+      "kind": "pull_request",
+      "url": "https://github.com/Svyable/erdos-650/pull/186",
+      "at": "2026-12-26T20:14:17Z",
+      "head": "9a5351be25ff1dcd0c14e900b6426ffb73f31667",
+      "detail": "GitHub created_at; opening is not verification."
+    },
+    {
+      "id": "fiber15-source",
+      "kind": "source",
+      "url": "https://github.com/Svyable/erdos-650/blob/9a5351be25ff1dcd0c14e900b6426ffb73f31667/research/f3-book/Fiber456.lean",
+      "at": "2026-12-26T20:14:00Z",
+      "head": "9a5351be25ff1dcd0c14e900b6426ffb73f31667",
+      "detail": "F3Book.window_456_fifteen"
+    },
+    {
+      "id": "fiber15-focused_ci",
+      "kind": "focused_ci",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52002266403/job/160785047555",
+      "at": "2026-12-26T20:14:00Z",
+      "head": "9a5351be25ff1dcd0c14e900b6426ffb73f31667",
+      "detail": "Open 3N saturated 456 translate cut SUCCESS",
+      "run": 52002266403,
+      "result": "success"
+    },
+    {
+      "id": "fiber15-replay",
+      "kind": "replay",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52002266403/job/160785047555",
+      "at": "2026-12-26T20:14:00Z",
+      "head": "9a5351be25ff1dcd0c14e900b6426ffb73f31667",
+      "detail": "replaying F3Book.Fiber456",
+      "run": 52002266403,
+      "result": "success"
+    },
+    {
+      "id": "fiber15-axiom_audit",
+      "kind": "axiom_audit",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52002266403/job/160785047555",
+      "at": "2026-12-26T20:14:00Z",
+      "head": "9a5351be25ff1dcd0c14e900b6426ffb73f31667",
+      "detail": "FIBER456_AXIOM_AUDIT_PASS 3",
+      "run": 52002266403,
+      "result": "success"
+    },
+    {
+      "id": "fiber15-native",
+      "kind": "native_ci",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52002563279",
+      "at": "2026-12-26T20:19:06Z",
+      "head": "9a5351be25ff1dcd0c14e900b6426ffb73f31667",
+      "detail": "Verify Lean proof SUCCESS",
+      "result": "success",
+      "run": 52002563279
+    },
+    {
+      "id": "fiber15-merge",
+      "kind": "local_merge",
+      "url": "https://github.com/Svyable/erdos-650/commit/4c9e586e726ef012ceea810d3984eb3515f17f4f",
+      "at": "2026-12-26T20:21:09Z",
+      "head": "9a5351be25ff1dcd0c14e900b6426ffb73f31667",
+      "detail": "GitHub merged_at; merge commit 4c9e586e726ef012ceea810d3984eb3515f17f4f"
+    },
+    {
+      "id": "abstract13-pr",
+      "kind": "pull_request",
+      "url": "https://github.com/Svyable/erdos-650/pull/187",
+      "at": "2026-12-26T22:10:27Z",
+      "head": "ea7f7393b2bfa122e6430bf8b0cbfdb13970d088",
+      "detail": "GitHub created_at; opening is not verification."
+    },
+    {
+      "id": "abstract13-source",
+      "kind": "source",
+      "url": "https://github.com/Svyable/erdos-650/blob/ea7f7393b2bfa122e6430bf8b0cbfdb13970d088/research/f3-book/Fiber456Sharp.lean",
+      "at": "2026-12-26T22:08:30Z",
+      "head": "ea7f7393b2bfa122e6430bf8b0cbfdb13970d088",
+      "detail": "F3Book.Sharp456.fiber_456_at_most13; F3Book.Sharp456.sharp_witness"
+    },
+    {
+      "id": "abstract13-focused_ci",
+      "kind": "focused_ci",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52015726228/job/160828197531",
+      "at": "2026-12-26T22:08:30Z",
+      "head": "ea7f7393b2bfa122e6430bf8b0cbfdb13970d088",
+      "detail": "Sharp 456 final exact assembly SUCCESS",
+      "run": 52015726228,
+      "result": "success"
+    },
+    {
+      "id": "abstract13-replay",
+      "kind": "replay",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52015726228/job/160828197531",
+      "at": "2026-12-26T22:08:30Z",
+      "head": "ea7f7393b2bfa122e6430bf8b0cbfdb13970d088",
+      "detail": "replaying F3Book.Fiber456Sharp",
+      "run": 52015726228,
+      "result": "success"
+    },
+    {
+      "id": "abstract13-axiom_audit",
+      "kind": "axiom_audit",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52015726228/job/160828197531",
+      "at": "2026-12-26T22:08:30Z",
+      "head": "ea7f7393b2bfa122e6430bf8b0cbfdb13970d088",
+      "detail": "SHARP456_FINAL_AUDIT_PASS 5",
+      "run": 52015726228,
+      "result": "success"
+    },
+    {
+      "id": "abstract13-native",
+      "kind": "native_ci",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52016112608",
+      "at": "2026-12-26T22:14:52Z",
+      "head": "ea7f7393b2bfa122e6430bf8b0cbfdb13970d088",
+      "detail": "Verify Lean proof SUCCESS",
+      "result": "success",
+      "run": 52016112608
+    },
+    {
+      "id": "abstract13-merge",
+      "kind": "local_merge",
+      "url": "https://github.com/Svyable/erdos-650/commit/02a7cf3a68f72804e7d57192422bc40f3a8aea35",
+      "at": "2026-12-26T22:16:18Z",
+      "head": "ea7f7393b2bfa122e6430bf8b0cbfdb13970d088",
+      "detail": "GitHub merged_at; merge commit 02a7cf3a68f72804e7d57192422bc40f3a8aea35"
+    },
+    {
+      "id": "window13-pr",
+      "kind": "pull_request",
+      "url": "https://github.com/Svyable/erdos-650/pull/188",
+      "at": "2026-12-26T23:02:30Z",
+      "head": "9c85398c305717bc4183ab797548662853d789e9",
+      "detail": "GitHub created_at; opening is not verification."
+    },
+    {
+      "id": "window13-source",
+      "kind": "source",
+      "url": "https://github.com/Svyable/erdos-650/blob/2f60d00d2f75d69263a24187ac8e8271fd61e8f8/research/f3-book/Fiber456Window.lean",
+      "at": "2026-12-26T23:06:35Z",
+      "head": "2f60d00d2f75d69263a24187ac8e8271fd61e8f8",
+      "detail": "F3Book.window_456_at_most13; F3Book.window_456_at_least_three_exceptions"
+    },
+    {
+      "id": "window13-focused_ci",
+      "kind": "focused_ci",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52022323643/job/160849305845",
+      "at": "2026-12-26T23:06:35Z",
+      "head": "2f60d00d2f75d69263a24187ac8e8271fd61e8f8",
+      "detail": "Sharp 456 actual-window transport SUCCESS",
+      "run": 52022323643,
+      "result": "success"
+    },
+    {
+      "id": "window13-replay",
+      "kind": "replay",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52022323643/job/160849305845",
+      "at": "2026-12-26T23:06:35Z",
+      "head": "2f60d00d2f75d69263a24187ac8e8271fd61e8f8",
+      "detail": "replaying F3Book.Fiber456Window",
+      "run": 52022323643,
+      "result": "success"
+    },
+    {
+      "id": "window13-axiom_audit",
+      "kind": "axiom_audit",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52022323643/job/160849305845",
+      "at": "2026-12-26T23:06:35Z",
+      "head": "2f60d00d2f75d69263a24187ac8e8271fd61e8f8",
+      "detail": "SHARP456_WINDOW_AUDIT_PASS 3",
+      "run": 52022323643,
+      "result": "success"
+    },
+    {
+      "id": "window13-native",
+      "kind": "native_ci",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52022328874",
+      "at": "2026-12-26T23:10:37Z",
+      "head": "2f60d00d2f75d69263a24187ac8e8271fd61e8f8",
+      "detail": "Verify Lean proof SUCCESS",
+      "result": "success",
+      "run": 52022328874
+    },
+    {
+      "id": "window13-revision",
+      "kind": "source",
+      "url": "https://github.com/Svyable/erdos-650/commit/2f60d00d2f75d69263a24187ac8e8271fd61e8f8",
+      "at": "2026-12-26T23:05:07Z",
+      "head": "2f60d00d2f75d69263a24187ac8e8271fd61e8f8",
+      "detail": "Revised source head observed by new focused run."
+    },
+    {
+      "id": "attain13-pr",
+      "kind": "pull_request",
+      "url": "https://github.com/Svyable/erdos-650/pull/189",
+      "at": "2026-12-27T00:06:57Z",
+      "head": "0a264735351a4af7ee6717b8cdd769031380b21b",
+      "detail": "GitHub created_at; opening is not verification."
+    },
+    {
+      "id": "attain13-source",
+      "kind": "source",
+      "url": "https://github.com/Svyable/erdos-650/blob/0a264735351a4af7ee6717b8cdd769031380b21b/research/f3-book/Fiber456Witness.lean",
+      "at": "2026-12-27T00:08:19Z",
+      "head": "0a264735351a4af7ee6717b8cdd769031380b21b",
+      "detail": "F3Book.Sharp456Window.sharp_actual_witness"
+    },
+    {
+      "id": "attain13-focused_ci",
+      "kind": "focused_ci",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52029212328/job/160871329612",
+      "at": "2026-12-27T00:08:19Z",
+      "head": "0a264735351a4af7ee6717b8cdd769031380b21b",
+      "detail": "Sharp 456 CRT attainment SUCCESS",
+      "run": 52029212328,
+      "result": "success"
+    },
+    {
+      "id": "attain13-replay",
+      "kind": "replay",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52029212328/job/160871329612",
+      "at": "2026-12-27T00:08:19Z",
+      "head": "0a264735351a4af7ee6717b8cdd769031380b21b",
+      "detail": "replaying F3Book.Fiber456Witness",
+      "run": 52029212328,
+      "result": "success"
+    },
+    {
+      "id": "attain13-axiom_audit",
+      "kind": "axiom_audit",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52029212328/job/160871329612",
+      "at": "2026-12-27T00:08:19Z",
+      "head": "0a264735351a4af7ee6717b8cdd769031380b21b",
+      "detail": "SHARP456_WITNESS_AUDIT_PASS 2",
+      "run": 52029212328,
+      "result": "success"
+    },
+    {
+      "id": "attain13-native",
+      "kind": "native_ci",
+      "url": "https://github.com/Svyable/erdos-650/actions/runs/52029241222",
+      "at": "2026-12-27T00:11:24Z",
+      "head": "0a264735351a4af7ee6717b8cdd769031380b21b",
+      "detail": "Verify Lean proof SUCCESS",
+      "result": "success",
+      "run": 52029241222
+    },
+    {
+      "id": "book-scope",
+      "kind": "context",
+      "url": "https://github.com/Svyable/erdos-650/pull/189",
+      "at": "2026-12-27T00:06:57Z",
+      "head": null,
+      "detail": "Editorial research target distinguished from the completed archival proof; #189 explicitly disclaims full structural closure."
+    }
+  ],
+  "moves": [
+    {
+      "id": "profile",
+      "title": "Close a remaining mixed inventory",
+      "target": "book",
+      "requires": [
+        "window13"
+      ],
+      "unlocks": [
+        "book"
+      ],
+      "rationale": "Inspect exact residual profiles; prove one missing case or exhibit a counterexample. No historical priority claim.",
+      "gate": "New exact theorem, focused/native CI, kernel replay, standard-only audit.",
+      "effort": "research"
+    },
+    {
+      "id": "consolidate",
+      "title": "Review the sharp-window stack",
+      "target": "attain13",
+      "requires": [
+        "window13",
+        "attain13"
+      ],
+      "unlocks": [
+        "book"
+      ],
+      "rationale": "Review #188 then #189 in dependency order. Landing improves access to the certified sharp spine but does not close the Book proof.",
+      "gate": "Human review, unchanged exact heads and merge authorization.",
+      "effort": "review"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "lightcone-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "test": "node --test tests/model.test.mjs",
+    "start": "node scripts/serve.mjs"
+  }
+}
