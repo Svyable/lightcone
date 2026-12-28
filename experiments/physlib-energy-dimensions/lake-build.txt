@@ -1,0 +1,27 @@
+✔ [6350/6406] Built Physlib.Meta.TODO.Basic (600ms)
+✔ [6374/6406] Built Physlib.Units.Exponent (1.7s)
+✔ [6376/6406] Built Physlib.Units.PositiveRealUnit (2.7s)
+✔ [6378/6406] Built Physlib.Units.Dimension (2.2s)
+✔ [6380/6406] Built EnergyLib.Foundations.Units (3.4s)
+✔ [6382/6406] Built EnergyLib.Storage.PrefixCapacity (4.0s)
+✔ [6384/6406] Built Physlib.Thermodynamics.Temperature.TemperatureUnits (2.2s)
+✔ [6386/6406] Built Physlib.Electromagnetism.Charge.ChargeUnit (2.6s)
+✔ [6388/6406] Built Physlib.ClassicalMechanics.Mass.MassUnit (2.7s)
+✔ [6390/6406] Built Physlib.SpaceAndTime.Space.LengthUnit (2.8s)
+✔ [6392/6406] Built Physlib.SpaceAndTime.Time.TimeUnit (2.0s)
+✔ [6394/6406] Built Physlib.Units.LTMCTDimensionBase (1.0s)
+✔ [6396/6406] Built Physlib.Units.Basic (4.2s)
+✔ [6398/6406] Built Physlib.Units.UnitDependent (4.3s)
+✔ [6400/6406] Built Physlib.Units.WithDim.Basic (2.7s)
+✔ [6402/6406] Built Physlib.Units.WithDim.Energy (1.7s)
+ℹ [6404/6406] Built EnergyUnits (3.9s)
+info: EnergyUnits.lean:163:0: 'Lightcone.EnergyUnits.one_kwh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnergyUnits.lean:164:0: 'Lightcone.EnergyUnits.ofKwh_kwh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnergyUnits.lean:165:0: 'Lightcone.EnergyUnits.reading_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnergyUnits.lean:166:0: 'Lightcone.EnergyUnits.feasible_scale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnergyUnits.lean:167:0: 'Lightcone.EnergyUnits.physical_iff_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnergyUnits.lean:168:0: 'Lightcone.EnergyUnits.physical_kwh_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnergyUnits.lean:169:0: 'Lightcone.EnergyUnits.physical_free_initial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnergyUnits.lean:170:0: 'Lightcone.EnergyUnits.example_physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: EnergyUnits.lean:171:0: 'Lightcone.EnergyUnits.example_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6406 jobs).

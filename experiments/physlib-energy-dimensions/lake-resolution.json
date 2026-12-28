@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "status": "verified historical combined local-path Lake target",
+  "source": {
+    "commit": "387511e6edc14cef20ee98065fe7b549a39a796f",
+    "relativePath": "EnergyUnits.lean",
+    "blob": "74fa9475c60435c97e31293b9fe37a2694d5a462",
+    "sha256": "3157eac0f87c727088036d6c10580f5e09512df6da917eb06206b5a28d1b7bca"
+  },
+  "toolchain": "Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)",
+  "actualGeneratedManifestSHA256": "f9fdc80406c02db371609afc95347493a299ccec11cd900f1f2be9b675b7345d",
+  "actualLocalLakefileSHA256": "8705b129d81180023c25e16571d53c16220ca00f0ade3f453a1c424f446ac7ef",
+  "manifestNote": "Private absolute directory strings replaced by portable path roles; recorded structure/order and exact verified git HEADs are actual, not generated proposed network lock.",
+  "rootRequireOrder": [
+    "Physlib",
+    "EnergyLib",
+    "mathlib",
+    "plausible",
+    "LeanSearchClient",
+    "importGraph",
+    "proofwidgets",
+    "aesop",
+    "Qq",
+    "batteries",
+    "Cli"
+  ],
+  "resolvedPackages": [
+    {
+      "name": "Cli",
+      "scope": "leanprover",
+      "type": "path",
+      "copy": false,
+      "inherited": false,
+      "pathRole": "sharedExactPackages/Cli",
+      "gitRevision": "50810f72af7618bee62fe9800dc26e806c188703",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "name": "batteries",
+      "scope": "leanprover-community",
+      "type": "path",
+      "copy": false,
+      "inherited": false,
+      "pathRole": "sharedExactPackages/batteries",
+      "gitRevision": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "name": "Qq",
+      "scope": "leanprover-community",
+      "type": "path",
+      "copy": false,
+      "inherited": false,
+      "pathRole": "sharedExactPackages/Qq",
+      "gitRevision": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "name": "aesop",
+      "scope": "leanprover-community",
+      "type": "path",
+      "copy": false,
+      "inherited": false,
+      "pathRole": "sharedExactPackages/aesop",
+      "gitRevision": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "name": "proofwidgets",
+      "scope": "leanprover-community",
+      "type": "path",
+      "copy": false,
+      "inherited": false,
+      "pathRole": "sharedExactPackages/proofwidgets",
+      "gitRevision": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "configFile": "lakefile.lean"
+    },
+    {
+      "name": "importGraph",
+      "scope": "leanprover-community",
+      "type": "path",
+      "copy": false,
+      "inherited": false,
+      "pathRole": "sharedExactPackages/importGraph",
+      "gitRevision": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "name": "LeanSearchClient",
+      "scope": "leanprover-community",
+      "type": "path",
+      "copy": false,
+      "inherited": false,
+      "pathRole": "sharedExactPackages/LeanSearchClient",
+      "gitRevision": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "name": "plausible",
+      "scope": "leanprover-community",
+      "type": "path",
+      "copy": false,
+      "inherited": false,
+      "pathRole": "sharedExactPackages/plausible",
+      "gitRevision": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "name": "mathlib",
+      "scope": "leanprover-community",
+      "type": "path",
+      "copy": false,
+      "inherited": false,
+      "pathRole": "sharedExactPackages/mathlib",
+      "gitRevision": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "configFile": "lakefile.lean"
+    },
+    {
+      "name": "EnergyLib",
+      "scope": "",
+      "type": "path",
+      "copy": false,
+      "inherited": false,
+      "pathRole": "exactEnergyCheckout",
+      "gitRevision": "fb75282f4e6dfb4475e4a4faa1429d9eb987a134",
+      "configFile": "lakefile.toml"
+    },
+    {
+      "name": "Physlib",
+      "scope": "",
+      "type": "path",
+      "copy": false,
+      "inherited": false,
+      "pathRole": "exactPhyslibCheckout",
+      "gitRevision": "7d983883c51c3b2519026b9fff4a1d9d6bc44ad2",
+      "configFile": "lakefile.toml"
+    }
+  ],
+  "gitStatus": "All 11 exact clean after target build",
+  "commands": {
+    "resolution": {
+      "command": "lake --keep-toolchain --no-cache update",
+      "exitCode": 0,
+      "networkDownloads": "none; Git HTTPS disabled and MATHLIB_NO_CACHE_ON_UPDATE=1",
+      "warning": "EnergyLib has no versioned dependency manifest; path overrides independently pinned exact Mathlib closure",
+      "logSHA256": "eaa69fbdb1c30c2238c1421b99728196a2291280bc672f05e1560d3636cdeab0"
+    },
+    "sharedProbe": {
+      "command": "lake --no-cache --no-build build +<12 direct shared Mathlib module roots>",
+      "exitCode": 0,
+      "jobs": 6368,
+      "result": "All targets up-to-date",
+      "logSHA256": "31d0b3e2fa71588bafde082dfd20e64c20f89c5f7e8f7c1c04b82c919f865151"
+    },
+    "targetBuild": {
+      "command": "lake --no-cache --fail-fast build EnergyUnits",
+      "exitCode": 0,
+      "jobs": 6406,
+      "newModules": 17,
+      "physlibModules": 14,
+      "energyModules": 2,
+      "warningFatalAdapter": true,
+      "standardOnlyNamedAudits": 9,
+      "logSHA256": "5dab32fcefc8a8b625320993011e8c075749f426f4446e7c169cd97c05316896"
+    },
+    "independentReplay": {
+      "command": "lake env leanchecker -v EnergyUnits",
+      "exitCode": 0,
+      "scope": "target only",
+      "logSHA256": "2a47ec86f9b4ea0e153e505b44fcf13a1f15a05f8e6e46559bd9ceb7c547e272"
+    }
+  },
+  "notRun": [
+    "clean network-only resolution of original git-based Lakefile",
+    "full Physlib or EnergyLib umbrella build",
+    "full transitive fresh replay",
+    "hosted CI",
+    "current Physlib Lean 4.37.1 canary"
+  ],
+  "currentCanary": {
+    "status": "planned only, no install or download",
+    "physlib": "f79323bc21514ec27a5cb6aaebcf93b1109a7286",
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "historicalToCurrentSourceClosure": [
+      {
+        "path": "Physlib/ClassicalMechanics/Mass/MassUnit.lean",
+        "blob": "e9c805bf20826caa54123d6bb6bd3fceb6bc64c2",
+        "current": "e9c805bf20826caa54123d6bb6bd3fceb6bc64c2",
+        "same": true
+      },
+      {
+        "path": "Physlib/Electromagnetism/Charge/ChargeUnit.lean",
+        "blob": "955a9cb42c7d3e3de4accafc733e7f14a1b9534e",
+        "current": "955a9cb42c7d3e3de4accafc733e7f14a1b9534e",
+        "same": true
+      },
+      {
+        "path": "Physlib/Meta/TODO/Basic.lean",
+        "blob": "8b9c93b367b39917660cf2e1431a7cc2c0266b37",
+        "current": "8b9c93b367b39917660cf2e1431a7cc2c0266b37",
+        "same": true
+      },
+      {
+        "path": "Physlib/SpaceAndTime/Space/LengthUnit.lean",
+        "blob": "4eb56ef37ecc471ff2263f76351142252719e28c",
+        "current": "4eb56ef37ecc471ff2263f76351142252719e28c",
+        "same": true
+      },
+      {
+        "path": "Physlib/SpaceAndTime/Time/TimeUnit.lean",
+        "blob": "5ee4dd0f8163221621ee13e623ab9e2f352369b9",
+        "current": "5ee4dd0f8163221621ee13e623ab9e2f352369b9",
+        "same": true
+      },
+      {
+        "path": "Physlib/Thermodynamics/Temperature/TemperatureUnits.lean",
+        "blob": "1f494e182bb040f75c170d61dc907bfcd387018f",
+        "current": "1f494e182bb040f75c170d61dc907bfcd387018f",
+        "same": true
+      },
+      {
+        "path": "Physlib/Units/Basic.lean",
+        "blob": "c1b6bc84efe441bab2de05ba1c55a576f992746f",
+        "current": "c1b6bc84efe441bab2de05ba1c55a576f992746f",
+        "same": true
+      },
+      {
+        "path": "Physlib/Units/Dimension.lean",
+        "blob": "a3e8a5f32985753106515ab9ee26740a429300c8",
+        "current": "a3e8a5f32985753106515ab9ee26740a429300c8",
+        "same": true
+      },
+      {
+        "path": "Physlib/Units/Exponent.lean",
+        "blob": "e4c03010af40dc4ebd54c8902ad47d23e09536bc",
+        "current": "e4c03010af40dc4ebd54c8902ad47d23e09536bc",
+        "same": true
+      },
+      {
+        "path": "Physlib/Units/LTMCTDimensionBase.lean",
+        "blob": "e7cc00e3b7e33e05e4e7c8c297588e5eb6fcc44c",
+        "current": "e7cc00e3b7e33e05e4e7c8c297588e5eb6fcc44c",
+        "same": true
+      },
+      {
+        "path": "Physlib/Units/PositiveRealUnit.lean",
+        "blob": "8987db90316200d18ab1778e9f6cd82b6e9afc08",
+        "current": "8987db90316200d18ab1778e9f6cd82b6e9afc08",
+        "same": true
+      },
+      {
+        "path": "Physlib/Units/UnitDependent.lean",
+        "blob": "95f5804da740aaa193a17767ab1c38f6a0ba511f",
+        "current": "95f5804da740aaa193a17767ab1c38f6a0ba511f",
+        "same": true
+      },
+      {
+        "path": "Physlib/Units/WithDim/Basic.lean",
+        "blob": "35e893605e3ca5807eb4a6bfedcae97582652a5b",
+        "current": "f97afc482af808f50d94789eafb32a7c806cfffc",
+        "same": false
+      },
+      {
+        "path": "Physlib/Units/WithDim/Energy.lean",
+        "blob": "d3983da6cd4d85d560bf4ac37a436b38128ebd99",
+        "current": "d3983da6cd4d85d560bf4ac37a436b38128ebd99",
+        "same": true
+      }
+    ],
+    "changedImports": [
+      "public import Batteries.Linter.Basic",
+      "public import Batteries.Linter.Misc"
+    ],
+    "currentExactLock": [
+      {
+        "name": "mathlib",
+        "rev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "url": "https://github.com/leanprover-community/mathlib4.git",
+        "scope": ""
+      },
+      {
+        "name": "plausible",
+        "rev": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+        "url": "https://github.com/leanprover-community/plausible",
+        "scope": "leanprover-community"
+      },
+      {
+        "name": "LeanSearchClient",
+        "rev": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+        "url": "https://github.com/leanprover-community/LeanSearchClient",
+        "scope": "leanprover-community"
+      },
+      {
+        "name": "importGraph",
+        "rev": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+        "url": "https://github.com/leanprover-community/import-graph",
+        "scope": "leanprover-community"
+      },
+      {
+        "name": "proofwidgets",
+        "rev": "b73b2425e20b658d63cd5ae2ed30be6348834470",
+        "url": "https://github.com/leanprover-community/ProofWidgets4",
+        "scope": "leanprover-community"
+      },
+      {
+        "name": "aesop",
+        "rev": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+        "url": "https://github.com/leanprover-community/aesop",
+        "scope": "leanprover-community"
+      },
+      {
+        "name": "Qq",
+        "rev": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+        "url": "https://github.com/leanprover-community/quote4",
+        "scope": "leanprover-community"
+      },
+      {
+        "name": "batteries",
+        "rev": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+        "url": "https://github.com/leanprover-community/batteries",
+        "scope": "leanprover-community"
+      },
+      {
+        "name": "Cli",
+        "rev": "34f029c3662d55f9d83b8231c636030769aaa555",
+        "url": "https://github.com/leanprover/lean4-cli",
+        "scope": "leanprover"
+      }
+    ],
+    "energySourcePlan": "same exact held fb75282f native Energy modules, preserve original project's 4.36 pin and override this optional canary only; not verified compatibility",
+    "resourceBudget": "Historical observed full toolchain 3.1 GiB + full official package/cache tree 7.3 GiB; available scratch ~8.0 GiB at decision. New full second install likely >10 GiB plus working overhead; target cache is broad (old 6368 jobs), selective current estimate ~4–6 GiB artifacts plus 3+ GiB toolchain, not measured. Require separate storage or explicit clearance after prior lanes complete."
+  }
+}
