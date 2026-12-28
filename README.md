@@ -35,3 +35,7 @@ Lightcone Studio’s own code, documentation, schema and starter are available u
 ## Execute the forward moves
 
 The companion [Snowball skill](https://github.com/Svyable/snowball) helps turn verified dependencies into useful upstream contributions: mention triage, mathematical attacks, matched proof-search experiments, exact-head verification and real downstream consumers. Lightcone remains the public evidence graph; Snowball is the workflow, not a new source of proof status.
+
+## Try a public cold-start example
+
+[Dot scout example](DOT-SCOUT-EXAMPLE.md) shows how to reproduce a source-to-client transfer, distinguish independent adoption from a same-project proof, and reject stale-head or duplicate alerts. It also identifies concrete improvements to the v1 evidence model. See the [portable Dot research setup](https://github.com/Svyable/snowball/blob/main/DOT-RESEARCH-SETUP.md) for copyable prompts.
