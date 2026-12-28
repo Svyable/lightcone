@@ -27,7 +27,7 @@ jobs:
           lean --version
           for side in before after; do
             (cd fixtures/$side && lean -o ReviewFixture.olean ReviewFixture.lean)
-            LEAN_PATH="$PWD/fixtures/$side" lean --run Capture.lean "fixture-$side" "$(cat lean-toolchain)" ReviewFixture ReviewFixture.target ReviewFixture.gone ReviewFixture.added ReviewFixture.strengthened > "$side.json"
+            LEAN_PATH="$PWD/fixtures/$side" lean -DwarningAsError=true --run Capture.lean "fixture-$side" "$(cat lean-toolchain)" ReviewFixture ReviewFixture.target ReviewFixture.gone ReviewFixture.added ReviewFixture.strengthened > "$side.json"
           done
           python3 test.py before.json after.json
           python3 diff.py before.json after.json > diff.json
@@ -78,7 +78,7 @@ jobs:
           lake exe cache get Mathlib.MeasureTheory.Measure.TotalVariation.Basic
           lake build Mathlib.MeasureTheory.Measure.TotalVariation.Basic
           git diff --exit-code
-          lake env lean --run ../experiments/declaration-evidence/Capture.lean "$EXPECTED" "$(cat lean-toolchain)" Mathlib.MeasureTheory.Measure.TotalVariation.Basic MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton MeasureTheory.tvDist_eq_integral_abs_rnDeriv_add_singularPart > ../capture.json
+          lake env lean -DwarningAsError=true --run ../experiments/declaration-evidence/Capture.lean "$EXPECTED" "$(cat lean-toolchain)" Mathlib.MeasureTheory.Measure.TotalVariation.Basic MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton MeasureTheory.tvDist_eq_integral_abs_rnDeriv_add_singularPart > ../capture.json
           python3 -c 'import json; p=json.load(open("../capture.json")); print([(d["name"], d["status"], d.get("axioms"), d.get("unresolved")) for d in p["declarations"]])'
       - uses: actions/upload-artifact@v4
         with:
