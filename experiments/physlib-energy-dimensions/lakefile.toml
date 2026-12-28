@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: 0BSD
+name = "PhyslibEnergyBridge"
+defaultTargets = ["EnergyUnits"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "Physlib"
+git = "https://github.com/leanprover-community/physlib.git"
+rev = "7d983883c51c3b2519026b9fff4a1d9d6bc44ad2"
+
+[[require]]
+name = "EnergyLib"
+git = "https://github.com/Svyable/EnergyLib.git"
+rev = "fb75282f4e6dfb4475e4a4faa1429d9eb987a134"
+
+[[lean_lib]]
+name = "EnergyUnits"
+[lean_lib.leanOptions]
+warningAsError = true
+autoImplicit = false
+relaxedAutoImplicit = false
