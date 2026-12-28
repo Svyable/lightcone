@@ -1,0 +1,55 @@
+name: Full Mathlib direct references benchmark
+on:
+  push:
+    branches: [research/mathlib-direct-uses-20261228]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: b7808c32e98265187e4a9da8ff7380cebbf94efc
+          path: mathlib
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/mathlib-ci
+          ref: 34dfc86fabc188ab786e05efc1acdb58edff18e3
+          path: ci-tools
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          lint: false
+          test: false
+          use-github-cache: false
+          lake-package-directory: mathlib
+      - name: Fetch pinned Mathlib cache
+        working-directory: mathlib
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = b7808c32e98265187e4a9da8ff7380cebbf94efc
+          test "$(git -C ../ci-tools rev-parse HEAD)" = 34dfc86fabc188ab786e05efc1acdb58edff18e3
+          cat lean-toolchain
+          lean --version
+          df -h .
+          lake exe cache get
+          test -s .lake/build/lib/lean/Mathlib.olean || lake build Mathlib
+          git diff --exit-code
+      - name: Measure both exporters on the Mathlib root
+        working-directory: mathlib
+        run: bash ../experiments/direct-uses/measure.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: direct-uses-measurements
+          path: mathlib/measurements/
+          if-no-files-found: ignore
