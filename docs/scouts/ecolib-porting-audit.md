@@ -1,6 +1,6 @@
 # EcoLib source scout — reuse before founding
 
-Source snapshot: [EcoLib fb6de7a1](https://github.com/jdhart81/ecolib/tree/fb6de7a1eb28086769efd61b5428ddbc86bcb422), v0.37.0, 2026-12-28. Its umbrella contains 172 imports; its README reports 2,074 theorems and source certification. This audit inspected 18 specific source modules plus the umbrella, toolchain, provenance catalog, license and contributor guide. **Source-inspected, not independently replayed or ported.** No new library, theorem count, physical validation or independent adoption is claimed.
+Source snapshot: [EcoLib fb6de7a1](https://github.com/jdhart81/ecolib/tree/fb6de7a1eb28086769efd61b5428ddbc86bcb422), v0.37.0, 2026-12-28. Its umbrella contains 172 imports; its README reports 2,074 theorems and source certification. This audit inspected 17 specific source modules plus the umbrella, toolchain, provenance catalog, license and contributor guide. **Source-inspected, not independently replayed or ported.** No new library, theorem count, physical validation or independent adoption is claimed.
 
 ## Laser: one declared endpoint and one real client
 
