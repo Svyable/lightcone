@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "scope": "local direct Lean warning-fatal and independent target kernel replay; no hosted CI",
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "native": [
+    {
+      "repo": "Svyable/AgriLib",
+      "pin": "c9a9690ac1c3abdc998851524cf5875a167c35a3",
+      "module": "AgriLib.WaterIrrigation",
+      "blob": "3df11b698857fdc5dbc83eb5d8f37279c3b6b691"
+    },
+    {
+      "repo": "Svyable/EnergyLib",
+      "pin": "585f02340fe1698cf24f9a85205bc6ff47aa418a",
+      "module": "EnergyLib.Foundations.Units",
+      "blob": "3a8d0b371a2379c6630da0bd4c2f8faa8c745a7e"
+    },
+    {
+      "repo": "matheconlib/matheconlib",
+      "pin": "c4b8d5674cfe2186e4783210e0c020e6f38fd546",
+      "module": "MathEconLib.ForMathlib.Optimization.QuadraticKnapsack",
+      "blob": "11582dff70c0f5e58c13fadb8c94b6b4f26c0fd0"
+    }
+  ],
+  "source": {
+    "file": "PumpScarcityBridge.lean",
+    "blob": "30f4694037b95282d99ea16b235ad816c7983011",
+    "sha256": "5035ef633e9b3dcadc06082a9e4f38c6018cd1540631189cae332d8821e4bf19"
+  },
+  "audit": {
+    "file": "Audit.lean",
+    "blob": "562ff5643051bdb61662e764391c3e87de2b1af4",
+    "count": 21,
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exitCode": 0
+  },
+  "compile": {
+    "exitCode": 0,
+    "warningFatal": true
+  },
+  "replay": {
+    "command": "leanchecker -v PumpScarcityBridge",
+    "exitCode": 0,
+    "scope": "target module, imports from exact pinned local modules and cache"
+  },
+  "fullFreshReplay": "not run",
+  "freshLakeBuild": "not run",
+  "hostedCI": "not run"
+}
