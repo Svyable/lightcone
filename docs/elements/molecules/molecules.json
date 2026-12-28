@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-28T19:50:00Z",
+  "snapshot": "2026-12-28T20:13:00Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -473,9 +473,17 @@
     {
       "id": 47,
       "title": "Pigou × Rawls",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "local-verified",
+      "result": "Balanced transfers require exactly the sum of positive deficits when the aggregate floor is affordable. A finite compensation cap can exclude a welfare-improving expansion; at the exact threshold a strict Pareto improvement is feasible.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "00fea5c49b7d4667c7a8ab591a996fc89d23e2e7",
+        "commit": "https://github.com/Svyable/matheconlib/commit/00fea5c49b7d4667c7a8ab591a996fc89d23e2e7",
+        "source": "https://github.com/Svyable/matheconlib/blob/00fea5c49b7d4667c7a8ab591a996fc89d23e2e7/MathEconLib/Competition/PigouCompensation.lean",
+        "receipt": null,
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
     },
     {
       "id": 48,
@@ -487,9 +495,18 @@
     {
       "id": 49,
       "title": "Ostrom × Gale–Shapley",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "local-verified",
+      "result": "Native slot occupancy and facility blocking are equivalent to the cloned matching model. Stability requires individual rationality and absence of cross-facility and internal blocks; a coherent swap can satisfy the first two while failing the third.",
+      "evidence": {
+        "repo": "Svyable/lightcone",
+        "revision": "c9e16e71d031054846f40834338ab32ec1e00005",
+        "commit": "https://github.com/Svyable/lightcone/commit/c9e16e71d031054846f40834338ab32ec1e00005",
+        "source": "https://github.com/Svyable/lightcone/blob/c9e16e71d031054846f40834338ab32ec1e00005/experiments/cooperative-slots/CooperativeSlots.lean",
+        "receipt": "https://github.com/Svyable/lightcone/blob/c9e16e71d031054846f40834338ab32ec1e00005/experiments/cooperative-slots/verification.json",
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed.",
+        "note": "Warning-fatal adapter; native dependency had an inherited warning."
+      }
     },
     {
       "id": 50,
@@ -684,9 +701,18 @@
     {
       "id": 68,
       "title": "Nash × Rosenthal",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "local-verified",
+      "result": "Native finite atomic routing Rosenthal potential equals each unit mover’s cost change; joint moves require a signed interaction correction. Finite pure Nash exists; two deviations individually beneficial at the starting profile can jointly increase potential.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "391008b6f3e209e66a7f7d45475fc4bb0ff999fd",
+        "commit": "https://github.com/Svyable/matheconlib/commit/391008b6f3e209e66a7f7d45475fc4bb0ff999fd",
+        "source": "https://github.com/Svyable/matheconlib/blob/391008b6f3e209e66a7f7d45475fc4bb0ff999fd/MathEconLib/GameTheory/Routing/AtomicPotential.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/391008b6f3e209e66a7f7d45475fc4bb0ff999fd/docs/verification/atomic-routing-potential.md",
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed.",
+        "note": "Receipt-only checkpoint; source unchanged from verified proof commit."
+      }
     },
     {
       "id": 69,
@@ -860,9 +886,17 @@
     {
       "id": 85,
       "title": "Pearl × Blackwell",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "local-verified",
+      "result": "Exact propensity-weighted confounding bias and standardization recover average effect on supported strata. Both stratum effects can be positive while pooled observed contrast is negative.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "0d30a9fddba4fd5369e90b144d27e00350e61905",
+        "commit": "https://github.com/Svyable/matheconlib/commit/0d30a9fddba4fd5369e90b144d27e00350e61905",
+        "source": "https://github.com/Svyable/matheconlib/blob/0d30a9fddba4fd5369e90b144d27e00350e61905/MathEconLib/CausalInference/PropensityPooling.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/0d30a9fddba4fd5369e90b144d27e00350e61905/docs/research/Molecule85Verification.md",
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
     },
     {
       "id": 86,
@@ -881,9 +915,17 @@
     {
       "id": 88,
       "title": "Neyman × Blackwell",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "local-verified",
+      "result": "Finite fair treatment assignment: fixed signed adjustment remains unbiased, and finer conditional-mean oracle adjustment reduces MSE by the exact squared mean difference, with null support handled.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "05e6f5c1fb936a3411f57511d76849ffe870f188",
+        "commit": "https://github.com/Svyable/matheconlib/commit/05e6f5c1fb936a3411f57511d76849ffe870f188",
+        "source": "https://github.com/Svyable/matheconlib/blob/05e6f5c1fb936a3411f57511d76849ffe870f188/MathEconLib/CausalInference/RandomizedAdjustment.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/05e6f5c1fb936a3411f57511d76849ffe870f188/docs/research/Molecule88Verification.md",
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
     },
     {
       "id": 89,
@@ -902,9 +944,18 @@
     {
       "id": 91,
       "title": "Coase × Shannon",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "local-verified",
+      "result": "Complementary binary messages can reveal a parity target despite individually useless messages. Native costly-transfer conditions give the exact weak and strict participation threshold for communication.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "35f33fd874222f93a149639d1f874587fcb15342",
+        "commit": "https://github.com/Svyable/matheconlib/commit/35f33fd874222f93a149639d1f874587fcb15342",
+        "source": "https://github.com/Svyable/matheconlib/blob/35f33fd874222f93a149639d1f874587fcb15342/MathEconLibExamples/Competition/ComplementaryCommunication.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/35f33fd874222f93a149639d1f874587fcb15342/docs/research/complementary-communication-candidate.md",
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed.",
+        "note": "Independent source target replay passed; separate test replay not claimed."
+      }
     },
     {
       "id": 92,

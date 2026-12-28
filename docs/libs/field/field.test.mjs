@@ -166,7 +166,7 @@ test("Nutrient rejects zero/negative weights, negative external flux, malformed 
 
 test("Field desk exposes new models in choices, cards, select and working preset routes",()=>{
  const html=readFileSync(new URL("./index.html",import.meta.url),"utf8");
- for(const k of ["spill","nutrient","pump","embodied"]){
+ for(const k of ["spill","nutrient","pump","embodied","onesided"]){
   assert.match(html,new RegExp('data-choice="'+k+'"'));
   assert.match(html,new RegExp('id="'+k+'"'));
   assert.match(html,new RegExp('<option value="'+k+'"'));
@@ -175,7 +175,7 @@ test("Field desk exposes new models in choices, cards, select and working preset
  for(const preset of ["sharp","positive","low"])assert.ok(html.includes('data-spill-preset="'+preset+'"'));
  for(const preset of ["closed","half","signed"])assert.ok(html.includes('data-nutrient-preset="'+preset+'"'));
  for(const preset of ["valid","water-only","changed","slack"])assert.ok(html.includes('data-pump-preset="'+preset+'"'));
- assert.equal([...html.matchAll(/data-choice="/g)].length,9);
+ assert.equal([...html.matchAll(/data-choice="/g)].length,10);
 });
 
 const pump={unit:"m³",period:"one irrigation period",lossUnit:"loss",needs:"4,5",curvature:"1,1",rates:"1,2",water:"4",energy:"6",waterPrice:"2",energyPrice:"2",comparison:"1,2",comparisonWater:"",comparisonEnergy:""};
@@ -277,3 +277,11 @@ test("embodied wrong tau suppresses supporting charges; wrong price response fai
 test("embodied exact decimals, one-sector example and optional welfare skip",()=>{const r=embRows({...embodied,demand:"0.5",technology:"0.5",inverse:"2",intensity:"0.3",tau:"0.6",benefitLinear:"",benefitCurvature:""});assert.equal(r["Total embodied resource (kg)"],"3/10");assert.equal(r["Upstream resource omitted by direct-only (kg)"],"3/20");assert.equal(r["Total modeled quadratic damage (cost)"],"9/100");assert.equal(r["Supporting per-unit sector charges (cost / unit)"],"9/25");assert.match(r["Modeled welfare certificate"],/^Not tested/)});
 test("embodied shape, nonnegative data and partial benefit input gates",()=>{for(const r of [{...embodied,technology:"0,1"},{...embodied,inverse:"1,-1,0,1"},{...embodied,benefitCurvature:""},{...embodied,benefitCurvature:"0,1"}])assert.throws(()=>makeBrief("embodied",r))});
 test("embodied field discoverability and exact held receipt",()=>{const html=readFileSync(new URL("./index.html",import.meta.url),"utf8");assert.match(html,/data-choice="embodied"/);assert.match(html,/id="embodied"/);assert.match(html,/option value="embodied"/);const b=makeBrief("embodied",embodied);assert.equal(b.pinnedEvidence.revision,"5e6131ef68335d783e22bfc68000ce2fd8bf74b4");assert.match(b.pinnedEvidence.status,/no hosted CI/);assert.ok(!b.pinnedEvidence.ci);});
+
+const oneSide={unit:"V",sampleCount:"4",bins:"1,1,1",samples:"1,0,0,0"};
+const oneRows=r=>Object.fromEntries(illustrate(makeBrief("onesided",r)).rows.map(({label,value})=>[label,value]));
+test("one-sided N=4 versus N=5 identical stored impulse array",()=>{const even=oneRows(oneSide),odd=oneRows({...oneSide,sampleCount:"5",samples:"1,0,0,0,0"});assert.equal(even["DC-through-floor(N/2) weights"],"1, 2, 1");assert.equal(odd["DC-through-floor(N/2) weights"],"1, 2, 2");assert.equal(even["Weighted unnormalized full DFT energy (V²)"],"4");assert.equal(odd["Weighted unnormalized full DFT energy (V²)"],"5");assert.equal(odd["Nyquist singleton"],"None for odd sample count");assert.match(odd["Exact energy accounting"],/^Matches necessary/);});
+test("one-sided DC-only N=1, Nyquist at N=2, raw half-sum ambiguity",()=>{assert.equal(oneRows({ ...oneSide,sampleCount:"1",bins:"4",samples:"2"})["Weighted unnormalized full DFT energy (V²)"],"4");assert.equal(oneRows({...oneSide,sampleCount:"2",bins:"1,1",samples:"1,0"})["DC-through-floor(N/2) weights"],"1, 1");const dc=oneRows({...oneSide,bins:"4,0,0",samples:""}),mid=oneRows({...oneSide,bins:"0,4,0",samples:""});assert.equal(dc["Raw stored sum (V²)"],mid["Raw stored sum (V²)"]);assert.equal(mid["Weighted unnormalized full DFT energy (V²)"],"8");assert.match(dc["Exact energy accounting"],/^Conditional/);});
+test("one-sided exact fractional energies and scalar mismatch",()=>{const r=oneRows({...oneSide,sampleCount:"3",bins:"0.25,0.25",samples:"0.5,0,0"});assert.equal(r["Implied sample sum of squares (V²)"],"1/4");assert.equal(r["Weighted minus expected (V²)"],"0");assert.match(oneRows({...oneSide,bins:"1,2,1"})["Exact energy accounting"],/^Mismatch/);assert.match(oneRows({...oneSide,bins:"0,2,0"})["Exact energy accounting"],/individual DFT bins not verified/);});
+test("one-sided rejects malformed, negative, wrong count and sample mismatch",()=>{for(const r of [{...oneSide,sampleCount:"0"},{...oneSide,sampleCount:"97"},{...oneSide,sampleCount:"4.5"},{...oneSide,bins:"1,1"},{...oneSide,bins:"1,-1,1"},{...oneSide,bins:"1,,1,1"},{...oneSide,samples:"1,0"}])assert.throws(()=>makeBrief("onesided",r));});
+test("one-sided model export uses exact local-only proof receipt",()=>{const b=makeBrief("onesided",oneSide);assert.equal(b.pinnedEvidence.revision,"7b505b491736242bbbe60fb7ccff83dcafeaa0dc");assert.equal(b.pinnedEvidence.source,"https://github.com/Svyable/WaveLib/blob/7b505b491736242bbbe60fb7ccff83dcafeaa0dc/WaveLib/Seed/OneSidedFourier.lean");assert.equal(b.pinnedEvidence.localReceipt,"https://github.com/Svyable/WaveLib/blob/7b505b491736242bbbe60fb7ccff83dcafeaa0dc/docs/verification/one-sided-fourier-narrow/README.md");assert.ok(!b.pinnedEvidence.ci);assert.match(b.pinnedEvidence.status,/no hosted CI/);});
