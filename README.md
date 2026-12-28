@@ -39,3 +39,7 @@ The companion [Snowball skill](https://github.com/Svyable/snowball) helps turn v
 ## Try a public cold-start example
 
 [Dot scout example](DOT-SCOUT-EXAMPLE.md) shows how to reproduce a source-to-client transfer, distinguish independent adoption from a same-project proof, and reject stale-head or duplicate alerts. It also identifies concrete improvements to the v1 evidence model. See the [portable Dot research setup](https://github.com/Svyable/snowball/blob/main/DOT-RESEARCH-SETUP.md) for copyable prompts.
+
+## Economic Elements
+
+[Interactive economic elements and molecule lab](elements/) is an independent static prototype for MathEconLib. It refreshes actual public module imports from MEL's pinned main revision and the project's native generated signature index, with source-identifiable offline snapshots. It separates native modules, proposal links, and candidate research pairs. No proprietary data or credentials are required. The live page is published at `https://svyable.github.io/lightcone/elements/` after Pages deploys this branch to main.
