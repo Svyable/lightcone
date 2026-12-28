@@ -34,6 +34,10 @@ def compare(a, b):
         elif x["status"] != "loaded" or y["status"] != "loaded":
             d["status"] = ("added_in_loaded_environment" if y["status"] == "loaded" else
                            "removed_from_loaded_environment" if x["status"] == "loaded" else "not_loaded")
+            loaded = x if x["status"] == "loaded" else y if y["status"] == "loaded" else None
+            if loaded is not None:
+                d["evidence_on_loaded_side"] = {k: loaded[k] for k in
+                    ("module", "typeConstants", "bodyConstants", "axioms", "unresolved")}
         else:
             d.update(status="loaded_both", type_key_changed=x["typeKey"] != y["typeKey"],
                      module_changed=x["module"] != y["module"],

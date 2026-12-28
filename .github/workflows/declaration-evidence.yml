@@ -41,14 +41,27 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
+      fail-fast: false
       matrix:
         include:
           - label: reference
             ref: 28937b8d861110361b10e1743d8059f5ce64e728
             repository: leanprover-community/mathlib4
+            module: Mathlib.MeasureTheory.Measure.TotalVariation.Basic
+            targets: MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton MeasureTheory.tvDist_eq_integral_abs_rnDeriv_add_singularPart
+            artifact: tv-reference
           - label: proposed
             ref: 268e193e06576fa40d3e7910248ae5873114c3df
             repository: Svyable/mathlib4
+            module: Mathlib.MeasureTheory.Measure.TotalVariation.Basic
+            targets: MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton MeasureTheory.tvDist_eq_integral_abs_rnDeriv_add_singularPart
+            artifact: tv-proposed
+          - label: conditional-product
+            ref: 4faa4f15d42db0b5739e40a8d079a1a6f51662a9
+            repository: Svyable/mathlib4
+            module: Mathlib.MeasureTheory.Measure.ConditionalProduct
+            targets: MeasureTheory.Measure.exists_coupling_iff_map_eq_of_countable MeasureTheory.Measure.map_fst_conditionalProduct MeasureTheory.Measure.map_snd_conditionalProduct MeasureTheory.Measure.ae_eq_conditionalProduct
+            artifact: conditional-product
     steps:
       - uses: actions/checkout@v4
         with:
@@ -71,18 +84,20 @@ jobs:
         working-directory: mathlib
         env:
           EXPECTED: ${{ matrix.ref }}
+          MODULE: ${{ matrix.module }}
+          TARGETS: ${{ matrix.targets }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED"
-          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
-          lake exe cache get Mathlib.MeasureTheory.Measure.TotalVariation.Basic
-          lake build Mathlib.MeasureTheory.Measure.TotalVariation.Basic
+          # Use the exact committed dependency manifest; lake update would change the evidence.
+          lake exe cache get "$MODULE"
+          lake build "$MODULE"
           git diff --exit-code
-          lake env lean -DwarningAsError=true --run ../experiments/declaration-evidence/Capture.lean "$EXPECTED" "$(cat lean-toolchain)" Mathlib.MeasureTheory.Measure.TotalVariation.Basic MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton MeasureTheory.tvDist_eq_integral_abs_rnDeriv_add_singularPart > ../capture.json || { cat ../capture.json; exit 1; }
+          lake env lean -DwarningAsError=true --run ../experiments/declaration-evidence/Capture.lean "$EXPECTED" "$(cat lean-toolchain)" "$MODULE" $TARGETS > ../capture.json || { cat ../capture.json; exit 1; }
           python3 -c 'import json; p=json.load(open("../capture.json")); print([(d["name"], d["status"], d.get("axioms"), d.get("unresolved")) for d in p["declarations"]])'
       - uses: actions/upload-artifact@v4
         with:
-          name: tv-${{ matrix.label }}
+          name: ${{ matrix.artifact }}
           path: capture.json
   compare:
     needs: mathlib-tv
@@ -99,6 +114,7 @@ jobs:
           python3 experiments/declaration-evidence/diff.py evidence/tv-reference/capture.json evidence/tv-proposed/capture.json > comparison.json
           python3 experiments/declaration-evidence/diff.py --markdown evidence/tv-reference/capture.json evidence/tv-proposed/capture.json > comparison.md
           cat comparison.md
+          python3 -c 'import json; d=json.load(open("comparison.json")); assert d["status"]=="comparable"; a={x["name"]:x for x in d["declarations"]}; assert a["MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton"]["status"]=="added_in_loaded_environment"; assert a["MeasureTheory.tvDist_eq_integral_abs_rnDeriv_add_singularPart"]["status"]=="loaded_both"'
       - uses: actions/upload-artifact@v4
         with:
           name: actual-tv-comparison
