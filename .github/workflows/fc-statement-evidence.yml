@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Svyable/formal-conjectures
-          ref: 28b33a49c3b5a4b563ac4937c8cfc55b17f02328
+          ref: 5537a92e52e85b120a7dacc9a99d08b6306799a7
           persist-credentials: false
       - uses: leanprover/lean-action@v1
         with:
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Svyable/formal-conjectures
-          ref: 28b33a49c3b5a4b563ac4937c8cfc55b17f02328
+          ref: 5537a92e52e85b120a7dacc9a99d08b6306799a7
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -86,7 +86,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$PIN"
           lake exe cache get
-          lake build "${MODULE%.*}.«${MODULE##*.}»"
+          lake build "${MODULE%.*}.«${MODULE##*.}»" FormalConjecturesUtil.Metadata
           git diff --exit-code
           lake env lean -DwarningAsError=true --run ../scripts/statement_evidence.lean "$MODULE" "$TARGET" > ../capture.json || { cat ../capture.json; exit 1; }
           python3 -c 'import json; a=json.load(open("../capture.json")); print(a["target"].get("name"), a["target"].get("status"), a["target"].get("categories"), a["target"].get("formalProofs"), a["target"].get("bodyHasSorry"))'
@@ -101,7 +101,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Svyable/formal-conjectures
-          ref: 28b33a49c3b5a4b563ac4937c8cfc55b17f02328
+          ref: 5537a92e52e85b120a7dacc9a99d08b6306799a7
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
@@ -111,7 +111,7 @@ jobs:
           python3 scripts/statement-evidence/compare.py evidence/fc-1020-before/capture.json evidence/fc-1020-after/capture.json > 1020.json
           python3 scripts/statement-evidence/compare.py evidence/fc-460-before/capture.json evidence/fc-460-after/capture.json > 460.json
           cat 1020.json 460.json
-          python3 -c 'import json; a=json.load(open("1020.json")); b=json.load(open("460.json")); assert a["before"]=="not_loaded" and a["after"]=="loaded"; assert b["statementChanged"] and b["categoryChanged"] and b["proofAnnotationChanged"] and b["placeholderAfter"] is True'
+          python3 -c 'import json; a=json.load(open("1020.json")); b=json.load(open("460.json")); assert a["before"]=="not_loaded" and a["after"]=="loaded"; assert b["statementChanged"] and b["categoryChanged"] and b["proofAnnotationChanged"] and not b["conditionEvidenceChanged"] and b["placeholderAfter"] is True'
       - uses: actions/upload-artifact@v4
         with:
           name: fc-comparison
