@@ -1,0 +1,26 @@
+import FairHall
+#print axioms FairHall.coverage
+#print axioms FairHall.coverage_empty
+#print axioms FairHall.coverage_submodular
+#print axioms FairHall.coalition_entitlement_le
+#print axioms FairHall.requiredExtra
+#print axioms FairHall.leftSlot
+#print axioms FairHall.rightSlot
+#print axioms FairHall.extendedMenu
+#print axioms FairHall.extended_union
+#print axioms FairHall.extended_card
+#print axioms FairHall.extension_iff
+#print axioms FairHall.coalition_deficit_bound
+#print axioms FairHall.aggregate_deficit_bound
+#print axioms FairHall.reserve_sufficient
+#print axioms FairHall.demoMenu
+#print axioms FairHall.demoOrder0
+#print axioms FairHall.demoOrder1
+#print axioms FairHall.demoLottery
+#print axioms FairHall.demo_prior0
+#print axioms FairHall.demo_prior1
+#print axioms FairHall.demo_half_share
+#print axioms FairHall.demo_no_extra
+#print axioms FairHall.demo_converse_fails
+#print axioms MathEconLib.Examples.EdmondsMarginalOrders.expectedMarginal_mem_base
+#print axioms Finset.all_card_le_biUnion_card_iff_existsInjective'

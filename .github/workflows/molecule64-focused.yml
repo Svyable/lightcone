@@ -1,0 +1,108 @@
+name: Focused Shapley-Hall verification
+on:
+  push:
+    branches: ['research/molecule-64-fair-hall']
+permissions:
+  contents: read
+concurrency:
+  group: molecule64-focused-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/fair-hall
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Set up pinned Lean
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: experiments/fair-hall
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+          mk_all-check: false
+      - name: Resolve and verify exact sources
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          test "$(git hash-object --no-filters 'FairHall.lean')" = "018d4d95fd663690f7dab5f83a970732cd409f1d"
+          test "$(git hash-object --no-filters 'README.md')" = "7a12a69e2994a4e90a58a1e371f09369decb1f09"
+          test "$(git hash-object --no-filters 'lakefile.toml')" = "a3911a16238656de576d39cd4b4dffe875d32442"
+          test "$(git hash-object --no-filters 'lean-toolchain')" = "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+          test "$(git hash-object --no-filters 'verification.json')" = "90ca44779f6044998ebadf9d0ea10de0ee5adde5"
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+          test "$(git -C .lake/packages/matheconlib rev-parse HEAD)" = '85ea7d707e4037c2d01ab1a9bbd040069f958f28'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLibExamples/GameTheory/EdmondsMarginalOrders.lean')" = '23830569b34e526838162577594cd139825f1722'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Optimization/Edmonds.lean')" = '2e2953fe6fd030167f344083e8a4e2c8c37d32d2'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLibExamples/GameTheory/MarginalOrders.lean')" = 'c156c05fb13f6c3835145a9578eaf777e7746282'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Choice/Maximizers.lean')" = 'c2dafd4fda8dbae11bd953521929cac755ab84da'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Probability/FinDist/Expect.lean')" = '5ae3a165ab86b3583a4bea978e75c2b74f3325b3'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Representation/Finite.lean')" = '5e7eddd5ce2ac824dbadc1ba9578e40614a25632'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Refinement.lean')" = '821cbec44cff863f85998c6963177a45ad95a319'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Probability/FinDist/Basic.lean')" = '36bc6d6a90286e559d55967aff466b1f803e8685'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/ForMathlib/WeightedSum.lean')" = '5f21f5e62f7d11f26317d0418c490ac48a95fb88'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Representation/Basic.lean')" = '62839bb32e8ddf4bca6f33117afc2c5c463d6502'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Complete.lean')" = '636f563f1338ccd34eb8ceab268f001e07698403'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/ForMathlib/Order/Refinement.lean')" = '5889f987124897345bf5cd5894fc238cc9858830'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Basic.lean')" = '707d2e156ce40456a20f751bce1b1744f2f53e95'
+      - name: Fetch targeted Mathlib imports
+        run: |
+          set -euo pipefail
+          lake exe cache get \
+            Mathlib.Algebra.BigOperators.Expect \
+            Mathlib.Algebra.BigOperators.Ring.Finset \
+            Mathlib.Algebra.Order.BigOperators.Group.Finset \
+            Mathlib.Algebra.Order.Monovary \
+            Mathlib.Analysis.Convex.StdSimplex \
+            Mathlib.Basic.Real.Basic \
+            Mathlib.Combinatorics.Hall.Finite \
+            Mathlib.Data.Fin.Tuple.Sort \
+            Mathlib.Data.Finset.Card \
+            Mathlib.Data.Finset.Lattice.Lemmas \
+            Mathlib.Data.Fintype.EquivFin \
+            Mathlib.Data.Fintype.Perm \
+            Mathlib.Data.Fintype.Powerset \
+            Mathlib.Order.Antisymmetrization \
+            Mathlib.Order.Filter.Extr \
+            Mathlib.Order.Preorder.Finite \
+            Mathlib.Order.Prod.Lex.Basic \
+            Mathlib.Order.WellFounded \
+            Mathlib.Tactic \
+            Mathlib.Tactic.Linarith \
+            Mathlib.Tactic.Ring
+      - name: Build native bridge and candidate, warnings fatal
+        run: |
+          set -euo pipefail
+          lake build FairHall
+          lake env lean -DwarningAsError=true FairHall.lean
+      - name: Named declaration axiom audit
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true Audit.lean | tee "$RUNNER_TEMP/audit.log"
+          python3 - <<'PY'
+          import os,re,pathlib
+          text=pathlib.Path(os.environ['RUNNER_TEMP'],'audit.log').read_text()
+          expected=sum(l.startswith('#print axioms ') for l in pathlib.Path('Audit.lean').read_text().splitlines())
+          groups=re.findall(r'depends on axioms: \[([^\]]*)\]',text)
+          assert len(groups)+text.count('does not depend on any axioms')==expected,text
+          for g in groups:
+              assert set(x.strip() for x in g.split(',')) <= {'propext','Classical.choice','Quot.sound'},g
+          print(f'Standard-only named audits: {expected}')
+          PY
+      - name: Independent target-module replay
+        run: |
+          set -euo pipefail
+          lake env leanchecker --verbose FairHall
