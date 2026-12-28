@@ -31,9 +31,11 @@ variable {I B : Type*} [Fintype I] [DecidableEq I] [DecidableEq B]
 def coverage (N : I → Finset B) (S : Finset I) : ℝ :=
   (S.biUnion N).card
 
+omit [Fintype I] [DecidableEq I] in
 theorem coverage_empty (N : I → Finset B) : coverage N ∅ = 0 := by
   simp [coverage]
 
+omit [Fintype I] in
 theorem coverage_submodular (N : I → Finset B) (S T : Finset I) :
     coverage N (S ∪ T) + coverage N (S ∩ T) ≤ coverage N S + coverage N T := by
   have hi : (S ∩ T).biUnion N ⊆ S.biUnion N ∩ T.biUnion N := by
@@ -60,15 +62,16 @@ def requiredExtra (N : I → Finset B) : ℕ :=
   (univ : Finset (Finset I)).sup (fun S ↦ S.card - (S.biUnion N).card)
 
 def leftSlot (k : ℕ) : B ↪ B ⊕ Fin k :=
-  ⟨Sum.inl, Sum.inl.inj⟩
+  ⟨Sum.inl, fun _ _ h ↦ Sum.inl.inj h⟩
 
 def rightSlot (k : ℕ) : Fin k ↪ B ⊕ Fin k :=
-  ⟨Sum.inr, Sum.inr.inj⟩
+  ⟨Sum.inr, fun _ _ h ↦ Sum.inr.inj h⟩
 
 /-- Every client can use the new universal slots, as well as its old menu. -/
 def extendedMenu (N : I → Finset B) (k : ℕ) (i : I) : Finset (B ⊕ Fin k) :=
   (N i).map (leftSlot k) ∪ univ.map (rightSlot k)
 
+omit [Fintype I] [DecidableEq I] in
 /-- Every nonempty coalition gains exactly k distinct new accessible slots. -/
 theorem extended_union (N : I → Finset B) (k : ℕ) {S : Finset I}
     (hS : S.Nonempty) :
@@ -77,8 +80,10 @@ theorem extended_union (N : I → Finset B) (k : ℕ) {S : Finset I}
   ext b
   rcases b with b | b
   · simp [extendedMenu, leftSlot, rightSlot, mem_biUnion]
-  · simp [extendedMenu, leftSlot, rightSlot, mem_biUnion, hS]
+  · simp [extendedMenu, leftSlot, rightSlot, mem_biUnion]
+    exact hS
 
+omit [Fintype I] [DecidableEq I] in
 theorem extended_card (N : I → Finset B) (k : ℕ) {S : Finset I}
     (hS : S.Nonempty) :
     (S.biUnion (extendedMenu N k)).card = (S.biUnion N).card + k := by
@@ -88,6 +93,7 @@ theorem extended_card (N : I → Finset B) (k : ℕ) {S : Finset I}
     intro a ha hb
     obtain ⟨b,_,rfl⟩ := mem_map.mp ha
     obtain ⟨z,_,hz⟩ := mem_map.mp hb
+    change Sum.inr z = Sum.inl b at hz
     exact Sum.noConfusion hz
 
 /-- Physical repair is exactly the largest coalitional cardinality deficit,
@@ -97,7 +103,7 @@ theorem extension_iff (N : I → Finset B) (k : ℕ) :
       requiredExtra N ≤ k := by
   rw [← all_card_le_biUnion_card_iff_existsInjective']
   unfold requiredExtra
-  rw [sup_le_iff]
+  rw [Finset.sup_le_iff]
   simp only [mem_univ, true_implies]
   constructor
   · intro h S
@@ -126,7 +132,7 @@ theorem coalition_deficit_bound (N : I → Finset B) (d : FinDist (OrderOf I))
   simp only [sum_const, nsmul_eq_mul, mul_one] at hshort
   by_cases h : (S.biUnion N).card ≤ S.card
   · rw [Nat.cast_sub h]
-    unfold coverage at hcap
+    change ∑ i ∈ S, expectedMarginal (coverage N) d i ≤ ((S.biUnion N).card : ℝ) at hcap
     linarith only [hcap, hshort]
   · have hz : S.card - (S.biUnion N).card = 0 := Nat.sub_eq_zero_of_le (by omega)
     rw [hz, Nat.cast_zero]
@@ -139,7 +145,7 @@ theorem aggregate_deficit_bound (N : I → Finset B) (d : FinDist (OrderOf I)) :
   let f := fun S : Finset I ↦ S.card - (S.biUnion N).card
   obtain ⟨S, hS, hm⟩ := exists_max_image (univ : Finset (Finset I)) f univ_nonempty
   have he : requiredExtra N = f S :=
-    le_antisymm (sup_le hm) (le_sup hS)
+    le_antisymm (Finset.sup_le_iff.mpr hm) (Finset.le_sup hS)
   rw [he]
   apply (coalition_deficit_bound N d S).trans
   exact sum_le_sum_of_subset_of_nonneg (subset_univ S) fun i _ _ ↦ le_max_left _ _
@@ -173,7 +179,7 @@ theorem demo_half_share : expectedMarginal (coverage demoMenu) demoLottery 0 = 1
 
 theorem demo_no_extra : requiredExtra demoMenu = 0 := by
   have h := (extension_iff demoMenu 0).mp
-    ⟨fun i ↦ Sum.inl i, Sum.inl.inj, fun i ↦ by
+    ⟨fun i ↦ Sum.inl i, fun _ _ h ↦ Sum.inl.inj h, fun i ↦ by
       fin_cases i <;> simp [extendedMenu, demoMenu, leftSlot]⟩
   omega
 
