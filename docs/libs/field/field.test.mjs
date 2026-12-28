@@ -166,7 +166,7 @@ test("Nutrient rejects zero/negative weights, negative external flux, malformed 
 
 test("Field desk exposes new models in choices, cards, select and working preset routes",()=>{
  const html=readFileSync(new URL("./index.html",import.meta.url),"utf8");
- for(const k of ["spill","nutrient","pump"]){
+ for(const k of ["spill","nutrient","pump","embodied"]){
   assert.match(html,new RegExp('data-choice="'+k+'"'));
   assert.match(html,new RegExp('id="'+k+'"'));
   assert.match(html,new RegExp('<option value="'+k+'"'));
@@ -175,7 +175,7 @@ test("Field desk exposes new models in choices, cards, select and working preset
  for(const preset of ["sharp","positive","low"])assert.ok(html.includes('data-spill-preset="'+preset+'"'));
  for(const preset of ["closed","half","signed"])assert.ok(html.includes('data-nutrient-preset="'+preset+'"'));
  for(const preset of ["valid","water-only","changed","slack"])assert.ok(html.includes('data-pump-preset="'+preset+'"'));
- assert.equal([...html.matchAll(/data-choice="/g)].length,8);
+ assert.equal([...html.matchAll(/data-choice="/g)].length,9);
 });
 
 const pump={unit:"m³",period:"one irrigation period",lossUnit:"loss",needs:"4,5",curvature:"1,1",rates:"1,2",water:"4",energy:"6",waterPrice:"2",energyPrice:"2",comparison:"1,2",comparisonWater:"",comparisonEnergy:""};
@@ -266,3 +266,14 @@ test("Pump validates length, strict positive coefficients/rates, exact nonnegati
  assert.equal(makeBrief("pump",{...pump,comparison:"",comparisonWater:"5"}).inputs.comparisonWater,"5");
 });
 
+
+const embodied={unit:"unit",resource:"kg",damageUnit:"cost",demand:"0,1",technology:"0,1,0,0",inverse:"1,1,0,1",intensity:"1,0",tau:"2",damageCoefficient:"1",benefitLinear:"0,4",benefitCurvature:"1,1"};
+const embRows=(r)=>Object.fromEntries(illustrate(makeBrief("embodied",r)).rows.map(({label,value})=>[label,value]));
+test("embodied native two-sector demo, exact support and demand response",()=>{
+ const r=embRows(embodied);assert.equal(r["Exact modeled gross output x"],"1, 1");assert.equal(r["Direct-only final-demand resource (kg)"],"0");assert.equal(r["Total embodied resource (kg)"],"1");assert.equal(r["Embodied rates per unit of final demand (kg / unit)"],"1, 1");assert.equal(r["Supporting per-unit sector charges (cost / unit)"],"2, 2");assert.equal(r["Total charge bill (not total damage)"],"2");assert.match(r["Modeled welfare certificate"],/^Passes/);
+});
+test("embodied wrong inverse suppresses result",()=>{const r=embRows({...embodied,inverse:"1,0,0,1"});assert.equal(r["(I − A)L = I?"],"No");assert.match(r["Accounting certificate"],/^Not established/);assert.equal(r["Total embodied resource (kg)"],undefined)});
+test("embodied wrong tau suppresses supporting charges; wrong price response fails welfare",()=>{const r=embRows({...embodied,tau:"1"});assert.match(r["Supplied support slope certificate"],/^Not established/);assert.equal(r["Supporting per-unit sector charges (cost / unit)"],undefined);assert.match(embRows({...embodied,benefitLinear:"0,3"})["Modeled welfare certificate"],/^Not established/)});
+test("embodied exact decimals, one-sector example and optional welfare skip",()=>{const r=embRows({...embodied,demand:"0.5",technology:"0.5",inverse:"2",intensity:"0.3",tau:"0.6",benefitLinear:"",benefitCurvature:""});assert.equal(r["Total embodied resource (kg)"],"3/10");assert.equal(r["Upstream resource omitted by direct-only (kg)"],"3/20");assert.equal(r["Total modeled quadratic damage (cost)"],"9/100");assert.equal(r["Supporting per-unit sector charges (cost / unit)"],"9/25");assert.match(r["Modeled welfare certificate"],/^Not tested/)});
+test("embodied shape, nonnegative data and partial benefit input gates",()=>{for(const r of [{...embodied,technology:"0,1"},{...embodied,inverse:"1,-1,0,1"},{...embodied,benefitCurvature:""},{...embodied,benefitCurvature:"0,1"}])assert.throws(()=>makeBrief("embodied",r))});
+test("embodied field discoverability and exact held receipt",()=>{const html=readFileSync(new URL("./index.html",import.meta.url),"utf8");assert.match(html,/data-choice="embodied"/);assert.match(html,/id="embodied"/);assert.match(html,/option value="embodied"/);const b=makeBrief("embodied",embodied);assert.equal(b.pinnedEvidence.revision,"5e6131ef68335d783e22bfc68000ce2fd8bf74b4");assert.match(b.pinnedEvidence.status,/no hosted CI/);assert.ok(!b.pinnedEvidence.ci);});
