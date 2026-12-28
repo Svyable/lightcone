@@ -42,7 +42,7 @@ The companion [Snowball skill](https://github.com/Svyable/snowball) helps turn v
 
 ## Lib ecosystem
 
-[The Lib ecosystem hub](https://svyable.github.io/lightcone/libs/) maps the public AgriLib, WaveLib and EnergyLib sites, their actual Mathlib declarations, and explicitly proposed integration paths. It links live verification and distinguishes source inventory from proof receipts.
+[The Lib ecosystem hub](https://svyable.github.io/lightcone/libs/) maps the public AgriLib, WaveLib and EnergyLib sites, their actual Mathlib declarations, and explicitly proposed integration paths. It links live verification and distinguishes source inventory, named proof receipts and open contributor tasks. The [kernel-seeded catalog tactic](https://github.com/Svyable/snowball/blob/7c68d4b4a0b72c6a6a7de69f49aa5863f9493b00/references/kernel-seeded-catalogs.md) turns compiled interfaces into a coherent community proof backlog, subject to semantic self-review and exact evidence.
 
 ## Economic Elements
 
