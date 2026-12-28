@@ -1,0 +1,307 @@
+{
+  "schema": 1,
+  "description": "Synthetic toy review queue; records are not people or actual PRs.",
+  "scenarios": [
+    {
+      "id": "shared",
+      "name": "Shared foundations",
+      "description": "Two foundation chains meet in reusable downstream applications.",
+      "artifacts": [
+        {
+          "id": "A",
+          "label": "Finite sums",
+          "requires": [],
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "B",
+          "label": "Graph basics",
+          "requires": [],
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "C",
+          "label": "Standalone proof",
+          "requires": [],
+          "col": 0,
+          "row": 2
+        },
+        {
+          "id": "D",
+          "label": "Budget balance",
+          "requires": [
+            "A"
+          ],
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "E",
+          "label": "Flow certificate",
+          "requires": [
+            "B"
+          ],
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "F",
+          "label": "Pricing lemma",
+          "requires": [
+            "D"
+          ],
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "G",
+          "label": "Network repair",
+          "requires": [
+            "E"
+          ],
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "H",
+          "label": "Reserve planning",
+          "requires": [
+            "F",
+            "G"
+          ],
+          "col": 3,
+          "row": 0
+        },
+        {
+          "id": "I",
+          "label": "Energy dispatch",
+          "requires": [
+            "F"
+          ],
+          "col": 3,
+          "row": 1
+        },
+        {
+          "id": "J",
+          "label": "Food allocation",
+          "requires": [
+            "F"
+          ],
+          "col": 3,
+          "row": 2
+        },
+        {
+          "id": "K",
+          "label": "Survey example",
+          "requires": [
+            "C"
+          ],
+          "col": 1,
+          "row": 2
+        },
+        {
+          "id": "L",
+          "label": "Regional aid",
+          "requires": [
+            "H"
+          ],
+          "col": 4,
+          "row": 0
+        }
+      ],
+      "requests": [
+        {
+          "id": "H",
+          "artifact": "H"
+        },
+        {
+          "id": "I",
+          "artifact": "I"
+        },
+        {
+          "id": "J",
+          "artifact": "J"
+        },
+        {
+          "id": "K",
+          "artifact": "K"
+        },
+        {
+          "id": "L",
+          "artifact": "L"
+        },
+        {
+          "id": "G",
+          "artifact": "G"
+        },
+        {
+          "id": "F",
+          "artifact": "F"
+        },
+        {
+          "id": "D",
+          "artifact": "D"
+        },
+        {
+          "id": "E",
+          "artifact": "E"
+        },
+        {
+          "id": "C",
+          "artifact": "C"
+        },
+        {
+          "id": "B",
+          "artifact": "B"
+        },
+        {
+          "id": "A",
+          "artifact": "A"
+        },
+        {
+          "id": "dup-A",
+          "artifact": "A"
+        },
+        {
+          "id": "dup-F",
+          "artifact": "F"
+        },
+        {
+          "id": "dup-H",
+          "artifact": "H"
+        }
+      ]
+    },
+    {
+      "id": "flat",
+      "name": "Independent proofs",
+      "description": "No deep prerequisites: the graph cannot create a special root advantage.",
+      "artifacts": [
+        {
+          "id": "A",
+          "label": "Independent 1",
+          "requires": [],
+          "col": 0,
+          "row": 0
+        },
+        {
+          "id": "B",
+          "label": "Independent 2",
+          "requires": [],
+          "col": 1,
+          "row": 0
+        },
+        {
+          "id": "C",
+          "label": "Independent 3",
+          "requires": [],
+          "col": 2,
+          "row": 0
+        },
+        {
+          "id": "D",
+          "label": "Independent 4",
+          "requires": [],
+          "col": 3,
+          "row": 0
+        },
+        {
+          "id": "E",
+          "label": "Independent 5",
+          "requires": [],
+          "col": 0,
+          "row": 1
+        },
+        {
+          "id": "F",
+          "label": "Independent 6",
+          "requires": [],
+          "col": 1,
+          "row": 1
+        },
+        {
+          "id": "G",
+          "label": "Independent 7",
+          "requires": [],
+          "col": 2,
+          "row": 1
+        },
+        {
+          "id": "H",
+          "label": "Independent 8",
+          "requires": [],
+          "col": 3,
+          "row": 1
+        }
+      ],
+      "requests": [
+        {
+          "id": "A",
+          "artifact": "A"
+        },
+        {
+          "id": "B",
+          "artifact": "B"
+        },
+        {
+          "id": "C",
+          "artifact": "C"
+        },
+        {
+          "id": "D",
+          "artifact": "D"
+        },
+        {
+          "id": "E",
+          "artifact": "E"
+        },
+        {
+          "id": "F",
+          "artifact": "F"
+        },
+        {
+          "id": "G",
+          "artifact": "G"
+        },
+        {
+          "id": "H",
+          "artifact": "H"
+        },
+        {
+          "id": "dup-A",
+          "artifact": "A"
+        },
+        {
+          "id": "dup-D",
+          "artifact": "D"
+        }
+      ]
+    }
+  ],
+  "realCase": {
+    "description": "Selected dated 30-PR dependency pilot; distinct descendant counts, not actual readiness or measured reviewer time.",
+    "observed": "2026-12-28T21:28:20Z",
+    "roots": [
+      {
+        "id": 881,
+        "direct": 1,
+        "distinct": 12
+      },
+      {
+        "id": 1410,
+        "direct": 1,
+        "distinct": 9
+      },
+      {
+        "id": 1436,
+        "direct": 1,
+        "distinct": 9
+      }
+    ],
+    "distinctUnion": 27,
+    "source": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/examples/dependency-pilot.json",
+    "method": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/references/recursive-experiment.md"
+  }
+}
