@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-28",
+  "scope": "Curated public demonstration, not a complete contributor history or field-wide ranking.",
+  "records": [
+    {
+      "id": "e066-proof",
+      "artifact": "Svyable/EnergyLib#3:E066",
+      "actor": "Svyable",
+      "kind": "proof",
+      "status": "confirmed",
+      "at": "2026-12-28",
+      "head": "8aecb326d860a86f8eebe4ee33f3b389fcda314b",
+      "title": "Minimum reserve certificate",
+      "detail": "Native mathematical result: exact common contingency reserve. Named audit and independent replay succeeded on the proof revision. Model, not a device safety claim.",
+      "links": [
+        "https://github.com/Svyable/EnergyLib/commit/8aecb326d860a86f8eebe4ee33f3b389fcda314b",
+        "https://github.com/Svyable/EnergyLib/actions/runs/52365736324/job/161968803767"
+      ]
+    },
+    {
+      "id": "e066-land",
+      "artifact": "Svyable/EnergyLib#3:E066",
+      "actor": "Svyable",
+      "kind": "local_merge",
+      "status": "confirmed",
+      "at": "2026-12-28",
+      "head": "bf2efefa7108c06ab74312dff5aee489ee7ab92f",
+      "title": "Reserve tool landed",
+      "detail": "Own-repository merge of the proof and calculator. This is not an external acceptance or independent adoption.",
+      "links": [
+        "https://github.com/Svyable/EnergyLib/pull/3",
+        "https://github.com/Svyable/EnergyLib/commit/446dd1470586169433a90051f1ad7d1bc2ccca5b"
+      ]
+    },
+    {
+      "id": "panel-review",
+      "artifact": "matheconlib/matheconlib#1748",
+      "actor": "Svyable",
+      "kind": "review",
+      "status": "confirmed",
+      "at": "2026-12-28",
+      "head": "310b2b7658ab8dda9c3b204a3130192ed102cf15",
+      "title": "Review with a checked identity",
+      "detail": "Nonblocking review of the unbalanced-panel extension supplies a groupwise sum-of-squares identity; independent replay succeeded. The author acknowledged the check. It is not a formal approval.",
+      "links": [
+        "https://github.com/matheconlib/matheconlib/pull/1748#pullrequestreview-6530265461",
+        "https://github.com/Svyable/matheconlib/actions/runs/52293193324",
+        "https://github.com/matheconlib/matheconlib/pull/1748#issuecomment-8151377831"
+      ]
+    },
+    {
+      "id": "panel-reuse",
+      "artifact": "Svyable/matheconlib:balanced-panel",
+      "actor": "Svyable",
+      "consumer": "kajitetsuya",
+      "kind": "reuse",
+      "status": "confirmed",
+      "at": "2026-12-28",
+      "head": "8318e9793ca7b24313b5a4ff8e696217aa47b515",
+      "title": "Balanced panels become unbalanced",
+      "detail": "Tetsuya's independently authored PR explicitly credits and incorporates the balanced proof unchanged, then generalizes it. Draft source reuse, not an upstream merge.",
+      "links": [
+        "https://github.com/Svyable/matheconlib/blob/8318e9793ca7b24313b5a4ff8e696217aa47b515/MathEconLib/Statistics/Panel.lean",
+        "https://github.com/matheconlib/matheconlib/pull/1748"
+      ]
+    },
+    {
+      "id": "shortfall-repair",
+      "artifact": "matheconlib/matheconlib#1704",
+      "actor": "Svyable",
+      "kind": "repair",
+      "status": "confirmed",
+      "at": "2026-12-28",
+      "head": "0881ef9c5a542fc634f79dea5396ba062e623f46",
+      "title": "Shortfall-slack feedback resolved",
+      "detail": "API pins, proof term and docstrings corrected; existing theorem statements preserved. Independent reviewer confirmed all three requests resolved and exact CI passed. Coauthor approval explicitly scoped.",
+      "links": [
+        "https://github.com/matheconlib/matheconlib/pull/1704#pullrequestreview-6536434425",
+        "https://github.com/matheconlib/matheconlib/actions/runs/52317608409",
+        "https://github.com/matheconlib/matheconlib/pull/1704"
+      ]
+    },
+    {
+      "id": "wave-draft",
+      "artifact": "Svyable/WaveLib#12",
+      "actor": "Svyable",
+      "kind": "draft",
+      "status": "pending",
+      "at": "2026-12-28",
+      "head": null,
+      "title": "Conjure-inspired overlap-save port",
+      "detail": "Opened as a draft; this snapshot does not yet credit any verification or source adoption. Check the exact current head and receipts.",
+      "links": [
+        "https://github.com/Svyable/WaveLib/pull/12"
+      ]
+    },
+    {
+      "id": "fwl-land",
+      "artifact": "matheconlib/matheconlib#420",
+      "actor": "Svyable",
+      "kind": "upstream_merge",
+      "status": "confirmed",
+      "at": "2026-12-24",
+      "head": "823c6cc53fb378e89682101f7dfcf5ec92f95455",
+      "title": "Rank-free regression accepted upstream",
+      "detail": "MathEconLib merged the Frisch–Waugh–Lovell contribution. This is an externally accepted PR, not a novel mathematical priority claim.",
+      "links": [
+        "https://github.com/matheconlib/matheconlib/pull/420",
+        "https://github.com/matheconlib/matheconlib/commit/7d9265db70435c2e4ac925e87168f791ebc0592b"
+      ]
+    },
+    {
+      "id": "fwl-reuse",
+      "artifact": "matheconlib/matheconlib#420",
+      "actor": "Svyable",
+      "consumer": "bocowgill",
+      "kind": "reuse",
+      "status": "confirmed",
+      "at": "2026-12-28",
+      "head": "823c6cc53fb378e89682101f7dfcf5ec92f95455",
+      "title": "Regression foundation reused",
+      "detail": "Bo’s independently authored #1466 explicitly extracts the rank-free least-squares and FWL results from #420 into reusable statistics infrastructure. Still an open extraction PR.",
+      "links": [
+        "https://github.com/matheconlib/matheconlib/pull/1466",
+        "https://github.com/matheconlib/matheconlib/pull/420"
+      ]
+    },
+    {
+      "id": "fwl-review",
+      "artifact": "matheconlib/matheconlib#1466",
+      "actor": "Svyable",
+      "kind": "review",
+      "status": "confirmed",
+      "at": "2026-12-28",
+      "head": "0ce2736aa5495aee77d75bb0f24f10ee5b2ffd94",
+      "title": "Reciprocal review of the extraction",
+      "detail": "Sven reviewed both directions, compiled the extracted core and new test, and approved the unchanged head. Review credit is separate from the originating proof and external reuse.",
+      "links": [
+        "https://github.com/matheconlib/matheconlib/pull/1466#pullrequestreview-6522426917",
+        "https://github.com/matheconlib/matheconlib/pull/1466#pullrequestreview-6532459482"
+      ]
+    }
+  ],
+  "roles": [
+    {
+      "actor": "Svyable",
+      "label": "Proposed MEL core contributor",
+      "status": "nomination, not confirmed by this snapshot",
+      "link": "https://github.com/matheconlib/matheconlib/pull/1464"
+    }
+  ]
+}

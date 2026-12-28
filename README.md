@@ -47,3 +47,9 @@ The companion [Snowball skill](https://github.com/Svyable/snowball) helps turn v
 ## Economic Elements
 
 [Interactive economic elements and molecule lab](elements/) is an independent static prototype for MathEconLib. It refreshes actual public module imports from MEL's pinned main revision and the project's native generated signature index, with source-identifiable offline snapshots. It separates native modules, proposal links, and candidate research pairs. No proprietary data or credentials are required. The live page is published at `https://svyable.github.io/lightcone/elements/` after Pages deploys this branch to main.
+
+## Impact Arcade — contributor gameboard
+
+[![Lightcone Impact · evidence first](https://svyable.github.io/lightcone/libs/gameboard/badge.svg)](https://svyable.github.io/lightcone/libs/gameboard/)
+
+[Open the achievement gameboard](https://svyable.github.io/lightcone/libs/gameboard/) · [Scoring rules and evidence format](docs/libs/gameboard/README.md). A small public source-linked example, reviewer star calculator using the historical seven-axis rubric, contribution badges and local-only profile preview. No rankings of non-opted-in contributors or automatic authority based on points.

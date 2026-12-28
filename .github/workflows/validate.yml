@@ -25,6 +25,7 @@ jobs:
           node scripts/publish-docs.mjs --check
           node --check docs/libs/ecosystem.mjs
           node --test docs/elements/molecules/registry.test.mjs
+          node --test docs/libs/gameboard/score.test.mjs
       - name: Install pinned test tools only
         run: npm install --no-save --package-lock=false --ignore-scripts ajv@8.17.1 playwright@1.56.1
       - name: Validate schema
@@ -58,6 +59,7 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           node tests/browser.mjs
+          node tests/gameboard-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

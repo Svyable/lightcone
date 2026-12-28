@@ -34,6 +34,9 @@ jobs:
           node --test docs/libs/field/field.test.mjs
           node --check "$RUNNER_TEMP/lightcone-site/app.mjs"
           node --check "$RUNNER_TEMP/lightcone-site/libs/ecosystem.mjs"
+          node --test docs/libs/gameboard/score.test.mjs
+          for f in index.html board.css board.mjs score.mjs records.json badge.svg; do test -s "$RUNNER_TEMP/lightcone-site/libs/gameboard/$f"; done
+          node --check "$RUNNER_TEMP/lightcone-site/libs/gameboard/board.mjs"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/lightcone-site
