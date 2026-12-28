@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: 0BSD -->
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Contingency reserve | EnergyLib E066</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:970px;padding:4vw;background:#f4f3eb;color:#133c36;font:16px/1.5 system-ui}header,nav,.line{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header,b,small{font: bold 12px monospace;letter-spacing:1px}a{color:inherit}h1{font:normal clamp(36px,6vw,69px)/1 Georgia;letter-spacing:-.04em;margin:40px 0 15px}p{max-width:68ch}article{background:#103c36;color:#f5fff1;padding:24px;border-radius:18px;margin:25px 0}strong{display:block;color:#cef183;font:500 clamp(32px,5vw,52px) system-ui;font-variant-numeric:tabular-nums}article.bad strong{color:#ffba88}input,button{font:inherit;color:inherit;border:1px solid #adc0b9;border-radius:7px;background:white;padding:8px;max-width:100%}input{width:100px;text-align:right;font-variant-numeric:tabular-nums}button{cursor:pointer;background:transparent;font-size:14px}button:hover{background:#dfeaaf}section{background:#fffefa;padding:18px;border-radius:16px}table{width:100%;border-collapse:collapse;text-align:right;margin:14px 0}th,td{padding:10px 4px;border-top:1px solid #ddd;font-size:14px}th:first-child{text-align:left}td:last-child{width:27%}i{display:block;height:7px;border-radius:8px;margin:4px 0 0 auto;background:#23967e}tr.limit{background:#eef4d6}tr.loss{background:#ffeada}footer{margin:24px 0;font-size:14px} @media(max-width:530px){section{padding:10px}td input{width:54px;padding:7px 2px}td:last-child{width:21%}th,td{font-size:12px}}
+</style>
+<header>ENERGYLIB &nbsp; / &nbsp; E066 <a href="https://svyable.github.io/lightcone/libs/field/">LIGHTCONE ↗</a></header>
+<h1>How much reserve?</h1>
+<p>Size one block of standby power for alternative outages. Enter whole kW in each row. Available power is measured before the loss.</p>
+<article aria-live=polite><b id=tag></b><strong id=result></strong><div id=note></div></article>
+<section><nav><label>Extra loss per case <input id=extra aria-label="Extra loss" value="0"> kW</label><button onclick="preset(0)">Reset</button><button onclick="preset(1)">Try split peaks</button></nav>
+<table><thead><tr><th>Case</th><th>Demand<br>kW</th><th>Available<br>kW</th><th>Loss<br>kW</th><th>Reserve<br>kW</th></tr></thead><tbody></tbody></table>
+<div class=line><button onclick="add(0,0,0)">+ Add case</button><button onclick="if(rows.children.length>1)rows.lastChild.remove();calc()">Remove last</button></div></section>
+<section style="margin-top:14px"><b>WHAT DRIVES THE PEAK?</b><p id=details></p><p id=bound></p><button id=save>Save case brief</button></section>
+<footer><b>READING THE RESULT</b><p>In each case, reserve covers any existing shortage plus the portion of the loss that exceeds spare power. Highlighted rows set the common requirement. Bars show each row relative to that peak.</p>
+<p>Try split peaks to see why adding the largest demand to the largest outage can overstate the requirement. Extra loss applies equally to every case and cannot exceed remaining available power.</p>
+<p>Static adequacy only. Reserve is fully deliverable in each alternative case. No outage probabilities, duration, ramp rates, network constraints or safety certification. Browser arithmetic is tested separately from the theorem.</p>
+<a href="https://github.com/Svyable/EnergyLib/blob/8aecb326d860a86f8eebe4ee33f3b389fcda314b/EnergyLib/Reliability/Contingency.lean">Lean proof and assumptions ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id), rows=document.querySelector('tbody'), box=document.querySelector('article')
+function setup(input,v){input.inputMode='numeric';input.value=v;input.oninput=calc}
+function add(d,a,c){
+ const i=rows.children.length+1, row=rows.insertRow()
+ row.innerHTML='<th scope=row>'+i+'</th>'+['Demand','Available','Loss'].map(k=>'<td><input aria-label="'+k+' '+i+'"></td>').join('')+'<td></td>'
+ ;[d,a,c].forEach((v,j)=>setup(row.cells[j+1].firstChild,v));calc()
+}
+function preset(k){
+ rows.replaceChildren();setup(el('extra'),0)
+ ;(k?[[120,120,0],[60,120,50]]:[[100,110,25],[105,100,6],[80,120,30]]).forEach(a=>add(...a))
+}
+function calc(){
+ const [e,...v]=Array.from(document.querySelectorAll('input'),a=>/^\d{1,9}$/.test(a.value)?Number(a.value):NaN)
+ const list=[...rows.rows],data=list.map((r,i)=>{
+  const [d,a,c]=v.slice(3*i,3*i+3)
+  return {d,a,c,base:Math.max(0,d+c-a),need:Math.max(0,d+c+e-a)}
+ })
+ const err=[e,...v].some(Number.isNaN)?'Use whole kW from 0 to 999999999.':data.some(x=>x.c+e>x.a)?'Loss plus extra loss exceeds available power.':''
+ const save=el('save')
+ save.disabled=!!err
+ save.onclick=()=>{
+  if(err)return
+  const report={model:'EnergyLib E066',units:'whole kW',assumptions:'Alternative static cases, fully deliverable reserve. No duration or network constraints. Inputs are not kernel checked.',source:'https://github.com/Svyable/EnergyLib/blob/8aecb326d860a86f8eebe4ee33f3b389fcda314b/EnergyLib/Reliability/Contingency.lean',verification:'https://github.com/Svyable/EnergyLib/actions/runs/52365736324',extraLoss:e,originalPeak:base,minimumReserve:peak,cases:data.map(x=>({demand:x.d,available:x.a,loss:x.c,reserveBeforeExtra:x.base,reserve:x.need}))}
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
+  a.download='reserve-brief.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }
+ const peak=Math.max(...data.map(x=>x.need)), base=Math.max(...data.map(x=>x.base))
+ list.forEach((r,i)=>{
+  const m=data[i].need
+  r.className=!err&&m===peak?'limit':''
+  r.cells[4].innerHTML=err?'—':m+'<i style="width:'+100*m/(peak||1)+'%"></i>'
+ })
+ box.className=err?'bad':''
+ el('tag').textContent=err?'CHECK INPUTS':'MINIMUM COMMON RESERVE'
+ el('result').textContent=err?'—':peak+' kW'
+ el('note').textContent=err||('Original peak '+base+' kW · Increase '+(peak-base)+' kW')
+ const j=data.findIndex(x=>x.need===peak), row=data[j]
+ el('details').textContent=err?'Resolve inputs to compare cases.':'Case '+(j+1)+': '+Math.max(0,row.d-row.a)+' kW existing shortage + '+Math.max(0,row.c+e-Math.max(0,row.a-row.d))+' kW uncovered loss = '+peak+' kW.'
+ const artificial=Math.max(0,Math.max(...data.map(x=>x.d))+Math.max(...data.map(x=>x.c))+e-Math.min(...data.map(x=>x.a)))
+ el('bound').textContent=err?'':'Combining highest demand, highest loss and lowest availability would give '+artificial+' kW. That combination may never occur in one case. Adding '+e+' kW of loss raises the peak by at most '+e+' kW.'
+}
+preset(0)
+</script></html>
