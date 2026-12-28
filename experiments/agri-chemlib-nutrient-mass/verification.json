@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "status": "local-verified",
+  "scope": "12 theorems, 18 named declarations audited, native source module and adapter replays",
+  "pins": {
+    "lean": "leanprover/lean4:v4.36.0",
+    "leanCompilerCommit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "agrilib": "c9a9690ac1c3abdc998851524cf5875a167c35a3",
+    "chemlib": "7bf6c287fbfe9ef87839f99b2bacd54941943cee",
+    "formalchemReference": "1a355a93e469f271d230b3289f8fc8bc3443cdbe"
+  },
+  "dependencyBlobs": {
+    "AgriLib/SoilCrops.lean": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+    "Chemlib/Foundations/Stoichiometry.lean": "de44a7f5f80416ef451ffaa68bab2154b3b01281",
+    "Chemlib/Foundations/StoichiometricSystemClass.lean": "c277b25ea5829b6c699ab99086a87879208c182f"
+  },
+  "source": {
+    "gitBlob": "e9da8bbdd4ea640025b6a98a05b71729d01bf64f",
+    "sha256": "c4a7fce7924bb43aaa69267b70876fc9463823f6952957ca91deede6ab46c8b8"
+  },
+  "checks": {
+    "compile": {
+      "command": "lean -DwarningAsError=true -DautoImplicit=false -DrelaxedAutoImplicit=false -o ... module.lean",
+      "exitCode": 0,
+      "modules": [
+        "Chemlib.Foundations.Stoichiometry",
+        "Chemlib.Foundations.StoichiometricSystemClass",
+        "AgriLib.SoilCrops",
+        "NutrientMassBridge"
+      ]
+    },
+    "namedAxioms": {
+      "command": "lean -DwarningAsError=true -DautoImplicit=false Audit.lean",
+      "exitCode": 0,
+      "count": 18,
+      "logSHA256": "458215b3b778e2738288eed87e2c7cbd3350af8f8087566daa0c4429195151be",
+      "entries": [
+        {
+          "name": "NutrientMassBridge.update",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.weighted_update_eq_balance",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.closed_update_conserved",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.weighted_update_change",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.weighted_inventory_nonneg",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.weighted_inventory_zero_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.trace_weighted_balance",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.trace_zero_inventory_iff",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.TransferModel",
+          "axioms": []
+        },
+        {
+          "name": "NutrientMassBridge.transferMatrix",
+          "axioms": [
+            "propext"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.weights",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.opening",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.halfRemoval",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.transfer_weights_conserved",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.closed_transfer_state",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.closed_transfer_total",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.open_transfer_half",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "NutrientMassBridge.signed_inventory_falsifier",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    "independentModuleReplays": {
+      "command": "leanchecker -v <module>",
+      "exitCode": 0,
+      "entries": [
+        {
+          "module": "Chemlib.Foundations.Stoichiometry",
+          "logSHA256": "c459c8877f5c00b622cfb330711ca478649e55e01772438e908de14f7d3b7cca"
+        },
+        {
+          "module": "Chemlib.Foundations.StoichiometricSystemClass",
+          "logSHA256": "990d4bcd325f8770da5e114e7004816b7c6e5eb344c3b29502c13423db2e7c8f"
+        },
+        {
+          "module": "AgriLib.SoilCrops",
+          "logSHA256": "51f7277e9a8d403f03f1905f98234af2949206fd1caab0188e806842121b0646"
+        },
+        {
+          "module": "NutrientMassBridge",
+          "logSHA256": "db5cc48a013a8fa6cfd24d3441e4d5360bc3b29184eae4e80e7e95eb94ec3c62"
+        }
+      ]
+    },
+    "freshTransitiveReplay": {
+      "status": "not-run"
+    },
+    "hostedCI": {
+      "status": "not-run"
+    },
+    "freshLakeBuild": {
+      "status": "not-run"
+    }
+  }
+}

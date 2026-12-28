@@ -1,0 +1,20 @@
+module
+import NutrientMassBridge
+#print axioms NutrientMassBridge.update
+#print axioms NutrientMassBridge.weighted_update_eq_balance
+#print axioms NutrientMassBridge.closed_update_conserved
+#print axioms NutrientMassBridge.weighted_update_change
+#print axioms NutrientMassBridge.weighted_inventory_nonneg
+#print axioms NutrientMassBridge.weighted_inventory_zero_iff
+#print axioms NutrientMassBridge.trace_weighted_balance
+#print axioms NutrientMassBridge.trace_zero_inventory_iff
+#print axioms NutrientMassBridge.TransferModel
+#print axioms NutrientMassBridge.transferMatrix
+#print axioms NutrientMassBridge.weights
+#print axioms NutrientMassBridge.opening
+#print axioms NutrientMassBridge.halfRemoval
+#print axioms NutrientMassBridge.transfer_weights_conserved
+#print axioms NutrientMassBridge.closed_transfer_state
+#print axioms NutrientMassBridge.closed_transfer_total
+#print axioms NutrientMassBridge.open_transfer_half
+#print axioms NutrientMassBridge.signed_inventory_falsifier

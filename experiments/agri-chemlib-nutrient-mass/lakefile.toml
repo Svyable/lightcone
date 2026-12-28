@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: 0BSD
+name = "nutrientMassBridge"
+version = "0.1.0"
+defaultTargets = ["NutrientMassBridge"]
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "agrilib"
+git = "https://github.com/Svyable/AgriLib"
+rev = "c9a9690ac1c3abdc998851524cf5875a167c35a3"
+
+[[require]]
+name = "chemlib"
+git = "https://github.com/FormalChem/chemlib.git"
+rev = "7bf6c287fbfe9ef87839f99b2bacd54941943cee"
+
+[[lean_lib]]
+name = "NutrientMassBridge"
