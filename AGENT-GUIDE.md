@@ -22,6 +22,12 @@ For example, [Svyable/500 #595](https://github.com/Svyable/500/pull/595) proves 
 
 Do not change a contribution's weighted stars, evidence level, historical state, or external adoption count because it seems beautiful. Beauty is a tie-break and a way to discover research moves; the same-head proof and review gates remain decisive. This optional annotation requires no v1 schema change.
 
+## Optional mathematical methods shelf
+
+An owner may organize research moves around field-shaping mechanisms (for example, Bellman continuation, Markov state sufficiency, Green boundary identities, Galois orbit reduction, Artin invariant projection, Shor period extraction). A name is only a retrieval tag. For each candidate method record the actual operation, hypothesis, dropped-premise test, native source and concrete consumer. Select no more than three distinct mechanisms for one active problem. Rank the next proven spine by real downstream dependencies and review gates, not fame or the number of PRs. If two tags require the same theorem, reuse the theorem rather than creating duplicate work.
+
+One example is the [Svyable mathematical methods shelf](https://github.com/Svyable/500/blob/ea11edcc4becaf93d18cbefc3acbdaf965efa5ec/docs/MATHEMATICAL-METHODS-SHELF.md), a review-only snapshot of current economic, symmetry and physics methods. Each owner's shelf should be their own. Store method tags as rationale/context in the existing model, not new evidence events, adoption claims, scores or dependency edges. Do not change status until the exact declaration and evidence gates are satisfied.
+
 ## Adapter boundaries
 
 - **ProofBot**: parser outputs proof-obligation and dependency IDs as proposed nodes/edges. It must not mark proven obligations from a tactic attempt; only exact source + kernel/replay receipt can introduce a theorem verification event.
