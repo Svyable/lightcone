@@ -1,8 +1,56 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-28T22:08:00Z",
+  "observedAt": "2026-12-28T22:53:00Z",
   "scope": "Selected own-ecosystem milestone evidence, not an exhaustive score, proof catalogue or new attribution.",
   "records": [
+    {
+      "id": "M-FRAUDLIB-CORE",
+      "library": "FraudLib",
+      "kind": "proof",
+      "state": "verified-draft",
+      "date": "2026-12-28",
+      "title": "Exact bounded integer mean and intent boundary",
+      "detail": "Focused exact source build, 29 standard-only audits and fresh transitive replay passed; native founding PR pending. Same observations may correspond to different latent histories.",
+      "source": "https://github.com/Svyable/FraudLib/pull/1",
+      "head": "d7a9979e176628ded526953946597eb87cf0f0a1",
+      "ci": "https://github.com/Svyable/FraudLib/actions/runs/52402672938"
+    },
+    {
+      "id": "M-LIBLIB-59",
+      "library": "LibLib",
+      "kind": "merge",
+      "state": "merged",
+      "date": "2026-12-28",
+      "title": "FraudLib and TokenLib registry entries",
+      "detail": "59 tracked registry entries; 500 discovery-only candidates remain distinct. Live coverage measured separately.",
+      "source": "https://github.com/Svyable/LibLib/pull/5",
+      "head": "4b747078b96cf03ed1e591909b01f2aa441f6a45",
+      "ci": "https://github.com/Svyable/LibLib/actions/runs/52402737825"
+    },
+    {
+      "id": "M-LIBLIB-FORKS",
+      "library": "LibLib",
+      "kind": "instrument",
+      "state": "live",
+      "date": "2026-12-28",
+      "title": "Fork-aware explorer and rankings",
+      "detail": "57 tracked registries plus 500 discovery-only candidates at deployment; separate fork/default/other/upstream event ledgers and pagination, scope, sorting and view filters.",
+      "source": "https://svyable.github.io/LibLib/",
+      "head": "715c4ec3f0e0626bf0c5829eb825f75889313f86",
+      "ci": "https://github.com/Svyable/LibLib/actions/runs/52397574927"
+    },
+    {
+      "id": "M-FRAUDLIB-DESK",
+      "library": "FraudLib",
+      "kind": "instrument",
+      "state": "live",
+      "date": "2026-12-28",
+      "title": "Exact arithmetic evidence desk",
+      "detail": "Public BigInt rounding feasibility calculator; synthetic examples, no verdict on misconduct. Five regression tests and live browser controls passed.",
+      "source": "https://svyable.github.io/FraudLib/",
+      "head": "cf99744c3cc8111a2b01b1d502029061dc70e905",
+      "ci": "https://github.com/Svyable/FraudLib/actions/runs/52402490149"
+    },
     {
       "id": "M-LIBLIB-550",
       "library": "LibLib",
@@ -31,13 +79,13 @@
       "id": "M-LIBLIB-CORE",
       "library": "LibLib",
       "kind": "proof",
-      "state": "verified-draft",
+      "state": "merged",
       "date": "2026-12-28",
       "title": "Formal identity and receipt federation",
-      "detail": "63 named standard-only audits and independent kernel replay; authenticating a remote assertion is separate.",
+      "detail": "63 standard-only named declaration audits and two independent replays; merged #1. Evidence identity is separate from assertion authenticity.",
       "source": "https://github.com/Svyable/LibLib/pull/1",
-      "head": "3a641e1030aa16940ae482d7a9cb3b1ab5b50c95",
-      "ci": "https://github.com/Svyable/LibLib/actions/runs/52393585247"
+      "head": "6f74bde60fac3e63e64da0dadee6f2550ba88dc0",
+      "ci": "https://github.com/Svyable/LibLib/actions/runs/52396273780"
     },
     {
       "id": "M-TOKENLIB-100",
