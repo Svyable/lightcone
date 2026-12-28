@@ -98,9 +98,9 @@ theorem vacancy_iff (μ : R ≃. Slot q) (f : F) :
     by_contra! hn
     have hall : occupied μ f = Set.univ := by
       ext i
-      simp only [occupied, Set.mem_setOf_eq, Set.mem_univ, iff_true]
+      simp only [occupied, Set.mem_ofPred_eq, Set.mem_univ, iff_true]
       exact Option.isSome_iff_ne_none.mpr (hn i)
-    simpa [hall] using h
+    simp [hall] at h
   · rintro ⟨i,hi⟩
     have hn : occupied μ f ≠ Set.univ := by
       intro he
@@ -212,6 +212,14 @@ def demoMarket : MarriageMarket (Fin 2) (Slot (fun (_ : Unit) => 2)) :=
 def demoMatch : Fin 2 ≃. Slot (fun (_ : Unit) => 2) :=
   ((Equiv.swap (0 : Fin 2) 1).trans demoSlots).toPEquiv
 
+theorem demo_inverse_zero : demoMatch.symm ⟨(),0⟩ = some 1 := by
+  apply demoMatch.eq_some_iff.mpr
+  norm_num [demoMatch, demoSlots, Equiv.swap_apply_def]
+
+theorem demo_inverse_one : demoMatch.symm ⟨(),1⟩ = some 0 := by
+  apply demoMatch.eq_some_iff.mpr
+  norm_num [demoMatch, demoSlots, Equiv.swap_apply_def]
+
 theorem demo_facility (r : Fin 2) : facility demoMatch r = some () := rfl
 
 /-- This artificial slot-level blocking pair cannot be inferred from the
@@ -220,7 +228,10 @@ theorem demo_internal_block :
     demoMarket.IsBlockingPair demoMatch 0 ⟨(),0⟩ := by
   change demoMarket.ltM 0 (demoMatch 0) (some ⟨(),0⟩) ∧
     demoMarket.ltW ⟨(),0⟩ (demoMatch.symm ⟨(),0⟩) (some 0)
-  constructor <;> decide
+  constructor
+  · norm_num [demoMarket, demoMatch, demoSlots, Equiv.swap_apply_def, MarriageMarket.RankProfile.rank]
+  · rw [demo_inverse_zero]
+    norm_num [demoMarket, demoSlots, MarriageMarket.RankProfile.rank]
 
 theorem demo_no_facility_block (wants : Fin 2 → Option Unit → Unit → Prop)
     (priority : Unit → Option (Fin 2) → Fin 2 → Prop) :
@@ -228,5 +239,47 @@ theorem demo_no_facility_block (wants : Fin 2 → Option Unit → Unit → Prop)
   intro r f
   cases f
   simp [FacilityBlock,demo_facility]
+
+/-- The two clients voluntarily accept their assigned slots. -/
+theorem demo_individuallyRational : demoMarket.IndividuallyRational demoMatch := by
+  constructor
+  · intro r
+    fin_cases r <;> norm_num [MarriageMarket.IndividuallyRationalForM, demoMarket, demoMatch,
+      demoSlots, Equiv.toPEquiv_symm, Equiv.swap_apply_def, MarriageMarket.RankProfile.rank]
+  · rintro ⟨⟨⟩,i⟩
+    fin_cases i <;> norm_num [MarriageMarket.IndividuallyRationalForW, demo_inverse_zero,
+      demo_inverse_one, demoMarket, demoSlots, MarriageMarket.RankProfile.rank]
+
+/-- A single facility wants function (remaining unmatched vs served), with the
+native common slot-zero priority extended unchanged across both clones. -/
+def demoWants (_ : Fin 2) (old : Option Unit) (_ : Unit) : Prop := old = none
+
+def demoPriority (_ : Unit) (old : Option (Fin 2)) (r : Fin 2) : Prop :=
+  demoMarket.ltW ⟨(),0⟩ old (some r)
+
+theorem demo_coherent : Coherent demoMarket demoWants demoPriority := by
+  constructor
+  · intro r o f i h
+    cases f
+    cases o with
+    | none =>
+      simp only [Option.map_none, demoWants, eq_self, iff_true]
+      fin_cases r <;> fin_cases i <;> norm_num [demoMarket, demoSlots,
+        MarriageMarket.RankProfile.rank]
+    | some w =>
+      rcases w with ⟨⟨⟩,j⟩
+      simp at h
+  · intro f i o r
+    cases f
+    rfl
+
+/-- Even with coherent priorities and voluntary participation, quotient stability
+alone cannot exclude a native within-facility blocking pair. -/
+theorem demo_projection_not_stable :
+    demoMarket.IndividuallyRational demoMatch ∧
+      (∀ r f, ¬FacilityBlock demoWants demoPriority demoMatch r f) ∧
+      ¬demoMarket.IsStableMatching demoMatch := by
+  refine ⟨demo_individuallyRational, demo_no_facility_block _ _, fun h ↦ ?_⟩
+  exact h.2.1 0 ⟨(),0⟩ demo_internal_block
 
 end CooperativeSlots

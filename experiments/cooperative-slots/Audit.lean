@@ -1,0 +1,31 @@
+import CooperativeSlots
+
+#print axioms CooperativeSlots.Slot
+#print axioms CooperativeSlots.facility
+#print axioms CooperativeSlots.served
+#print axioms CooperativeSlots.occupied
+#print axioms CooperativeSlots.served_iff_facility
+#print axioms CooperativeSlots.occupancyEquiv
+#print axioms CooperativeSlots.served_count
+#print axioms CooperativeSlots.capacity_bound
+#print axioms CooperativeSlots.vacancy_iff
+#print axioms CooperativeSlots.CanAdmit
+#print axioms CooperativeSlots.canAdmit_iff_slot
+#print axioms CooperativeSlots.FacilityBlock
+#print axioms CooperativeSlots.Coherent
+#print axioms CooperativeSlots.facilityBlock_iff
+#print axioms CooperativeSlots.stable_iff_facility_and_internal
+#print axioms CooperativeSlots.stable_service_certificate
+#print axioms CooperativeSlots.demoSlots
+#print axioms CooperativeSlots.demoMarket
+#print axioms CooperativeSlots.demoMatch
+#print axioms CooperativeSlots.demo_inverse_zero
+#print axioms CooperativeSlots.demo_inverse_one
+#print axioms CooperativeSlots.demo_facility
+#print axioms CooperativeSlots.demo_internal_block
+#print axioms CooperativeSlots.demo_no_facility_block
+#print axioms CooperativeSlots.demo_individuallyRational
+#print axioms CooperativeSlots.demoWants
+#print axioms CooperativeSlots.demoPriority
+#print axioms CooperativeSlots.demo_coherent
+#print axioms CooperativeSlots.demo_projection_not_stable

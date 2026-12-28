@@ -1,8 +1,7 @@
 {
   "schemaVersion": 1,
   "molecule": 49,
-  "status": "UNVERIFIED_DRAFT",
-  "reason": "Cloud executor reset before compilation; no verified declaration count.",
+  "status": "verified local exact direct Lean and independent target replay",
   "lean": "4.36.0",
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "native": {
@@ -57,11 +56,40 @@
         "path": "MathEconLib/Choice/Basic.lean",
         "blob": "da35a001fdf29c4918ba8959953d00eab32a8f60"
       }
-    ]
+    ],
+    "compiledModules": 12,
+    "sourcePinsVerified": true,
+    "inheritedWarning": "Unchanged MathEconLib/Choice/Induced.lean:460, singletonPreference class type semireducible (warn.classDefReducibility); native ordinary warning policy, no suppression or source modification."
   },
-  "compilation": "not run",
-  "audit": "not run",
-  "independentReplay": "not run",
+  "source": {
+    "file": "CooperativeSlots.lean",
+    "blob": "11f5223a42c315dcd5906fbb536443fabd72962b",
+    "sha256": "9e0d387e886badd6370d16fc2a927970652321dc4ccf83c5b7eda80ac9ae9290",
+    "theorems": 16,
+    "otherDefinitions": 13
+  },
+  "audit": {
+    "file": "Audit.lean",
+    "blob": "8298576e7775b662b3d4a7b4741137d875eddb60",
+    "count": 29,
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exitCode": 0
+  },
+  "compile": {
+    "exitCode": 0,
+    "warningFatalAdapter": true
+  },
+  "replay": {
+    "command": "timeout 120s leanchecker -v CooperativeSlots",
+    "exitCode": 0,
+    "scope": "target module only"
+  },
+  "fullFreshReplay": "not run",
+  "freshLakeBuild": "not run",
   "hostedCI": "not run",
-  "freshLakeBuild": "not run"
+  "previousUnverifiedCheckpoint": "18ea58c515be7c8c7ac1488872ebe58904c3d3e2"
 }
