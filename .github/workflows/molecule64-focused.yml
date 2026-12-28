@@ -34,7 +34,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "${{ github.sha }}"
-          test "$(git hash-object --no-filters 'FairHall.lean')" = "1a54174508d13593cd1e3b4630e09d88ef462509"
+          test "$(git hash-object --no-filters 'FairHall.lean')" = "df84e6d5955d1bb590ea831677ca2c31321a7f12"
           test "$(git hash-object --no-filters 'README.md')" = "7a12a69e2994a4e90a58a1e371f09369decb1f09"
           test "$(git hash-object --no-filters 'lakefile.toml')" = "a3911a16238656de576d39cd4b4dffe875d32442"
           test "$(git hash-object --no-filters 'lean-toolchain')" = "00f848359b1cdaf7c12cd6b7acc5b4364752e154"

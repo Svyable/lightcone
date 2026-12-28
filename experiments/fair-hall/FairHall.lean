@@ -67,6 +67,14 @@ def leftSlot (k : ℕ) : B ↪ B ⊕ Fin k :=
 def rightSlot (k : ℕ) : Fin k ↪ B ⊕ Fin k :=
   ⟨Sum.inr, fun _ _ h ↦ Sum.inr.inj h⟩
 
+omit [Fintype I] [DecidableEq I] [DecidableEq B] in
+@[local simp] private theorem leftSlot_apply (k : ℕ) (b : B) :
+    leftSlot k b = Sum.inl b := rfl
+
+omit [Fintype I] [DecidableEq I] [DecidableEq B] in
+@[local simp] private theorem rightSlot_apply (k : ℕ) (z : Fin k) :
+    (rightSlot k : Fin k ↪ B ⊕ Fin k) z = Sum.inr z := rfl
+
 /-- Every client can use the new universal slots, as well as its old menu. -/
 def extendedMenu (N : I → Finset B) (k : ℕ) (i : I) : Finset (B ⊕ Fin k) :=
   (N i).map (leftSlot k) ∪ univ.map (rightSlot k)
@@ -79,8 +87,8 @@ theorem extended_union (N : I → Finset B) (k : ℕ) {S : Finset I}
       (S.biUnion N).map (leftSlot k) ∪ univ.map (rightSlot k) := by
   ext b
   rcases b with b | b
-  · simp [extendedMenu, leftSlot, rightSlot, mem_biUnion]
-  · simp [extendedMenu, leftSlot, rightSlot, mem_biUnion]
+  · simp [extendedMenu, mem_biUnion]
+  · simp [extendedMenu, mem_biUnion]
     exact hS
 
 omit [Fintype I] [DecidableEq I] in
@@ -94,8 +102,9 @@ theorem extended_card (N : I → Finset B) (k : ℕ) {S : Finset I}
     obtain ⟨b,_,rfl⟩ := mem_map.mp ha
     obtain ⟨z,_,hz⟩ := mem_map.mp hb
     change Sum.inr z = Sum.inl b at hz
-    exact Sum.noConfusion hz
+    cases hz
 
+omit [DecidableEq I] in
 /-- Physical repair is exactly the largest coalitional cardinality deficit,
 using Mathlib's actual finite Hall existence equivalence. -/
 theorem extension_iff (N : I → Finset B) (k : ℕ) :
@@ -180,7 +189,7 @@ theorem demo_half_share : expectedMarginal (coverage demoMenu) demoLottery 0 = 1
 theorem demo_no_extra : requiredExtra demoMenu = 0 := by
   have h := (extension_iff demoMenu 0).mp
     ⟨fun i ↦ Sum.inl i, fun _ _ h ↦ Sum.inl.inj h, fun i ↦ by
-      fin_cases i <;> simp [extendedMenu, demoMenu, leftSlot]⟩
+      fin_cases i <;> simp [extendedMenu, demoMenu]⟩
   omega
 
 /-- Shortfall of a fair capacity entitlement is not necessary for a physical
