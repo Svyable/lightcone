@@ -15,7 +15,24 @@ try{
   await page.locator('#n-book').click();assert.match(await page.locator('#inspector').textContent(),/OPEN TARGET/);assert.match(await page.locator('#prompt').inputValue(),/lightcone.json/);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'page overflows viewport '+viewport.width);
   await page.screenshot({path:'artifacts/desktop-mobile-'+viewport.width+'.png',fullPage:true});
-  await page.goto('http://127.0.0.1:4173/?data=starter');await page.getByText('Your lightcone',{exact:true}).waitFor();assert.equal(await page.locator('.node').count(),0);assert.equal(await page.locator('#count-verified').textContent(),'0');assert.equal(await page.locator('#time').isDisabled(),true);assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await page.close();
+  await page.goto('http://127.0.0.1:4173/?data=starter');await page.getByText('Your lightcone',{exact:true}).waitFor();assert.equal(await page.locator('.node').count(),0);assert.equal(await page.locator('#count-verified').textContent(),'0');assert.equal(await page.locator('#time').isDisabled(),true);// Test the actual /docs publishing layout, including project-subpath-relative links.
+  await page.getByRole('link',{name:'Lib ecosystem',exact:true}).click();
+  await page.getByRole('heading',{name:'The shared foundation'}).waitFor();
+  assert.equal(await page.locator('.bridgegrid article:visible').count(),9);
+  for(const [field,count] of [['AgriLib',5],['WaveLib',5],['EnergyLib',7],['All fields',9]]){
+   const filter=page.getByRole('button',{name:field,exact:true});await filter.click();
+   assert.equal(await filter.getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('.bridgegrid article:visible').count(),count);
+  }
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Lib hub overflows viewport '+viewport.width);
+  await page.screenshot({path:'artifacts/libs-'+viewport.width+'.png',fullPage:true});
+  await page.getByRole('link',{name:'Lightcone Studio',exact:true}).click();
+  await page.waitForFunction(()=>document.getElementById('count-verified').textContent==='5');
+  for(const path of ['AGENT-GUIDE.md','elements/','lightcone.json','schema/lightcone.schema.json','experiments/unit/lightcone.unit']){
+   const response=await page.request.get('http://127.0.0.1:4173/'+path);
+   assert.ok(response.ok(),'Published route '+path);
+  }
+  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await page.close();
   console.log('Browser entrypoint and starter pass at',viewport.width);
  }
 } finally{await browser.close()}

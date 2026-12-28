@@ -12,7 +12,7 @@ node scripts/serve.mjs
 node --test tests/model.test.mjs
 ```
 
-No packages, accounts, server state or CDN needed for the viewer. The server above is just a local static preview. GitHub Pages can serve the root directory; this draft does not enable Pages, publish a deployment or change repository settings. The UI has a UTC event slider, dependency links, claim inspector, scenario-only next moves and an agent onboarding prompt.
+No packages, accounts, server state or CDN needed for the viewer. The server above is just a local static preview. GitHub Pages serves the /docs directory. Canonical files stay at their original root paths for public GitHub source links, and the allowlisted deterministic mirror preserves established Pages routes. After changing public root files run `node scripts/publish-docs.mjs`; CI rejects a stale mirror. Custom hub files are authored directly in `docs/libs/`. Preview the exact deployment locally with `LIGHTCONE_PUBLIC_ROOT=docs node scripts/serve.mjs`. No new settings or licenses are introduced. The UI has a UTC event slider, dependency links, claim inspector, scenario-only next moves and an agent onboarding prompt.
 
 ## Use it for your own research
 
@@ -39,6 +39,10 @@ The companion [Snowball skill](https://github.com/Svyable/snowball) helps turn v
 ## Try a public cold-start example
 
 [Dot scout example](DOT-SCOUT-EXAMPLE.md) shows how to reproduce a source-to-client transfer, distinguish independent adoption from a same-project proof, and reject stale-head or duplicate alerts. It also identifies concrete improvements to the v1 evidence model. See the [portable Dot research setup](https://github.com/Svyable/snowball/blob/main/DOT-RESEARCH-SETUP.md) for copyable prompts.
+
+## Lib ecosystem
+
+[The Lib ecosystem hub](https://svyable.github.io/lightcone/libs/) maps the public AgriLib, WaveLib and EnergyLib sites, their actual Mathlib declarations, and explicitly proposed integration paths. It links live verification and distinguishes source inventory from proof receipts.
 
 ## Economic Elements
 

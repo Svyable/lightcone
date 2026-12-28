@@ -5,8 +5,9 @@ import {readFile} from 'node:fs/promises';
 import Ajv2020 from 'ajv/dist/2020.js';
 import {validateLedger,sliceLedger,claimLabel} from '../model.mjs';
 
-const root=new URL('../',import.meta.url);
-const sourcePath=new URL('data/ledger.json',root);
+const repository=new URL('../',import.meta.url);
+const root=new URL('docs/',repository);
+const sourcePath=new URL('data/ledger.json',repository);
 const prefix='/lightcone/';
 const mime={'.html':'text/html','.json':'application/json','.md':'text/plain','.ts':'text/plain'};
 

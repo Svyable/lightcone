@@ -1,0 +1,818 @@
+{
+  "source": {
+    "repository": "matheconlib/matheconlib",
+    "revision": "c4b8d5674cfe2186e4783210e0c020e6f38fd546",
+    "modules": [
+      "MathEconLib.Auction",
+      "MathEconLib.Auction.Affiliation.Basic",
+      "MathEconLib.Auction.Affiliation.FiniteCondExp",
+      "MathEconLib.Auction.Affiliation.LogSupermodular",
+      "MathEconLib.Auction.Affiliation.MonotoneCondExp",
+      "MathEconLib.Auction.Affiliation.WinnersCurse",
+      "MathEconLib.Auction.AllPurchase",
+      "MathEconLib.Auction.AllPurchase.Basic",
+      "MathEconLib.Auction.AllPurchase.BidderModel",
+      "MathEconLib.Auction.AllPurchase.ExplicitSolutions",
+      "MathEconLib.Auction.AllPurchase.LinearScarcity",
+      "MathEconLib.Auction.AllPurchase.OptimalPricing",
+      "MathEconLib.Auction.AllPurchase.RevenueDecomposition",
+      "MathEconLib.Auction.AllPurchase.UniformDistribution",
+      "MathEconLib.Auction.AllPurchase.WelfareDecomposition",
+      "MathEconLib.Auction.Basic",
+      "MathEconLib.Auction.IdenticalTypes",
+      "MathEconLib.Auction.PaymentUniqueness",
+      "MathEconLib.Auction.RevenueEquivalence",
+      "MathEconLib.Auction.StrictMonotonicity",
+      "MathEconLib.Auction.SymmetricIPV",
+      "MathEconLib.Auction.Typeclasses",
+      "MathEconLib.Auction.ValueDistribution",
+      "MathEconLib.BidderProblem",
+      "MathEconLib.BidderProblem.Basic",
+      "MathEconLib.BidderProblem.EnvelopeIC",
+      "MathEconLib.BidderProblem.TypeDeviationIC",
+      "MathEconLib.BidderProblem.UniversalIC",
+      "MathEconLib.CausalInference.PotentialResponse",
+      "MathEconLib.Choice",
+      "MathEconLib.Choice.Attainment",
+      "MathEconLib.Choice.Basic",
+      "MathEconLib.Choice.Compact",
+      "MathEconLib.Choice.Conditions",
+      "MathEconLib.Choice.FiniteOption",
+      "MathEconLib.Choice.Induced",
+      "MathEconLib.Choice.Map",
+      "MathEconLib.Choice.Matching.Completion",
+      "MathEconLib.Choice.Matching.CompletionEvidence",
+      "MathEconLib.Choice.Matching.PathIndependentEnvelope",
+      "MathEconLib.Choice.Matching.Preferences",
+      "MathEconLib.Choice.Matching.Relationships",
+      "MathEconLib.Choice.Matching.SubstituteEnvelope",
+      "MathEconLib.Choice.Matching.WeakSubstitutability",
+      "MathEconLib.Choice.Maximizers",
+      "MathEconLib.Choice.PathIndependentMinorant",
+      "MathEconLib.Choice.SubstituteHull",
+      "MathEconLib.Choice.Value",
+      "MathEconLib.Choice.WeakPreferences",
+      "MathEconLib.ComparativeStatics",
+      "MathEconLib.ComparativeStatics.MilgromShannon",
+      "MathEconLib.ComparativeStatics.Topkis",
+      "MathEconLib.Competition.Cap",
+      "MathEconLib.Competition.Cournot.Linear",
+      "MathEconLib.Competition.JointCaps",
+      "MathEconLib.Competition.Permits",
+      "MathEconLib.Competition.Pigou",
+      "MathEconLib.Competition.SupportingPrice",
+      "MathEconLib.ContractTheory.HiddenAction",
+      "MathEconLib.ContractTheory.RedundantSignal",
+      "MathEconLib.Decision.CertaintyEquivalent",
+      "MathEconLib.Decision.Continuity",
+      "MathEconLib.Decision.ExpectedUtility",
+      "MathEconLib.Decision.Independence",
+      "MathEconLib.Decision.Lottery",
+      "MathEconLib.Decision.RiskAversion",
+      "MathEconLib.DynamicProgramming.Bellman",
+      "MathEconLib.DynamicProgramming.StochasticBellman",
+      "MathEconLib.ForMathlib.AbsolutelyContinuous",
+      "MathEconLib.ForMathlib.Analysis.Convex.Hinge",
+      "MathEconLib.ForMathlib.Analysis.Convex.PositiveExtension",
+      "MathEconLib.ForMathlib.Analysis.Convex.PositiveValuation",
+      "MathEconLib.ForMathlib.Analysis.Convex.Stiemke",
+      "MathEconLib.ForMathlib.ApproximateSelection",
+      "MathEconLib.ForMathlib.BirkhoffHopf",
+      "MathEconLib.ForMathlib.Combinatorics.Quiver.Path.Potential",
+      "MathEconLib.ForMathlib.Combinatorics.Quiver.Path.PotentialUniqueness",
+      "MathEconLib.ForMathlib.Data.List.BoundedChunks",
+      "MathEconLib.ForMathlib.Data.PartialMatching",
+      "MathEconLib.ForMathlib.Data.SetFiber",
+      "MathEconLib.ForMathlib.FinsetUpdate",
+      "MathEconLib.ForMathlib.IndepFun",
+      "MathEconLib.ForMathlib.Kakutani",
+      "MathEconLib.ForMathlib.MeasureTheory",
+      "MathEconLib.ForMathlib.MeasureTheory.AnalyticNullMeasurable",
+      "MathEconLib.ForMathlib.MeasureTheory.AnalyticUniformization",
+      "MathEconLib.ForMathlib.MeasureTheory.LikelihoodRatio",
+      "MathEconLib.ForMathlib.MeasureTheory.StochasticDominance",
+      "MathEconLib.ForMathlib.MeasureTheory.VonNeumannSelection",
+      "MathEconLib.ForMathlib.Optimization.QuadraticKnapsack",
+      "MathEconLib.ForMathlib.Order.FixedPointLattice",
+      "MathEconLib.ForMathlib.Order.IterateFiniteSet",
+      "MathEconLib.ForMathlib.Order.IterateFixedPoint",
+      "MathEconLib.ForMathlib.Order.LikelihoodRatio",
+      "MathEconLib.ForMathlib.Order.LipschitzSupremum",
+      "MathEconLib.ForMathlib.Order.Refinement",
+      "MathEconLib.ForMathlib.Order.SaddlePoint",
+      "MathEconLib.ForMathlib.Order.StrongSetOrder",
+      "MathEconLib.ForMathlib.Order.ThinChains",
+      "MathEconLib.ForMathlib.Order.WeightedEventComparison",
+      "MathEconLib.ForMathlib.ProbabilityMeasure",
+      "MathEconLib.ForMathlib.Quasiconvex",
+      "MathEconLib.ForMathlib.Schauder",
+      "MathEconLib.ForMathlib.StochasticOrder",
+      "MathEconLib.ForMathlib.Topology.MetricSpace.CoverMax",
+      "MathEconLib.ForMathlib.Uniform",
+      "MathEconLib.ForMathlib.WeightedSum",
+      "MathEconLib.GameTheory.Equilibrium.Choice",
+      "MathEconLib.GameTheory.Equilibrium.Problem",
+      "MathEconLib.GameTheory.Stochastic.Basic",
+      "MathEconLib.GameTheory.Strategic.Basic",
+      "MathEconLib.GameTheory.Strategic.Bayesian.Correlated",
+      "MathEconLib.GameTheory.Strategic.Bayesian.Finite",
+      "MathEconLib.GameTheory.Strategic.Bayesian.FiniteMeasurable",
+      "MathEconLib.GameTheory.Strategic.Bayesian.Game",
+      "MathEconLib.GameTheory.Strategic.Bayesian.Measurable.Beliefs",
+      "MathEconLib.GameTheory.Strategic.Bayesian.Measurable.Comap",
+      "MathEconLib.GameTheory.Strategic.Bayesian.Measurable.Game",
+      "MathEconLib.GameTheory.Strategic.Bayesian.Measurable.Interim",
+      "MathEconLib.GameTheory.Strategic.Bayesian.Measurable.InterimConverse",
+      "MathEconLib.GameTheory.Strategic.Bayesian.Measurable.PureBNE",
+      "MathEconLib.GameTheory.Strategic.Bayesian.Outcome",
+      "MathEconLib.GameTheory.Strategic.BestResponse",
+      "MathEconLib.GameTheory.Strategic.Existence",
+      "MathEconLib.GameTheory.Strategic.Mixed",
+      "MathEconLib.GameTheory.Strategic.Mixed.Finite",
+      "MathEconLib.GameTheory.Strategic.Mixed.Minimax",
+      "MathEconLib.GameTheory.Strategic.Mixed.MinimaxCompact",
+      "MathEconLib.GameTheory.Strategic.Outcome",
+      "MathEconLib.GameTheory.Strategic.OutcomeIncentives",
+      "MathEconLib.GeneralEquilibrium.PureExchange",
+      "MathEconLib.GeneralEquilibrium.PureExchange.Basic",
+      "MathEconLib.GeneralEquilibrium.PureExchange.Demand",
+      "MathEconLib.GeneralEquilibrium.PureExchange.Existence",
+      "MathEconLib.GeneralEquilibrium.PureExchange.FixedPoint",
+      "MathEconLib.GeneralEquilibrium.PureExchange.HouseholdProgram",
+      "MathEconLib.GeneralEquilibrium.PureExchange.Welfare",
+      "MathEconLib.Identification",
+      "MathEconLib.Identification.Linear",
+      "MathEconLib.Matching",
+      "MathEconLib.Matching.Classical.Marriage",
+      "MathEconLib.Matching.Classical.Marriage.Basic",
+      "MathEconLib.Matching.Classical.Marriage.CountingBounds",
+      "MathEconLib.Matching.Classical.Marriage.DeferredAcceptance",
+      "MathEconLib.Matching.Classical.Marriage.DeferredAcceptanceComputable",
+      "MathEconLib.Matching.Classical.Marriage.DeferredAcceptanceFixedPoints",
+      "MathEconLib.Matching.Classical.Marriage.Distributive",
+      "MathEconLib.Matching.Classical.Marriage.Existence",
+      "MathEconLib.Matching.Classical.Marriage.FixedPointConvergence",
+      "MathEconLib.Matching.Classical.Marriage.Improvements",
+      "MathEconLib.Matching.Classical.Marriage.LoneWolf",
+      "MathEconLib.Matching.Classical.Marriage.Optimality",
+      "MathEconLib.Matching.Classical.Marriage.OrderIdeals",
+      "MathEconLib.Matching.Classical.Marriage.Pareto",
+      "MathEconLib.Matching.Classical.Marriage.Preferences",
+      "MathEconLib.Matching.Classical.Marriage.RandomPreferences",
+      "MathEconLib.Matching.Classical.Marriage.RandomPreferencesUniform",
+      "MathEconLib.Matching.Classical.Marriage.RankInput",
+      "MathEconLib.Matching.Classical.Marriage.RankPreferences",
+      "MathEconLib.Matching.Classical.Marriage.RankPreferencesDA",
+      "MathEconLib.Matching.Classical.Marriage.StableOrder",
+      "MathEconLib.Matching.Classical.Marriage.ToContracts",
+      "MathEconLib.Matching.Classical.Marriage.Truncation",
+      "MathEconLib.Matching.Classical.Roommates",
+      "MathEconLib.Matching.Classical.Roommates.Basic",
+      "MathEconLib.Matching.Classical.Roommates.NonExistence",
+      "MathEconLib.Matching.Continuum",
+      "MathEconLib.Matching.Continuum.Basic",
+      "MathEconLib.Matching.Continuum.Stability",
+      "MathEconLib.Matching.Continuum.ToClassical",
+      "MathEconLib.Matching.Contracts.Basic",
+      "MathEconLib.Matching.Contracts.Completion",
+      "MathEconLib.Matching.Contracts.CumulativeOffer.Attainment",
+      "MathEconLib.Matching.Contracts.CumulativeOffer.Basic",
+      "MathEconLib.Matching.Contracts.CumulativeOffer.Policies",
+      "MathEconLib.Matching.Contracts.CumulativeOffer.Termination",
+      "MathEconLib.Matching.Contracts.FixedPointConvergence",
+      "MathEconLib.Matching.Contracts.JointPreservation",
+      "MathEconLib.Matching.Contracts.ManyToOne",
+      "MathEconLib.Matching.Contracts.RosterAssignments",
+      "MathEconLib.Matching.Contracts.RosterCompletion",
+      "MathEconLib.Matching.Contracts.RosterStability",
+      "MathEconLib.Matching.Contracts.RosterStableSets",
+      "MathEconLib.Matching.Contracts.RosterSupermodular",
+      "MathEconLib.Matching.Contracts.RuralHospitals",
+      "MathEconLib.Matching.Contracts.StableFixedPoints",
+      "MathEconLib.Matching.Contracts.StableOrder",
+      "MathEconLib.Matching.Contracts.WeakSubstitutes",
+      "MathEconLib.Matching.PartnerComparisons",
+      "MathEconLib.Mechanism",
+      "MathEconLib.Mechanism.Auctions.AllPurchase.Spec",
+      "MathEconLib.Mechanism.Auctions.Allocation",
+      "MathEconLib.Mechanism.Auctions.FirstAndSecondPay",
+      "MathEconLib.Mechanism.Choice",
+      "MathEconLib.Mechanism.Core.Bayesian",
+      "MathEconLib.Mechanism.Core.BayesianIC",
+      "MathEconLib.Mechanism.Core.BayesianUtility",
+      "MathEconLib.Mechanism.Core.Comap",
+      "MathEconLib.Mechanism.Core.DeterministicIC",
+      "MathEconLib.Mechanism.Core.DeterministicICCompatibility",
+      "MathEconLib.Mechanism.Core.Environment",
+      "MathEconLib.Mechanism.Core.Mechanism",
+      "MathEconLib.Mechanism.Core.Profile",
+      "MathEconLib.Mechanism.Core.SolutionConcepts",
+      "MathEconLib.Mechanism.Core.Strategic",
+      "MathEconLib.Mechanism.Core.Utility",
+      "MathEconLib.Mechanism.Core.UtilityCompatibility",
+      "MathEconLib.Mechanism.CyclicMonotonicity",
+      "MathEconLib.Mechanism.CyclicMonotonicity.Uniqueness",
+      "MathEconLib.Mechanism.Groves",
+      "MathEconLib.Optimization.Basic",
+      "MathEconLib.Preferences",
+      "MathEconLib.Preferences.Basic",
+      "MathEconLib.Preferences.Complete",
+      "MathEconLib.Preferences.Profile",
+      "MathEconLib.Preferences.Refinement",
+      "MathEconLib.Preferences.Representation.Basic",
+      "MathEconLib.Preferences.Representation.Finite",
+      "MathEconLib.Probability.FinDist.AffineObservation",
+      "MathEconLib.Probability.FinDist.Basic",
+      "MathEconLib.Probability.FinDist.ConditionalExpect",
+      "MathEconLib.Probability.FinDist.ConditionalOn",
+      "MathEconLib.Probability.FinDist.Convex",
+      "MathEconLib.Probability.FinDist.Expect",
+      "MathEconLib.Probability.FinDist.IncreasingConcave",
+      "MathEconLib.Probability.FinDist.Instruments",
+      "MathEconLib.Probability.FinDist.Kernel",
+      "MathEconLib.Probability.FinDist.Lorenz",
+      "MathEconLib.Probability.FinDist.Map",
+      "MathEconLib.Probability.FinDist.Measure",
+      "MathEconLib.Probability.FinDist.MonotoneTransition",
+      "MathEconLib.Probability.FinDist.ObservableMixture",
+      "MathEconLib.Probability.FinDist.RewardVariance",
+      "MathEconLib.Probability.FinDist.Simplex",
+      "MathEconLib.Probability.FinDist.StationaryEnergy",
+      "MathEconLib.Probability.FinDist.StochasticDominance",
+      "MathEconLib.Probability.FinDist.TotalVariation",
+      "MathEconLib.RevealedPreference",
+      "MathEconLib.RevealedPreference.Afriat",
+      "MathEconLib.RevealedPreference.AfriatGeometry",
+      "MathEconLib.RevealedPreference.Basic",
+      "MathEconLib.RevealedPreference.Choice",
+      "MathEconLib.RevealedPreference.GARP",
+      "MathEconLib.RevealedPreference.WGARP",
+      "MathEconLib.RevealedPreference.WGARP.Basic",
+      "MathEconLib.RevealedPreference.WGARP.Characterization",
+      "MathEconLib.RevealedPreference.WGARP.Choice",
+      "MathEconLib.RevealedPreference.WGARP.Counterfactual",
+      "MathEconLib.RevealedPreference.WGARP.FiniteCMU",
+      "MathEconLib.RevealedPreference.WGARP.Pairwise",
+      "MathEconLib.SingleParameter",
+      "MathEconLib.SingleParameter.Basic",
+      "MathEconLib.SingleParameter.Choice",
+      "MathEconLib.SingleParameter.EnvelopeIC",
+      "MathEconLib.SingleParameter.IC",
+      "MathEconLib.SingleParameter.Payment",
+      "MathEconLib.SingleParameter.PostedPrice",
+      "MathEconLib.SingleParameter.Revelation",
+      "MathEconLib.Statistics.OrderStatistics",
+      "MathEconLib.ValueDistribution",
+      "MathEconLib.ValueDistribution.Basic",
+      "MathEconLib.ValueDistribution.Demand",
+      "MathEconLib.ValueDistribution.Density",
+      "MathEconLib.ValueDistribution.ExpectedPayment",
+      "MathEconLib.ValueDistribution.PostedPrice",
+      "MathEconLib.ValueDistribution.PostedPriceFirstOrder",
+      "MathEconLib.ValueDistribution.PostedPriceOptimality",
+      "MathEconLib.ValueDistribution.SellerProfit",
+      "MathEconLib.ValueDistribution.SingleParameter",
+      "MathEconLib.ValueDistribution.StochasticDominance",
+      "MathEconLib.ValueDistribution.TailIntegral",
+      "MathEconLib.ValueDistribution.Uniform",
+      "MathEconLib.ValueDistribution.UniformPricing",
+      "MathEconLib.ValueDistribution.UniformPricingGrid",
+      "MathEconLib.ValueDistribution.VirtualValue",
+      "MathEconLib.Welfare",
+      "MathEconLib.Welfare.Choice",
+      "MathEconLib.Welfare.Pareto",
+      "MathEconLib.Welfare.Representation",
+      "MathEconLib.Welfare.Transport"
+    ]
+  },
+  "documentation": {
+    "revision": "79435619d1ab3383d2ae74f86cfad4b019225113",
+    "total": 3432,
+    "modules": 280,
+    "groups": {
+      "Auction": [
+        23,
+        268
+      ],
+      "BidderProblem": [
+        5,
+        45
+      ],
+      "CausalInference": [
+        1,
+        6
+      ],
+      "Choice": [
+        20,
+        289
+      ],
+      "ComparativeStatics": [
+        3,
+        25
+      ],
+      "Competition": [
+        6,
+        63
+      ],
+      "ContractTheory": [
+        2,
+        13
+      ],
+      "Decision": [
+        6,
+        61
+      ],
+      "DynamicProgramming": [
+        2,
+        46
+      ],
+      "ForMathlib": [
+        38,
+        284
+      ],
+      "GameTheory": [
+        23,
+        345
+      ],
+      "GeneralEquilibrium": [
+        7,
+        75
+      ],
+      "Identification": [
+        2,
+        11
+      ],
+      "Matching": [
+        50,
+        1023
+      ],
+      "Mechanism": [
+        21,
+        202
+      ],
+      "Optimization": [
+        1,
+        21
+      ],
+      "Preferences": [
+        7,
+        86
+      ],
+      "Probability": [
+        19,
+        229
+      ],
+      "RevealedPreference": [
+        13,
+        137
+      ],
+      "SingleParameter": [
+        8,
+        60
+      ],
+      "Statistics": [
+        1,
+        21
+      ],
+      "ValueDistribution": [
+        16,
+        86
+      ],
+      "Welfare": [
+        5,
+        36
+      ]
+    }
+  },
+  "snapshotDate": "2026-12-28",
+  "atoms": [
+    {
+      "symbol": "Bm",
+      "name": "Bellman",
+      "family": "Dynamics",
+      "mechanism": "Continuation value",
+      "desc": "Decide now by pricing the best feasible future action.",
+      "seed": "DynamicProgramming",
+      "prefixes": [
+        "DynamicProgramming"
+      ],
+      "pr": null,
+      "carrier": "State, action, transition, objective"
+    },
+    {
+      "symbol": "Na",
+      "name": "Nash",
+      "family": "Strategy",
+      "mechanism": "Strategic equilibrium",
+      "desc": "Strategic equilibrium checks mutual best responses. Nash bargaining is a distinct gain-division interface being explored in the molecule lab.",
+      "seed": "GameTheory.Strategic",
+      "prefixes": [
+        "GameTheory.Strategic"
+      ],
+      "pr": null,
+      "carrier": "Players, strategies, utility, disagreement"
+    },
+    {
+      "symbol": "Co",
+      "name": "Coase",
+      "family": "Strategy",
+      "mechanism": "Externalities and bargaining",
+      "desc": "Compare voluntary improvements with transfer and transaction constraints.",
+      "seed": "Competition.Pigou",
+      "prefixes": [
+        "Competition.Pigou",
+        "Competition.Permits"
+      ],
+      "pr": 1717,
+      "carrier": "Physical action, disagreement utility, transfers"
+    },
+    {
+      "symbol": "Fa",
+      "name": "Farkas",
+      "family": "Optimization",
+      "mechanism": "Feasibility certificates",
+      "desc": "Either build a feasible plan or exhibit a separating price certificate.",
+      "seed": "Optimization",
+      "prefixes": [],
+      "pr": 1361,
+      "carrier": "Matrix, constraints, dual certificate"
+    },
+    {
+      "symbol": "Le",
+      "name": "Leontief",
+      "family": "Production",
+      "mechanism": "Production networks",
+      "desc": "Track resources embodied in interdependent industrial outputs.",
+      "seed": "Production",
+      "prefixes": [],
+      "pr": 1418,
+      "carrier": "Input matrix, demand, productive inverse"
+    },
+    {
+      "symbol": "Ma",
+      "name": "Markov",
+      "family": "Dynamics",
+      "mechanism": "State transitions",
+      "desc": "Describe outcomes through the current state and conditional transition law.",
+      "seed": "Probability",
+      "prefixes": [
+        "Probability.FinDist.Stationary",
+        "Probability.FinDist.RewardVariance"
+      ],
+      "pr": 1130,
+      "carrier": "Finite probability, stationarity, reward"
+    },
+    {
+      "symbol": "Bw",
+      "name": "Blackwell",
+      "family": "Information",
+      "mechanism": "Order of experiments",
+      "desc": "Compare what one observation can reveal relative to another.",
+      "seed": "Probability",
+      "prefixes": [
+        "Probability.FinDist.TotalVariation",
+        "ForMathlib.MeasureTheory.StochasticDominance"
+      ],
+      "pr": 1365,
+      "carrier": "Experiments, garbling, feasible actions"
+    },
+    {
+      "symbol": "Mk",
+      "name": "Markowitz",
+      "family": "Optimization",
+      "mechanism": "Mean–variance",
+      "desc": "Trade expected return off against covariance and portfolio risk.",
+      "seed": "Probability",
+      "prefixes": [
+        "Probability.FinDist.RewardVariance"
+      ],
+      "pr": 1297,
+      "carrier": "Return vector, covariance, budget"
+    },
+    {
+      "symbol": "Tp",
+      "name": "Topkis",
+      "family": "Optimization",
+      "mechanism": "Comparative statics",
+      "desc": "Determine how maximizers change as economic parameters change.",
+      "seed": "ComparativeStatics.Topkis",
+      "prefixes": [
+        "ComparativeStatics.Topkis",
+        "ComparativeStatics.MilgromShannon"
+      ],
+      "pr": null,
+      "carrier": "Ordered actions, parameters, monotonicity"
+    },
+    {
+      "symbol": "Af",
+      "name": "Afriat",
+      "family": "Choice",
+      "mechanism": "Revealed preference",
+      "desc": "Recover utility rationalizations from observed choice data.",
+      "seed": "RevealedPreference.Afriat",
+      "prefixes": [
+        "RevealedPreference.Afriat"
+      ],
+      "pr": null,
+      "carrier": "Prices, bundles, observed choices"
+    },
+    {
+      "symbol": "Pd",
+      "name": "Debreu",
+      "family": "Markets",
+      "mechanism": "General equilibrium",
+      "desc": "Find feasible prices and allocations that clear all markets.",
+      "seed": "GeneralEquilibrium",
+      "prefixes": [
+        "GeneralEquilibrium"
+      ],
+      "pr": null,
+      "carrier": "Endowments, preferences, prices"
+    },
+    {
+      "symbol": "Pa",
+      "name": "Pareto",
+      "family": "Markets",
+      "mechanism": "Welfare comparison",
+      "desc": "Determine when improvements are possible without making anyone worse off.",
+      "seed": "Welfare.Pareto",
+      "prefixes": [
+        "Welfare.Pareto"
+      ],
+      "pr": null,
+      "carrier": "Feasible outcomes, preferences"
+    },
+    {
+      "symbol": "Gs",
+      "name": "Gale–Shapley",
+      "family": "Allocation",
+      "mechanism": "Stable matching",
+      "desc": "Match participants so no eligible blocking pair can improve.",
+      "seed": "Matching.Classical.Marriage.DeferredAcceptance",
+      "prefixes": [
+        "Matching.Classical.Marriage"
+      ],
+      "pr": null,
+      "carrier": "Preferences, matching, blocking pairs"
+    },
+    {
+      "symbol": "Vm",
+      "name": "Von Neumann–Morgenstern",
+      "family": "Choice",
+      "mechanism": "Expected utility",
+      "desc": "Represent preferences over uncertain outcomes under the utility assumptions.",
+      "seed": "Decision",
+      "prefixes": [
+        "Decision.ExpectedUtility",
+        "Decision.Lottery",
+        "Decision.Independence"
+      ],
+      "pr": null,
+      "carrier": "Lotteries, preferences, utility"
+    },
+    {
+      "symbol": "Cm",
+      "name": "Cournot",
+      "family": "Strategy",
+      "mechanism": "Quantity competition",
+      "desc": "Firms choose quantities while accounting for others' choices.",
+      "seed": "Competition.Cournot",
+      "prefixes": [
+        "Competition.Cournot"
+      ],
+      "pr": null,
+      "carrier": "Demand, quantities, costs"
+    },
+    {
+      "symbol": "Pi",
+      "name": "Pigou",
+      "family": "Markets",
+      "mechanism": "Externality pricing",
+      "desc": "Represent external costs in the incentives faced by decision-makers.",
+      "seed": "Competition.Pigou",
+      "prefixes": [
+        "Competition.Pigou"
+      ],
+      "pr": null,
+      "carrier": "Externality, prices, welfare"
+    },
+    {
+      "symbol": "Vk",
+      "name": "Vickrey",
+      "family": "Mechanisms",
+      "mechanism": "Auction incentives",
+      "desc": "Connect bids, information and incentive compatibility.",
+      "seed": "Auction",
+      "prefixes": [
+        "Auction.RevenueEquivalence",
+        "Auction.PaymentUniqueness",
+        "Mechanism"
+      ],
+      "pr": null,
+      "carrier": "Types, reports, allocations, payments"
+    },
+    {
+      "symbol": "Ka",
+      "name": "Kakutani",
+      "family": "Foundations",
+      "mechanism": "Fixed-point existence",
+      "desc": "Certify an intersection or equilibrium when choices can be set-valued.",
+      "seed": "ForMathlib.Kakutani",
+      "prefixes": [
+        "ForMathlib.Kakutani"
+      ],
+      "pr": null,
+      "carrier": "Compact convex domain, response correspondence"
+    },
+    {
+      "symbol": "Ed",
+      "name": "Edmonds",
+      "family": "Optimization",
+      "mechanism": "Submodular allocation",
+      "desc": "Use diminishing returns and feasibility to certify greedy allocations.",
+      "seed": "Optimization",
+      "prefixes": [],
+      "pr": 1743,
+      "carrier": "Set function, marginal gain, budget"
+    },
+    {
+      "symbol": "Ps",
+      "name": "Poisson",
+      "family": "Dynamics",
+      "mechanism": "Stationary reward correction",
+      "desc": "Use a correction potential to isolate stationary innovations.",
+      "seed": "Probability.FinDist.Stationary",
+      "prefixes": [
+        "Probability.FinDist.RewardVariance"
+      ],
+      "pr": 1130,
+      "carrier": "Stationarity, centered reward, potential"
+    },
+    {
+      "symbol": "Fw",
+      "name": "Frisch–Waugh–Lovell",
+      "family": "Information",
+      "mechanism": "Residualization",
+      "desc": "Remove controls before estimating a common linear coefficient.",
+      "seed": "Identification",
+      "prefixes": [
+        "Identification.Linear"
+      ],
+      "pr": null,
+      "carrier": "Projection, covariates, residual"
+    },
+    {
+      "symbol": "Dc",
+      "name": "Decision theory",
+      "family": "Choice",
+      "mechanism": "Choice and uncertainty",
+      "desc": "Compare feasible lotteries, preference relations and utilities.",
+      "seed": "Choice",
+      "prefixes": [
+        "Choice",
+        "Decision"
+      ],
+      "pr": null,
+      "carrier": "Options, preferences, objective"
+    },
+    {
+      "symbol": "Rc",
+      "name": "Revenue equivalence",
+      "family": "Mechanisms",
+      "mechanism": "Payment identity",
+      "desc": "Link incentive constraints and payments across allocation rules.",
+      "seed": "Auction.RevenueEquivalence",
+      "prefixes": [
+        "Auction.RevenueEquivalence",
+        "BidderProblem"
+      ],
+      "pr": null,
+      "carrier": "Allocation rule, incentive constraints, payments"
+    }
+  ],
+  "molecules": [
+    {
+      "pair": [
+        "Co",
+        "Na"
+      ],
+      "name": "Externality bargaining",
+      "shared": "Feasible gain region and disagreement utilities",
+      "claim": "Determine the exact transfer that maximizes Nash's bargaining product over Coase's acceptable agreements.",
+      "test": "A higher gross surplus can lose after a transfer wedge, or a boundary can stop a deal.",
+      "status": "Research target — proof underway",
+      "refs": [
+        1717
+      ]
+    },
+    {
+      "pair": [
+        "Bm",
+        "Bw"
+      ],
+      "name": "Dynamic value of information",
+      "shared": "Information state and continuation value",
+      "claim": "Price a forecast or observation using its effect on the optimal future policy.",
+      "test": "A free but delayed forecast can displace an irreversible decision.",
+      "status": "Related application",
+      "refs": [
+        1365,
+        1724
+      ]
+    },
+    {
+      "pair": [
+        "Ma",
+        "Mk"
+      ],
+      "name": "Long-run portfolio risk",
+      "shared": "Stationary reward covariance",
+      "claim": "Carry stationary innovation variance into a financial risk certificate.",
+      "test": "A potential changes the representation without changing the long-run innovation variance.",
+      "status": "Research bridge",
+      "refs": [
+        1130,
+        1297
+      ]
+    },
+    {
+      "pair": [
+        "Fa",
+        "Le"
+      ],
+      "name": "Resource-constrained modernization",
+      "shared": "Production requirements and supporting resource prices",
+      "claim": "Compare exact resource savings and opportunity costs under simultaneous scarce-input limits.",
+      "test": "A project with high return can use scarce resources inefficiently.",
+      "status": "Related application",
+      "refs": [
+        1361,
+        1659
+      ]
+    },
+    {
+      "pair": [
+        "Le",
+        "Ed"
+      ],
+      "name": "Overlapping retrofit selection",
+      "shared": "Set of installed improvements and marginal network savings",
+      "claim": "Certify a greedy portfolio when feasible coefficient reductions induce diminishing returns.",
+      "test": "Two highest standalone gains can overlap and waste investment slots.",
+      "status": "Open upstream formalization",
+      "refs": [
+        1743,
+        1766
+      ]
+    },
+    {
+      "pair": [
+        "Bm",
+        "Na"
+      ],
+      "name": "Dynamic bargaining",
+      "shared": "Continuation utility and state-dependent disagreement",
+      "claim": "Compare agreeing now against the option to postpone and bargain in future states.",
+      "test": "Irreversible disagreement makes a stationary frontier insufficient.",
+      "status": "Research target",
+      "refs": []
+    }
+  ],
+  "prStates": {
+    "1130": {
+      "state": "closed",
+      "merged": true,
+      "head": "ca143c931083e1b9aa67991261b5eae6112c0b86"
+    },
+    "1297": {
+      "state": "closed",
+      "merged": true,
+      "head": "05122f98179ea1c11895fce3db5c7c02da273508"
+    },
+    "1361": {
+      "state": "open",
+      "merged": false,
+      "head": "cc63a08afeee1a651b3767baaf5022ff49280e947f"
+    },
+    "1365": {
+      "state": "open",
+      "merged": false,
+      "head": "aedbea7f6a139aae5cb97f8d9941b3048ba78f15"
+    },
+    "1418": {
+      "state": "open",
+      "merged": false,
+      "head": "9fbda610081624e7e9fb4b70743488be020e605e"
+    },
+    "1717": {
+      "state": "open",
+      "merged": false,
+      "head": "2ae29f77b9d5fe6b71832a7d72e5749d55eb4e97"
+    },
+    "1743": {
+      "state": "open",
+      "merged": false,
+      "head": "2a400d6957cd47857d9e67c60ab5bbe36b9af8be"
+    }
+  }
+}

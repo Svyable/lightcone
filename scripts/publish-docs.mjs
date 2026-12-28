@@ -1,0 +1,49 @@
+// Build a deterministic, allowlisted Pages mirror from the existing public sources.
+// The mirror is generated; edit canonical root files or docs/libs, not generated copies.
+// Never copy incidental workspace files, credentials, build caches, or arbitrary untracked data.
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {dirname,resolve} from 'node:path';
+const repository = new URL('../', import.meta.url);
+const files = [
+  ".nojekyll",
+  "AGENT-GUIDE.md",
+  "DOT-SCOUT-EXAMPLE.md",
+  "LICENSE",
+  "README.md",
+  "app.mjs",
+  "model.mjs",
+  "index.html",
+  "style.css",
+  "lightcone.json",
+  "data/ledger.json",
+  "data/starter.json",
+  "schema/ledger.d.ts",
+  "schema/lightcone.schema.json",
+  "elements/index.html",
+  "elements/app.js",
+  "elements/catalog.json",
+  "elements/style.css",
+  "experiments/unit/README.md",
+  "experiments/unit/lightcone.unit",
+  "experiments/unit/runtime.html"
+];
+const check = process.argv.includes('--check');
+for (const name of files) {
+ let expected = await readFile(new URL(name, repository));
+ // The repository root index has an explicit source-relative navigation anchor.
+ // On Pages /docs is the publishing root, so its relative route is /libs/.
+ if (name === 'index.html') {
+   const html = expected.toString('utf8');
+   if (!html.includes('href="./docs/libs/"')) throw Error('Missing ecosystem source navigation');
+   expected = Buffer.from(html.replace('href="./docs/libs/"','href="./libs/"'));
+ }
+ const dest = new URL('docs/'+name, repository);
+ if (check) {
+   const actual = await readFile(dest);
+   if (!actual.equals(expected)) throw Error('Stale Pages mirror: '+name+'; run node scripts/publish-docs.mjs');
+ } else {
+   await mkdir(dirname(dest.pathname),{recursive:true});
+   await writeFile(dest,expected);
+ }
+}
+console.log((check?'Checked ':'Generated ')+files.length+' allowlisted Pages files');

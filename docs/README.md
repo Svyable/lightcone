@@ -1,0 +1,49 @@
+# Lightcone Studio
+
+A portable, static, evidence-backed research graph. The first fixture records the evolution of Sven's Erdős #650 work: an archival threshold theorem, an abstract sharp bound, an actual-window transport and a CRT attaining witness, with the shorter structural proof explicitly still a target.
+
+## Run locally
+
+Node 22.22.2 or newer:
+
+```sh
+node scripts/serve.mjs
+# http://127.0.0.1:4173/
+node --test tests/model.test.mjs
+```
+
+No packages, accounts, server state or CDN needed for the viewer. The server above is just a local static preview. GitHub Pages serves the /docs directory. Canonical files stay at their original root paths for public GitHub source links, and the allowlisted deterministic mirror preserves established Pages routes. After changing public root files run `node scripts/publish-docs.mjs`; CI rejects a stale mirror. Custom hub files are authored directly in `docs/libs/`. Preview the exact deployment locally with `LIGHTCONE_PUBLIC_ROOT=docs node scripts/serve.mjs`. No new settings or licenses are introduced. The UI has a UTC event slider, dependency links, claim inspector, scenario-only next moves and an agent onboarding prompt.
+
+## Use it for your own research
+
+Read [lightcone.json](lightcone.json), [AGENT-GUIDE.md](AGENT-GUIDE.md), the [schema](schema/lightcone.schema.json) and [starter](data/starter.json). Fork the repo when you choose, replace `data/ledger.json` with your own validated public ledger, change the title/owner, and run the same tests. Preview an empty starter with `?data=starter`. The manifest's links are relative to the Pages path. Do not include secrets/private chats.
+
+Snapshot receipts live in `data/ledger.json`; the event ledger, not a mutable status field, determines visible claims as of a selected time. An exact head change resets verification for that node. A PR open, successful proof, native CI, local merge, and external acceptance are different events. A local merge is never treated as external acceptance. The archived first-failure result is distinguished from the ongoing shorter Book-proof project.
+
+The optional [Unit experiment](experiments/unit/README.md) generates a static Unit snapshot from the same data. The plain viewer never loads Unit.
+
+## Checks
+
+The core workflow tests same ledger/starter schema and negative controls, then runs the actual viewer in Chromium at 1400×900 and 390×844 with all non-local network requests blocked. Unit interoperability has a **separate optional workflow**; consult its actual build/runtime receipt, not this document, for success. The evidence ledger is a dated snapshot, not live GitHub polling. Bring new sources explicitly through append-only records with validation and review.
+
+No historical novelty or priority conclusion is implied by this dashboard.
+
+## Reuse terms
+
+Lightcone Studio’s own code, documentation, schema and starter are available under the [MIT License](LICENSE). Keep the copyright and permission notice with copies or substantial portions. Linked third-party research, repositories and tools retain their own licenses and attribution; this license does not grant additional rights to those materials.
+
+## Execute the forward moves
+
+The companion [Snowball skill](https://github.com/Svyable/snowball) helps turn verified dependencies into useful upstream contributions: mention triage, mathematical attacks, matched proof-search experiments, exact-head verification and real downstream consumers. Lightcone remains the public evidence graph; Snowball is the workflow, not a new source of proof status.
+
+## Try a public cold-start example
+
+[Dot scout example](DOT-SCOUT-EXAMPLE.md) shows how to reproduce a source-to-client transfer, distinguish independent adoption from a same-project proof, and reject stale-head or duplicate alerts. It also identifies concrete improvements to the v1 evidence model. See the [portable Dot research setup](https://github.com/Svyable/snowball/blob/main/DOT-RESEARCH-SETUP.md) for copyable prompts.
+
+## Lib ecosystem
+
+[The Lib ecosystem hub](https://svyable.github.io/lightcone/libs/) maps the public AgriLib, WaveLib and EnergyLib sites, their actual Mathlib declarations, and explicitly proposed integration paths. It links live verification and distinguishes source inventory from proof receipts.
+
+## Economic Elements
+
+[Interactive economic elements and molecule lab](elements/) is an independent static prototype for MathEconLib. It refreshes actual public module imports from MEL's pinned main revision and the project's native generated signature index, with source-identifiable offline snapshots. It separates native modules, proposal links, and candidate research pairs. No proprietary data or credentials are required. The live page is published at `https://svyable.github.io/lightcone/elements/` after Pages deploys this branch to main.
