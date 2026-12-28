@@ -1,0 +1,27 @@
+name: Economic elements preview
+on:
+  push:
+    branches: [research/economic-elements-pages]
+    paths: ['elements/**','tests/economic-elements.test.cjs','.github/workflows/economic-elements.yml']
+  pull_request:
+    paths: ['elements/**','tests/economic-elements.test.cjs','.github/workflows/economic-elements.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Syntax and browser regression
+        run: |
+          npm install --no-save playwright@1.51.1
+          npx playwright install --with-deps chromium
+          node --check elements/app.js
+          node tests/economic-elements.test.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: elements-layout
+          path: elements-*.png
