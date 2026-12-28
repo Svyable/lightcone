@@ -1,0 +1,107 @@
+name: Compiled declaration evidence (opt-in prototype)
+on:
+  push:
+    branches: [research/declaration-evidence]
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          lint: false
+          test: false
+          use-github-cache: false
+          lake-package-directory: experiments/declaration-evidence
+      - name: Compile and compare actual fixture modules
+        working-directory: experiments/declaration-evidence
+        run: |
+          set -euo pipefail
+          lean --version
+          for side in before after; do
+            (cd fixtures/$side && lean -o ReviewFixture.olean ReviewFixture.lean)
+            LEAN_PATH="$PWD/fixtures/$side" lean --run Capture.lean "fixture-$side" "$(cat lean-toolchain)" ReviewFixture ReviewFixture.target ReviewFixture.gone ReviewFixture.added ReviewFixture.strengthened > "$side.json"
+          done
+          python3 test.py before.json after.json
+          python3 diff.py before.json after.json > diff.json
+          python3 diff.py --markdown before.json after.json > diff.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compiled-fixture
+          path: experiments/declaration-evidence/*.json
+  mathlib-tv:
+    needs: fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        include:
+          - label: reference
+            ref: 28937b8d861110361b10e1743d8059f5ce64e728
+            repository: leanprover-community/mathlib4
+          - label: proposed
+            ref: 268e193e06576fa40d3e7910248ae5873114c3df
+            repository: Svyable/mathlib4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ matrix.repository }}
+          ref: ${{ matrix.ref }}
+          path: mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          lint: false
+          test: false
+          use-github-cache: false
+          lake-package-directory: mathlib
+      - name: Build pinned actual module and capture compiled declarations
+        working-directory: mathlib
+        env:
+          EXPECTED: ${{ matrix.ref }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+          lake exe cache get Mathlib.MeasureTheory.Measure.TotalVariation.Basic
+          lake build Mathlib.MeasureTheory.Measure.TotalVariation.Basic
+          git diff --exit-code
+          lake env lean --run ../experiments/declaration-evidence/Capture.lean "$EXPECTED" "$(cat lean-toolchain)" Mathlib.MeasureTheory.Measure.TotalVariation.Basic MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton MeasureTheory.tvDist_eq_integral_abs_rnDeriv_add_singularPart > ../capture.json
+          python3 -c 'import json; p=json.load(open("../capture.json")); print([(d["name"], d["status"], d.get("axioms"), d.get("unresolved")) for d in p["declarations"]])'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tv-${{ matrix.label }}
+          path: capture.json
+  compare:
+    needs: mathlib-tv
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tv-*
+          path: evidence
+      - run: |
+          python3 experiments/declaration-evidence/diff.py evidence/tv-reference/capture.json evidence/tv-proposed/capture.json > comparison.json
+          python3 experiments/declaration-evidence/diff.py --markdown evidence/tv-reference/capture.json evidence/tv-proposed/capture.json > comparison.md
+          cat comparison.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actual-tv-comparison
+          path: |
+            comparison.json
+            comparison.md
