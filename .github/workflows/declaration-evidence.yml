@@ -23,6 +23,12 @@ jobs:
       - name: Compile and compare actual fixture modules
         working-directory: experiments/declaration-evidence
         run: bash demo.sh
+      - name: Test independent Lean 4.36 adapter
+        working-directory: experiments/declaration-evidence
+        run: |
+          elan toolchain install leanprover/lean4:v4.36.0
+          ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 bash demo.sh
+          python3 -c 'import json; a=json.load(open("after.json")); assert a["toolchain"]=="4.36.0"; assert all(d.get("unresolved") is None for d in a["declarations"]); assert any(d.get("axiomCoverage")=="legacy-collector-unresolved-unknown" for d in a["declarations"])'
       - uses: actions/upload-artifact@v4
         with:
           name: compiled-fixture
@@ -40,18 +46,24 @@ jobs:
             repository: leanprover-community/mathlib4
             module: Mathlib.MeasureTheory.Measure.TotalVariation.Basic
             targets: MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton MeasureTheory.tvDist_eq_integral_abs_rnDeriv_add_singularPart
+            recipe: mathlib-47847.json
+            side: before
             artifact: tv-reference
           - label: proposed
             ref: 268e193e06576fa40d3e7910248ae5873114c3df
             repository: Svyable/mathlib4
             module: Mathlib.MeasureTheory.Measure.TotalVariation.Basic
             targets: MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton MeasureTheory.tvDist_eq_integral_abs_rnDeriv_add_singularPart
+            recipe: mathlib-47847.json
+            side: after
             artifact: tv-proposed
           - label: conditional-product
             ref: 4faa4f15d42db0b5739e40a8d079a1a6f51662a9
             repository: Svyable/mathlib4
             module: Mathlib.MeasureTheory.Measure.ConditionalProduct
             targets: MeasureTheory.Measure.exists_coupling_iff_map_eq_of_countable MeasureTheory.Measure.map_fst_conditionalProduct MeasureTheory.Measure.map_snd_conditionalProduct MeasureTheory.Measure.ae_eq_conditionalProduct
+            recipe: mathlib-47849.json
+            side: after
             artifact: conditional-product
     steps:
       - uses: actions/checkout@v4
@@ -76,7 +88,8 @@ jobs:
         env:
           EXPECTED: ${{ matrix.ref }}
           MODULE: ${{ matrix.module }}
-          TARGETS: ${{ matrix.targets }}
+          RECIPE: ${{ matrix.recipe }}
+          SIDE: ${{ matrix.side }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$EXPECTED"
@@ -84,7 +97,7 @@ jobs:
           lake exe cache get "$MODULE"
           lake build "$MODULE"
           git diff --exit-code
-          lake env lean -DwarningAsError=true --run ../experiments/declaration-evidence/Capture.lean "$EXPECTED" "$(cat lean-toolchain)" "$MODULE" $TARGETS > ../capture.json || { cat ../capture.json; exit 1; }
+          python3 ../experiments/declaration-evidence/review.py "../experiments/declaration-evidence/recipes/$RECIPE" "$SIDE" "$PWD" ../capture.json
           python3 -c 'import json; p=json.load(open("../capture.json")); print([(d["name"], d["status"], d.get("axioms"), d.get("unresolved")) for d in p["declarations"]])'
       - uses: actions/upload-artifact@v4
         with:
@@ -105,7 +118,7 @@ jobs:
           python3 experiments/declaration-evidence/diff.py evidence/tv-reference/capture.json evidence/tv-proposed/capture.json > comparison.json
           python3 experiments/declaration-evidence/diff.py --markdown evidence/tv-reference/capture.json evidence/tv-proposed/capture.json > comparison.md
           cat comparison.md
-          python3 -c 'import json; d=json.load(open("comparison.json")); assert d["status"]=="comparable"; a={x["name"]:x for x in d["declarations"]}; assert a["MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton"]["status"]=="added_in_loaded_environment"; assert a["MeasureTheory.tvDist_eq_integral_abs_rnDeriv_add_singularPart"]["status"]=="loaded_both"'
+          python3 -c 'import json; d=json.load(open("comparison.json")); assert d["status"]=="comparable"; a={x["name"]:x for x in d["declarations"]}; assert a["MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton"]["status"]=="added_in_loaded_environment"; assert a["MeasureTheory.tvDist_eq_integral_abs_rnDeriv_add_singularPart"]["status"]=="loaded_both"; assert ["MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton","MeasureTheory.tvDist_restrict_add_compl","body"] in d["direct_caller_delta"]["added"]'
       - uses: actions/upload-artifact@v4
         with:
           name: actual-tv-comparison

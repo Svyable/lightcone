@@ -36,3 +36,5 @@ status or independent replay is claimed until observed. All external actions
 are out of scope. No automatic approval.
 
 Reviewer-facing comparison: [REVIEWER-NOTE.md](REVIEWER-NOTE.md). Reproduce the compiled fixture with `bash demo.sh`.
+
+Portable pinned recipe runner: [CONTRIBUTE.md](CONTRIBUTE.md).

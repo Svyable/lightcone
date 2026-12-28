@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 lean --version
 for side in before after; do
   (cd fixtures/"$side" && lean -DwarningAsError=true -o ReviewFixture.olean ReviewFixture.lean)
-  LEAN_PATH="$PWD/fixtures/$side" lean -DwarningAsError=true --run Capture.lean "fixture-$side" "$(cat lean-toolchain)" ReviewFixture ReviewFixture.target ReviewFixture.gone ReviewFixture.added ReviewFixture.strengthened ReviewFixture.proofA ReviewFixture.proofB > "$side.json" || { cat "$side.json"; exit 1; }
+  LEAN_PATH="$PWD/fixtures/$side" python3 adapter.py "fixture-$side" ReviewFixture ReviewFixture.target ReviewFixture.gone ReviewFixture.added ReviewFixture.strengthened ReviewFixture.proofA ReviewFixture.proofB > "$side.json"
 done
 python3 test.py before.json after.json
 python3 diff.py before.json after.json > diff.json

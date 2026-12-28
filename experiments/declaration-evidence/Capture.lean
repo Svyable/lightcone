@@ -67,7 +67,8 @@ def capture (env : Environment) (name : Name) : IO Json := do
     ("typeKey", j "type-v1" #[toJson info.levelParams.length, exprKey info.levelParams info.type]),
     ("typeConstants", references env info.type),
     ("bodyConstants", (val.map (references env)).getD Json.null),
-    ("axioms", names ax.axioms), ("unresolved", names ax.unresolved)]
+    ("axioms", names ax.axioms), ("unresolved", names ax.unresolved),
+    ("axiomCoverage", toJson "native-unresolved-list")]
 
 -- Reverse edges are actual direct constant references, limited to the caller module.
 -- Missing bodies are reported rather than silently interpreted as no callers.

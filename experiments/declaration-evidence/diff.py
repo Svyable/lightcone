@@ -37,14 +37,15 @@ def compare(a, b):
             loaded = x if x["status"] == "loaded" else y if y["status"] == "loaded" else None
             if loaded is not None:
                 d["evidence_on_loaded_side"] = {k: loaded[k] for k in
-                    ("module", "typeConstants", "bodyConstants", "axioms", "unresolved")}
+                    ("module", "typeConstants", "bodyConstants", "axioms", "unresolved", "axiomCoverage")}
         else:
             d.update(status="loaded_both", type_key_changed=x["typeKey"] != y["typeKey"],
                      module_changed=x["module"] != y["module"],
                      type_constants=delta(refs(x, "typeConstants"), refs(y, "typeConstants")),
                      body_constants=delta(refs(x, "bodyConstants"), refs(y, "bodyConstants")),
                      axiom_delta=delta(set(x["axioms"]), set(y["axioms"])),
-                     unresolved_before=x["unresolved"], unresolved_after=y["unresolved"])
+                     unresolved_before=x["unresolved"], unresolved_after=y["unresolved"],
+                     axiom_coverage_before=x["axiomCoverage"], axiom_coverage_after=y["axiomCoverage"])
         result["declarations"].append(d)
     edge = lambda s: {(e["caller"], e["target"], e["kind"]) for e in s["callers"]["edges"]}
     if da.keys() == db.keys():

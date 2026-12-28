@@ -1,0 +1,26 @@
+{
+  "schema": "review-recipe/v1",
+  "name": "mathlib-47847-historical-tv",
+  "module": "Mathlib.MeasureTheory.Measure.TotalVariation.Basic",
+  "targets": [
+    "MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton",
+    "MeasureTheory.tvDist_eq_integral_abs_rnDeriv_add_singularPart",
+    "MeasureTheory.tvDist_restrict_add_compl"
+  ],
+  "before": {
+    "repository": "leanprover-community/mathlib4",
+    "revision": "28937b8d861110361b10e1743d8059f5ce64e728",
+    "lean": "4.38.0-rc2"
+  },
+  "after": {
+    "repository": "Svyable/mathlib4",
+    "revision": "268e193e06576fa40d3e7910248ae5873114c3df",
+    "lean": "4.38.0-rc2"
+  },
+  "reviewQuestion": "Does the new finite singleton formula directly consume the existing restriction-add-complement theorem? Does the existing integral identity change?",
+  "expectedDirectCaller": {
+    "caller": "MeasureTheory.tvDist_eq_sum_abs_measureReal_singleton",
+    "target": "MeasureTheory.tvDist_restrict_add_compl",
+    "kind": "body"
+  }
+}

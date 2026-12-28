@@ -1,0 +1,17 @@
+{
+  "schema": "review-recipe/v1",
+  "name": "mathlib-47849-conditional-product-single-head",
+  "module": "Mathlib.MeasureTheory.Measure.ConditionalProduct",
+  "targets": [
+    "MeasureTheory.Measure.exists_coupling_iff_map_eq_of_countable",
+    "MeasureTheory.Measure.map_fst_conditionalProduct",
+    "MeasureTheory.Measure.map_snd_conditionalProduct",
+    "MeasureTheory.Measure.ae_eq_conditionalProduct"
+  ],
+  "after": {
+    "repository": "Svyable/mathlib4",
+    "revision": "4faa4f15d42db0b5739e40a8d079a1a6f51662a9",
+    "lean": "4.38.0-rc2"
+  },
+  "reviewQuestion": "Single-head capture only; existence and marginal support"
+}
