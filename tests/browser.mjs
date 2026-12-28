@@ -47,6 +47,20 @@ try{
   assert.match(result.illustrativeArithmetic.rows[6].value,/Mismatch/);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Field Desk overflows viewport '+viewport.width);
   await page.screenshot({path:'artifacts/field-'+viewport.width+'.png',fullPage:true});
+  await page.getByRole('link',{name:'Try equal weights ↓'}).click();
+  await page.getByRole('button',{name:'Calculate & generate brief'}).click();
+  result=JSON.parse(await page.locator('#output').inputValue());
+  assert.equal(result.pinnedEvidence.revision,'813dc08cf0e202521f9e4f654a059d7138179952');
+  assert.ok(result.pinnedEvidence.localReceipt.endsWith('verification.json'));
+  assert.equal(Object.hasOwn(result.pinnedEvidence,'ci'),false);
+  assert.deepEqual(result.illustrativeArithmetic.rows.slice(2,8).map(r=>r.value),['3','9','5/2','1/2','No','No']);
+  await page.getByRole('link',{name:'Try zero-mass bad state ↓'}).click();
+  await page.getByRole('button',{name:'Calculate & generate brief'}).click();
+  result=JSON.parse(await page.locator('#output').inputValue());
+  assert.deepEqual(result.illustrativeArithmetic.rows.slice(2,9).map(r=>r.value),['6','0','0','0','Yes','No','1']);
+  assert.match(result.illustrativeArithmetic.rows[9].value,/Universal coverage is false/);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Risk instrument overflows viewport '+viewport.width);
+  await page.screenshot({path:'artifacts/risk-'+viewport.width+'.png',fullPage:true});
   await page.getByRole('link',{name:'Studio',exact:true}).click();
   await page.waitForFunction(()=>document.getElementById('count-verified').textContent==='5');
   for(const path of ['AGENT-GUIDE.md','elements/','lightcone.json','schema/lightcone.schema.json','experiments/unit/lightcone.unit']){
