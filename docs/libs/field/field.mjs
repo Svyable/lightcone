@@ -5,7 +5,8 @@ agri:{title:"Finite nutrition availability and repair",repo:"AgriLib",pin:"d0b96
 wave:{title:"Exact rational one-pole headroom",repo:"WaveLib",pin:"b0388036591a3cc984b7a661a930ee6916d0d126",run:"52342994771",path:"WaveLib/OnePole.lean",declarations:["WaveLib.abs_onePole_le","WaveLib.scaled_onePole_no_clip"],fields:[
 ["feedback","Feedback a (dimensionless)","0.8","signed"],["amplitude","Input bound M (normalized full scale)","0.1","decimal"],["gain","Output gain g (dimensionless)","2","decimal"],["rate","Sample rate in Hz (context only)","48000","decimal"]],assumptions:["Exact rational recurrence y[n+1]=a*y[n]+x[n] with zero initial state.","|a|<1, M >=0, g>=0, |x[n]|<=M at every sample.","g*M<=1-|a| suffices for exact normalized output within [-1,1]; a failed bound is not proof that actual clipping happens.","No floating-point roundoff, analog intersample peaks, compiled DSP or hardware clipping certificate."],request:"Interpret decimal strings as exact rationals. Check the sufficient headroom inequality and input-envelope evidence. Cite or instantiate the pinned theorem; separate observed sample peak from the all-sample bound. If sufficient condition fails, do not claim actual clipping."},
 energy:{title:"Ideal finite storage capacity",repo:"EnergyLib",pin:"df93aabdfa07bdbbb346987239cc51aa82636a59",run:"52343144700",path:"EnergyLib/Storage/PrefixCapacity.lean",declarations:["EnergyLib.Storage.free_initial_iff","EnergyLib.Storage.minimum_capacity_attained","EnergyLib.Storage.requiredInitial_unique","EnergyLib.Storage.cyclic_iff"],fields:[
-["unit","Energy unit (one consistent unit)","kWh","text"],["period","Period length and schedule context","1 hour","text"],["net","Signed stored-energy changes (comma-separated integers)","2,-5,3","schedule"],["reserve","Minimum reserve in same energy unit","0","integer"]],assumptions:["Fixed prescribed signed stored-energy increments; positive adds energy, negative removes it.","Reserve and capacity enforced at every discrete boundary, including both endpoints.","Initial stored energy is freely selectable; if fixed, check the native fixed_initial_iff instead.","No efficiency loss, power limitation, leakage, curtailment, forecasting, optimization or safety certification."],request:"Compute exact cumulative prefix values, attained extrema, minimum capacity, unique initial state at minimum and trajectory. Check theorem hypotheses and closure only if total net change is zero. Report additional device constraints outside the ideal model separately."}
+["unit","Energy unit (one consistent unit)","kWh","text"],["period","Period length and schedule context","1 hour","text"],["net","Signed stored-energy changes (comma-separated integers)","2,-5,3","schedule"],["reserve","Minimum reserve in same energy unit","0","integer"]],assumptions:["Fixed prescribed signed stored-energy increments; positive adds energy, negative removes it.","Reserve and capacity enforced at every discrete boundary, including both endpoints.","Initial stored energy is freely selectable; if fixed, check the native fixed_initial_iff instead.","No efficiency loss, power limitation, leakage, curtailment, forecasting, optimization or safety certification."],request:"Compute exact cumulative prefix values, attained extrema, minimum capacity, unique initial state at minimum and trajectory. Check theorem hypotheses and closure only if total net change is zero. Report additional device constraints outside the ideal model separately."},fourier:{title:"Finite Fourier spectral-energy audit",repo:"WaveLib",pin:"5e76d62538bb053a573c192e145814175bc82330",run:"52359047635/job/161945946002",path:"WaveLib/Seed/NativeFourier.lean",proofStatus:"pinned held proof (WaveLib draft PR #3; not merged)",declarations:["WaveLib.Spectrum.dftBin_energy"],fields:[
+["unit","Sample amplitude unit (e.g. V or normalized FS)","V","text"],["samples","Real samples: 1–96 signed decimals, comma or space separated","1,0","samples"],["reported","Reported unnormalized total squared bin magnitude (amplitude unit squared)","2","decimal"]],assumptions:["Complete finite nonempty input of N exact real samples, viewed as complex samples with zero imaginary part.","All N bins of the unnormalized DFT with forward sign convention; no double-counting or omitting bins in the reported total.","Parseval gives sum of squared magnitudes = N times sample sum of squares. Dividing spectral energy by N gives the unitary normalization reference.","Matching this scalar energy is necessary, not sufficient, for correct DFT bins. The audit does not establish phases, amplitudes of individual bins, an FFT implementation, float roundoff, or hardware accuracy."],request:"Compute sum of sample squares and exact unnormalized DFT energy reference, then compare the independently reported squared magnitude sum. Check the reported convention and all-bin completeness. A mismatch is incompatible with the exact identity under its assumptions; equality alone does not verify FFT bins. Cite the pinned held theorem, verify individual bins or round-trip separately if needed."}
 });
 function validDecimal(s,signed=false){return (signed?/^-?\d+(?:\.\d+)?$/:/^\d+(?:\.\d+)?$/).test(s)&&s.length<=40;}
 export function makeBrief(model,raw,context=""){
@@ -13,13 +14,13 @@ const c=configs[model]; if(!Object.hasOwn(configs,model)) throw Error("Choose a 
 const inputs={};
 for(const [key,label,,kind] of c.fields){
 const v=String(raw[key]??"").trim();
-if(!v||v.length>3000) throw Error("Enter "+label+".");
+if(!v||v.length>(kind==="samples"?4000:3000)) throw Error("Enter "+label+".");
 if(kind==="text"&&v.length>120) throw Error(label+" must be at most 120 characters.");
 if((kind==="decimal"||kind==="signed")&&!validDecimal(v,kind==="signed")) throw Error(label+" must be a decimal "+(kind==="signed"?"number":"nonnegative number")+".");
 if(kind==="integer"&&(!/^\d+$/.test(v)||v.length>40)) throw Error(label+" must be a nonnegative integer.");
-if(kind==="schedule"){const list=v.split(/[\s,]+/);if(list.length>96||list.some(x=>!/^[-+]?\d+$/.test(x)||x.length>40))throw Error("Enter 1–96 signed integers separated by commas or spaces.");inputs[key]=list.map(x=>x.replace(/^\+/,""));}else inputs[key]=v;
+if(kind==="samples"){const list=v.split(/[\s,]+/).map(x=>x.replace(/^\+/,""));if(/^,|,$|,\s*,/.test(v)||list.length>96||list.some(x=>!validDecimal(x,true)))throw Error("Enter 1–96 signed decimals, separated by commas or spaces.");inputs[key]=list;}else if(kind==="schedule"){const list=v.split(/[\s,]+/);if(list.length>96||list.some(x=>!/^[-+]?\d+$/.test(x)||x.length>40))throw Error("Enter 1–96 signed integers separated by commas or spaces.");inputs[key]=list.map(x=>x.replace(/^\+/,""));}else inputs[key]=v;
 }
-return {schemaVersion:1,kind:"lightcone.verification-request",model,title:c.title,verificationStatus:"requested—not verified for supplied inputs",inputs,context:String(context).slice(0,3000),assumptionsToCheck:c.assumptions,pinnedEvidence:{repo:"Svyable/"+c.repo,revision:c.pin,source:"https://github.com/Svyable/"+c.repo+"/blob/"+c.pin+"/"+c.path,ci:"https://github.com/Svyable/"+c.repo+"/actions/runs/"+c.run,declarations:c.declarations},requestedWork:c.request,requiredResponse:["Confirm units, measurement provenance and scope with the user.","State exact assumptions and whether each is justified.","Show independently reproducible calculation or Lean client when available; distinguish a source proof from proposed input verification.","List limitations, failed hypotheses and unresolved conditions. Never claim engineering safety or clinical/dietary advice from ideal models."]};
+return {schemaVersion:1,kind:"lightcone.verification-request",model,title:c.title,verificationStatus:"requested—not verified for supplied inputs",inputs,context:String(context).slice(0,3000),assumptionsToCheck:c.assumptions,pinnedEvidence:{repo:"Svyable/"+c.repo,revision:c.pin,source:"https://github.com/Svyable/"+c.repo+"/blob/"+c.pin+"/"+c.path,ci:"https://github.com/Svyable/"+c.repo+"/actions/runs/"+c.run,declarations:c.declarations,...(c.proofStatus?{status:c.proofStatus}:{})},requestedWork:c.request,requiredResponse:["Confirm units, measurement provenance and scope with the user.","State exact assumptions and whether each is justified.","Show independently reproducible calculation or Lean client when available; distinguish a source proof from proposed input verification.","List limitations, failed hypotheses and unresolved conditions. Never claim engineering safety or clinical/dietary advice from ideal models."]};
 }
 
 // BigInt rationals preserve all accepted decimal text exactly.
@@ -53,6 +54,16 @@ if(brief.model==="agri"){
  note("Gain-scaled envelope",show(scaled));
  note("Sufficient headroom condition",cmp(scaled,one)<=0n?"Passes under stated assumptions":"Not established by this sufficient bound");}
  note("Boundary","Exact rational sample model, zero state. Not float, hardware or intersample verification.");
+} else if(brief.model==="fourier"){
+ const squares=p.samples.reduce((sum,s)=>add(sum,mul(decimal(s),decimal(s))),zero);const n=BigInt(p.samples.length);const expected=mul(rat(n),squares);const reported=decimal(p.reported),difference=sub(reported,expected);
+ note("Number of real samples",n);
+ note("Sample sum of squares ("+p.unit+"²)",show(squares));
+ note("Expected unnormalized DFT total ("+p.unit+"²)",show(expected));
+ note("Unitary spectral-energy reference ("+p.unit+"²)",show(squares));
+ note("Reported unnormalized total ("+p.unit+"²)",show(reported));
+ note("Reported minus expected ("+p.unit+"²)",show(difference));
+ note("Exact energy accounting",cmp(reported,expected)===0n?"Matches necessary energy identity; bins not verified":"Mismatch with exact unnormalized energy identity");
+ note("Boundary","All N bins, exact input and claimed total, unnormalized DFT. Equality is not sufficient for correct bins, phases, FFT roundoff or hardware.");
 } else if(brief.model==="energy"){
  let s=0n,min=0n,max=0n;const reserve=BigInt(p.reserve);
  for(const v of p.net){s+=BigInt(v);if(s<min)min=s;if(s>max)max=s;}
@@ -75,11 +86,11 @@ function resetOutput(){output.value="";copy.disabled=download.disabled=true;stat
 function draw(){if(shown) drafts[shown]=Object.fromEntries(new FormData(form));shown=model.value;const old=drafts[shown]??{};
 const grid=document.createElement("div");grid.className="fields-grid";
 for(const [key,label,value,kind] of configs[shown].fields){
-const wrap=document.createElement("div");if(kind==="schedule")wrap.className="wide";
+const wrap=document.createElement("div");if(kind==="schedule"||kind==="samples")wrap.className="wide";
 const l=document.createElement("label");l.htmlFor="input-"+key;l.textContent=label;
-const input=document.createElement(kind==="schedule"?"textarea":"input");
+const input=document.createElement(kind==="schedule"||kind==="samples"?"textarea":"input");
 input.id=l.htmlFor;input.name=key;input.required=true;input.value=old[key]??value;
-input.maxLength=kind==="schedule"?3000:120;input.spellcheck=false;if(kind==="schedule")input.rows=3;
+input.maxLength=kind==="samples"?4000:kind==="schedule"?3000:120;input.spellcheck=false;if(kind==="schedule"||kind==="samples")input.rows=3;
 if(kind==="decimal"||kind==="integer")input.inputMode=kind==="integer"?"numeric":"decimal";
 wrap.append(l,input);grid.append(wrap);
 }fields.replaceChildren(grid);resetOutput();}
