@@ -12,6 +12,10 @@
 <p>For a separate scalar stage with input peak B and added output interference peak M, the worst possible sampled peak is |g|B + M. Try a 400 mV input, a gain of −2 and 200 mV of interference against a 1 V limit.</p>
 <a class="launch" href="https://svyable.github.io/WaveLib/headroom/">Open the peak budget calculator ↗</a>
 <p class="small">W081 · WaveLib.Channels.additiveChannel_safe_iff. Use peak bounds in the same units. The filter brief above covers the one-pole model only.</p><div class="receipts"><a href="https://github.com/Svyable/WaveLib/blob/771625c3c9c40338527c48b0c932d09e564c3478/WaveLib/Headroom.lean">W081 source</a> · <a href="https://github.com/Svyable/WaveLib/actions/runs/52361481589">Kernel replay</a></div>
+<h3>Can a smaller input produce a bigger peak?</h3>
+<p>With clipped adjacent sums followed by a difference, full-scale corners reach only 1 mV. A zero in the middle lets the output reach 2 mV. Inspect the maximizing input and each intermediate code.</p>
+<a class="launch" href="https://svyable.github.io/WaveLib/windows/">Open Window Desk ↗</a>
+<div class="receipts"><a href="https://github.com/Svyable/WaveLib/pull/14">Lean proof and tests</a> · <a href="https://github.com/Svyable/snowball/pull/12">Joint enumeration</a></div>
 <h3>How much headroom does a filter chain need?</h3>
 <p>Try [1,1] followed by [1,−1]. The middle terms cancel. At a 1 mV input bound the filters can reach 2 mV, even though separate stage bounds allow 4 mV. Chain Desk shows the input sequence that reaches the final peak after clipping, rounding, gain and noise.</p>
 <a class="launch" href="https://svyable.github.io/WaveLib/chain/">Open Chain Desk ↗</a>
