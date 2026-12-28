@@ -185,3 +185,4 @@ theorem zero_mass_bad_harvest :
     norm_num [harvest] at hb
 
 end AgriculturalRiskBridge
+
