@@ -1,0 +1,7 @@
+'Lightcone.PressureSamples.calibration_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.PressureSamples.sampleEnergy_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.PressureSamples.calibratedRead_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.PressureSamples.calibratedEnergy_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.PressureSamples.calibratedEnergy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.PressureSamples.calibratedEnergy_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lightcone.PressureSamples.impedance_matters' depends on axioms: [propext, Classical.choice, Quot.sound]

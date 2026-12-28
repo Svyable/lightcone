@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: 0BSD
+name = "PhyslibWaveBridge"
+defaultTargets = ["PressureSamplesNarrow"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "Physlib"
+git = "https://github.com/leanprover-community/physlib.git"
+rev = "7d983883c51c3b2519026b9fff4a1d9d6bc44ad2"
+
+[[require]]
+name = "WaveLib"
+git = "https://github.com/Svyable/WaveLib.git"
+rev = "60ab149b8f000994fbf85bd3a2528895d0dff7fc"
+
+[[lean_lib]]
+name = "PressureSamplesNarrow"
+[lean_lib.leanOptions]
+warningAsError = true
+autoImplicit = false
+relaxedAutoImplicit = false
