@@ -21,6 +21,7 @@ jobs:
           node --test tests/model.test.mjs
           node experiments/unit/generate.mjs --check
           node --check app.mjs
+          node scripts/publish-docs.mjs
           node scripts/publish-docs.mjs --check
           node --check docs/libs/ecosystem.mjs
       - name: Install pinned test tools only
