@@ -1,0 +1,47 @@
+// Portable request, not a proof engine. No network calls, telemetry or storage.
+const configs=Object.freeze({
+agri:{title:"Finite nutrition availability and repair",repo:"AgriLib",pin:"d0b969001ca092cde3c2e4f71485909523686788",run:"52343171230",path:"AgriLib/Nutrition.lean",declarations:["AgriLib.Nutrition.feasible_iff_fullStock","AgriLib.Nutrition.infeasible_iff_shortage","AgriLib.Nutrition.repair_cost_certificate"],fields:[
+["nutrient","Nutrient or illustrative requirement","Protein", "text"],["unit","Common nutrient unit and horizon","g/day","text"],["required","Minimum nutrient amount","50","decimal"],["available","Available usable nutrient amount","40","decimal"],["yieldPerPurchase","Additional nutrient amount per purchase unit","10","decimal"],["fee","Cost per purchase unit","4","decimal"],["currency","Currency or cost unit","USD","text"]],assumptions:["Nonnegative nutrient yields and minimum requirements only.","Independent upper stock bounds; common nutrient unit and time horizon.","Repair cost certificate requires a valid nutrient-yield-per-cost bound for every applicable purchase; zero-cost or constrained alternatives must be handled explicitly.","The input is one nutrient projection, not a full diet; check all other required nutrients, upper limits, preparation loss and actual supply."],request:"Determine shortage from validated data, inspect the native feasibility and repair-cost theorems, then construct a candidate repair and a matching cost certificate if possible. Do not infer attainment from a lower bound alone. Report infeasible or missing evidence separately."},
+wave:{title:"Exact rational one-pole headroom",repo:"WaveLib",pin:"b0388036591a3cc984b7a661a930ee6916d0d126",run:"52342994771",path:"WaveLib/OnePole.lean",declarations:["WaveLib.abs_onePole_le","WaveLib.scaled_onePole_no_clip"],fields:[
+["feedback","Feedback a (dimensionless)","0.8","signed"],["amplitude","Input bound M (normalized full scale)","0.1","decimal"],["gain","Output gain g (dimensionless)","2","decimal"],["rate","Sample rate in Hz (context only)","48000","decimal"]],assumptions:["Exact rational recurrence y[n+1]=a*y[n]+x[n] with zero initial state.","|a|<1, M >=0, g>=0, |x[n]|<=M at every sample.","g*M<=1-|a| suffices for exact normalized output within [-1,1]; a failed bound is not proof that actual clipping happens.","No floating-point roundoff, analog intersample peaks, compiled DSP or hardware clipping certificate."],request:"Interpret decimal strings as exact rationals. Check the sufficient headroom inequality and input-envelope evidence. Cite or instantiate the pinned theorem; separate observed sample peak from the all-sample bound. If sufficient condition fails, do not claim actual clipping."},
+energy:{title:"Ideal finite storage capacity",repo:"EnergyLib",pin:"df93aabdfa07bdbbb346987239cc51aa82636a59",run:"52343144700",path:"EnergyLib/Storage/PrefixCapacity.lean",declarations:["EnergyLib.Storage.free_initial_iff","EnergyLib.Storage.minimum_capacity_attained","EnergyLib.Storage.requiredInitial_unique","EnergyLib.Storage.cyclic_iff"],fields:[
+["unit","Energy unit (one consistent unit)","kWh","text"],["period","Period length and schedule context","1 hour","text"],["net","Signed stored-energy changes (comma-separated integers)","2,-5,3","schedule"],["reserve","Minimum reserve in same energy unit","0","integer"]],assumptions:["Fixed prescribed signed stored-energy increments; positive adds energy, negative removes it.","Reserve and capacity enforced at every discrete boundary, including both endpoints.","Initial stored energy is freely selectable; if fixed, check the native fixed_initial_iff instead.","No efficiency loss, power limitation, leakage, curtailment, forecasting, optimization or safety certification."],request:"Compute exact cumulative prefix values, attained extrema, minimum capacity, unique initial state at minimum and trajectory. Check theorem hypotheses and closure only if total net change is zero. Report additional device constraints outside the ideal model separately."}
+});
+function validDecimal(s,signed=false){return (signed?/^-?\d+(?:\.\d+)?$/:/^\d+(?:\.\d+)?$/).test(s)&&s.length<=40;}
+export function makeBrief(model,raw,context=""){
+const c=configs[model]; if(!Object.hasOwn(configs,model)) throw Error("Choose a known model.");
+const inputs={};
+for(const [key,label,,kind] of c.fields){
+const v=String(raw[key]??"").trim();
+if(!v||v.length>3000) throw Error("Enter "+label+".");
+if(kind==="text"&&v.length>120) throw Error(label+" must be at most 120 characters.");
+if((kind==="decimal"||kind==="signed")&&!validDecimal(v,kind==="signed")) throw Error(label+" must be a decimal "+(kind==="signed"?"number":"nonnegative number")+".");
+if(kind==="integer"&&(!/^\d+$/.test(v)||v.length>40)) throw Error(label+" must be a nonnegative integer.");
+if(kind==="schedule"){const list=v.split(/[\s,]+/);if(list.length>96||list.some(x=>!/^[-+]?\d+$/.test(x)||x.length>40))throw Error("Enter 1–96 signed integers separated by commas or spaces.");inputs[key]=list.map(x=>x.replace(/^\+/,""));}else inputs[key]=v;
+}
+return {schemaVersion:1,kind:"lightcone.verification-request",model,title:c.title,verificationStatus:"requested—not verified for supplied inputs",inputs,context:String(context).slice(0,3000),assumptionsToCheck:c.assumptions,pinnedEvidence:{repo:"Svyable/"+c.repo,revision:c.pin,source:"https://github.com/Svyable/"+c.repo+"/blob/"+c.pin+"/"+c.path,ci:"https://github.com/Svyable/"+c.repo+"/actions/runs/"+c.run,declarations:c.declarations},requestedWork:c.request,requiredResponse:["Confirm units, measurement provenance and scope with the user.","State exact assumptions and whether each is justified.","Show independently reproducible calculation or Lean client when available; distinguish a source proof from proposed input verification.","List limitations, failed hypotheses and unresolved conditions. Never claim engineering safety or clinical/dietary advice from ideal models."]};
+}
+if(typeof document!=="undefined"){
+const el=id=>document.getElementById(id);
+const model=el("model"),form=el("brief-form"),fields=el("fields"),output=el("output"),status=el("status"),copy=el("copy"),download=el("download");
+const drafts={};let shown="";
+function resetOutput(){output.value="";copy.disabled=download.disabled=true;status.textContent="";status.removeAttribute("data-error");}
+function draw(){if(shown) drafts[shown]=Object.fromEntries(new FormData(form));shown=model.value;const old=drafts[shown]??{};
+const grid=document.createElement("div");grid.className="fields-grid";
+for(const [key,label,value,kind] of configs[shown].fields){
+const wrap=document.createElement("div");if(kind==="schedule")wrap.className="wide";
+const l=document.createElement("label");l.htmlFor="input-"+key;l.textContent=label;
+const input=document.createElement(kind==="schedule"?"textarea":"input");
+input.id=l.htmlFor;input.name=key;input.required=true;input.value=old[key]??value;
+input.maxLength=kind==="schedule"?3000:120;input.spellcheck=false;if(kind==="schedule")input.rows=3;
+if(kind==="decimal"||kind==="integer")input.inputMode=kind==="integer"?"numeric":"decimal";
+wrap.append(l,input);grid.append(wrap);
+}fields.replaceChildren(grid);resetOutput();}
+model.addEventListener("change",draw);
+form.addEventListener("input",resetOutput);
+for(const link of document.querySelectorAll("[data-brief]"))link.addEventListener("click",()=>{model.value=link.dataset.brief;draw();});
+form.addEventListener("submit",e=>{e.preventDefault();resetOutput();try{const data=makeBrief(model.value,Object.fromEntries(new FormData(form)),el("context").value);output.value=JSON.stringify(data,null,2);copy.disabled=download.disabled=false;status.textContent="Brief ready. Inputs remain on your device.";}catch(err){status.dataset.error="true";status.textContent=err.message;}});
+copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.value);status.textContent="JSON copied.";}catch{output.focus();output.select();status.textContent="Select and copy the highlighted JSON.";}})
+download.addEventListener("click",()=>{const objectURL=URL.createObjectURL(new Blob([output.value],{type:"application/json"}));const a=document.createElement("a");a.href=objectURL;a.download="lightcone-"+model.value+"-verification.json";a.click();setTimeout(()=>URL.revokeObjectURL(objectURL),1000);status.textContent="Download started."});
+draw();
+}

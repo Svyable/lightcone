@@ -26,6 +26,9 @@ jobs:
           test -s "$RUNNER_TEMP/lightcone-site/index.html"
           test -s "$RUNNER_TEMP/lightcone-site/elements/index.html"
           test -s "$RUNNER_TEMP/lightcone-site/libs/index.html"
+          test -s "$RUNNER_TEMP/lightcone-site/libs/field/index.html"
+          node --check "$RUNNER_TEMP/lightcone-site/libs/field/field.mjs"
+          node --test docs/libs/field/field.test.mjs
           node --check "$RUNNER_TEMP/lightcone-site/app.mjs"
           node --check "$RUNNER_TEMP/lightcone-site/libs/ecosystem.mjs"
       - uses: actions/upload-pages-artifact@v3
