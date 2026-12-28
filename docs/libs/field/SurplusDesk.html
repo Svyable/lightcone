@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surplus Desk · Grain storage</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f2e9;color:#173f36;margin:0;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px clamp(14px,4vw,46px)}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #97ad9f;padding-bottom:15px}
+header,small,h3{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+h1,h2,strong{font:normal clamp(36px,5vw,58px)/1.1 Georgia,serif;margin:22px 0 8px;letter-spacing:-.03em}
+h2{font-size:27px}h3{margin:12px 0}p{margin:9px 0 16px;max-width:75ch}button,input,select{border:1px solid #afbaae;border-radius:8px;background:#fffef8;color:inherit;min-height:42px;padding:8px;font:inherit;max-width:100%;min-width:0}input,select{width:100%;font-size:16px}
+button{cursor:pointer;padding:8px 12px;margin:3px 0;font-size:14px}button:hover,button:focus-visible{background:#ffe4a4}button:disabled{opacity:.45}
+label{font-size:13px;font-weight:600}label input,label select{display:block;font-weight:400;margin-top:4px}
+.grid,.two,.score{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}.two,.score{grid-template-columns:1fr 1fr}.grid{margin:15px 0}.two>*{min-width:0}
+article{margin-top:22px;padding:clamp(15px,3vw,28px);background:#123f36;color:#f6f4e5;border-radius:18px}
+strong{display:block;color:#ffdb86;font-size:clamp(28px,4.5vw,45px);overflow-wrap:anywhere;margin:6px 0}
+.score{border-top:1px solid #548377;margin-top:20px;padding-top:14px}
+.score b{display:block;font-size:22px;color:#ffdb86}article p{margin:6px 0 0}
+section{border-top:1px solid #bac6b7;margin-top:24px;padding-top:6px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:right;font-variant-numeric:tabular-nums}
+th{font-size:13px}td,th{padding:6px 4px;overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left}
+#inputs th:first-child{width:10%}#inputs input{text-align:right}
+.result td{border-top:1px solid #cbd4c7}.result th:first-child{width:42%}
+.bar{display:flex;overflow:hidden;height:14px;background:#e0e5dc;border-radius:5px;margin:6px 0 13px}.bar i,.dot{display:inline-block;background:#1d715a}.dot{width:10px;height:10px;border-radius:50%;margin-right:4px}.bar i:nth-child(2),.gold{background:#d39929}.bar i:nth-child(3),.red{background:#bb5745}
+small,footer,summary{overflow-wrap:anywhere}footer,details{font-size:14px}footer{margin-top:28px;border-top:1px solid #bac6b7;padding-top:14px}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;overflow-wrap:anywhere}a{color:inherit}
+@media(max-width:600px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.result{font-size:14px}td,th{padding:5px 2px}.score{grid-template-columns:repeat(2,minmax(0,1fr))}.score b{overflow-wrap:anywhere;font-size:18px}header{font-size:10px}.bar{height:10px}h1{font-size:37px}}
+@media print{button{display:none}article,article b,article strong,.score b{background:white;color:black}section,article{break-inside:avoid}}
+</style></head><body><main>
+<header><span>Field desk / Agriculture</span><span>AgriLib · A013</span></header>
+<h1>Where should the surplus go?</h1>
+<p>Meet every delivery, then compare what you can sell or transfer, what must be discarded and what extra storage is worth.</p>
+<button id="sale">Buyer contract</button> <button id="transfer">Co-op transfer</button> <button id="short">Too little space</button>
+<div class="grid">
+<label>Opening stock · t<input id="stock" value="0"></label>
+<label>Current store · t<input id="base" value="6"></label>
+<label>Expanded store · t<input id="large" value="8"></label>
+<label>Outlet<select id="mode"><option value="sale">Sell surplus</option><option value="transfer">Transfer at cost</option></select></label>
+<label>Shared quota · t<input id="quota" value="3"></label>
+<label><span id="unit">Net sale price · $/t</span><input id="price" value="12"></label>
+<label><span id="feeLabel">Discard cost · $/t</span><input id="fee" value="25"></label>
+</div>
+<h3>Seasonal ledger · inputs</h3>
+<table id="inputs"><thead><tr><th>No.</th><th>Kept %</th><th>Harvest t</th><th>Delivery t</th></tr></thead><tbody id="rows"></tbody></table>
+<button id="add">+ Season</button> <button id="remove">− Last season</button>
+<article aria-live="polite" id="report"></article>
+<div id="results"></div>
+<details><summary>Exact amounts and verification</summary><pre id="exact"></pre>
+<p>AgriLib.SeasonsStorage.removal_feasible_iff, least_removal_capacity, removal_interval, sale_value, sales_expansion and expansion_fee. Lean source 27e9905a18c877525909758c6b274d73a4e52d71. The browser calculation is tested separately.</p></details>
+<footer>
+<b>How to read the plan</b>
+<p>Each season loses part of the opening stock, adds fresh harvest, meets the delivery, then removes surplus. Only carried stock must fit. Spoilage is separate from discard. Unloading space, quality changes beyond retention, storage costs, discounting and terminal stock value are excluded.</p>
+<p>All stock is divisible. The outlet can accept any timing up to one total quota. In sale mode the price is net of costs. In transfer mode every removed tonne incurs the base cost, with a surcharge on discarded tonnes. Rates are fixed and nonnegative. No seasonal prices or transport bottlenecks.</p>
+<p>Enter up to 12 seasons, 0 &lt; kept ≤ 100% and nonnegative values with up to three decimal places. Opening and capacity minima round up to kilograms. The fee limit rounds down to cents. Other amounts are approximate, rounded to kilograms or cents. Threshold decisions use exact fractions. One tonne is 1,000 kg.</p>
+<a href="https://svyable.github.io/AgriLib/tasks/">AgriLib catalog</a> · <button onclick="print()">Print plan</button>
+</footer></main>
+<script>
+const $=id=>document.getElementById(id)
+function gcd(a,b){return b?gcd(b,a%b):a}
+class R{
+ constructor(n,d=1n){if(!d)throw Error('Undefined ratio');if(d<0n){n=-n;d=-d}const g=gcd(n<0n?-n:n,d);this.n=n/g;this.d=d/g}
+ add(x){return new R(this.n*x.d+x.n*this.d,this.d*x.d)}
+ sub(x){return new R(this.n*x.d-x.n*this.d,this.d*x.d)}
+ mul(x){return new R(this.n*x.n,this.d*x.d)}
+ div(x){return new R(this.n*x.d,this.d*x.n)}
+ lt(x){return this.n*x.d<x.n*this.d}
+ min(x){return this.lt(x)?this:x} max(x){return this.lt(x)?x:this}
+ str(){return this.n+(this.d===1n?'':'/'+this.d)}
+ fmt(k=3,up=false){const m=10n**BigInt(k),a=this.n<0n?-this.n:this.n,v=(a*m+(up?this.d-1n:this.d/2n))/this.d
+ return (this.n<0n&&v?'−':'')+(v/m).toLocaleString('en-US')+'.'+String(v%m).padStart(k,'0')}
+}
+const Z=new R(0n),H=new R(100n),money=x=>(x.n<0n?'−$':'$')+x.fmt(2).replace('−',''),amt=x=>x.fmt()+' t'
+function read(input){
+ if(!/^\d{1,9}(\.\d{1,3})?$/.test(input.value))throw Error('Enter nonnegative amounts with up to nine whole digits and three decimals.')
+ const [a,b='']=input.value.split('.');return new R(BigInt(a)*1000n+BigInt(b.padEnd(3,'0')),1000n)
+}
+function addRow(values){
+ const row=$('rows').insertRow(),i=$('rows').rows.length
+ row.insertCell().textContent=i
+ values.forEach((v,j)=>{const el=document.createElement('input');el.inputMode='decimal';el.value=v;el.setAttribute('aria-label',['Kept percent','Harvest','Delivery'][j]+' season '+i);row.insertCell().append(el)})
+}
+function load(mode,data,values){
+ $('mode').value=mode;$('rows').textContent=''
+ ;['stock','base','large','quota','price','fee'].forEach((key,j)=>$(key).value=values[j])
+ data.forEach(addRow);render()
+}
+function solve(data,S,C,D,K,P,F,sale){
+ let need=Z,cap=Z
+ const next=[]
+ for(let i=data.length-1;i>=0;i--){
+  const [r,h,w]=data[i];next[i]=need
+  need=need.add(w).sub(h).max(Z).div(r);cap=cap.max(need)
+ }
+ function plan(c){
+  if(S.lt(need))return {error:'Opening stock falls short by '+need.sub(S).fmt(3,true)+' t.'}
+  if(c.lt(S))return {error:'Opening stock exceeds this store.'}
+  if(c.lt(cap))return {error:'Too little space to carry future deliveries.'}
+  let a=S,b=S,L=Z,U=Z
+  const extremes=data.map(([r,h,w],i)=>{
+   const av=a.mul(r).add(h).sub(w),bv=b.mul(r).add(h).sub(w)
+   a=av.min(c);b=next[i];L=L.add(av.sub(a));U=U.add(bv.sub(b))
+   return [a,b]
+  })
+  const waste=L.sub(K).max(Z),outlet=(sale?U:L).min(K),Q=waste.add(outlet)
+  const mix=L.lt(U)?Q.sub(L).div(U.sub(L)):Z
+  let s=S,left=K,loss=Z
+  const path=extremes.map(([a,b],i)=>{
+   const [r,h,w]=data[i],end=a.add(mix.mul(b.sub(a))),kept=s.mul(r),removed=kept.add(h).sub(w).sub(end)
+   const routed=removed.min(left),spoiled=s.sub(kept)
+   left=left.sub(routed);s=end;loss=loss.add(spoiled)
+   return [end,routed,removed.sub(routed),spoiled]
+  })
+  const value=sale?P.mul(outlet).sub(F.mul(waste)):Z.sub(P.mul(Q)).sub(F.mul(waste))
+  return {L,U,waste,outlet,Q,mix,path,loss,value,last:s}
+ }
+ return {need,cap,a:plan(C),b:plan(D)}
+}
+function render(){
+ const sale=$('mode').value==='sale',route=sale?'Sold':'Transferred'
+ $('unit').textContent=sale?'Net sale price · $/t':'Removal cost · $/t'
+ $('feeLabel').textContent=sale?'Discard cost · $/t':'Discard surcharge · $/t'
+ $('add').disabled=$('rows').rows.length>=12;$('remove').disabled=$('rows').rows.length<=1
+ $('results').textContent='';$('exact').textContent=''
+ try{
+ const data=Array.from($('rows').rows,(row,i)=>{
+  const [r,h,w]=Array.from(row.querySelectorAll('input'),read)
+  if(!r.n||H.lt(r))throw Error('Season '+(i+1)+' needs retention above zero and at most 100%.')
+  return [r.div(H),h,w]
+ })
+ const [S,C,D,K,P,F]=['stock','base','large','quota','price','fee'].map(k=>read($(k)))
+ if(D.lt(C))throw Error('The expanded store must be at least as large as the current store.')
+ const {a,b,need,cap}=solve(data,S,C,D,K,P,F,sale)
+ const ok=!a.error&&!b.error, delta=ok?b.value.sub(a.value):null
+ $('report').innerHTML='<small>'+(ok?'Maximum one-time expansion fee':'Feasibility check')+'</small><strong>'+(ok?money(new R(delta.n*100n/delta.d,100n)):b.error?'No viable plan':'Expansion enables delivery')+'</strong><p>'+(ok?'For this schedule, at the same opening stock. The next cent exceeds the gain.':'No fee comparison. '+(a.error||b.error))+'</p><div class="score"><div>Minimum opening<b>'+need.fmt(3,true)+' t</b></div><div>Smallest store¹<b>'+cap.fmt(3,true)+' t</b></div></div><p>¹ With free choice of opening. The entered opening must also fit.</p>'
+ const show=(z,fn)=>z.error?'—':fn(z)
+ let html='<section><h2>What changes?</h2><table class="result"><thead><tr><th>For this plan</th><th>Current</th><th>Expanded</th></tr></thead><tbody>'
+ for(const [name,fn] of [['Deliveries',()=> 'Covered'],['Min. removal',z=>amt(z.L)],['Max. removal',z=>amt(z.U)],[route,z=>amt(z.outlet)],['Discarded',z=>amt(z.waste)],['Spoilage',z=>amt(z.loss)],['Final stock',z=>amt(z.last)],[sale?'Net proceeds':'Total cost',z=>money(sale?z.value:Z.sub(z.value))]]){
+  html+='<tr><td>'+name+'</td><td>'+(name==='Deliveries'&&a.error?'Infeasible':show(a,fn))+'</td><td>'+(name==='Deliveries'&&b.error?'Infeasible':show(b,fn))+'</td></tr>'
+ }
+ html+='</tbody></table></section>'
+ let detail='Minimum opening '+need.str()+' t\nMinimum store '+cap.str()+' t'+(ok?'\nExpansion fee $'+delta.str():'')
+ for(const [label,z] of [['Current',a],['Expanded',b]]){
+  html+='<section><h2>'+label+' store</h2>'
+  if(z.error){html+='<p>'+z.error+'</p></section>';continue}
+  html+='<p>Season-end allocation in tonnes, after deliveries. Bars use a common scale.</p><p><i class="dot"></i>Carried &nbsp; <i class="dot gold"></i>'+route+' &nbsp; <i class="dot red"></i>Discarded</p>'
+  const sum=row=>row[0].add(row[1]).add(row[2])
+  const peak=z.path.reduce((acc,row)=>acc.max(sum(row)),Z)
+  detail+='\n'+label+' removal range ['+z.L.str()+', '+z.U.str()+'] t. Chosen '+z.Q.str()+' t. Net $'+z.value.str()+'\nSeason / carry / outlet / discard / loss (t)'
+  z.path.forEach((row,i)=>{
+   detail+='\n'+(i+1)+' / '+row.map(x=>x.str()).join(' / ')
+   html+='<b>Season '+(i+1)+'</b> · '+row.slice(0,3).map(x=>x.fmt()).join(' / ')+'<div class="bar">'+row.slice(0,3).map(x=>'<i style="width:'+(peak.n?x.div(peak).mul(H).fmt(3):0)+'%"></i>').join('')+'</div>'
+  })
+  html+='</section>'
+ }
+ $('results').innerHTML=html;$('exact').textContent=detail
+ }catch(err){$('report').textContent=err.message}
+}
+document.querySelectorAll('input').forEach(x=>x.inputMode='decimal')
+$('add').onclick=()=>{addRow([100,0,0]);render()}
+$('remove').onclick=()=>{$('rows').deleteRow(-1);render()}
+const sample=[[100,10,0],[50,0,3]]
+$('sale').onclick=()=>load('sale',sample,[0,6,8,3,12,25])
+$('transfer').onclick=()=>load('transfer',sample,[0,6,8,1,5,25])
+$('short').onclick=()=>load('sale',sample,[0,5,6,3,12,25])
+document.addEventListener('input',render);$('mode').onchange=render;$('sale').click()
+</script></body></html>
