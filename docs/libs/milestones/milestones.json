@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-12-28T22:08:00Z",
+  "scope": "Selected own-ecosystem milestone evidence, not an exhaustive score, proof catalogue or new attribution.",
+  "records": [
+    {
+      "id": "M-LIBLIB-550",
+      "library": "LibLib",
+      "kind": "merge",
+      "state": "merged",
+      "date": "2026-12-28",
+      "title": "One 500-repository discovery contribution",
+      "detail": "500 distinct new source-registry records across 333 owners, plus 550/1,000-item UI controls. Discovery is not merge coverage.",
+      "source": "https://github.com/Svyable/LibLib/pull/2",
+      "head": "9efcb9fad70c95273c6a312e15d8932b582b4cb7",
+      "ci": "https://github.com/Svyable/LibLib/actions/runs/52395729248"
+    },
+    {
+      "id": "M-LIBLIB-CENSUS",
+      "library": "LibLib",
+      "kind": "instrument",
+      "state": "live",
+      "date": "2026-12-28",
+      "title": "Corrected public merge census",
+      "detail": "94,917 observed native/history-matched PR landings, 2,067 author accounts and 47/50 complete histories. The corrected Mathlib count is partial, not exhaustive.",
+      "source": "https://svyable.github.io/LibLib/",
+      "head": "284d0603a526a87f40d11d76f7356ce6ba4b08a8",
+      "ci": "https://github.com/Svyable/LibLib/actions/runs/52394215200"
+    },
+    {
+      "id": "M-LIBLIB-CORE",
+      "library": "LibLib",
+      "kind": "proof",
+      "state": "verified-draft",
+      "date": "2026-12-28",
+      "title": "Formal identity and receipt federation",
+      "detail": "63 named standard-only audits and independent kernel replay; authenticating a remote assertion is separate.",
+      "source": "https://github.com/Svyable/LibLib/pull/1",
+      "head": "3a641e1030aa16940ae482d7a9cb3b1ab5b50c95",
+      "ci": "https://github.com/Svyable/LibLib/actions/runs/52393585247"
+    },
+    {
+      "id": "M-TOKENLIB-100",
+      "library": "TokenLib",
+      "kind": "merge",
+      "state": "merged",
+      "date": "2026-12-28",
+      "title": "100 proposed semantic identifiers",
+      "detail": "First PR merged; definition, example, falsifier and provenance per proposal. These are not 100 proved declarations.",
+      "source": "https://github.com/Svyable/TokenLib/pull/1",
+      "head": "755fb98292fa5a18a81e43cc3c94f2589172f3ec",
+      "ci": "https://github.com/Svyable/TokenLib/actions/runs/52393574981"
+    },
+    {
+      "id": "M-TOKENLIB-TRILOCK",
+      "library": "TokenLib",
+      "kind": "instrument",
+      "state": "live",
+      "date": "2026-12-28",
+      "title": "TRILOCK and interaction lab",
+      "detail": "First typed semantic token proof, 43 named audits and fresh kernel replay. Browser search and triple interaction experiment verified.",
+      "source": "https://svyable.github.io/TokenLib/",
+      "head": "0f7523dab8a0b570e930ba5289dcf6407ccc1c41",
+      "ci": "https://github.com/Svyable/TokenLib/actions/runs/52395003017"
+    },
+    {
+      "id": "M-AGRI-MATCH",
+      "library": "AgriLib",
+      "kind": "proof",
+      "state": "scoped-verification",
+      "date": "2026-12-28",
+      "title": "EcoLib land matching and resource budgets",
+      "detail": "25 target audit pins and fresh target replays passed; full workflow failed later in the legacy SeasonsStorage replay (exit 139). Donor invited; draft not landed.",
+      "source": "https://github.com/Svyable/AgriLib/pull/2",
+      "head": "f0b5ad077289e3ff26076e289b22f7f785354f3b",
+      "ci": "https://github.com/Svyable/AgriLib/actions/runs/52388725420"
+    },
+    {
+      "id": "M-WAVE-OVERLAP",
+      "library": "WaveLib",
+      "kind": "bridge",
+      "state": "verified-draft",
+      "date": "2026-12-28",
+      "title": "Exact overlap-save partition alignment",
+      "detail": "13 focused standard-only audits, fresh target replay and native build passed. Donor invited; draft not landed.",
+      "source": "https://github.com/Svyable/WaveLib/pull/12",
+      "head": "563764142ef7fb4ff88256a5c96993b3e615b014",
+      "ci": "https://github.com/Svyable/WaveLib/actions/runs/52386092289"
+    },
+    {
+      "id": "M-ENERGY-LEDGER",
+      "library": "EnergyLib",
+      "kind": "bridge",
+      "state": "verified-draft",
+      "date": "2026-12-28",
+      "title": "Unequal-duration microgrid loss ledger",
+      "detail": "17 named standard-only audits and independent replay green. Donor invited; draft not landed.",
+      "source": "https://github.com/Svyable/EnergyLib/pull/6",
+      "head": "5768d6c8134ca7da87261ed0a84f68122632dc80",
+      "ci": "https://github.com/Svyable/EnergyLib/actions/runs/52385950800"
+    },
+    {
+      "id": "M-AGRI-MERGES",
+      "library": "AgriLib",
+      "kind": "infrastructure",
+      "state": "live",
+      "date": "2026-12-28",
+      "title": "Every-merge evidence feed",
+      "detail": "Existing Pages workflow emits observed public merge records, not proof scores.",
+      "source": "https://svyable.github.io/AgriLib/impact/merges.json",
+      "head": "7adcd63af480e87ea97c71f05cc01665b229bcf0",
+      "ci": "https://github.com/Svyable/AgriLib/actions/runs/52390123147"
+    },
+    {
+      "id": "M-ENERGY-MERGES",
+      "library": "EnergyLib",
+      "kind": "infrastructure",
+      "state": "live",
+      "date": "2026-12-28",
+      "title": "Every-merge evidence feed",
+      "detail": "Existing Pages workflow emits exact-main snapshot merge records, with lightweight tests.",
+      "source": "https://svyable.github.io/EnergyLib/impact/merges.json",
+      "head": "63b36bfaf49718797c94c5d0d41e1a31339f811a",
+      "ci": "https://github.com/Svyable/EnergyLib/actions/runs/52390128621"
+    },
+    {
+      "id": "M-SB-RECURSION",
+      "library": "Snowball",
+      "kind": "method",
+      "state": "published",
+      "date": "2026-12-28",
+      "title": "Recursive Snowball experiment and shared lingo",
+      "detail": "30 selected MathEconLib PRs: direct-child counts tie, descendant reach differs, union dedup prevents double-counting. No causal productivity claim.",
+      "source": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/references/recursive-experiment.md",
+      "head": "90f02872a8b5efb2bec7067117cdf9596affb210",
+      "ci": null
+    },
+    {
+      "id": "M-LC-DISCOVERY",
+      "library": "Lightcone",
+      "kind": "instrument",
+      "state": "live",
+      "date": "2026-12-28",
+      "title": "Discovery Atlas and Snowball Lab",
+      "detail": "Source-linked tactic recipes and transparent review-scheduling simulations; actual desktop and mobile CI passed.",
+      "source": "https://svyable.github.io/lightcone/libs/discovery/",
+      "head": "e2555380892b56ec89e9d64bd122eb6999843463",
+      "ci": "https://github.com/Svyable/lightcone/actions/runs/52392299980"
+    }
+  ]
+}
