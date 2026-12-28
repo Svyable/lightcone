@@ -21,11 +21,57 @@ if(kind==="schedule"){const list=v.split(/[\s,]+/);if(list.length>96||list.some(
 }
 return {schemaVersion:1,kind:"lightcone.verification-request",model,title:c.title,verificationStatus:"requested—not verified for supplied inputs",inputs,context:String(context).slice(0,3000),assumptionsToCheck:c.assumptions,pinnedEvidence:{repo:"Svyable/"+c.repo,revision:c.pin,source:"https://github.com/Svyable/"+c.repo+"/blob/"+c.pin+"/"+c.path,ci:"https://github.com/Svyable/"+c.repo+"/actions/runs/"+c.run,declarations:c.declarations},requestedWork:c.request,requiredResponse:["Confirm units, measurement provenance and scope with the user.","State exact assumptions and whether each is justified.","Show independently reproducible calculation or Lean client when available; distinguish a source proof from proposed input verification.","List limitations, failed hypotheses and unresolved conditions. Never claim engineering safety or clinical/dietary advice from ideal models."]};
 }
+
+// BigInt rationals preserve all accepted decimal text exactly.
+const absInt=n=>n<0n?-n:n;
+function gcd(a,b){a=absInt(a);b=absInt(b);while(b!==0n){[a,b]=[b,a%b];}return a||1n;}
+function rat(n,d=1n){if(d===0n)throw Error("Zero denominator");if(d<0n){n=-n;d=-d;}const q=gcd(n,d);return [n/q,d/q];}
+function decimal(s){const negative=s.startsWith("-");const [i,f=""]=s.replace(/^-/,"").split(".");return rat((negative?-1n:1n)*BigInt(i+f),10n**BigInt(f.length));}
+const add=(a,b)=>rat(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+const sub=(a,b)=>add(a,[-b[0],b[1]]);
+const mul=(a,b)=>rat(a[0]*b[0],a[1]*b[1]);
+const div=(a,b)=>rat(a[0]*b[1],a[1]*b[0]);
+const cmp=(a,b)=>a[0]*b[1]-b[0]*a[1];
+const show=([n,d])=>d===1n?String(n):String(n)+"/"+String(d);
+const zero=rat(0n),one=rat(1n);
+export function illustrate(brief){
+const p=brief.inputs;
+const rows=[];
+const note=(label,value)=>rows.push({label,value:String(value)});
+if(brief.model==="agri"){
+ const shortage=sub(decimal(p.required),decimal(p.available));const missing=cmp(shortage,zero)>0n?shortage:zero;
+ note("Missing nutrient amount ("+p.unit+")",show(missing));
+ if(cmp(missing,zero)===0n){note("Single-option purchase quantity","0");note("Candidate purchase cost ("+p.currency+")","0");}
+ else if(cmp(decimal(p.yieldPerPurchase),zero)===0n){note("Single-option repair","Impossible with this zero-yield option");}
+ else {const q=div(missing,decimal(p.yieldPerPurchase));note("Candidate divisible purchase quantity",show(q));note("Candidate purchase cost ("+p.currency+")",show(mul(q,decimal(p.fee))));}
+ note("Boundary","One nutrient, divisible purchase, this option only. Not a diet or market-optimum certificate.");
+} else if(brief.model==="wave"){
+ const a=decimal(p.feedback);const mag=[absInt(a[0]),a[1]];const margin=sub(one,mag);
+ if(cmp(margin,zero)<=0n){note("Applicability","Outside |a|<1 assumption");}
+ else {const M=decimal(p.amplitude),g=decimal(p.gain),peak=div(M,margin),scaled=mul(g,peak);
+ note("Exact sample envelope",show(peak));
+ note("Gain-scaled envelope",show(scaled));
+ note("Sufficient headroom condition",cmp(scaled,one)<=0n?"Passes under stated assumptions":"Not established by this sufficient bound");}
+ note("Boundary","Exact rational sample model, zero state. Not float, hardware or intersample verification.");
+} else if(brief.model==="energy"){
+ let s=0n,min=0n,max=0n;const reserve=BigInt(p.reserve);
+ for(const v of p.net){s+=BigInt(v);if(s<min)min=s;if(s>max)max=s;}
+ note("Minimum cumulative change ("+p.unit+")",min);
+ note("Maximum cumulative change ("+p.unit+")",max);
+ note("Ideal capacity ("+p.unit+")",reserve+max-min);
+ note("Initial energy at minimum ("+p.unit+")",reserve-min);
+ note("Total change ("+p.unit+")",s);
+ note("Cycle closes?",s===0n?"Yes":"No");
+ note("Boundary","Fixed ideal schedule, free initial state, no losses, rate or safety limits.");
+} else throw Error("Unknown model");
+return {status:"exact illustrative arithmetic—not applied proof verification",rows};
+}
+
 if(typeof document!=="undefined"){
 const el=id=>document.getElementById(id);
 const model=el("model"),form=el("brief-form"),fields=el("fields"),output=el("output"),status=el("status"),copy=el("copy"),download=el("download");
-const drafts={};let shown="";
-function resetOutput(){output.value="";copy.disabled=download.disabled=true;status.textContent="";status.removeAttribute("data-error");}
+const drafts={};let shown="";const arithmetic=el("arithmetic");
+function resetOutput(){output.value="";copy.disabled=download.disabled=true;status.textContent="";status.removeAttribute("data-error");arithmetic.replaceChildren();arithmetic.hidden=true;}
 function draw(){if(shown) drafts[shown]=Object.fromEntries(new FormData(form));shown=model.value;const old=drafts[shown]??{};
 const grid=document.createElement("div");grid.className="fields-grid";
 for(const [key,label,value,kind] of configs[shown].fields){
@@ -40,7 +86,7 @@ wrap.append(l,input);grid.append(wrap);
 model.addEventListener("change",draw);
 form.addEventListener("input",resetOutput);
 for(const link of document.querySelectorAll("[data-brief]"))link.addEventListener("click",()=>{model.value=link.dataset.brief;draw();});
-form.addEventListener("submit",e=>{e.preventDefault();resetOutput();try{const data=makeBrief(model.value,Object.fromEntries(new FormData(form)),el("context").value);output.value=JSON.stringify(data,null,2);copy.disabled=download.disabled=false;status.textContent="Brief ready. Inputs remain on your device.";}catch(err){status.dataset.error="true";status.textContent=err.message;}});
+form.addEventListener("submit",e=>{e.preventDefault();resetOutput();try{const data=makeBrief(model.value,Object.fromEntries(new FormData(form)),el("context").value);data.illustrativeArithmetic=illustrate(data);const title=document.createElement("h3");title.textContent="Exact illustrative arithmetic";arithmetic.append(title);const dl=document.createElement("dl");for(const {label,value} of data.illustrativeArithmetic.rows){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;dl.append(dt,dd);}arithmetic.append(dl);arithmetic.hidden=false;output.value=JSON.stringify(data,null,2);copy.disabled=download.disabled=false;status.textContent="Brief ready. Inputs remain on your device.";}catch(err){status.dataset.error="true";status.textContent=err.message;}});
 copy.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(output.value);status.textContent="JSON copied.";}catch{output.focus();output.select();status.textContent="Select and copy the highlighted JSON.";}})
 download.addEventListener("click",()=>{const objectURL=URL.createObjectURL(new Blob([output.value],{type:"application/json"}));const a=document.createElement("a");a.href=objectURL;a.download="lightcone-"+model.value+"-verification.json";a.click();setTimeout(()=>URL.revokeObjectURL(objectURL),1000);status.textContent="Download started."});
 draw();
