@@ -51,3 +51,7 @@ Future protocol versions may add timestamped/head-scoped edges and machine-reada
 ## Optional Snowball execution skill
 
 [Snowball](https://github.com/Svyable/snowball) is the operational companion to this evidence ledger. It provides a portable [agent skill](https://github.com/Svyable/snowball/blob/main/SKILL.md) for read-only mention/event reconciliation, deduplicated reviewer and dependency triage, mathematical attacks, exact-head verification and respectful landing. Its [graph-search protocol](https://github.com/Svyable/snowball/blob/main/references/graph-search.md) treats proof-premise retrieval as an experiment rather than a verification event. Use it only within the owner's explicit scope. It grants no new access or permission, and does not modify the v1 status or edge semantics.
+
+### Mechanism fusion lens
+
+The [Economic elements and molecule attack](https://github.com/Svyable/snowball/blob/main/ECONOMIC-ELEMENTS.md) defines a portable way to pair exact mathematical contracts on a common carrier, identify the new implication and test a dropped-compatibility falsifier. Record candidates as moves and actual native uses as dependency edges. A name, analogy, or combination proposal is not a verified molecule or an adoption event; the v1 schema is unchanged.
