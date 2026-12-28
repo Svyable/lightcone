@@ -10,7 +10,7 @@ function select(field) {
     if (!node.hidden) visible++;
   }
   for (const control of controls) control.setAttribute('aria-pressed', String(control.dataset.filter === field));
-  status.textContent = 'Showing ' + visible + ' proposed bridges for ' + labels[field] + '.';
+  status.textContent = 'Showing ' + visible + ' bridges for ' + labels[field] + '.';
 }
 group.hidden = false;
 for (const control of controls) control.addEventListener('click', () => select(control.dataset.filter));
