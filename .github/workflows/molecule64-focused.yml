@@ -22,17 +22,14 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Set up pinned Lean
-        uses: leanprover/lean-action@v1
-        with:
-          lake-package-directory: experiments/fair-hall
-          auto-config: false
-          build: false
-          test: false
-          lint: false
-          use-github-cache: false
-          use-mathlib-cache: false
-          mk_all-check: false
+      - name: Set up pinned Lean without a pre-existing Lake manifest
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh |
+            sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lean" --version
+          "$HOME/.elan/bin/lake" --version
       - name: Resolve and verify exact sources
         run: |
           set -euo pipefail
@@ -45,6 +42,14 @@ jobs:
           lake update
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
           test "$(git -C .lake/packages/matheconlib rev-parse HEAD)" = '85ea7d707e4037c2d01ab1a9bbd040069f958f28'
+          test "$(git -C .lake/packages/plausible rev-parse HEAD)" = '054b228ce0ac61d767c6e71ba73a24728f191b72'
+          test "$(git -C .lake/packages/LeanSearchClient rev-parse HEAD)" = '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9'
+          test "$(git -C .lake/packages/importGraph rev-parse HEAD)" = '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0'
+          test "$(git -C .lake/packages/proofwidgets rev-parse HEAD)" = '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203'
+          test "$(git -C .lake/packages/aesop rev-parse HEAD)" = '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'
+          test "$(git -C .lake/packages/Qq rev-parse HEAD)" = 'ff055a2fcc835935e0ae607339b455a5f5896b4b'
+          test "$(git -C .lake/packages/batteries rev-parse HEAD)" = 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'
+          test "$(git -C .lake/packages/Cli rev-parse HEAD)" = '50810f72af7618bee62fe9800dc26e806c188703'
           test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLibExamples/GameTheory/EdmondsMarginalOrders.lean')" = '23830569b34e526838162577594cd139825f1722'
           test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Optimization/Edmonds.lean')" = '2e2953fe6fd030167f344083e8a4e2c8c37d32d2'
           test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLibExamples/GameTheory/MarginalOrders.lean')" = 'c156c05fb13f6c3835145a9578eaf777e7746282'
