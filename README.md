@@ -31,3 +31,7 @@ No historical novelty or priority conclusion is implied by this dashboard.
 ## Reuse terms
 
 Lightcone Studio’s own code, documentation, schema and starter are available under the [MIT License](LICENSE). Keep the copyright and permission notice with copies or substantial portions. Linked third-party research, repositories and tools retain their own licenses and attribution; this license does not grant additional rights to those materials.
+
+## Execute the forward moves
+
+The companion [Snowball skill](https://github.com/Svyable/snowball) helps turn verified dependencies into useful upstream contributions: mention triage, mathematical attacks, matched proof-search experiments, exact-head verification and real downstream consumers. Lightcone remains the public evidence graph; Snowball is the workflow, not a new source of proof status.
