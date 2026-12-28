@@ -403,8 +403,8 @@
       "symbol": "Na",
       "name": "Nash",
       "family": "Strategy",
-      "mechanism": "Equilibrium and bargaining",
-      "desc": "Strategic choices must be mutually optimal. Bargaining divides acceptable gains.",
+      "mechanism": "Strategic equilibrium",
+      "desc": "Strategic equilibrium checks mutual best responses. Nash bargaining is a distinct gain-division interface being explored in the molecule lab.",
       "seed": "GameTheory.Strategic",
       "prefixes": [
         "GameTheory.Strategic"
