@@ -1,19 +1,19 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-28T22:53:00Z",
+  "observedAt": "2026-12-28T22:58:00Z",
   "scope": "Selected own-ecosystem milestone evidence, not an exhaustive score, proof catalogue or new attribution.",
   "records": [
     {
       "id": "M-FRAUDLIB-CORE",
       "library": "FraudLib",
       "kind": "proof",
-      "state": "verified-draft",
+      "state": "merged",
       "date": "2026-12-28",
       "title": "Exact bounded integer mean and intent boundary",
-      "detail": "Focused exact source build, 29 standard-only audits and fresh transitive replay passed; native founding PR pending. Same observations may correspond to different latent histories.",
+      "detail": "Founding PR1 merged, exact main Std-only build, 29 standard-only audits and fresh transitive kernel replay green. Incompatibility conditional on input/rounding; identical observations cannot establish latent intent.",
       "source": "https://github.com/Svyable/FraudLib/pull/1",
-      "head": "d7a9979e176628ded526953946597eb87cf0f0a1",
-      "ci": "https://github.com/Svyable/FraudLib/actions/runs/52402672938"
+      "head": "7453a2327714ff9e0a4b97c30c5dfa7a656dc905",
+      "ci": "https://github.com/Svyable/FraudLib/actions/runs/52403445834"
     },
     {
       "id": "M-LIBLIB-59",
