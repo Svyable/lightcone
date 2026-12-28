@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: 0BSD
+name = "cooperativeSlots"
+version = "0.1.0"
+defaultTargets = ["CooperativeSlots"]
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "matheconlib"
+git = "https://github.com/matheconlib/matheconlib"
+rev = "c4b8d5674cfe2186e4783210e0c020e6f38fd546"
+
+[[lean_lib]]
+name = "CooperativeSlots"

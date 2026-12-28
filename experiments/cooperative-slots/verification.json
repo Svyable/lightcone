@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "molecule": 49,
+  "status": "UNVERIFIED_DRAFT",
+  "reason": "Cloud executor reset before compilation; no verified declaration count.",
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "native": {
+    "repo": "matheconlib/matheconlib",
+    "pin": "c4b8d5674cfe2186e4783210e0c020e6f38fd546",
+    "sources": [
+      {
+        "path": "MathEconLib/Matching/Classical/Marriage/Basic.lean",
+        "blob": "9eb8c531364e8756fd0bdc6a2fd7b2f5b7755ae1"
+      },
+      {
+        "path": "MathEconLib/Matching/Classical/Marriage/RankPreferences.lean",
+        "blob": "99dcbea58ba8bc05eb6191c9f8e3347304a4fddc"
+      },
+      {
+        "path": "MathEconLib/Matching/Classical/Marriage/Preferences.lean",
+        "blob": "24ef03a4db8c27ac6c39db6df334d1c8624229a7"
+      },
+      {
+        "path": "MathEconLib/ForMathlib/Data/PartialMatching.lean",
+        "blob": "15185b1db6c642796a27976d8d1fe57091bdb5de"
+      },
+      {
+        "path": "MathEconLib/Choice/Induced.lean",
+        "blob": "0c63af865f88e43af68758006afca08ffa90f4dd"
+      },
+      {
+        "path": "MathEconLib/Preferences/Complete.lean",
+        "blob": "636f563f1338ccd34eb8ceab268f001e07698403"
+      },
+      {
+        "path": "MathEconLib/Matching/PartnerComparisons.lean",
+        "blob": "0ce2a2ac63f4e2808397ed48748db6aef5d7d129"
+      },
+      {
+        "path": "MathEconLib/Choice/Map.lean",
+        "blob": "a98f82dec35482cfbaf71eac438571ff7cd1f8af"
+      },
+      {
+        "path": "MathEconLib/Choice/FiniteOption.lean",
+        "blob": "62699c9d69d92d59f3099e9cc15a48ad481d3b41"
+      },
+      {
+        "path": "MathEconLib/Preferences/Basic.lean",
+        "blob": "707d2e156ce40456a20f751bce1b1744f2f53e95"
+      },
+      {
+        "path": "MathEconLib/Choice/Conditions.lean",
+        "blob": "db5ac33eb618d090f274864141a8d4f98a567649"
+      },
+      {
+        "path": "MathEconLib/Choice/Basic.lean",
+        "blob": "da35a001fdf29c4918ba8959953d00eab32a8f60"
+      }
+    ]
+  },
+  "compilation": "not run",
+  "audit": "not run",
+  "independentReplay": "not run",
+  "hostedCI": "not run",
+  "freshLakeBuild": "not run"
+}
