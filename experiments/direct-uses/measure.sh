@@ -13,8 +13,25 @@ run() {
     lake env lean --run "$script" --out-dir "$label" --out "$label/names.txt" "$@" Mathlib
   cat "measurements/$label.time"
 }
-run baseline original.lean
-run patched "$tool" --uses-of MonovaryOn.symm measurements/uses.jsonl
+mv "$tool" first.lean
+cp original.lean "$tool"
+git -C ../ci-tools apply ../experiments/direct-uses/Fold.patch
+mkdir -p ../ci-tools/tests/decls_diff
+cp ../experiments/direct-uses/test_direct_uses.py ../ci-tools/tests/decls_diff/
+TEST_LEAN_DUMP=1 lake env python3 -m unittest discover -s ../ci-tools/tests/decls_diff -p test_direct_uses.py -v
+for label in baseline first patched patched2 baseline2; do
+  echo "Export $label"
+  case "$label" in
+    baseline*) run "$label" original.lean ;;
+    first) run first first.lean --uses-of MonovaryOn.symm first.jsonl ;;
+    *) run "$label" "$tool" --uses-of MonovaryOn.symm "$label.jsonl"
+       cmp "$label.jsonl" first.jsonl ;;
+  esac
+  for f in names.txt api.jsonl imports.json; do
+    cmp "baseline/$f" "$label/$f"
+  done
+done
+cp patched.jsonl measurements/uses.jsonl
 for f in names.txt api.jsonl imports.json; do
   cmp "baseline/$f" "patched/$f"
   sha256sum "baseline/$f" | tee -a measurements/hashes

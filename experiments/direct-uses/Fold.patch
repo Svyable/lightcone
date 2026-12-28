@@ -1,0 +1,89 @@
+diff --git a/scripts/pr_summary/dumpReasonableDecls.lean b/scripts/pr_summary/dumpReasonableDecls.lean
+index 51c1998..e1d4801 100644
+--- a/scripts/pr_summary/dumpReasonableDecls.lean
++++ b/scripts/pr_summary/dumpReasonableDecls.lean
+@@ -21,6 +21,10 @@ import ImportGraph.Graph.TransitiveClosure
+   root-prefixed module to the size of its transitive closure in
+   `Lean.Environment.importGraph`.
+ 
++* `--uses-of NAME FILE`: list direct type and body references to one exact
++  declaration name among reasonable declarations as JSON Lines. An empty
++  file means no matching references in scope. This option is opt-in.
++
+ * `--api-out FILE`: writes the API dump, one JSON object per line: a
+   header, then a row for each reasonable declaration, then a row for
+   each module. See *The API dump*.
+@@ -117,7 +121,9 @@ structure Config where
+   declsOut   : Option System.FilePath := none
+   /-- Path for the transitive-import counts JSON; `none` means "don't dump imports". -/
+   importsOut : Option System.FilePath := none
+-  /-- Path for the API dump; `none` means "don't dump the API". -/
++  /-- Exact declaration to inspect and destination for its direct callers. -/
++  usesOf     : Option (String × System.FilePath) := none
++  /-- Optional API dump path. -/
+   apiOut     : Option System.FilePath := none
+   /-- Directory for the CI outputs not given paths of their own; see `Config.withOutDir`. -/
+   outDir     : Option System.FilePath := none
+@@ -136,6 +142,7 @@ Outputs (any combination; all run in one env load):
+   -o, --out FILE        write 'reasonable' declaration names (one per line)
+       --imports-out F   write transitive-import counts as JSON
+                         (object keyed by module name)
++      --uses-of NAME F  write direct references to NAME as JSON Lines
+       --api-out F       write the API dump (JSON Lines: a header, then one
+                         row per declaration and one per module)
+       --out-dir DIR     write imports.json and api.jsonl into DIR, except
+@@ -168,6 +175,11 @@ partial def parseArgs : List String → Config → IO Config
+   | ("-o" :: f :: rest),                 cfg => parseArgs rest { cfg with declsOut := some f }
+   | ("--out" :: f :: rest),              cfg => parseArgs rest { cfg with declsOut := some f }
+   | ("--imports-out" :: f :: rest),      cfg => parseArgs rest { cfg with importsOut := some f }
++  | ("--uses-of" :: n :: f :: rest), cfg => do
++      if cfg.usesOf.isSome || n.startsWith "-" || f.startsWith "-" then
++        throw <| IO.userError "expected one --uses-of NAME FILE"
++      parseArgs rest { cfg with usesOf := some (n, f) }
++  | ("--uses-of" :: _), _ => throw <| IO.userError "--uses-of requires NAME FILE"
+   | ("--api-out" :: f :: rest),          cfg => parseArgs rest { cfg with apiOut := some f }
+   | ("--out-dir" :: d :: rest),          cfg => parseArgs rest { cfg with outDir := some d }
+   | ("--imports-out" :: _),              _   =>
+@@ -303,6 +315,22 @@ private def writeImportsDump (env : Environment) (roots : Array Name)
+   IO.FS.writeFile outFile json.compress
+   return sorted.size
+ 
++/-- Inspect only direct occurrences. An elaborated body may include implicit arguments.
++A null body flag means no body was available for inspection. -/
++private def writeUses (decls : Array ReasonableDecl) (target : String)
++    (path : System.FilePath) : IO Unit := do
++  let some ref := decls.find? (fun d => d.str == target)
++    | throw <| IO.userError s!"unknown or out-of-scope declaration: {target}"
++  IO.FS.withFile path .write fun h => do
++    for d in decls do
++      if d.name == ref.name then continue
++      let uses (e : Expr) := e.foldConsts false fun n seen => seen || n == ref.name
++      let ty := uses d.info.type
++      let body := (d.info.value? true).map uses
++      if ty || body == some true then
++        h.putStrLn (Json.mkObj [("target", toJson target), ("caller", toJson d.str),
++          ("type", toJson ty), ("body", toJson body)]).compress
++
+ unsafe def runDump (cfg : Config) : IO UInt32 := do
+   Lean.initSearchPath (← Lean.findSysroot)
+   Lean.enableInitializersExecution
+@@ -310,7 +338,10 @@ unsafe def runDump (cfg : Config) : IO UInt32 := do
+   Lean.withImportModules imports {} (trustLevel := 1024) fun env => do
+     let rootsStr := " ".intercalate (cfg.roots.toList.map toString)
+     let decls :=
+-      if cfg.declsOut.isSome || cfg.apiOut.isSome then reasonableDecls env cfg.roots else #[]
++      if cfg.declsOut.isSome || cfg.apiOut.isSome || cfg.usesOf.isSome then
++        reasonableDecls env cfg.roots
++      else #[]
++    if let some (n, path) := cfg.usesOf then writeUses decls n path
+     if let some path := cfg.declsOut then
+       writeDeclsDump decls path
+       IO.println s!"Wrote {decls.size} reasonable declarations from [{rootsStr}] to {path}"
+@@ -325,6 +356,6 @@ unsafe def runDump (cfg : Config) : IO UInt32 := do
+ def main (args : List String) : IO UInt32 := do
+   let mut cfg := (← parseArgs args {}).withOutDir
+   if let some d := cfg.outDir then IO.FS.createDirAll d
+-  if cfg.declsOut.isNone && cfg.importsOut.isNone && cfg.apiOut.isNone then
++  if cfg.declsOut.isNone && cfg.importsOut.isNone && cfg.apiOut.isNone && cfg.usesOf.isNone then
+     cfg := { cfg with declsOut := some "reasonable_decls.txt" }
+   unsafe runDump cfg
