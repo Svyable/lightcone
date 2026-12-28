@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: 0BSD
+name = "capitalTransfer"
+version = "0.1.0"
+defaultTargets = ["CapitalTransfer"]
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "matheconlib"
+git = "https://github.com/Svyable/matheconlib"
+rev = "2ae29f77b9d5fe6b71832a7d72e5749d55eb4e97"
+
+[[lean_lib]]
+name = "CapitalTransfer"
