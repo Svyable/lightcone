@@ -55,3 +55,7 @@ Future protocol versions may add timestamped/head-scoped edges and machine-reada
 ### Mechanism fusion lens
 
 The [Economic elements and molecule attack](https://github.com/Svyable/snowball/blob/main/ECONOMIC-ELEMENTS.md) defines a portable way to pair exact mathematical contracts on a common carrier, identify the new implication and test a dropped-compatibility falsifier. Record candidates as moves and actual native uses as dependency edges. A name, analogy, or combination proposal is not a verified molecule or an adoption event; the v1 schema is unchanged.
+
+### Question-first collaboration examples
+
+[Both copyable Open Library Snowball prompts and question-to-proof examples](docs/examples/question-first-snowball.md) show how an agent can help a human find a meaningful question, answer it in Lean, return the result to a collaborator, and capture independent reuse. Follow [Question-First Attack](https://github.com/Svyable/snowball/blob/a4a57d63d1de65c41e2dd6c8294f5e79d253804f/references/question-first-attack.md) within the owner's explicit authorization. Draft examples are not verification or adoption events; read exact active-head evidence.
