@@ -1,0 +1,16 @@
+module
+import AgriculturalRiskBridge
+#print axioms AgriculturalRiskBridge.meanReturn_eq_expect
+#print axioms AgriculturalRiskBridge.returnVariance_eq_expect
+#print axioms AgriculturalRiskBridge.downsideExposure_eq_expect
+#print axioms AgriculturalRiskBridge.shortageProbability_eq_expect
+#print axioms AgriculturalRiskBridge.defaultProbability_eq_expect
+#print axioms AgriculturalRiskBridge.expect_zero_iff_support
+#print axioms AgriculturalRiskBridge.downside_zero_iff_support
+#print axioms AgriculturalRiskBridge.shortageProbability_zero_iff_support
+#print axioms AgriculturalRiskBridge.defaultProbability_zero_iff_support
+#print axioms AgriculturalRiskBridge.downside_zero_iff_shortageProbability_zero
+#print axioms AgriculturalRiskBridge.downside_zero_iff_all_of_positive
+#print axioms AgriculturalRiskBridge.harvest
+#print axioms AgriculturalRiskBridge.equal_harvest_risk
+#print axioms AgriculturalRiskBridge.zero_mass_bad_harvest

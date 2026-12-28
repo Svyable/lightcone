@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "status": "local-verified",
+  "scope": "13 theorems and one example definition; actual imported AgriLib/MEL modules",
+  "pins": {
+    "lean": "leanprover/lean4:v4.36.0",
+    "leanCompilerCommit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "agrilib": "c9a9690ac1c3abdc998851524cf5875a167c35a3",
+    "matheconlib": "c4b8d5674cfe2186e4783210e0c020e6f38fd546"
+  },
+  "dependencyBlobs": {
+    "AgriLib/Risk.lean": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+    "MathEconLib/Probability/FinDist/Basic.lean": "36bc6d6a90286e559d55967aff466b1f803e8685",
+    "MathEconLib/Probability/FinDist/Expect.lean": "5ae3a165ab86b3583a4bea978e75c2b74f3325b3",
+    "MathEconLib/ForMathlib/WeightedSum.lean": "5f21f5e62f7d11f26317d0418c490ac48a95fb88"
+  },
+  "source": {
+    "gitBlob": "84c59d81b966764eaa3f9990a6d2f3ec3d26cad7",
+    "sha256": "c7e7014f64ae043dc96ea3d8410d8786409bd972b13d677cfcd2f5aec35ddc6f"
+  },
+  "checks": {
+    "exactRiskSourceCompile": {
+      "command": "lean -DwarningAsError=true -o ... AgriLib/Risk.lean",
+      "exitCode": 0
+    },
+    "adapterCompile": {
+      "command": "lean -DwarningAsError=true -DautoImplicit=false -o ... AgriculturalRiskBridge.lean",
+      "exitCode": 0
+    },
+    "namedAxioms": {
+      "command": "lean -DwarningAsError=true Audit.lean",
+      "exitCode": 0,
+      "count": 14,
+      "logSHA256": "06dcec14f31ac025351d0ec9bef5150cb6c49e0fb484ae9c9008818834bccb05",
+      "entries": [
+        {
+          "name": "AgriculturalRiskBridge.meanReturn_eq_expect",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AgriculturalRiskBridge.returnVariance_eq_expect",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AgriculturalRiskBridge.downsideExposure_eq_expect",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AgriculturalRiskBridge.shortageProbability_eq_expect",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AgriculturalRiskBridge.defaultProbability_eq_expect",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AgriculturalRiskBridge.expect_zero_iff_support",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AgriculturalRiskBridge.downside_zero_iff_support",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AgriculturalRiskBridge.shortageProbability_zero_iff_support",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AgriculturalRiskBridge.defaultProbability_zero_iff_support",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AgriculturalRiskBridge.downside_zero_iff_shortageProbability_zero",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AgriculturalRiskBridge.downside_zero_iff_all_of_positive",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AgriculturalRiskBridge.harvest",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AgriculturalRiskBridge.equal_harvest_risk",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "name": "AgriculturalRiskBridge.zero_mass_bad_harvest",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ]
+    },
+    "independentModuleReplay": {
+      "command": "leanchecker -v AgriculturalRiskBridge",
+      "exitCode": 0,
+      "output": "replaying AgriculturalRiskBridge",
+      "logSHA256": "7c70f64b39a5f82595ef560c765237662391c8f240c55c42440e9577f19a06da"
+    },
+    "freshTransitiveReplay": {
+      "status": "in-progress",
+      "command": "leanchecker --fresh AgriculturalRiskBridge"
+    },
+    "hostedCI": {
+      "status": "not-run"
+    },
+    "freshLakeBuild": {
+      "status": "not-run"
+    }
+  }
+}

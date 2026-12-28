@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: 0BSD
+name = "agriculturalRiskBridge"
+version = "0.1.0"
+defaultTargets = ["AgriculturalRiskBridge"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "agrilib"
+git = "https://github.com/Svyable/AgriLib"
+rev = "c9a9690ac1c3abdc998851524cf5875a167c35a3"
+
+[[require]]
+name = "matheconlib"
+git = "https://github.com/matheconlib/matheconlib"
+rev = "c4b8d5674cfe2186e4783210e0c020e6f38fd546"
+
+[[lean_lib]]
+name = "AgriculturalRiskBridge"
