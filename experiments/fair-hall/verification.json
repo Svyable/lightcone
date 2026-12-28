@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "molecule": 64,
+  "status": "UNVERIFIED_DRAFT",
+  "reason": "Cloud executor reset before any native or adapter compile; no proof count.",
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "native": {
+    "repo": "Svyable/matheconlib",
+    "pin": "85ea7d707e4037c2d01ab1a9bbd040069f958f28",
+    "status": "held molecule 7",
+    "sources": [
+      {
+        "path": "MathEconLibExamples/GameTheory/EdmondsMarginalOrders.lean",
+        "blob": "23830569b34e526838162577594cd139825f1722"
+      },
+      {
+        "path": "MathEconLib/Optimization/Edmonds.lean",
+        "blob": "2e2953fe6fd030167f344083e8a4e2c8c37d32d2"
+      },
+      {
+        "path": "MathEconLibExamples/GameTheory/MarginalOrders.lean",
+        "blob": "c156c05fb13f6c3835145a9578eaf777e7746282"
+      },
+      {
+        "path": "MathEconLib/Choice/Maximizers.lean",
+        "blob": "c2dafd4fda8dbae11bd953521929cac755ab84da"
+      },
+      {
+        "path": "MathEconLib/Probability/FinDist/Expect.lean",
+        "blob": "5ae3a165ab86b3583a4bea978e75c2b74f3325b3"
+      },
+      {
+        "path": "MathEconLib/Preferences/Representation/Finite.lean",
+        "blob": "5e7eddd5ce2ac824dbadc1ba9578e40614a25632"
+      },
+      {
+        "path": "MathEconLib/Preferences/Refinement.lean",
+        "blob": "821cbec44cff863f85998c6963177a45ad95a319"
+      },
+      {
+        "path": "MathEconLib/Probability/FinDist/Basic.lean",
+        "blob": "36bc6d6a90286e559d55967aff466b1f803e8685"
+      },
+      {
+        "path": "MathEconLib/ForMathlib/WeightedSum.lean",
+        "blob": "5f21f5e62f7d11f26317d0418c490ac48a95fb88"
+      },
+      {
+        "path": "MathEconLib/Preferences/Representation/Basic.lean",
+        "blob": "62839bb32e8ddf4bca6f33117afc2c5c463d6502"
+      },
+      {
+        "path": "MathEconLib/Preferences/Complete.lean",
+        "blob": "636f563f1338ccd34eb8ceab268f001e07698403"
+      },
+      {
+        "path": "MathEconLib/ForMathlib/Order/Refinement.lean",
+        "blob": "5889f987124897345bf5cd5894fc238cc9858830"
+      },
+      {
+        "path": "MathEconLib/Preferences/Basic.lean",
+        "blob": "707d2e156ce40456a20f751bce1b1744f2f53e95"
+      }
+    ]
+  },
+  "compilation": "not run",
+  "audit": "not run",
+  "independentReplay": "not run",
+  "hostedCI": "not run"
+}
