@@ -36,6 +36,7 @@ const output = outIndex >= 0
  ? pathToFileURL(resolve(process.argv[outIndex+1])+sep)
  : new URL('docs/', repository);
 const authored = ['libs/index.html','libs/ecosystem.css','libs/ecosystem.mjs','libs/field/index.html','libs/field/field.css','libs/field/field.mjs','elements/molecules/index.html','elements/molecules/molecules.json','elements/molecules/registry.css','elements/molecules/registry.mjs','libs/gameboard/index.html','libs/gameboard/board.css','libs/gameboard/board.mjs','libs/gameboard/score.mjs','libs/gameboard/records.json','libs/gameboard/badge.svg'];
+authored.push("libs/discovery/atlas.css","libs/discovery/atlas.mjs","libs/discovery/index.html","libs/discovery/methods.json","libs/snowball-lab/engine.mjs","libs/snowball-lab/index.html","libs/snowball-lab/lab.css","libs/snowball-lab/lab.mjs","libs/snowball-lab/sample.json");
 const separate = outIndex >= 0;
 const publication = [...files,...(separate?authored:[])];
 for (const name of publication) {

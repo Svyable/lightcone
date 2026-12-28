@@ -48,6 +48,10 @@ The companion [Snowball skill](https://github.com/Svyable/snowball) helps turn v
 
 [Interactive economic elements and molecule lab](elements/) is an independent static prototype for MathEconLib. It refreshes actual public module imports from MEL's pinned main revision and the project's native generated signature index, with source-identifiable offline snapshots. It separates native modules, proposal links, and candidate research pairs. No proprietary data or credentials are required. The live page is published at `https://svyable.github.io/lightcone/elements/` after Pages deploys this branch to main.
 
+## Interactive discovery
+
+[Discovery Atlas](https://svyable.github.io/lightcone/libs/discovery/) combines source-linked tactics into a portable agent recipe. [Snowball Lab](https://svyable.github.io/lightcone/libs/snowball-lab/) compares review scheduling in a toy dependency graph. Real PR snapshot and simulated results are labeled separately. [LibLib](https://github.com/Svyable/LibLib) is the federated public merged-PR index.
+
 ## Impact Arcade — contributor gameboard
 
 [![Lightcone Impact · evidence first](https://svyable.github.io/lightcone/libs/gameboard/badge.svg)](https://svyable.github.io/lightcone/libs/gameboard/)

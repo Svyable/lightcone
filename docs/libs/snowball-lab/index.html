@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Snowball Lab · Lightcone</title>
+<meta name="description" content="A hands-on toy experiment in open knowledge, scarce reviews and shared foundations.">
+<link rel="stylesheet" href="lab.css">
+<script type="module" src="lab.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to experiment</a>
+<header class="nav"><a class="brand" href="../../">◈ LIGHTCONE <span>/ SNOWBALL</span></a><nav aria-label="Lightcone sections"><a href="../">Libraries</a><a href="../field/">Field Desk</a><a href="../gameboard/">Impact Arcade</a></nav></header>
+<main id="lab">
+<section class="hero">
+  <div><p class="eyebrow">INTERACTIVE LAB / 01</p><h1>Make the next<br><em>proof easier.</em></h1><p class="lede">Twelve small results. A shared dependency graph. A finite number of review slots. Can choosing a foundation unlock more than choosing the next arrival?</p></div>
+  <aside class="hero-note"><span class="orbit">✳</span><strong>Build the spine.</strong><p>Simulate an artificial queue, trace the outcome, then look at a real snapshot separately. Nobody is being ranked.</p></aside>
+</section>
+<section class="panel experiment" aria-labelledby="settings-title">
+  <div class="section-head"><div><p class="eyebrow">01 / CONTROL THE EXPERIMENT</p><h2 id="settings-title">Allocate your reviews</h2></div><span class="tag">TOY MODEL</span></div>
+  <fieldset class="controls" disabled id="controls">
+    <div class="control"><label for="scenario">Dependency structure</label><select id="scenario"></select><p id="description" class="hint"></p></div>
+    <div class="control"><label for="budget">Review slots <output id="budget-readout" for="budget">8</output></label><input id="budget" type="range" min="0" max="30" value="8"><div class="range-labels"><span>0</span><span>30 slots</span></div></div>
+    <div class="control actions"><button type="button" id="next">+1 slot</button><button type="button" id="reset" class="quiet">Reset to zero</button></div>
+  </fieldset>
+  <p id="notice" role="status" class="hint">Loading toy graph…</p>
+  <div id="cards" class="cards" aria-label="Policy comparison"></div>
+  <p class="small">Every successful review consumes one slot and accepts one distinct artifact. In Arrival queue, a blocked review or repeated artifact also consumes a slot; the blocked request returns to the end. Breadth-first and Dependency-aware both avoid those costs. Their difference is priority among ready artifacts, not different rules of mathematical truth.</p>
+</section>
+<section class="panel" aria-labelledby="graph-title">
+  <div class="section-head"><div><p class="eyebrow">02 / INSPECT THE SAME GRAPH</p><h2 id="graph-title">See what actually moves</h2></div><div class="control small-control"><label for="policy">Show policy</label><select id="policy" disabled></select></div></div>
+  <div class="legend"><span><i class="dot approved"></i> Accepted</span><span><i class="dot ready"></i> Ready</span><span><i class="dot waiting"></i> Blocked</span><span>Arrows: prerequisite → dependent</span></div>
+  <div class="diagram" id="diagram" aria-hidden="true"></div>
+  <p id="graph-summary" class="small"></p>
+  <details><summary>Accessible artifact table (prerequisites and state)</summary><div class="table-wrap"><table><thead><tr><th scope="col">Artifact</th><th scope="col">Prerequisites</th><th scope="col">Distinct descendants</th><th scope="col">State</th></tr></thead><tbody id="graph-table"></tbody></table></div></details>
+  <div class="log-head"><h3>Review ledger</h3><span class="tag" id="log-summary">0 slots</span></div>
+  <ol id="ledger" class="ledger"></ol>
+</section>
+<section class="panel" aria-labelledby="rules-title">
+  <p class="eyebrow">03 / MODEL BOUNDARIES</p><h2 id="rules-title">Three rules. One shared budget.</h2>
+  <div class="rules"><article><h3>Arrival queue</h3><p>Reviews follow the submitted order. Work whose prerequisites are incomplete is deferred. Duplicate requests cost another slot if reached.</p></article><article><h3>Breadth-first</h3><p>Inspect the dependency graph, and review ready artifacts in increasing prerequisite depth. Recognized copies are removed without using scarce review slots.</p></article><article><h3>Dependency-aware</h3><p>Among ready artifacts, prefer the largest number of distinct unaccepted descendants. This is a heuristic, not a proof of optimal scheduling. Ties use original arrival order.</p></article></div>
+  <p class="small">No estimate of actual review time, human productivity, theorem quality or scientific value is implied. A dependency edge means the toy artifact cannot be accepted before its prerequisite. Real reviews, dependencies, trust, costs, and compatibility are harder; artifact identity is assumed exact, not inferred from similarity. Reuse links count accepted dependency edges, not measured saved labor. Completed endpoints are accepted graph leaves, not necessarily real-world impact.</p>
+</section>
+<section class="panel" aria-labelledby="pilot-title">
+  <div class="section-head"><div><p class="eyebrow">04 / PUBLISHED SNAPSHOT, NOT A SIMULATION</p><h2 id="pilot-title">A distinct downstream count</h2></div><span class="tag real">DATED CASE</span></div>
+  <p>In a selected 30-PR MathEconLib dependency snapshot, three roots each have one direct child. Their distinct downstream counts differ.</p>
+  <div class="pilot-grid" id="pilot"></div>
+  <p id="pilot-caption"></p><p class="small"><a id="pilot-source" href="https://github.com/Svyable/snowball">Exact snapshot ↗</a> · <a id="pilot-method" href="https://github.com/Svyable/snowball">Method ↗</a>. This sample is selected, historical, and does not establish readiness, optimal priorities or field-wide effects.</p>
+</section>
+<footer><p>Transparent models • open foundations • no human score</p><a href="sample.json" download>Machine-readable input ↓</a><a href="https://github.com/Svyable/lightcone/tree/main/docs/libs/snowball-lab">Inspect source ↗</a></footer>
+<noscript><p>JavaScript is required for the toy simulation. You can still read the assumptions and download the machine-readable sample.</p></noscript>
+</main>
+</body>
+</html>

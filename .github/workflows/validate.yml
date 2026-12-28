@@ -26,6 +26,7 @@ jobs:
           node --check docs/libs/ecosystem.mjs
           node --test docs/elements/molecules/registry.test.mjs
           node --test docs/libs/gameboard/score.test.mjs
+          node --test docs/libs/discovery/atlas.test.mjs docs/libs/snowball-lab/engine.test.mjs docs/libs/snowball-lab/lab.test.mjs
       - name: Install pinned test tools only
         run: npm install --no-save --package-lock=false --ignore-scripts ajv@8.17.1 playwright@1.56.1
       - name: Validate schema
@@ -60,6 +61,7 @@ jobs:
           for i in {1..20}; do if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi; sleep 1; done
           node tests/browser.mjs
           node tests/gameboard-browser.mjs
+          node tests/discovery-lab-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

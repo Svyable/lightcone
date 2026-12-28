@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "title": "Discovery Atlas",
+  "sourceRevision": "90f02872a8b5efb2bec7067117cdf9596affb210",
+  "types": [
+    {
+      "id": "bounds",
+      "label": "Sharp bounds"
+    },
+    {
+      "id": "optimization",
+      "label": "Optimal decisions"
+    },
+    {
+      "id": "symmetry",
+      "label": "Symmetry / transport"
+    },
+    {
+      "id": "structure",
+      "label": "Structural reduction"
+    },
+    {
+      "id": "identification",
+      "label": "Information / identification"
+    },
+    {
+      "id": "resources",
+      "label": "Resources / capacity"
+    },
+    {
+      "id": "signals",
+      "label": "Signals / sequences"
+    },
+    {
+      "id": "retrieval",
+      "label": "Search / prerequisites"
+    },
+    {
+      "id": "workflow",
+      "label": "Review / coordination"
+    }
+  ],
+  "methods": [
+    {
+      "id": "prune-spine",
+      "title": "Prune to the spine",
+      "symbol": "Sp",
+      "types": [
+        "structure",
+        "identification"
+      ],
+      "status": "lean-backed",
+      "trigger": "Too many variables, cases, or nonunique representations.",
+      "operation": "Eliminate incidental coordinates while preserving exactly the target predicate.",
+      "steps": [
+        "Write the original feasibility or identification predicate.",
+        "Find a projection or invariant that erases nuisance coordinates.",
+        "Prove both directions and exhibit a nonidentified boundary."
+      ],
+      "requires": [
+        "An exact preservation theorem, not just a smaller search space."
+      ],
+      "falsifier": "A reduced witness must lift to the original problem; missing lift can change feasibility.",
+      "output": "A smaller equivalent obligation or exact remaining obstruction.",
+      "method": {
+        "revision": "90f02872a8b5efb2bec7067117cdf9596affb210",
+        "url": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/SKILL.md"
+      },
+      "example": "Rank-free residual and quotient identification eliminate nuisance regressors without assuming full rank.",
+      "evidence": [
+        {
+          "kind": "lean",
+          "label": "Native residual identification",
+          "url": "https://github.com/Svyable/matheconlib/blob/5b41e79503069af9e3d51d86efa9608b76e202a2/MathEconLib/Identification/Residual.lean",
+          "scope": "Exact held source; identifiedSet_coprod_eq_residual and annihilator criterion."
+        },
+        {
+          "kind": "receipt",
+          "label": "Exact verification",
+          "url": "https://github.com/Svyable/matheconlib/actions/runs/52347065507",
+          "scope": "Recorded exact hosted verification."
+        }
+      ],
+      "limits": "This verified elimination is an example, not a proof that every pruning heuristic preserves its target."
+    },
+    {
+      "id": "mirror-shadow",
+      "title": "Mirror and shadow",
+      "symbol": "Mi",
+      "types": [
+        "symmetry",
+        "structure",
+        "bounds"
+      ],
+      "status": "lean-backed",
+      "trigger": "Two sides seem equivalent, or paired terms repeat after reflection.",
+      "operation": "Transport along an explicit involution, equivalence or quotient; account for fixed points separately.",
+      "steps": [
+        "Name the transport map and preserved quantity.",
+        "Prove the map, invariant, and boundary fixed points.",
+        "Apply term pairing, then test a parity or missing-lift case."
+      ],
+      "requires": [
+        "Actual involution or equivalence and correct fixed-point multiplicity."
+      ],
+      "falsifier": "The same three stored bins represent N=4 or N=5, so a last-bin weight of one is not universal.",
+      "output": "A certified transport or paired-sum identity.",
+      "method": {
+        "revision": "90f02872a8b5efb2bec7067117cdf9596affb210",
+        "url": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/SKILL.md"
+      },
+      "example": "Real DFT conjugate pairing weights DC and even Nyquist once, other retained bins twice.",
+      "evidence": [
+        {
+          "kind": "lean",
+          "label": "One-sided Fourier readout",
+          "url": "https://github.com/Svyable/WaveLib/blob/7b505b491736242bbbe60fb7ccff83dcafeaa0dc/WaveLib/Seed/OneSidedFourier.lean",
+          "scope": "readout_parseval; fixed-point parity boundary."
+        },
+        {
+          "kind": "receipt",
+          "label": "Local replay receipt",
+          "url": "https://github.com/Svyable/WaveLib/blob/7b505b491736242bbbe60fb7ccff83dcafeaa0dc/docs/verification/one-sided-fourier-narrow/README.md",
+          "scope": "Warning-fatal modules, named audits, independent target replay; no hosted CI."
+        }
+      ],
+      "limits": "A visual resemblance is not a transport theorem. Matching spectral energy is not full DFT correctness."
+    },
+    {
+      "id": "pincer-attainment",
+      "title": "Pincer: attain the bound",
+      "symbol": "Pi",
+      "types": [
+        "bounds",
+        "optimization",
+        "signals"
+      ],
+      "status": "lean-backed",
+      "trigger": "An upper or lower bound is known, but optimality or necessity is missing.",
+      "operation": "Prove the universal inequality and construct an admissible witness reaching the same value.",
+      "steps": [
+        "Derive a universal bound under explicit premises.",
+        "Design a witness at the extreme or equality structure.",
+        "Compare bounds and test shared-coordinate cancellation."
+      ],
+      "requires": [
+        "Witness coordinates must be independently selectable or correctly grouped."
+      ],
+      "falsifier": "Two paths at the same delay with +1 and −1 coefficients cancel; separate endpoint choices are impossible.",
+      "output": "An exact optimum or an identified gap between certificates.",
+      "method": {
+        "revision": "90f02872a8b5efb2bec7067117cdf9596affb210",
+        "url": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/references/attaining-signs.md"
+      },
+      "example": "Group equal delays first, then obtain a sharp multipath peak with an attaining input.",
+      "evidence": [
+        {
+          "kind": "lean",
+          "label": "Multipath peak source",
+          "url": "https://github.com/Svyable/WaveLib/blob/93d874759e9557863e9a741b50e0476307bc3c07/WaveLib/Multipath.lean",
+          "scope": "multipath_grouped and multipath_attains."
+        },
+        {
+          "kind": "receipt",
+          "label": "Kernel replay",
+          "url": "https://github.com/Svyable/WaveLib/actions/runs/52362609060",
+          "scope": "Source card records the exact replay."
+        },
+        {
+          "kind": "instrument",
+          "label": "Echo Desk",
+          "url": "https://svyable.github.io/WaveLib/echo/",
+          "scope": "Practitioner model; not a new proof."
+        }
+      ],
+      "limits": "The bound can remain sufficient even when the proposed witness is invalid."
+    },
+    {
+      "id": "shared-reserve",
+      "title": "Peak over paired scenarios",
+      "symbol": "Mx",
+      "types": [
+        "optimization",
+        "bounds",
+        "resources"
+      ],
+      "status": "lean-backed",
+      "trigger": "One decision must cover many alternative scenarios.",
+      "operation": "Convert row constraints into scalar requirements, then take the maximum over the original paired scenarios.",
+      "steps": [
+        "Preserve row pairing of demand, availability and loss.",
+        "Show each row clears iff its requirement is bounded by the candidate.",
+        "Prove attainment and sensitivity; test simultaneous shocks or network restrictions."
+      ],
+      "requires": [
+        "Finite nonempty alternative scenario set; common divisible fully deliverable reserve."
+      ],
+      "falsifier": "Taking maximum demand and maximum loss from different rows can fabricate a scenario.",
+      "output": "Least common reserve and binding-row decision certificate.",
+      "method": {
+        "revision": "90f02872a8b5efb2bec7067117cdf9596affb210",
+        "url": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/references/common-reserve.md"
+      },
+      "example": "EnergyLib E066 proves reserve_covers_iff, peakReserve_least and a sensitivity bound.",
+      "evidence": [
+        {
+          "kind": "lean",
+          "label": "Native contingency source",
+          "url": "https://github.com/Svyable/EnergyLib/blob/8aecb326d860a86f8eebe4ee33f3b389fcda314b/EnergyLib/Reliability/Contingency.lean",
+          "scope": "E066 actual finite model."
+        },
+        {
+          "kind": "receipt",
+          "label": "Build, audits and replay",
+          "url": "https://github.com/Svyable/EnergyLib/actions/runs/52365736324/job/161968803767",
+          "scope": "Exact verification linked from method card."
+        }
+      ],
+      "limits": "No network deliverability or simultaneous-demand claim; verify the transfer model separately."
+    },
+    {
+      "id": "middle-out",
+      "title": "Middle-out native bridge",
+      "symbol": "Br",
+      "types": [
+        "structure",
+        "resources",
+        "optimization"
+      ],
+      "status": "lean-backed",
+      "trigger": "Several domains already have partial results on the same state or conservation law.",
+      "operation": "Find the shared typed interface, prove one narrow adapter, then compile actual clients from both sides.",
+      "steps": [
+        "Inspect native carriers, units, normalization and compatible dependency pins.",
+        "Prove the common transport invariant; keep the adapter opt-in.",
+        "Compile the actual downstream imports and independently replay; expose a scoped calculator if useful."
+      ],
+      "requires": [
+        "Exact pinned source and compatible dependencies; native types and honest model assumptions."
+      ],
+      "falsifier": "A storage schedule can be feasible in one quantity convention and false in mixed units; noncyclic startup can violate a periodic model.",
+      "output": "A checked reusable bridge rather than copied or competing definitions.",
+      "method": {
+        "revision": "90f02872a8b5efb2bec7067117cdf9596affb210",
+        "url": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/references/native-cross-library-bridges.md"
+      },
+      "example": "Agri × Wave × Energy adapter uses the native one-pole recurrence, water balance and prefix storage capacity.",
+      "evidence": [
+        {
+          "kind": "lean",
+          "label": "Irrigation pump bridge",
+          "url": "https://github.com/Svyable/lightcone/blob/f9f605b028d054741199c175f4b12bf8f7225263/experiments/irrigation-pump-bridge/IrrigationPumpBridge.lean",
+          "scope": "free/fixed capacity and cyclic condition with noncyclic startup control."
+        },
+        {
+          "kind": "receipt",
+          "label": "Combined local Lake receipt",
+          "url": "https://github.com/Svyable/lightcone/blob/f9f605b028d054741199c175f4b12bf8f7225263/experiments/irrigation-pump-bridge/CHECKS.md",
+          "scope": "Actual shared local package build and independent replay, not hosted CI."
+        }
+      ],
+      "limits": "Compatibility is tied to exact historical pins. A graph edge alone is not an import or interoperability."
+    },
+    {
+      "id": "molecule-fusion",
+      "title": "Mechanism fusion",
+      "symbol": "Mo",
+      "types": [
+        "structure",
+        "optimization",
+        "identification"
+      ],
+      "status": "lean-backed",
+      "trigger": "Two verified operations share a state, price, law or feasible carrier.",
+      "operation": "Compose their contracts through a load-bearing identity to obtain a genuinely new conclusion for the combined model.",
+      "steps": [
+        "State both native input-output contracts and the shared carrier.",
+        "Prove compatibility, then a theorem neither contract gives alone under its own hypotheses.",
+        "Drop a coupling premise; test a falsifier and actual native consumer."
+      ],
+      "requires": [
+        "Distinct operations, legal shared carrier and explicit support/feasibility assumptions."
+      ],
+      "falsifier": "A sector with zero direct intensity can still have positive upstream embodied emissions.",
+      "output": "A verified model-specific mechanism bridge.",
+      "method": {
+        "revision": "90f02872a8b5efb2bec7067117cdf9596affb210",
+        "url": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/ECONOMIC-ELEMENTS.md"
+      },
+      "example": "Pigou × Leontief: supporting prices on embodied final demand, not direct-only output.",
+      "evidence": [
+        {
+          "kind": "lean",
+          "label": "Embodied Pigou source",
+          "url": "https://github.com/Svyable/lightcone/blob/5e6131ef68335d783e22bfc68000ce2fd8bf74b4/experiments/embodied-pigou/EmbodiedPigou.lean",
+          "scope": "embodied_price_support and strict_understatement under stated hypotheses."
+        },
+        {
+          "kind": "receipt",
+          "label": "Local Lean receipt",
+          "url": "https://github.com/Svyable/lightcone/blob/5e6131ef68335d783e22bfc68000ce2fd8bf74b4/experiments/embodied-pigou/verification.json",
+          "scope": "20 named audits and independent target replay; no hosted CI."
+        },
+        {
+          "kind": "instrument",
+          "label": "Embodied Field Desk",
+          "url": "https://svyable.github.io/lightcone/libs/field/#embodied",
+          "scope": "Exact arithmetic with supplied inverse and support tests."
+        }
+      ],
+      "limits": "Pairing famous names is not mathematics; a counterexample to one premise neither establishes novelty nor general welfare."
+    },
+    {
+      "id": "reconfiguration",
+      "title": "Lift the legal walk",
+      "symbol": "Rw",
+      "types": [
+        "symmetry",
+        "structure"
+      ],
+      "status": "practice",
+      "trigger": "A move system or loop looks simpler after projection, but endpoint action matters.",
+      "operation": "Separate the projected walk from its lifted state, and prove which walks lift and what their endpoints do.",
+      "steps": [
+        "Encode legal states, moves, projection and endpoint action.",
+        "Prove projected and lifted walk correspondences in both directions.",
+        "Test disconnected states and a loop moving the wrong objects."
+      ],
+      "requires": [
+        "Explicit legal move relation, actual lifting condition, exact endpoint action."
+      ],
+      "falsifier": "Nontrivial monodromy need not move the requested labels or realize a prescribed permutation.",
+      "output": "A precise reachability or endpoint-action obligation.",
+      "method": {
+        "revision": "90f02872a8b5efb2bec7067117cdf9596affb210",
+        "url": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/SKILL.md"
+      },
+      "example": "Reusable proof-planning recipe in Snowball; no pinned Lean instance selected for this atlas card.",
+      "evidence": [],
+      "limits": "A workflow proposal is not a verified theorem or a generic graph-lifting algorithm."
+    },
+    {
+      "id": "graph-retrieval",
+      "title": "Follow the dependency graph",
+      "symbol": "Gr",
+      "types": [
+        "retrieval",
+        "structure"
+      ],
+      "status": "experimental",
+      "trigger": "The goal has an unknown prerequisite buried among native declarations.",
+      "operation": "Retrieve lexical or semantic seeds, then walk a bounded type/body-use graph to rank prerequisite candidates.",
+      "steps": [
+        "Freeze target, corpus, budget and holdout; exclude caller and future leakage.",
+        "Compare matched baseline and graph walk with equal candidate/context budget.",
+        "Compile any proposed proof independently; report failures and ties."
+      ],
+      "requires": [
+        "Compiled native dependency evidence; equal experimental budgets; no answer leakage."
+      ],
+      "falsifier": "First controlled sample found 5/13 relevant dependencies in both baseline and graph arms.",
+      "output": "Ranked candidate prerequisites, with provenance and unknown edges.",
+      "method": {
+        "revision": "90f02872a8b5efb2bec7067117cdf9596affb210",
+        "url": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/references/graph-search.md"
+      },
+      "example": "Initial Snowball experiment: 8 modules, 6 goals; no demonstrated retrieval improvement.",
+      "evidence": [
+        {
+          "kind": "experiment",
+          "label": "Initial benchmark",
+          "url": "https://github.com/Svyable/snowball/actions/runs/52317877544",
+          "scope": "Both matched top-12 arms found 5/13; proof completion not tested."
+        },
+        {
+          "kind": "experiment",
+          "label": "Leakage-control follow-up",
+          "url": "https://github.com/Svyable/snowball/actions/runs/52320057534",
+          "scope": "Seven regression tests; score remained 5/13."
+        }
+      ],
+      "limits": "No demonstrated proof-search speedup or solved-goal benefit. Graph absence does not refute a route."
+    },
+    {
+      "id": "failure-memory",
+      "title": "Remember the failed route",
+      "symbol": "Fm",
+      "types": [
+        "retrieval",
+        "structure"
+      ],
+      "status": "experimental",
+      "trigger": "Repeated attempts fail for the same elaboration context or missing premise.",
+      "operation": "Cache a scoped failure record and use it to downrank redundant retrieval, never to reject mathematical possibilities.",
+      "steps": [
+        "Key failure by exact head, toolchain, goal, imports and hypotheses.",
+        "Record failure type: missing premise, type mismatch, timeout or actual falsifier.",
+        "Invalidate stale contexts and evaluate memory against a matched baseline separately."
+      ],
+      "requires": [
+        "Context-bound evidence and honest distinction between timeout and counterexample."
+      ],
+      "falsifier": "A tactic that timed out on one old context may succeed after a relevant donor or head change.",
+      "output": "A reusable failure receipt and a nonduplicative next attempt.",
+      "method": {
+        "revision": "90f02872a8b5efb2bec7067117cdf9596affb210",
+        "url": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/references/graph-search.md"
+      },
+      "example": "The retrieval CLI's optional failure memory only downranks; empirical benefit is not established.",
+      "evidence": [
+        {
+          "kind": "experiment",
+          "label": "Graph experiment protocol",
+          "url": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/references/graph-search.md",
+          "scope": "Explicit matched-budget memory test; no separate certified performance claim."
+        }
+      ],
+      "limits": "No universal pruning theorem. The method cannot infer mathematical impossibility."
+    },
+    {
+      "id": "question-first",
+      "title": "Question first",
+      "symbol": "Q",
+      "types": [
+        "workflow",
+        "optimization"
+      ],
+      "status": "practice",
+      "trigger": "The repository has a real contributor or practitioner gap but the formal question is vague.",
+      "operation": "Formulate one executable mathematical question with a decision, native carrier and decisive witness before writing code.",
+      "steps": [
+        "Inspect the actual donor and unresolved user need.",
+        "State the missing implication or exact threshold with a falsifier.",
+        "Verify the answer and, only when authorized, return the exact useful result."
+      ],
+      "requires": [
+        "One real question, agreed scope, no duplicated implementation or unsolicited bulk outreach."
+      ],
+      "falsifier": "Land-efficient mixed cropping may still exceed labor or cost budgets.",
+      "output": "A precise inspectable proof target.",
+      "method": {
+        "revision": "90f02872a8b5efb2bec7067117cdf9596affb210",
+        "url": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/references/question-first-attack.md"
+      },
+      "example": "The method guide's proposed agricultural question compares a land advantage with simultaneous labor/cash feasibility.",
+      "evidence": [],
+      "limits": "The guide marks its example proposed at writing; no verification or donor acceptance is inferred here."
+    },
+    {
+      "id": "claim-first",
+      "title": "Claim before parallel proofs",
+      "symbol": "Cl",
+      "types": [
+        "workflow",
+        "retrieval"
+      ],
+      "status": "tool-tested",
+      "trigger": "Multiple contributors or agents may be working on the same endpoint or branch.",
+      "operation": "Audit a read-only snapshot of canonical claims, exact heads, shared paths and gate/cache ownership.",
+      "steps": [
+        "Read live scopes and existing owners; declare one exact endpoint plus narrow paths.",
+        "Run the guard; resolve conflicts before writing, and keep independent checks distinct.",
+        "Update only by explicit lease, checkpoint on handoff, and refresh live claims."
+      ],
+      "requires": [
+        "Fresh declared snapshot and exact branch/dependency pins; authorization remains separate."
+      ],
+      "falsifier": "Same workflow files can overlap even across different base heads; this is a sequencing risk, not duplicate mathematics.",
+      "output": "Conflict and advisory review flags, not a lock or automatic claim.",
+      "method": {
+        "revision": "90f02872a8b5efb2bec7067117cdf9596affb210",
+        "url": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/references/claim-guard.md"
+      },
+      "example": "14 actual Node regression tests and CLI success, conflict and invalid-input controls passed for the held guard revision.",
+      "evidence": [
+        {
+          "kind": "tool",
+          "label": "Exact guard source",
+          "url": "https://github.com/Svyable/snowball/blob/51f57116426f74d6eb9d065ebefd4ba3c89d8942/tools/claim-guard.mjs",
+          "scope": "Read-only explicit claim audit."
+        },
+        {
+          "kind": "tool",
+          "label": "Regression tests",
+          "url": "https://github.com/Svyable/snowball/blob/51f57116426f74d6eb9d065ebefd4ba3c89d8942/tools/claim-guard.test.mjs",
+          "scope": "14/14 local Node tests; no Lean theorem."
+        }
+      ],
+      "limits": "Cannot discover undeclared work or guarantee freshness or access control. Not proof verification."
+    },
+    {
+      "id": "distill-tactic",
+      "title": "Distill a repeatable tactic",
+      "symbol": "Ds",
+      "types": [
+        "workflow",
+        "structure"
+      ],
+      "status": "practice",
+      "trigger": "A checked theorem reveals a mechanism that might transfer to other problems.",
+      "operation": "Convert one concrete result into a small trigger, input-output contract and failed-premise test; retain it only with evidence.",
+      "steps": [
+        "Capture exact donor and abstraction of the obstacle.",
+        "Stress test the dropped condition and choose a distinct target.",
+        "Build the narrow native adapter; record candidate, replay, client and adoption separately."
+      ],
+      "requires": [
+        "Precise provenance and genuine transfer rather than an eponym or superficial resemblance."
+      ],
+      "falsifier": "A donor theorem does not automatically verify its recipient or an empirical model.",
+      "output": "An auditable reusable method card and next experiment.",
+      "method": {
+        "revision": "90f02872a8b5efb2bec7067117cdf9596affb210",
+        "url": "https://github.com/Svyable/snowball/blob/90f02872a8b5efb2bec7067117cdf9596affb210/references/tactic-distillation.md"
+      },
+      "example": "Snowball tactic-card schema defines input, operation, requirements, falsifier, source and evidence levels.",
+      "evidence": [],
+      "limits": "A research method card is a hypothesis for use, not itself a formal proof."
+    }
+  ],
+  "disclaimer": "This is an evidence-linked reference of research methods, not a library of universally proved discovery algorithms. A Lean-backed example is a particular theorem under stated assumptions. Experimental, tool-tested and practice cards have different evidence."
+}
