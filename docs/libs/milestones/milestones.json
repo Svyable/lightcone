@@ -1,8 +1,20 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-28T22:58:00Z",
+  "observedAt": "2026-12-28T23:25:00Z",
   "scope": "Selected own-ecosystem milestone evidence, not an exhaustive score, proof catalogue or new attribution.",
   "records": [
+    {
+      "id": "M-FRAUDLIB-F004",
+      "library": "FraudLib",
+      "kind": "proof",
+      "state": "merged",
+      "date": "2026-12-28",
+      "title": "Exact cross-table consistency and minimum discrepancy",
+      "detail": "PR2 merged; exact main proof and Pages green. Three locally valid pair summaries can be jointly impossible. Exact integer feasibility interval, minimum L1 discrepancy, constructive hypothetical witness; 80 standard-only audits and fresh kernel replay. Three live controls verified.",
+      "source": "https://github.com/Svyable/FraudLib/pull/2",
+      "head": "8b5f4e1ebda518e369e77c00a75b7af615b3b38a",
+      "ci": "https://github.com/Svyable/FraudLib/actions/runs/52407376687"
+    },
     {
       "id": "M-FRAUDLIB-CORE",
       "library": "FraudLib",
