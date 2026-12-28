@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Svyable/formal-conjectures
-          ref: 647796e511a6bce8ba147bd4b116ad7ed1ae9681
+          ref: 49b470dd16d60013d0f593f7b41440ca13dabc5e
           persist-credentials: false
       - uses: leanprover/lean-action@v1
         with:
@@ -60,7 +60,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Svyable/formal-conjectures
-          ref: 647796e511a6bce8ba147bd4b116ad7ed1ae9681
+          ref: 49b470dd16d60013d0f593f7b41440ca13dabc5e
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
@@ -101,7 +101,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Svyable/formal-conjectures
-          ref: 647796e511a6bce8ba147bd4b116ad7ed1ae9681
+          ref: 49b470dd16d60013d0f593f7b41440ca13dabc5e
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
