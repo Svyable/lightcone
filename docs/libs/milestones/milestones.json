@@ -1,8 +1,20 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-28T23:25:00Z",
+  "observedAt": "2026-12-28T23:37:00Z",
   "scope": "Selected own-ecosystem milestone evidence, not an exhaustive score, proof catalogue or new attribution.",
   "records": [
+    {
+      "id": "M-EXACT-DISCREPANCY-CERTIFICATE",
+      "library": "FraudLib",
+      "kind": "proof",
+      "state": "merged",
+      "date": "2026-12-28",
+      "title": "Reusable attained-minimum discrepancy certificates",
+      "detail": "PR3 capped/minimax/weighted thresholds and PR4 generic exact minimum interface merged. Exact budget iff, restriction monotonicity, independent additive product, shared intersection maximum lower bound and common-witness tightness; checked overlap counterexamples. Exact main proof 124 standard-only audits and fresh replay; Pages deployed constrained controls. Scope is portable, not an inference of intent.",
+      "source": "https://github.com/Svyable/FraudLib/pull/4",
+      "head": "855b33f1594231717bc395f981e595b07460b3ac",
+      "ci": "https://github.com/Svyable/FraudLib/actions/runs/52409523934"
+    },
     {
       "id": "M-FRAUDLIB-F004",
       "library": "FraudLib",
