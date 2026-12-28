@@ -35,7 +35,7 @@ if (outIndex >= 0 && !process.argv[outIndex+1]) throw Error('--out requires a de
 const output = outIndex >= 0
  ? pathToFileURL(resolve(process.argv[outIndex+1])+sep)
  : new URL('docs/', repository);
-const authored = ['libs/index.html','libs/ecosystem.css','libs/ecosystem.mjs','libs/field/index.html','libs/field/field.css','libs/field/field.mjs'];
+const authored = ['libs/index.html','libs/ecosystem.css','libs/ecosystem.mjs','libs/field/index.html','libs/field/field.css','libs/field/field.mjs','elements/molecules/index.html','elements/molecules/molecules.json','elements/molecules/registry.css','elements/molecules/registry.mjs'];
 const separate = outIndex >= 0;
 const publication = [...files,...(separate?authored:[])];
 for (const name of publication) {
