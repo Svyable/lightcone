@@ -40,13 +40,14 @@ def exprKey (params : List Name) : Expr → Json
   | .letE _ t v b nd => j "let" #[exprKey params t, exprKey params v, exprKey params b, toJson nd]
   | .lit (.natVal n) => j "nat" #[toJson n]
   | .lit (.strVal s) => j "string" #[toJson s]
+  | .lit (.byteArrayVal b) => j "bytes" #[toJson (b.data.map UInt8.toNat)]
   | .mdata _ e => exprKey params e
   | .proj n i e => j "proj" #[nameKey n, toJson i, exprKey params e]
 
 def origin (env : Environment) (n : Name) : Option String :=
   (env.getModuleIdxFor? n).map fun i => (env.header.moduleNames[i.toNat]!).toString
 
-def constants (e : Expr) : Array Name := e.getUsedConstants.toArray.qsort Name.lt
+def constants (e : Expr) : Array Name := e.getUsedConstants.qsort Name.lt
 
 def references (env : Environment) (e : Expr) : Json :=
   toJson ((constants e).map fun n =>
