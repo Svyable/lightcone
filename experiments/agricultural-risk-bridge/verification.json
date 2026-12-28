@@ -155,8 +155,11 @@
       "logSHA256": "7c70f64b39a5f82595ef560c765237662391c8f240c55c42440e9577f19a06da"
     },
     "freshTransitiveReplay": {
-      "status": "in-progress",
-      "command": "leanchecker --fresh AgriculturalRiskBridge"
+      "status": "pass",
+      "command": "leanchecker --fresh AgriculturalRiskBridge",
+      "exitCode": 0,
+      "output": "",
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "hostedCI": {
       "status": "not-run"
