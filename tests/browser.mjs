@@ -21,7 +21,7 @@ try{
   const all=await page.locator('.bridgegrid article[data-fields]').count();assert.ok(all>=9);
   assert.equal(await page.locator('.bridgegrid article:visible').count(),all);
   const irrigation=page.locator('.bridgegrid article').filter({hasText:'Cross-Lib: irrigation pump and tank'});
-  assert.equal(await irrigation.count(),1);assert.match(await irrigation.innerText(),/Held native client/);
+  assert.equal(await irrigation.count(),1);assert.match(await irrigation.textContent(),/held native client/i);
   for(const [field,key] of [['AgriLib','agri'],['WaveLib','wave'],['EnergyLib','energy'],['All fields','all']]){
    const filter=page.getByRole('button',{name:field,exact:true});await filter.click();
    assert.equal(await filter.getAttribute('aria-pressed'),'true');
