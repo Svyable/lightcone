@@ -12,6 +12,10 @@
 <p>For a separate scalar stage with input peak B and added output interference peak M, the worst possible sampled peak is |g|B + M. Try a 400 mV input, a gain of −2 and 200 mV of interference against a 1 V limit.</p>
 <a class="launch" href="https://svyable.github.io/WaveLib/headroom/">Open the peak budget calculator ↗</a>
 <p class="small">W081 · WaveLib.Channels.additiveChannel_safe_iff. Use peak bounds in the same units. The filter brief above covers the one-pole model only.</p><div class="receipts"><a href="https://github.com/Svyable/WaveLib/blob/771625c3c9c40338527c48b0c932d09e564c3478/WaveLib/Headroom.lean">W081 source</a> · <a href="https://github.com/Svyable/WaveLib/actions/runs/52361481589">Kernel replay</a></div>
+<h3>Can rounding cross a clip limit?</h3>
+<p>Set a 5 mV limit and a 2 mV step. Switch between −12 and +12 mV. Ties round upward, so the outputs are −4 and +6 mV. The positive rail determines the exact peak for this rule.</p>
+<a class="launch" href="https://svyable.github.io/WaveLib/clip/">Open Rail Check ↗</a>
+<div class="receipts"><a href="https://github.com/Svyable/WaveLib/blob/bb18c3ca24c6fcebccbeff357c726016a88a0cb8/WaveLib/ClipRound.lean">W075 source</a> · <a href="https://github.com/Svyable/WaveLib/actions/runs/52382082094">Build and replay log</a></div>
 <h3>Which echoes cancel?</h3>
 <p>Try two echoes with opposite gains at delay 8, then move just one to delay 9. With a 400 mV input, the worst peak jumps from 400 to 1000 mV.</p>
 <a class="launch" href="https://svyable.github.io/WaveLib/echo/">Open Echo Desk ↗</a>
