@@ -164,9 +164,9 @@ test("Nutrient rejects zero/negative weights, negative external flux, malformed 
  assert.doesNotThrow(()=>makeBrief("nutrient",{...ledger,weights:"3,2"}));
 });
 
-test("Field desk exposes both models in choices, cards, select and working preset routes",()=>{
+test("Field desk exposes new models in choices, cards, select and working preset routes",()=>{
  const html=readFileSync(new URL("./index.html",import.meta.url),"utf8");
- for(const k of ["spill","nutrient"]){
+ for(const k of ["spill","nutrient","pump"]){
   assert.match(html,new RegExp('data-choice="'+k+'"'));
   assert.match(html,new RegExp('id="'+k+'"'));
   assert.match(html,new RegExp('<option value="'+k+'"'));
@@ -174,5 +174,95 @@ test("Field desk exposes both models in choices, cards, select and working prese
  }
  for(const preset of ["sharp","positive","low"])assert.ok(html.includes('data-spill-preset="'+preset+'"'));
  for(const preset of ["closed","half","signed"])assert.ok(html.includes('data-nutrient-preset="'+preset+'"'));
- assert.equal([...html.matchAll(/data-choice="/g)].length,7);
+ for(const preset of ["valid","water-only","changed","slack"])assert.ok(html.includes('data-pump-preset="'+preset+'"'));
+ assert.equal([...html.matchAll(/data-choice="/g)].length,8);
 });
+
+const pump={unit:"m³",period:"one irrigation period",lossUnit:"loss",needs:"4,5",curvature:"1,1",rates:"1,2",water:"4",energy:"6",waterPrice:"2",energyPrice:"2",comparison:"1,2",comparisonWater:"",comparisonEnergy:""};
+test("Pump certificate preserves exact native proof provenance and local-only status",()=>{
+ const b=makeBrief("pump",pump);
+ assert.equal(b.pinnedEvidence.revision,"5300704c1457a4d744628634159dfca9801ec50e");
+ assert.match(b.pinnedEvidence.source,/agri-energy-mel-pump-scarcity\/PumpScarcityBridge\.lean$/);
+ assert.match(b.pinnedEvidence.localReceipt,/agri-energy-mel-pump-scarcity\/verification\.json$/);
+ assert.ok(b.pinnedEvidence.declarations.includes("PumpScarcityBridge.certified_loss_gap"));
+ assert.ok(b.pinnedEvidence.declarations.includes("PumpScarcityBridge.changed_budget_certificate"));
+ assert(!Object.hasOwn(b.pinnedEvidence,"ci"));assert.match(b.pinnedEvidence.status,/no hosted CI/);
+ assert.match(b.verificationStatus,/^requested/);
+ assert.deepEqual(b.inputs.rates,["1","2"]);
+});
+test("Pump exact native two-resource example: delivery 2,2 and loss 13",()=>{
+ const r=result("pump",pump);
+ assert.equal(r["Combined marginal scarcity charge per plot (loss / m³)"],"4, 6");
+ assert.equal(r["Clipped delivery per plot (m³)"],"2, 2");
+ assert.equal(r["Water used (m³)"],"4");assert.equal(r["Pumping electricity used (kWh)"],"6");
+ assert.equal(r["Water slack (m³)"],"0");assert.equal(r["Electricity slack (kWh)"],"0");
+ assert.equal(r["Water price × water slack (loss)"],"0");assert.equal(r["Electricity price × electricity slack (loss)"],"0");
+ assert.equal(r["Stationarity residual per plot (loss / m³)"],"0, 0");
+ assert.equal(r["Both complementary-slackness products zero?"],"Yes");
+ assert.equal(r["Candidate quadratic shortage loss (loss)"],"13");
+ assert.match(r["Supplied-price certificate"],/^Passes/);
+ assert.equal(r["Exact comparison loss gap (loss)"],"5");
+ assert.equal(r["Certified minimum loss gap (loss)"],"5");
+});
+test("Pump water-only comparator fails electricity cap; no certified bound is printed",()=>{
+ const r=result("pump",{...pump,comparison:"0,4"});
+ assert.equal(r["Comparison within water budget?"],"Yes");
+ assert.equal(r["Comparison pumping electricity used (kWh)"],"8");
+ assert.equal(r["Comparison within electricity budget?"],"No");
+ assert.match(r["Comparison feasibility"],/water fits/);
+ assert.match(r["Comparison proof bound"],/^Not established/);
+ assert(!Object.hasOwn(r,"Supporting improvement upper bound (loss)"));
+ assert(!Object.hasOwn(r,"Certified minimum loss gap (loss)"));
+});
+test("Pump changed budgets support upper bound, including signed negative bound",()=>{
+ let r=result("pump",{...pump,comparison:"2,3",comparisonWater:"5",comparisonEnergy:"8"});
+ assert.equal(r["Comparison quadratic shortage loss (loss)"],"8");
+ assert.equal(r["Comparison improvement in loss (loss)"],"5");
+ assert.equal(r["Supporting improvement upper bound (loss)"],"6");
+ assert.match(r["Supporting budget certificate"],/^Passes/);
+ assert(!Object.hasOwn(r,"Certified minimum loss gap (loss)"));
+ r=result("pump",{...pump,comparison:"1,1",comparisonWater:"2",comparisonEnergy:"3"});
+ assert.equal(r["Comparison improvement in loss (loss)"],"-12");
+ assert.equal(r["Supporting improvement upper bound (loss)"],"-10");
+ assert.match(r["Supporting budget certificate"],/^Passes/);
+});
+test("Pump failed primal or price-slack certificate never reports optimum or support",()=>{
+ let r=result("pump",{...pump,waterPrice:"4",energyPrice:"4"});
+ assert.equal(r["Clipped delivery per plot (m³)"],"0, 0");
+ assert.equal(r["Candidate within water budget?"],"Yes");
+ assert.equal(r["Both complementary-slackness products zero?"],"No");
+ assert.match(r["Supplied-price certificate"],/^Not established/);
+ assert(!Object.hasOwn(r,"Supporting improvement upper bound (loss)"));
+ r=result("pump",{...pump,waterPrice:"0",energyPrice:"0"});
+ assert.equal(r["Candidate within electricity budget?"],"No");
+ assert.match(r["Supplied-price certificate"],/^Not established/);
+ assert(!Object.hasOwn(r,"Certified minimum loss gap (loss)"));
+});
+test("Pump exact fractional, zero price slack and boundary stationarity",()=>{
+ const r=result("pump",{...pump,needs:"1",curvature:"0.5",rates:"1.5",water:"0.5",energy:"1",waterPrice:"0.5",energyPrice:"0",comparison:"0.25"});
+ assert.equal(r["Clipped delivery per plot (m³)"],"1/2");
+ assert.equal(r["Pumping electricity used (kWh)"],"3/4");
+ assert.equal(r["Electricity slack (kWh)"],"1/4");
+ assert.equal(r["Candidate quadratic shortage loss (loss)"],"1/8");
+ assert.equal(r["Certified minimum loss gap (loss)"],"5/32");
+ assert.match(r["Supplied-price certificate"],/^Passes/);
+ const b=result("pump",{...pump,needs:"0",curvature:"1",rates:"1",water:"0",energy:"0",comparison:"0"});
+ assert.equal(b["Clipped delivery per plot (m³)"],"0");
+ assert.equal(b["One-sided stationarity and interior equality?"],"Pass");
+ assert.match(b["Supplied-price certificate"],/^Passes/);
+});
+test("Pump optional comparator and budget overrides, huge exact amounts",()=>{
+ let b=makeBrief("pump",{...pump,comparison:"",comparisonWater:"",comparisonEnergy:""});
+ assert.deepEqual(b.inputs.comparison,[]);assert.equal(b.inputs.comparisonEnergy,"");
+ let r=result("pump",{...pump,comparison:""});
+ assert.match(r["Comparison proof bound"],/No comparison plan supplied/);
+ assert(!Object.hasOwn(r,"Supporting improvement upper bound (loss)"));
+ r=result("pump",{...pump,needs:"9007199254740993",curvature:"1",rates:"1",water:"9007199254740993",energy:"9007199254740993",waterPrice:"0",energyPrice:"0",comparison:""});
+ assert.equal(r["Clipped delivery per plot (m³)"],"9007199254740993");
+ assert.match(r["Supplied-price certificate"],/^Passes/);
+});
+test("Pump validates length, strict positive coefficients/rates, exact nonnegative data",()=>{
+ for(const bad of [{needs:""},{needs:"4,-5"},{curvature:"1"},{curvature:"1,0"},{curvature:"1,-1"},{rates:"1,0"},{rates:"1e1,2"},{rates:"1,2,3"},{water:"-1"},{energy:"NaN"},{waterPrice:"-2"},{energyPrice:"-1"},{comparison:"1"},{comparison:"1,,2"},{comparison:"-1,2"},{comparisonWater:"-1"}])assert.throws(()=>makeBrief("pump",{...pump,...bad}));
+ assert.equal(makeBrief("pump",{...pump,comparison:"",comparisonWater:"5"}).inputs.comparisonWater,"5");
+});
+

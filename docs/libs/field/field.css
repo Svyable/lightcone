@@ -2,3 +2,6 @@ html{scroll-behavior:smooth}.mast h1{font-size:clamp(2.6rem,6vw,4.9rem);line-hei
 .risk{--accent:#a4e781}.choices,.models{grid-template-columns:repeat(5,minmax(0,1fr))}.preset-links{font-size:.82rem;margin-bottom:.5rem}.preset-links a{border:1px solid var(--line);border-radius:6px;padding:.35rem .5rem}@media(max-width:1320px){.choices,.models{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:1050px){.choices,.models{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.choices,.models{grid-template-columns:1fr}}
 
 .spill{--accent:#ffe09a}.nutrient{--accent:#8ce4cb}.choices,.models{grid-template-columns:repeat(4,minmax(0,1fr))}.model-card .formula{overflow-wrap:anywhere;line-height:1.4}@media(max-width:1320px){.choices,.models{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:1050px){.choices,.models{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.choices,.models{grid-template-columns:1fr}}
+
+.pump{--accent:#b7d9a3}
+
