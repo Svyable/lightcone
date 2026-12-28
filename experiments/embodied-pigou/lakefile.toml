@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: 0BSD
+name = "embodiedPigou"
+version = "0.1.0"
+defaultTargets = ["EmbodiedPigou"]
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "matheconlib"
+git = "https://github.com/Svyable/matheconlib"
+rev = "c708cc1c96c55914ae487146c8504eb01f409634"
+
+[[lean_lib]]
+name = "EmbodiedPigou"

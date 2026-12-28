@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "molecule": 39,
+  "scope": "local direct Lean warning-fatal and independent target-only kernel replay",
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "dependency": {
+    "repo": "Svyable/matheconlib",
+    "pin": "c708cc1c96c55914ae487146c8504eb01f409634",
+    "pr": "https://github.com/matheconlib/matheconlib/pull/1455",
+    "status": "held unmerged",
+    "mergedPigouComparison": "c4b8d5674cfe2186e4783210e0c020e6f38fd546",
+    "nativeBlobs": [
+      {
+        "path": "MathEconLib/Competition/Pigou.lean",
+        "blob": "54d38d956408c781674cfcc84496629d7630110b"
+      },
+      {
+        "path": "MathEconLib/Choice/Value.lean",
+        "blob": "fcb00e41a752951fb67c16feec43130b9b64b291"
+      },
+      {
+        "path": "MathEconLib/Choice/Basic.lean",
+        "blob": "da35a001fdf29c4918ba8959953d00eab32a8f60"
+      },
+      {
+        "path": "MathEconLib/Choice/Maximizers.lean",
+        "blob": "c2dafd4fda8dbae11bd953521929cac755ab84da"
+      },
+      {
+        "path": "MathEconLib/Preferences/Basic.lean",
+        "blob": "707d2e156ce40456a20f751bce1b1744f2f53e95"
+      },
+      {
+        "path": "MathEconLib/Preferences/Complete.lean",
+        "blob": "636f563f1338ccd34eb8ceab268f001e07698403"
+      },
+      {
+        "path": "MathEconLib/Preferences/Refinement.lean",
+        "blob": "821cbec44cff863f85998c6963177a45ad95a319"
+      },
+      {
+        "path": "MathEconLib/Preferences/Representation/Basic.lean",
+        "blob": "62839bb32e8ddf4bca6f33117afc2c5c463d6502"
+      },
+      {
+        "path": "MathEconLib/Preferences/Representation/Finite.lean",
+        "blob": "5e7eddd5ce2ac824dbadc1ba9578e40614a25632"
+      },
+      {
+        "path": "MathEconLib/ForMathlib/Order/Refinement.lean",
+        "blob": "5889f987124897345bf5cd5894fc238cc9858830"
+      },
+      {
+        "path": "MathEconLib/Competition/SupportingPrice.lean",
+        "blob": "b8481dc08e75ab5fc8abe129a5b5fdbf97db2ebb"
+      },
+      {
+        "path": "MathEconLibExamples/Macroeconomics/LeontiefCaps.lean",
+        "blob": "7056a958cdf13c1b78c5915d1880863d858d431e"
+      },
+      {
+        "path": "MathEconLibExamples/Macroeconomics/LeontiefProductivity.lean",
+        "blob": "bfa86c25422ef1000fc6f455f85df32b787f9c50"
+      },
+      {
+        "path": "MathEconLibExamples/Macroeconomics/LeontiefSavings.lean",
+        "blob": "e599440e5c84f92fdbd12f4457ff69ca58de86b4"
+      }
+    ]
+  },
+  "source": {
+    "file": "EmbodiedPigou.lean",
+    "blob": "e79832197b00dea621ea5205d2acc9adf3d4a65d",
+    "sha256": "40d110c36ecfdec52734df1bda2c812e43888c0db40d4a63a8b7b55af6bfd3c3"
+  },
+  "audit": {
+    "file": "Audit.lean",
+    "blob": "e8567f764bbec69bb6e0c70b67b471421b685b7b",
+    "count": 20,
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exitCode": 0
+  },
+  "compile": {
+    "exitCode": 0,
+    "warningFatal": true,
+    "nativeModulesCompiled": 5,
+    "choiceClosure": "nine source-identical reused exact compiled modules"
+  },
+  "replay": {
+    "command": "timeout 120s leanchecker -v EmbodiedPigou",
+    "exitCode": 0,
+    "scope": "target module"
+  },
+  "fullFreshReplay": "not run",
+  "freshLakeBuild": "not run",
+  "hostedCI": "not run"
+}
