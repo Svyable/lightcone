@@ -1,0 +1,981 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "2026-12-28T19:50:00Z",
+  "title": "Economic Molecules — evidence index",
+  "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
+  "rows": [
+    {
+      "id": 1,
+      "title": "Coase × Nash",
+      "status": "hosted-verified",
+      "result": "Exact clipped bilateral Nash-product transfer under costly delivery; uniqueness and quadratic loss, with a physical-choice ranking reversal under friction.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "d1cfdc9e8f3c307fcc93d03a18e5c4861d7380ab",
+        "commit": "https://github.com/Svyable/matheconlib/commit/d1cfdc9e8f3c307fcc93d03a18e5c4861d7380ab",
+        "source": "https://github.com/Svyable/matheconlib/blob/d1cfdc9e8f3c307fcc93d03a18e5c4861d7380ab/MathEconLib/Competition/NashBilateralBargaining.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52333204739",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 2,
+      "title": "Coase × Shapley",
+      "status": "hosted-verified",
+      "result": "All-essential collaboration: grand-coalition gain can exceed every bounded smaller coalition; positive net surplus permits strict participation and stable efficient nonnegative division.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "84f53a37e4c3419ea4a858c9eb19545e9d627490",
+        "commit": "https://github.com/Svyable/matheconlib/commit/84f53a37e4c3419ea4a858c9eb19545e9d627490",
+        "source": "https://github.com/Svyable/matheconlib/blob/84f53a37e4c3419ea4a858c9eb19545e9d627490/MathEconLibExamples/Choice/ComplementaryCollaboration.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52341285413",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 3,
+      "title": "Gale–Shapley × Blackwell",
+      "status": "hosted-verified",
+      "result": "Robust stable matching lifts under report refinement across positive posterior support. Two states can have opposite unique stable matchings and no common pooled solution.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "73e013a1b3c4d72170fd19af65db54efcde6efd8",
+        "commit": "https://github.com/Svyable/matheconlib/commit/73e013a1b3c4d72170fd19af65db54efcde6efd8",
+        "source": "https://github.com/Svyable/matheconlib/blob/73e013a1b3c4d72170fd19af65db54efcde6efd8/MathEconLib/Matching/Classical/Marriage/InformationStability.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52336257940",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 4,
+      "title": "Pigou × Vickrey–Groves",
+      "status": "hosted-verified",
+      "result": "Native Pigou and Groves bridge: pivot external-cost payments and truthfulness under opponents-only normalization; report-dependent rebates can break incentives.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "3123c028a8590da9ee5270ee07161dee2c5839c5",
+        "commit": "https://github.com/Svyable/matheconlib/commit/3123c028a8590da9ee5270ee07161dee2c5839c5",
+        "source": "https://github.com/Svyable/matheconlib/blob/3123c028a8590da9ee5270ee07161dee2c5839c5/MathEconLib/Competition/PigouGroves.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52337100951",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 5,
+      "title": "Bellman × Nash",
+      "status": "hosted-verified",
+      "result": "Finite-horizon Bellman bargaining: immediate agreement iff its offer meets all discounted future offers; exact residual Nash product and delayed-agreement example.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "25cf566d96d8408ed673c40d834af6878a9b0639",
+        "commit": "https://github.com/Svyable/matheconlib/commit/25cf566d96d8408ed673c40d834af6878a9b0639",
+        "source": "https://github.com/Svyable/matheconlib/blob/25cf566d96d8408ed673c40d834af6878a9b0639/MathEconLib/Competition/BellmanBargaining.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52346173987",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 6,
+      "title": "Coase × Farkas",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 7,
+      "title": "Shapley × Edmonds",
+      "status": "local-verified",
+      "result": "Order marginals and their averages lie in the native submodular base; expected prefix slack gives exact objective loss, with a feasible average that is not always optimal.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "85ea7d707e4037c2d01ab1a9bbd040069f958f28",
+        "commit": "https://github.com/Svyable/matheconlib/commit/85ea7d707e4037c2d01ab1a9bbd040069f958f28",
+        "source": "https://github.com/Svyable/matheconlib/blob/85ea7d707e4037c2d01ab1a9bbd040069f958f28/MathEconLibExamples/GameTheory/EdmondsMarginalOrders.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/85ea7d707e4037c2d01ab1a9bbd040069f958f28/docs/research/Molecule07Verification.md",
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 8,
+      "title": "Ostrom × Farkas",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 9,
+      "title": "Coase × Leontief",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 10,
+      "title": "Nash × Kantorovich",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 11,
+      "title": "Blackwell × Bellman",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 12,
+      "title": "Shannon × Blackwell",
+      "status": "local-verified",
+      "result": "Finite deterministic report pooling has exact information loss; equality iff the posterior is preserved on positive-probability cells. Fair-bit and point-prior controls.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "7e19cd865c2f5490be76e57b14d6faa326ddc499",
+        "commit": "https://github.com/Svyable/matheconlib/commit/7e19cd865c2f5490be76e57b14d6faa326ddc499",
+        "source": "https://github.com/Svyable/matheconlib/blob/7e19cd865c2f5490be76e57b14d6faa326ddc499/MathEconLib/Decision/PoolingInformation.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/7e19cd865c2f5490be76e57b14d6faa326ddc499/docs/research/Molecule12Verification.md",
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 13,
+      "title": "Blackwell × Markowitz",
+      "status": "hosted-verified",
+      "result": "Unrestricted quadratic decisions: finer reports reduce expected loss by the squared conditional-mean change divided by twice curvature. Action caps can erase that gain.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "ac6f9e2f13bcf05d7d16d567c392c483f92b9c3d",
+        "commit": "https://github.com/Svyable/matheconlib/commit/ac6f9e2f13bcf05d7d16d567c392c483f92b9c3d",
+        "source": "https://github.com/Svyable/matheconlib/blob/ac6f9e2f13bcf05d7d16d567c392c483f92b9c3d/MathEconLib/Decision/QuadraticInformation.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52347947669",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 14,
+      "title": "Le Cam × Bellman",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 15,
+      "title": "Blackwell × Vickrey",
+      "status": "local-verified",
+      "result": "Native fixed truthful mechanism: finer reports weakly improve optimal agent reporting utility; second-price example has coarse utility 0 and informed utility 1/2.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "8bd8d275649486c598316c60283926dcc69e508d",
+        "commit": "https://github.com/Svyable/matheconlib/commit/8bd8d275649486c598316c60283926dcc69e508d",
+        "source": "https://github.com/Svyable/matheconlib/blob/8bd8d275649486c598316c60283926dcc69e508d/MathEconLib/Mechanism/ReportRefinement.lean",
+        "receipt": null,
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 16,
+      "title": "Weitzman × Blackwell",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 17,
+      "title": "Shannon × Farkas",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 18,
+      "title": "Bayes × Topkis",
+      "status": "hosted-verified",
+      "result": "Posterior FOSD and statewise monotone payoff differences imply increasing differences and ordered extrema of optima; FOSD alone is insufficient.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "dd190302cae114e4d6c7facd353a0cd5854140f3",
+        "commit": "https://github.com/Svyable/matheconlib/commit/dd190302cae114e4d6c7facd353a0cd5854140f3",
+        "source": "https://github.com/Svyable/matheconlib/blob/dd190302cae114e4d6c7facd353a0cd5854140f3/MathEconLib/ComparativeStatics/PosteriorTopkis.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52357801897",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 19,
+      "title": "Blackwell × Pareto",
+      "status": "hosted-verified",
+      "result": "Joint individual-optimum feasibility under common information policies, with conflicting objectives that prevent simultaneous attainment.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "2f190ecee8c423155fd94e3cb13db954b311af8f",
+        "commit": "https://github.com/Svyable/matheconlib/commit/2f190ecee8c423155fd94e3cb13db954b311af8f",
+        "source": "https://github.com/Svyable/matheconlib/blob/2f190ecee8c423155fd94e3cb13db954b311af8f/MathEconLib/Welfare/PublicInformation.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52340570173",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 20,
+      "title": "Dasgupta–Maskin × Shapley",
+      "status": "hosted-verified",
+      "result": "Expected first-discovery marginal attribution for correlated research outcomes. Duplicated vs independent labs with equal standalone probabilities yield shares 1/4 vs 3/8.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "5298c4fff00c58881f15b0dedf114b9ebda6526f",
+        "commit": "https://github.com/Svyable/matheconlib/commit/5298c4fff00c58881f15b0dedf114b9ebda6526f",
+        "source": "https://github.com/Svyable/matheconlib/blob/5298c4fff00c58881f15b0dedf114b9ebda6526f/MathEconLibExamples/GameTheory/DiscoverySharing.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52363104798",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 21,
+      "title": "Bellman × Topkis",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 22,
+      "title": "Bellman × Farkas",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 23,
+      "title": "Markov × Poisson",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 24,
+      "title": "Markov × Dobrushin",
+      "status": "hosted-verified",
+      "result": "Finite Markov row overlap: contraction below one iff all row pairs have common positive support; positive paths certify finite-step scrambling, with absorbing-state obstruction.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "daa317745d2797cc8da87bb0eebd5c795b4d0e07",
+        "commit": "https://github.com/Svyable/matheconlib/commit/daa317745d2797cc8da87bb0eebd5c795b4d0e07",
+        "source": "https://github.com/Svyable/matheconlib/blob/daa317745d2797cc8da87bb0eebd5c795b4d0e07/MathEconLib/Probability/FinDist/MarkovScrambling.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52344187112",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 25,
+      "title": "Bellman × Birkhoff",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 26,
+      "title": "Bellman × Coase",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 27,
+      "title": "Bellman × Kolmogorov",
+      "status": "local-verified",
+      "result": "Law-dependent mixing aggregates a fine randomized policy while preserving projected next-state law and expected Bellman score. One common coarse policy need not work for all initial laws.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "298a339615f26495a6573fe4462917b31051074a",
+        "commit": "https://github.com/Svyable/matheconlib/commit/298a339615f26495a6573fe4462917b31051074a",
+        "source": "https://github.com/Svyable/matheconlib/blob/298a339615f26495a6573fe4462917b31051074a/MathEconLib/DynamicProgramming/AggregationMixedPolicy.lean",
+        "receipt": null,
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 28,
+      "title": "Bellman × Kantorovich",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 29,
+      "title": "Bellman × Ramsey",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 30,
+      "title": "Bellman × Wald",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 31,
+      "title": "Farkas × Leontief",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 32,
+      "title": "Leontief × Sherman–Morrison",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 33,
+      "title": "Leontief × Edmonds",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 34,
+      "title": "Leontief × Markowitz",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 35,
+      "title": "Leontief × Perron–Frobenius",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 36,
+      "title": "Leontief × Woodbury",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 37,
+      "title": "Leontief × Schur",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 38,
+      "title": "Leontief × Birkhoff",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 39,
+      "title": "Pigou × Leontief",
+      "status": "local-verified",
+      "result": "Nonnegative productive Leontief accounting and supporting Pigouvian rates on final demand. Native two-sector example: direct 0, embodied 1, supported quadratic marginal damage 2.",
+      "evidence": {
+        "repo": "Svyable/lightcone",
+        "revision": "5e6131ef68335d783e22bfc68000ce2fd8bf74b4",
+        "commit": "https://github.com/Svyable/lightcone/commit/5e6131ef68335d783e22bfc68000ce2fd8bf74b4",
+        "source": "https://github.com/Svyable/lightcone/blob/5e6131ef68335d783e22bfc68000ce2fd8bf74b4/experiments/embodied-pigou/EmbodiedPigou.lean",
+        "receipt": "https://github.com/Svyable/lightcone/blob/5e6131ef68335d783e22bfc68000ce2fd8bf74b4/experiments/embodied-pigou/verification.json",
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 40,
+      "title": "Coase × Hotelling",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 41,
+      "title": "Pareto × Farkas",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 42,
+      "title": "Pareto × Rawls",
+      "status": "hosted-verified",
+      "result": "For finite feasible allocations, maximize minimum welfare then break ties by total welfare to obtain Pareto-undominated choices. A tied floor alone can be dominated.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "b98d6c6c43731d235a97ccd853aa458e7ef1e7c3",
+        "commit": "https://github.com/Svyable/matheconlib/commit/b98d6c6c43731d235a97ccd853aa458e7ef1e7c3",
+        "source": "https://github.com/Svyable/matheconlib/blob/b98d6c6c43731d235a97ccd853aa458e7ef1e7c3/MathEconLib/Welfare/FloorSum.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52338641029",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 43,
+      "title": "Rawls × Blackwell",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 44,
+      "title": "Arrow × Sen",
+      "status": "local-unpublished",
+      "result": "Locally checked finite three-cycle obstruction from two decisive pairs and Pareto; proper subsets of the assumptions have strict-ranking witnesses. Public source not independently confirmed.",
+      "evidence": null
+    },
+    {
+      "id": 45,
+      "title": "Samuelson × Farkas",
+      "status": "local-verified",
+      "result": "Native finite LP for nonrival public-good provision: attaining primal and dual, exact welfare loss and sum of marginal access prices plus capacity premium.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "7b6540a3c3adb2b741c218ce91af2c43e391f01f",
+        "commit": "https://github.com/Svyable/matheconlib/commit/7b6540a3c3adb2b741c218ce91af2c43e391f01f",
+        "source": "https://github.com/Svyable/matheconlib/blob/7b6540a3c3adb2b741c218ce91af2c43e391f01f/MathEconLibExamples/Choice/SharedPublicGood.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/7b6540a3c3adb2b741c218ce91af2c43e391f01f/docs/research/Molecule45Verification.md",
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 46,
+      "title": "Sen × Afriat",
+      "status": "hosted-verified",
+      "result": "Two regular positive linear utilities rationalize the same corner-choice data yet reverse welfare comparisons outside observed alternatives.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "bc926c63007ea2c06b139393be38ab55b48e39a7",
+        "commit": "https://github.com/Svyable/matheconlib/commit/bc926c63007ea2c06b139393be38ab55b48e39a7",
+        "source": "https://github.com/Svyable/matheconlib/blob/bc926c63007ea2c06b139393be38ab55b48e39a7/MathEconLib/RevealedPreference/WelfareIdentification.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52341153217",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 47,
+      "title": "Pigou × Rawls",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 48,
+      "title": "Farkas × Koopmans",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 49,
+      "title": "Ostrom × Gale–Shapley",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 50,
+      "title": "Coase × Musgrave",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 51,
+      "title": "Cournot × Pigou",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 52,
+      "title": "Cournot × Stackelberg",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 53,
+      "title": "Vickrey × Myerson",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 54,
+      "title": "Vickrey × Blackwell",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 55,
+      "title": "Rochet × Afriat",
+      "status": "local-verified",
+      "result": "Fixed positive observation multipliers align Afriat inequalities to native Rochet report costs; concave envelope and explicit unscaled-cost mismatch.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "0d44634ef820a791f58f10ca92cc63ca622d7ba0",
+        "commit": "https://github.com/Svyable/matheconlib/commit/0d44634ef820a791f58f10ca92cc63ca622d7ba0",
+        "source": "https://github.com/Svyable/matheconlib/blob/0d44634ef820a791f58f10ca92cc63ca622d7ba0/MathEconLib/RevealedPreference/RochetBridge.lean",
+        "receipt": null,
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 56,
+      "title": "Groves × Shapley",
+      "status": "hosted-verified",
+      "result": "Two-beneficiary nonrival project: exact pivot physical-funding gap versus full funding by arrival-order marginal cost shares. Efficient truthful Groves result is separate.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "7b79de6d5b1308987fbd624186be41b374e5358b",
+        "commit": "https://github.com/Svyable/matheconlib/commit/7b79de6d5b1308987fbd624186be41b374e5358b",
+        "source": "https://github.com/Svyable/matheconlib/blob/7b79de6d5b1308987fbd624186be41b374e5358b/MathEconLibExamples/Mechanism/PublicProject.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52365769178",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 57,
+      "title": "Myerson × Topkis",
+      "status": "local-verified",
+      "result": "Posted-price strong-set and extremal monotonicity under margin-weighted increasing differences. Even native FOSD and regular discrete revenue polygons need not imply higher prices.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "0acc1984d5633ef1231ea01d9d7dc5e9742b3fb1",
+        "commit": "https://github.com/Svyable/matheconlib/commit/0acc1984d5633ef1231ea01d9d7dc5e9742b3fb1",
+        "source": "https://github.com/Svyable/matheconlib/blob/0acc1984d5633ef1231ea01d9d7dc5e9742b3fb1/MathEconLib/ValueDistribution/PostedPriceMonotonicity.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/0acc1984d5633ef1231ea01d9d7dc5e9742b3fb1/docs/research/Molecule57Verification.md",
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 58,
+      "title": "Holmström × Blackwell",
+      "status": "local-verified",
+      "result": "Refined performance reports preserve wage feasibility, incentive and participation constraints under a lift; rare-diagnostic bonus yields sharp implementability caps.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "eeb8fdcd463f82f0d056687d6127ab2aae1f8585",
+        "commit": "https://github.com/Svyable/matheconlib/commit/eeb8fdcd463f82f0d056687d6127ab2aae1f8585",
+        "source": "https://github.com/Svyable/matheconlib/blob/eeb8fdcd463f82f0d056687d6127ab2aae1f8585/MathEconLib/ContractTheory/SignalRefinement.lean",
+        "receipt": null,
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 59,
+      "title": "Hurwicz × Farkas",
+      "status": "local-verified",
+      "result": "Finite LP duality characterizes capped truthful payment feasibility by nonnegative weighted row obstructions, with optional individual rationality.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "cdbbadef4a772f5d987be1c4f10bb54fed2da311",
+        "commit": "https://github.com/Svyable/matheconlib/commit/cdbbadef4a772f5d987be1c4f10bb54fed2da311",
+        "source": "https://github.com/Svyable/matheconlib/blob/cdbbadef4a772f5d987be1c4f10bb54fed2da311/MathEconLib/Mechanism/CappedPayments.lean",
+        "receipt": null,
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 60,
+      "title": "Nash × Vickrey",
+      "status": "local-verified",
+      "result": "Native second-price pure Nash conditions via exact unilateral regret; a bounded integer menu containing truthful bids has no extra equilibria, but inefficient equilibria exist.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "5a4a981f8964df9fcda0d9ee04d7e5d5240f32ab",
+        "commit": "https://github.com/Svyable/matheconlib/commit/5a4a981f8964df9fcda0d9ee04d7e5d5240f32ab",
+        "source": "https://github.com/Svyable/matheconlib/blob/5a4a981f8964df9fcda0d9ee04d7e5d5240f32ab/MathEconLibExamples/Mechanism/SecondPriceNash.lean",
+        "receipt": null,
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 61,
+      "title": "Gale–Shapley × Hall",
+      "status": "local-verified",
+      "result": "Hall conditions after terminal stable-matching rejections characterize left coverage. Initial acceptable-graph Hall can hold while no stable full cover exists.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "23f071e0328d45b77ebaf9458f33595018fe4ebd",
+        "commit": "https://github.com/Svyable/matheconlib/commit/23f071e0328d45b77ebaf9458f33595018fe4ebd",
+        "source": "https://github.com/Svyable/matheconlib/blob/23f071e0328d45b77ebaf9458f33595018fe4ebd/MathEconLib/Matching/Classical/Marriage/Hall.lean",
+        "receipt": null,
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 62,
+      "title": "Gale–Shapley × Tarski",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 63,
+      "title": "Gale–Shapley × Pareto",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 64,
+      "title": "Shapley × Hall",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 65,
+      "title": "Arrow × Condorcet",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 66,
+      "title": "Arrow × Blackwell",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 67,
+      "title": "Nash × Monderer–Shapley",
+      "status": "local-verified",
+      "result": "Strict gain above one-sided potential error prevents repeated profiles, bounds improvement length, and gives restricted-menu regret ε+δ; sharp finite controls.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "25c6850e2e05dfb12161ed8aba2c49e4ad737347",
+        "commit": "https://github.com/Svyable/matheconlib/commit/25c6850e2e05dfb12161ed8aba2c49e4ad737347",
+        "source": "https://github.com/Svyable/matheconlib/blob/25c6850e2e05dfb12161ed8aba2c49e4ad737347/MathEconLib/GameTheory/Strategic/PotentialImprovement.lean",
+        "receipt": null,
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 68,
+      "title": "Nash × Rosenthal",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 69,
+      "title": "Nash × Kakutani",
+      "status": "local-verified",
+      "result": "Native nominal mixed Nash existence and actual payoff-error band give deviation tolerance ε+u−l, or ε+2δ for absolute error. Exact sharp pure and mixed controls.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "98ac6453b92c8a785d542a833c50e6677c5caa40",
+        "commit": "https://github.com/Svyable/matheconlib/commit/98ac6453b92c8a785d542a833c50e6677c5caa40",
+        "source": "https://github.com/Svyable/matheconlib/blob/98ac6453b92c8a785d542a833c50e6677c5caa40/MathEconLib/GameTheory/Strategic/PayoffPerturbation.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/98ac6453b92c8a785d542a833c50e6677c5caa40/docs/verification/nash-payoff-perturbation.md",
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed.",
+        "note": "Receipt-only checkpoint; links unchanged proof source and distinguishes interrupted full-fresh attempt."
+      }
+    },
+    {
+      "id": 70,
+      "title": "Shapley × Gale",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 71,
+      "title": "Markowitz × Poisson",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 72,
+      "title": "Markowitz × Farkas",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 73,
+      "title": "Markowitz × Black–Scholes",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 74,
+      "title": "Arrow–Debreu × Farkas",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 75,
+      "title": "Arrow–Debreu × Kantorovich",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 76,
+      "title": "Kelly × Shannon",
+      "status": "hosted-verified",
+      "result": "Finite log-growth identity using native KL: optimum at true probabilities; positive true mass assigned zero allocation has infinite extended loss.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "313733c424dddf72c06efca68703ed3eff90149c",
+        "commit": "https://github.com/Svyable/matheconlib/commit/313733c424dddf72c06efca68703ed3eff90149c",
+        "source": "https://github.com/Svyable/matheconlib/blob/313733c424dddf72c06efca68703ed3eff90149c/MathEconLib/Decision/KellyGrowth.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52351168127",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 77,
+      "title": "Markowitz × Rockafellar",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 78,
+      "title": "Modigliani–Miller × Coase",
+      "status": "local-verified",
+      "result": "Complete finite markets with unique positive state prices: exact priced transfer feasibility and loss under friction; native two-state example threshold η≥3/4.",
+      "evidence": {
+        "repo": "Svyable/lightcone",
+        "revision": "ac70e692c37680b43bcb501b7da19d75ada55493",
+        "commit": "https://github.com/Svyable/lightcone/commit/ac70e692c37680b43bcb501b7da19d75ada55493",
+        "source": "https://github.com/Svyable/lightcone/blob/ac70e692c37680b43bcb501b7da19d75ada55493/experiments/capital-transfer/CapitalTransfer.lean",
+        "receipt": "https://github.com/Svyable/lightcone/blob/ac70e692c37680b43bcb501b7da19d75ada55493/experiments/capital-transfer/verification.json",
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 79,
+      "title": "Merton × Bellman",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 80,
+      "title": "Fisher × Kantorovich",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 81,
+      "title": "Frisch–Waugh × Farkas",
+      "status": "hosted-verified",
+      "result": "Rank-free nuisance elimination: exact linear identified sets via residual and quotient, with annihilator condition for point identification.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "5b41e79503069af9e3d51d86efa9608b76e202a2",
+        "commit": "https://github.com/Svyable/matheconlib/commit/5b41e79503069af9e3d51d86efa9608b76e202a2",
+        "source": "https://github.com/Svyable/matheconlib/blob/5b41e79503069af9e3d51d86efa9608b76e202a2/MathEconLib/Identification/Residual.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52347065507",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 82,
+      "title": "Frisch–Waugh × Blackwell",
+      "status": "hosted-verified",
+      "result": "Nested observed-cell residualization: exact coarse-minus-fine sum-of-squares reduction weighted by child cell multiplicity. Unequal cells falsify unweighted centroids.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "ef1c9189eb5821d080612d10c95524677958244e",
+        "commit": "https://github.com/Svyable/matheconlib/commit/ef1c9189eb5821d080612d10c95524677958244e",
+        "source": "https://github.com/Svyable/matheconlib/blob/ef1c9189eb5821d080612d10c95524677958244e/MathEconLib/Statistics/NestedPanelVariation.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52349735943",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 83,
+      "title": "Rubin × Farkas",
+      "status": "hosted-verified",
+      "result": "Finite moment compatibility yields attaining sharp upper/lower treatment-effect bounds and affine LP dual readouts; equal observed data can allow opposite effects.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "e0670c3011a52c8c667e5b44ce841b5f85f402b3",
+        "commit": "https://github.com/Svyable/matheconlib/commit/e0670c3011a52c8c667e5b44ce841b5f85f402b3",
+        "source": "https://github.com/Svyable/matheconlib/blob/e0670c3011a52c8c667e5b44ce841b5f85f402b3/MathEconLib/CausalInference/ResponseMomentBounds.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52352427643",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 84,
+      "title": "Rubin × Kantorovich",
+      "status": "local-verified",
+      "result": "Fixed binary potential-outcome marginals give sharp attaining beneficiary interval and squared individual-effect bounds; equal arm marginals need not determine dependence.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "ec3df13b9a0368f9ddf6abe271f65cc531a5a0c0",
+        "commit": "https://github.com/Svyable/matheconlib/commit/ec3df13b9a0368f9ddf6abe271f65cc531a5a0c0",
+        "source": "https://github.com/Svyable/matheconlib/blob/ec3df13b9a0368f9ddf6abe271f65cc531a5a0c0/MathEconLib/CausalInference/BinaryBenefitCoupling.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/ec3df13b9a0368f9ddf6abe271f65cc531a5a0c0/docs/research/Molecule84Verification.md",
+        "hostedRun": null,
+        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+      }
+    },
+    {
+      "id": 85,
+      "title": "Pearl × Blackwell",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 86,
+      "title": "Wald × Farkas",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 87,
+      "title": "Bayes × Le Cam",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 88,
+      "title": "Neyman × Blackwell",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 89,
+      "title": "Hansen × Farkas",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 90,
+      "title": "Afriat × Kantorovich",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 91,
+      "title": "Coase × Shannon",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 92,
+      "title": "Shannon × Bellman",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 93,
+      "title": "Farkas × Edmonds",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 94,
+      "title": "Kantorovich × Ostrom",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 95,
+      "title": "Shapley × Blackwell",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 96,
+      "title": "Markov × Maxwell",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 97,
+      "title": "Stokes × Farkas",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 98,
+      "title": "Noether × Bellman",
+      "status": "hosted-verified",
+      "result": "Native state-dependent action-fiber bijections transport Bellman steps, finite values and discounted fixed point. Symmetry alone need not lift actions or admit an invariant deterministic selector.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "e0cde3ed78e84151ea9da347719d2b10ed3c72d9",
+        "commit": "https://github.com/Svyable/matheconlib/commit/e0cde3ed78e84151ea9da347719d2b10ed3c72d9",
+        "source": "https://github.com/Svyable/matheconlib/blob/e0cde3ed78e84151ea9da347719d2b10ed3c72d9/MathEconLib/DynamicProgramming/ActionFiberTransport.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52353067609",
+        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+      }
+    },
+    {
+      "id": 99,
+      "title": "Galois × Nash",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    },
+    {
+      "id": 100,
+      "title": "Pólya × Edmonds",
+      "status": "proposed",
+      "result": null,
+      "evidence": null
+    }
+  ]
+}
