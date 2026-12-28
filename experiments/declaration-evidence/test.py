@@ -21,5 +21,8 @@ assert compare(a,bad)["status"] == "not_comparable"
 bad = copy.deepcopy(b)
 bad["declarations"] = [x for x in bad["declarations"] if not x["name"].endswith(".target")]
 assert next(x for x in compare(a,bad)["declarations"] if x["name"].endswith(".target"))["status"] == "not_requested_on_both_sides"
+assert ("ReviewFixture.target", "ReviewFixture.proofA", "body") in d["direct_caller_delta"]["removed"]
+assert ("ReviewFixture.target", "ReviewFixture.proofB", "body") in d["direct_caller_delta"]["added"]
+assert not any("ReviewFixture.mereMention" in e for k in ("added", "removed") for e in d["direct_caller_delta"][k])
 assert markdown(d) == markdown(compare(a,b))
 print("compiled fixture checks passed")

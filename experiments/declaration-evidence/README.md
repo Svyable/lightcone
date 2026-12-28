@@ -34,3 +34,5 @@ historical base 28937b8d against exact head 268e193e; this is not the current
 main tip. The workflow builds just the named module, not all Mathlib; no CI
 status or independent replay is claimed until observed. All external actions
 are out of scope. No automatic approval.
+
+Reviewer-facing comparison: [REVIEWER-NOTE.md](REVIEWER-NOTE.md). Reproduce the compiled fixture with `bash demo.sh`.

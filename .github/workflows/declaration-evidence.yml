@@ -22,16 +22,7 @@ jobs:
           lake-package-directory: experiments/declaration-evidence
       - name: Compile and compare actual fixture modules
         working-directory: experiments/declaration-evidence
-        run: |
-          set -euo pipefail
-          lean --version
-          for side in before after; do
-            (cd fixtures/$side && lean -o ReviewFixture.olean ReviewFixture.lean)
-            LEAN_PATH="$PWD/fixtures/$side" lean -DwarningAsError=true --run Capture.lean "fixture-$side" "$(cat lean-toolchain)" ReviewFixture ReviewFixture.target ReviewFixture.gone ReviewFixture.added ReviewFixture.strengthened > "$side.json" || { cat "$side.json"; exit 1; }
-          done
-          python3 test.py before.json after.json
-          python3 diff.py before.json after.json > diff.json
-          python3 diff.py --markdown before.json after.json > diff.md
+        run: bash demo.sh
       - uses: actions/upload-artifact@v4
         with:
           name: compiled-fixture
