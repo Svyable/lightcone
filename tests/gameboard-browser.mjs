@@ -4,7 +4,7 @@ const browser=await chromium.launch({headless:true});
 try{for(const viewport of [{width:1400,height:900},{width:390,height:844}]){
  const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/*',route=>route.request().url().startsWith('http://127.0.0.1:4173/')?route.continue():route.abort());
- await page.goto('http://127.0.0.1:4173/libs/gameboard/');await page.getByText('26',{exact:true}).waitFor();
+ await page.goto('http://127.0.0.1:4173/libs/gameboard/');await page.locator('.points').waitFor();assert.match(await page.locator('.points').textContent(),/^26impact points$/);
  assert.equal(await page.locator('.event').count(),9);
  assert.equal(await page.locator('.badge-card.earned').count(),5);
  await page.locator('#filter').selectOption('pending');assert.equal(await page.locator('.event').count(),1);
