@@ -47,3 +47,7 @@ The Unit fixture is an optional rendered snapshot, not the canonical ledger or v
 - A same-head SHA is a necessary evidence binding for a Lean claim, not sufficient declaration-scope verification. Inspect the source declaration, theorem statement, and named axiom/replay receipt before authoring a verification event. Distinct claims can share a commit hash without sharing proof scope. The viewer verifies recorded receipt types and the active head; it cannot infer that a second theorem is proved from another theorem's receipt. Never copy proof status across nodes merely because their hashes match.
 
 Future protocol versions may add timestamped/head-scoped edges and machine-readable declaration-specific evidence binding. This narrowly scoped portability revision does not change the v1 schema.
+
+## Optional Snowball execution skill
+
+[Snowball](https://github.com/Svyable/snowball) is the operational companion to this evidence ledger. It provides a portable [agent skill](https://github.com/Svyable/snowball/blob/main/SKILL.md) for read-only mention/event reconciliation, deduplicated reviewer and dependency triage, mathematical attacks, exact-head verification and respectful landing. Its [graph-search protocol](https://github.com/Svyable/snowball/blob/main/references/graph-search.md) treats proof-premise retrieval as an experiment rather than a verification event. Use it only within the owner's explicit scope. It grants no new access or permission, and does not modify the v1 status or edge semantics.
