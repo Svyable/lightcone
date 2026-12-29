@@ -10,8 +10,8 @@ const firstProof = d=>d.elements.find(e=>e.status==="named-theorem");
 test("six pinned shelves, 300 seed definitions, proposed labels and theorem receipts are distinct",()=>{
   assert.equal(validateCatalog(data),data);
   assert.deepEqual(data.libraries.map(x=>x.id),["MEL","AgriLib","EnergyLib","WaveLib","TokenLib","LibLib"]);
-  assert.deepEqual(summarize(data),{rows:478,seeds:300,proposedLabels:100,definitions:315,
-    theorems:26,nativeSourceOnly:14,editorial:20,proposed:103});
+  assert.deepEqual(summarize(data),{rows:501,seeds:300,proposedLabels:100,definitions:326,
+    theorems:38,nativeSourceOnly:14,editorial:20,proposed:103});
   for(const lib of ["AgriLib","EnergyLib","WaveLib"]){
     const rows=data.elements.filter(e=>e.library===lib&&e.task);
     assert.equal(rows.length,100);
@@ -57,4 +57,13 @@ test("source URLs are immutable and receipts point to their own workflow",()=>{
     "/TokenLib/Semantics/OrderInvariant.lean#L"+row.source.line);
   assert.match(receiptUrl(lib,r),/\/actions\/runs\/52422780165\/job\/162162621630$/);
   assert.notEqual(r.proofRevision,lib.revision);
+});
+
+test("ConsumerLock merged source and exact proof receipt are separate, synthetic fixture excluded",()=>{
+ const rows=data.elements.filter(e=>e.receipt==="liblib-consumer-lock");
+ assert.equal(rows.length,23);assert.equal(rows.filter(e=>e.kind==="theorem").length,12);
+ assert.ok(rows.every(e=>e.source.revision==="19b85658b073a6f99905844583985d642839d965"&&!e.source.declaration.startsWith("LibLibTest")));
+ const r=data.receipts.find(x=>x.id==="liblib-consumer-lock");
+ assert.equal(r.proofRevision,"2a0acc7af76a6d900ff01e1e7e1c757cf9cf9008");assert.equal(r.names.length,107);
+ assert.match(r.note,/compiled dependency export unavailable/);
 });

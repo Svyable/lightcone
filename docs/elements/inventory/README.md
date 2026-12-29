@@ -29,8 +29,8 @@ The December 29 snapshot is derived from public immutable repository APIs:
   presence row with no matched receipt is intentionally conservative; it does
   not say the theorem is unproved elsewhere.
 
-The present data has 478 inventory rows: 300 seeded definitions and 15 other
-named type/definition audits, 26 distinct named theorem receipts, 34 source-only
+The refreshed data has 501 inventory rows: 300 seeded definitions and 26 other
+named type/definition audits, 38 distinct named theorem receipts, 34 source-only
 or editorial-source records and 103 proposed records (100 semantic labels and
 three editorial mechanisms without a matched native declaration).
 These counts are **not molecule counts**. Current source revision and exact proof
@@ -63,3 +63,7 @@ receipt links are recorded at immutable revisions.
 This snapshot is authored under Lightcone's existing repository license. Source
 and documentation rights remain with their respective libraries; the inventory
 does not relicense third-party dependencies.
+
+## Consumer-lock refresh
+
+LibLib #6 merged at `19b85658b073a6f99905844583985d642839d965`. The 23 new native core declarations (11 definitions/types, 12 theorems) have source blob `4820e1606c0b933d64f4a70a7a8c0671fa9a2e6f`, identical to exact proven head `2a0acc7af76a6d900ff01e1e7e1c757cf9cf9008` with 107 named standard-axiom audits and five target-module independent replays. The 41 added audit entries include tests; synthetic test declarations do not become native elements. The actual irrigation source is checked, but compiled-use export remains unavailable. No rank, score or compiled-reuse credit is changed.

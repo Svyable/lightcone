@@ -11,8 +11,8 @@ try{
   await page.locator('a[href="inventory/"]').first().click();
   await page.waitForURL("**/elements/inventory/");
   await page.waitForFunction(()=>document.querySelector("#seedCount").textContent==="300");
-  assert.equal(await page.locator("#definitionCount").textContent(),"315");
-  assert.equal(await page.locator("#theoremCount").textContent(),"26");
+  assert.equal(await page.locator("#definitionCount").textContent(),"326");
+  assert.equal(await page.locator("#theoremCount").textContent(),"38");
   assert.equal(await page.locator("#labelCount").textContent(),"100");
   await page.locator("#library").selectOption("AgriLib");
   await page.locator("#query").fill("bulkDensity");
@@ -34,8 +34,13 @@ try{
   await page.locator("#status").selectOption("proposed");
   await page.locator('[data-element-id="TokenLib:T001"]').waitFor();
   assert.equal(await page.locator('[data-element-id="TokenLib:T001"]').getAttribute("data-status"),"proposed");
+  await page.locator("#library").selectOption("LibLib");
+  await page.locator("#query").fill("promotion_mono");
+  await page.locator("#status").selectOption("named-theorem");
+  await page.locator('[data-element-id="LibLib:LibLib.Ledger.promotion_mono"]').waitFor();
+  assert.match(await page.getByRole("link",{name:/Receipt 2a0acc7a/}).getAttribute("href"),/runs\/52430564317/);
   await page.locator("#clear").click();
-  assert.match(await page.locator("#resultCount").textContent(),/478 matching rows/);
+  assert.match(await page.locator("#resultCount").textContent(),/501 matching rows/);
   await page.locator("#more").click();
   assert.equal(await page.locator(".inv-card").count(),96);
   await page.screenshot({path:"artifacts/elements-inventory-desktop.png",fullPage:false});

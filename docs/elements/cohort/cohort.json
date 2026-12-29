@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "scope": "First typed planning cohort; targets are candidate mathematical statements, not proved results. Existing references are excluded from new candidate counts; cross-tags never count twice.",
+  "scope": "First typed planning cohort; proof progress links exact native theorem receipts but a partial seam is not a closed molecule. Existing references remain excluded from candidate counts; cross-tags count once.",
   "inventory": {
-    "revision": "7c891ed48115c7647fdaca9382522f6958a77caf",
-    "path": "docs/elements/inventory/catalog.json",
-    "blob": "df16d8bd66e1adeb5a361fa1aa4b2b14cb978d99"
+    "revision": "36f66d361b4c6113f5a75972c4d11d5449c09154",
+    "blob": "cdfd4988f81775e43285a3de4e5ad15b27b880ae",
+    "path": "docs/elements/inventory/catalog.json"
   },
   "targetPerLibrary": 100,
   "checkpoint": 50,
@@ -27,7 +27,7 @@
       "General Boolean coalition, probability, graph and uncertainty labels remain proposals until native contexts and executable checks exist."
     ],
     "LibLib": [
-      "Only 14 curated native atoms; need provenance authenticity, revocation/version policy, independent issuer semantics, artifact dependency closure and sound source-hash verification before expanding.",
+      "37 curated native atoms including exact ConsumerLock gate, but provenance authenticity, revocation/version policy, independent issuer semantics, dependency closure and validated source hashing remain missing.",
       "Catalogue discovery count is not proof count; do not equate receipt presence with validity."
     ]
   },
@@ -1297,7 +1297,17 @@
       "state": "candidate",
       "tags": [
         "LibLib"
-      ]
+      ],
+      "progress": {
+        "status": "partial",
+        "scope": "Exact arbitrary-inclusion coverage, required-gate and compiled-promotion monotonicity proved. Prior required_merge_iff describes receipt-kind union.",
+        "remaining": "No new named theorem computing the exact missing-kind repair set; issuer authenticity and revocation external.",
+        "evidence": [
+          "LibLib:LibLib.Ledger.covers_mono",
+          "LibLib:LibLib.Ledger.required_mono",
+          "LibLib:LibLib.Ledger.promotion_mono"
+        ]
+      }
     },
     {
       "id": "LibLib:merge-stale-pin",
@@ -1315,7 +1325,16 @@
       "state": "candidate",
       "tags": [
         "LibLib"
-      ]
+      ],
+      "progress": {
+        "status": "partial",
+        "scope": "Exact rejection under wrong consumer lock, including same source with restamped synthetic edge. Original registry exact-key receipt rejection remains intact.",
+        "remaining": "Exact minimum new-key evidence-kind repair set is not yet proved. Digest validation remains external.",
+        "evidence": [
+          "LibLib:LibLib.Ledger.not_promotion_of_wrong_lock",
+          "LibLib:LibLib.Ledger.hasPromotion_iff"
+        ]
+      }
     },
     {
       "id": "LibLib:dedup-graph",
@@ -1353,7 +1372,23 @@
       "state": "candidate",
       "tags": [
         "LibLib"
-      ]
+      ],
+      "progress": {
+        "status": "partial",
+        "scope": "Exact candidate partition under the stricter compiled-observation promotion gate; no created or lost candidate edges, no overlap.",
+        "remaining": "Endpoint-specific blocker attribution and exact delta from one artifact upgrade not yet proved.",
+        "evidence": [
+          "LibLib:LibLib.Ledger.mem_eligibleEdges",
+          "LibLib:LibLib.Ledger.mem_blockedEdges",
+          "LibLib:LibLib.Ledger.partition_membership",
+          "LibLib:LibLib.Ledger.partition_disjoint"
+        ],
+        "pilot": {
+          "status": "blocked",
+          "scope": "Actual irrigation free_tank_iff source checked, but no compiled immediate-dependency export at recorded consumer lock; synthetic direct checks are not real reuse.",
+          "url": "https://github.com/Svyable/LibLib/blob/2a0acc7af76a6d900ff01e1e7e1c757cf9cf9008/checks/consumer-lock-pilot.md"
+        }
+      }
     },
     {
       "id": "LibLib:minimal-gap-closure",
@@ -1416,5 +1451,10 @@
         "scope": "Already present in the pinned elements inventory; consult named receipts on linked atoms."
       }
     }
-  ]
+  ],
+  "previousInventory": {
+    "revision": "7c891ed48115c7647fdaca9382522f6958a77caf",
+    "path": "docs/elements/inventory/catalog.json",
+    "blob": "df16d8bd66e1adeb5a361fa1aa4b2b14cb978d99"
+  }
 }
