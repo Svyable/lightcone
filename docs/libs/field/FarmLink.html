@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farm Link · Grain sharing</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#163e35;font:16px/1.5 system-ui,sans-serif}
+main{margin:auto;max-width:1020px;padding:24px clamp(14px,4vw,42px)}header{display:flex;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid #9aac9f}
+header,small{font:600 12px/1.5 monospace;text-transform:uppercase;letter-spacing:.06em}
+h1,h2,strong{font:normal clamp(36px,5vw,54px)/1.06 Georgia,serif;letter-spacing:-.03em;margin:26px 0 12px}h2{font-size:27px}p{max-width:78ch;margin:10px 0}
+button,input{border:1px solid #bdc8be;background:#fffef8;color:inherit;border-radius:7px;padding:9px;font-size:16px;font-family:inherit;min-height:42px}
+button{font-size:14px;cursor:pointer;margin:3px 0}button:hover,button:focus-visible{background:#ffda87}
+input{display:block;width:100%;margin-top:3px;font-variant-numeric:tabular-nums}label{font-size:13px;font-weight:550;min-width:0}
+article{background:#153f36;color:#f8f7ed;border-radius:16px;padding:22px;margin:18px 0}article p{margin:10px 0 0}strong{display:block;color:#ffdc92;font-size:clamp(26px,4vw,42px);margin:7px 0;overflow-wrap:anywhere}
+.grid,.farm,.road,.line{display:grid;gap:10px;align-items:end}.grid{grid-template-columns:1fr 1fr;align-items:start}.grid>*{min-width:0}
+.farm{grid-template-columns:repeat(4,1fr);background:#e7ede3;border-radius:12px;padding:14px;margin-bottom:10px}
+.farm b{grid-column:1/-1}.road{grid-template-columns:70px repeat(3,1fr);border-bottom:1px solid #c8d1c5;padding:10px 0}
+.road b{align-self:center}.line{grid-template-columns:1fr 1fr;align-items:center;border-bottom:1px solid #c8d1c5;padding:9px 0}
+.line b{text-align:right}section{border-top:1px solid #9aac9f;margin-top:24px}
+#answer,#ledger,footer,details{overflow-wrap:anywhere}details{margin-top:15px}summary{cursor:pointer;font-weight:600}
+footer{font-size:14px;margin-top:26px;border-top:1px solid #a6b6a8;padding-top:14px}a{color:inherit}
+#scale{max-width:130px;display:inline;margin-left:12px}.tag{background:#e4ebdd;padding:12px;border-left:4px solid #44705d}
+@media(max-width:620px){.grid{grid-template-columns:1fr}header{font-size:10px}.farm{grid-template-columns:1fr 1fr}.road{grid-template-columns:51px repeat(3,minmax(0,1fr));gap:5px}.road label{font-size:12px}.road input{padding:6px}article{padding:16px}}
+@media print{button{display:none}article,strong{background:white;color:black}.farm,.road,article{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><span>Field desk / Farm Link</span><span>AgriLib · Sharing</span></header>
+<h1>Can the farms cover every order?</h1>
+<p>Ship grain once today, then keep enough at each farm for its next delivery. Compare the least grain the group must buy with the cheapest plan including freight.</p>
+<button id="pair">Two farms</button> <button id="relay">Relay bottleneck</button> <button id="expensive">Expensive road</button> <button id="blocked">Small store</button>
+<article id="answer" aria-live="polite"></article>
+<div id="ledger"></div>
+<section><h2>Farm ledgers</h2><p>All quantities in tonnes. The retained percentage applies to old stock before each harvest. Trading occurs after today’s harvest, before delivery.</p>
+<div id="farms"></div></section>
+<section><h2>Directed roads</h2><p>Each road carries its base capacity plus the multiplier times its upgrade. A road with zero upgrade stays fixed. Freight is the full cost per tonne along that road.</p>
+<label>Upgrade multiplier<input id="scale" inputmode="decimal" value="0"></label>
+<div id="roads"></div></section>
+<footer><b>Scope and assumptions</b>
+<p>Two or three farms, one shipping window, one future period. Relays and divisible, lossless shipments are allowed. Local replacement grain is unlimited and can be relayed. Buying and delivery happen in the same window. Unused surplus has no value and can leave freely. No unloading limit, travel delay, later imports, separate trips, fixed road charges or interest.</p>
+<p>Use positive retention up to 100% and nonnegative inputs of up to six whole digits and two decimals. Fractions are computed exactly. Tonnes round to the nearest kilogram, costs to cents, the maximum connection fee down to cents and minimum upgrade scale up to 0.01. Compare exact thresholds below.</p>
+<details><summary>Exact figures and proof references</summary><pre style="white-space:pre-wrap" id="exact"></pre>
+<p>AgriLib.Cooperative.Sharing · sharing_iff, least_transport, least_external, connection_fee. The browser enumerates cuts and solves the linear cost problem using a residual network. Lean verifies the mathematical statements. The implementation and user inputs are separate.</p>
+<a href="https://github.com/Svyable/AgriLib/pull/6">Lean source and checks</a> · <a href="https://svyable.github.io/lightcone/libs/field/SurplusDesk.html">Surplus Desk</a></details>
+<button onclick="print()">Print plan</button></footer></main>
+<script>
+const $=id=>document.getElementById(id),name=i=>'ABC'[i],max=(x,y)=>x>y?x:y,min=(x,y)=>x<y?x:y
+const fields=['Stock','Kept %','Harvest','Due now','Capacity','Next kept %','Next harvest','Next due','Buy $/t']
+const pair=[[8,75,1,2,8,100,0,0,10],[4,50,0,0,6,50,0,3,10]]
+function inputs(labels,values,prefix){return labels.map((label,i)=>'<label>'+label+'<input inputmode="decimal" aria-label="'+prefix+' '+label+'" value="'+values[i]+'"></label>').join('')}
+function load(farms,arcs){
+ $('scale').value='0'
+ $('farms').innerHTML=farms.map((row,i)=>'<div class="farm"><b>Farm '+name(i)+'</b>'+inputs(fields,row,name(i))+'</div>').join('')
+ let out=''
+ farms.forEach((_,i)=>farms.forEach((_,j)=>{if(i!==j){
+  const key=name(i)+name(j)
+  out+='<div class="road" data-i="'+i+'" data-j="'+j+'"><b>'+name(i)+' → '+name(j)+'</b>'+inputs(['Base t','Upgrade t','$/t'],arcs[key]||[0,0,0],key)+'</div>'
+ }}))
+ $('roads').innerHTML=out
+ render()
+}
+function read(el){
+ if(!/^\d{1,6}(\.\d{1,2})?$/.test(el.value))throw Error('Enter nonnegative numbers with up to six whole digits and two decimal places.')
+ const [w,f='']=el.value.split('.');return BigInt(w)*100n+BigInt(f.padEnd(2,'0'))
+}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function frac(a,b){let g=gcd(a,b);return a/g+' / '+b/g}
+function fmt(x,d,k=2,round='near'){
+ let a=10n**BigInt(k),n=(x*a+(round==='up'?d-1n:round==='near'?d/2n:0n))/d
+ return (n/a).toLocaleString('en-US')+'.'+String(n%a).padStart(k,'0')
+}
+// Successive shortest augmenting paths. Reverse arcs allow earlier choices to be revised.
+function cheapest(needs,prices,links){
+ const n=needs.length,S=n,T=n+1,edges=[],limit=needs.reduce((s,x)=>s+max(x,0n),0n)
+ function arc(i,j,c,w){
+  let e={i,j,c,w},r={i:j,j:i,c:0n,w:-w};e.rev=r;r.rev=e;edges.push(e,r);return e
+ }
+ let buy=needs.map((x,i)=>{if(x>0n)arc(i,T,x,0n);if(x<0n)arc(S,i,-x,0n);return arc(S,i,limit,prices[i])})
+ let road=links.map(([i,j,c,w])=>arc(i,j,c,w))
+ let remaining=limit,cost=0n
+ while(remaining>0n){
+  let d=Array(n+2).fill(null),prev=[];d[S]=0n
+  for(let k=0;k<n+1;k++)for(const e of edges)if(e.c>0n&&d[e.i]!==null&&(d[e.j]===null||d[e.j]>d[e.i]+e.w)){
+   d[e.j]=d[e.i]+e.w;prev[e.j]=e
+  }
+  let q=remaining,path=[]
+  for(let i=T;i!==S;i=prev[i].i){if(!prev[i]||path.length>n+1)throw Error('No valid route witness.');path.push(prev[i]);q=min(q,prev[i].c)}
+  for(let e of path){e.c-=q;e.rev.c+=q}
+  remaining-=q;cost+=q*d[T]
+ }
+ return {cost,buy:buy.map(e=>e.rev.c),flow:road.map(e=>e.rev.c)}
+}
+function solve(farms,arcs,t){
+ let n=farms.length
+ for(const [i,row] of farms.entries()){
+  for(const j of [1,5])if(row[j]<=0n||row[j]>10000n)throw Error('Farm '+name(i)+' needs both retained percentages in (0, 100].')
+ }
+ const D=farms.reduce((d,row)=>d*row[5],1000000n)
+ const needs=farms.map(([s,r,h,w,c,q,k,v],i)=>{
+  const reserve=max(v-k,0n)*100n*D/q
+  if(s>c||reserve>c*D/100n)throw Error('Farm '+name(i)+' lacks storage. Opening stock and next reserve must each fit. The minimum store here is '+fmt(max(s*D/100n,reserve),D,3,'up')+' t. More road capacity cannot fix it.')
+  return reserve-(s*r*D/1000000n+(h-w)*D/100n)
+ })
+ const links=arcs.map(([i,j,b,u,w])=>[i,j,(100n*b+t*u)*D/10000n,w])
+ let worst=0n,group='',block='',num=0n,den=1n,critical=''
+ for(let mask=1;mask<1<<n;mask++){
+  let z=0n,v=0n,names=[]
+  for(let i=0;i<n;i++)if(mask>>i&1){z+=needs[i];names.push(name(i))}
+  for(const [i,j,b,u] of arcs)if(!(mask>>i&1)&&(mask>>j&1)){z-=b*D/100n;v+=u*D/100n}
+  let gap=z-v*t/100n,desc=names.join(' + ')
+  if(gap>worst){worst=gap;group=desc}
+  if(z>0n&&v===0n)block=desc
+  if(v>0n&&z*den>num*v){num=z;den=v;critical=desc}
+ }
+ const prices=farms.map(x=>x[8]),alone=needs.reduce((s,x,i)=>s+max(x,0n)*prices[i],0n)
+ return {D,needs,worst,group,block,num,den,critical,alone,...cheapest(needs,prices,links)}
+}
+function render(){
+ $('ledger').textContent='';$('exact').textContent=''
+ try{
+  let vals=row=>Array.from(row.querySelectorAll('input'),read)
+  let farms=Array.from(document.querySelectorAll('.farm'),vals),arcs=Array.from(document.querySelectorAll('.road'),r=>[+r.dataset.i,+r.dataset.j,...vals(r)])
+  let r=solve(farms,arcs,read($('scale'))),D=r.D,t=x=>fmt(x,D,3)+' t',cash=x=>'$'+fmt(x,100n*D)
+  let line=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>'
+  $('answer').innerHTML='<div class="grid"><div><small>Minimum outside grain</small><strong>'+t(r.worst)+'</strong></div><div><small>Maximum connection fee</small><strong>$'+fmt(r.alone-r.cost,100n*D,2,'down')+'</strong></div></div><p>'+(r.worst?'Binding group · '+r.group+'. Its need exceeds incoming capacity.':'Sharing can cover every delivery without outside purchases.')+'</p>'
+  let details=r.block?'No multiplier works. Group '+r.block+' has a deficit and no upgrade entering it.':'Minimum multiplier from the base roads · '+fmt(r.num,r.den,2,'up')+'×'+(r.critical?' (limited by '+r.critical+')':'')
+  let out='<p class="tag">'+details+'</p><h2>Least-cost plan</h2>'+line('Isolated bill',cash(r.alone))+line('With roads, before connection fee',cash(r.cost))+line('Outside purchases at least cost',t(r.buy.reduce((x,y)=>x+y,0n)))
+  if(r.buy.reduce((x,y)=>x+y,0n)>r.worst)out+='<p>Buying locally avoids expensive freight. The cheapest plan buys more than the physical minimum.</p>'
+  r.flow.forEach((x,k)=>{if(x>0n)out+=line('Ship '+name(arcs[k][0])+' → '+name(arcs[k][1]),t(x))})
+  r.buy.forEach((x,i)=>{if(x>0n)out+=line('Buy at '+name(i),t(x))})
+  out+='<h2>Before sharing</h2>'
+  r.needs.forEach((x,i)=>out+=line('Farm '+name(i),x<0n?t(-x)+' spare':x>0n?t(x)+' needed':'Balanced'))
+  $('ledger').innerHTML=out
+  $('exact').textContent='Minimum outside tonnes = '+frac(r.worst,D)+'\nMaximum fee in dollars = '+frac(r.alone-r.cost,100n*D)+'\nScale = '+(r.block?'blocked':frac(r.num,r.den))
+ }catch(e){$('answer').textContent=e.message}
+}
+$('pair').onclick=()=>load(pair,{AB:[4,1,3]})
+$('relay').onclick=()=>load([[8,100,0,0,8,100,0,0,10],[0,100,0,3,2,100,0,0,10],[0,100,0,4,4,100,0,0,10]],{AB:[5,1,1],BC:[4,0,2]})
+$('blocked').onclick=()=>load([pair[0],[4,50,0,0,5,50,0,3,10]],{AB:[4,1,3]})
+$('expensive').onclick=()=>load(pair,{AB:[4,1,15]})
+document.addEventListener('input',render);$('pair').click()
+</script></body></html>

@@ -1,0 +1,27 @@
+name: Farm Link comparison
+on:
+  pull_request:
+    paths: ['docs/libs/field/FarmLink.html','docs/libs/field/farm_test.py','scripts/publish-docs.mjs','.github/workflows/farm-link.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
+          node scripts/publish-docs.mjs --out "$RUNNER_TEMP/site"
+          cmp docs/libs/field/FarmLink.html "$RUNNER_TEMP/site/libs/field/FarmLink.html"
+          grep -F 'href="./FarmLink.html"' "$RUNNER_TEMP/site/libs/field/index.html"
+          python -m pip install scipy==1.15.3 playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python docs/libs/field/farm_test.py
