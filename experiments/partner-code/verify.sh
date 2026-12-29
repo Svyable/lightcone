@@ -14,9 +14,10 @@ read -ra modules < "$here/mods"
 lake exe cache get "${modules[@]}"
 test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 lake build MathEconLib.Matching.Classical.Marriage.CountingBounds MathEconLib.Matching.Classical.Marriage.LoneWolf MathEconLibExamples.Matching.DistributiveMarriage
-export LEAN_PATH=".:$(lake env printenv LEAN_PATH)"
+mkdir proof-build
+export LEAN_PATH="$(lake env printenv LEAN_PATH):$PWD/proof-build"
 for m in PartnerCode Sharp; do
-  lean -DwarningAsError=true -o "$m.olean" "$m.lean"
+  lean -DwarningAsError=true -o "proof-build/$m.olean" "$m.lean"
   leanchecker --verbose "$m"
 done
 lean -DwarningAsError=true Audit.lean | tee audit
