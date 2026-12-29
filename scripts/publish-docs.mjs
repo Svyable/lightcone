@@ -39,6 +39,7 @@ const authored = ['libs/index.html','libs/ecosystem.css','libs/ecosystem.mjs','l
 authored.push("libs/discovery/atlas.css","libs/discovery/atlas.mjs","libs/discovery/index.html","libs/discovery/methods.json","libs/snowball-lab/engine.mjs","libs/snowball-lab/index.html","libs/snowball-lab/lab.css","libs/snowball-lab/lab.mjs","libs/snowball-lab/sample.json");
 authored.push('libs/milestones/index.html','libs/milestones/milestones.json','libs/milestones/milestones.mjs');
 authored.push('libs/field/SurplusDesk.html');
+authored.push('elements/inventory/index.html','elements/inventory/inventory.css','elements/inventory/app.mjs','elements/inventory/inventory.mjs','elements/inventory/catalog.json');
 const separate = outIndex >= 0;
 const publication = [...files,...(separate?authored:[])];
 for (const name of publication) {

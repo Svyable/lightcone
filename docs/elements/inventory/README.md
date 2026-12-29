@@ -1,0 +1,65 @@
+# Elements-first source inventory
+
+The [static inventory](index.html) is a pinned, searchable foundation for the proposed
+100-molecule program across MEL, AgriLib, EnergyLib, WaveLib, TokenLib and LibLib.
+It is **not** a claim that 600 molecules have been proved. FraudLib is a separate,
+lower-priority evidence project. Snowball and Lightcone organize shared method and
+evidence rather than duplicating the library-level counts.
+
+## Snapshot construction
+
+The December 29 snapshot is derived from public immutable repository APIs:
+
+- Reuse the existing 23 editorial MEL atoms, then inspect representative native
+  declarations in the actual pinned main source. No namesake theory is asserted
+  from a representative declaration.
+- Read the three native task manifests; verify all 300 named seed definition
+  headers against the exact Lean source blobs. Preserve the original task ID,
+  statement, source module and open status. An audit of a definition is never
+  evidence of the proposed theorem's closure.
+- Read TokenLib's 100 proposed labels from its dictionary; separately inspect
+  the actual typed semantic token and positional-weight API.
+- Inspect LibLib's native exact evidence register. Discovered repositories are
+  not proof declarations or elements.
+- Check source receipts against observed successful workflow head metadata.
+  When the upstream receipt explicitly names a source-equivalent head, use the
+  actual verified workflow revision and matching proof-source blob. Preserve
+  the original reported revision separately.
+- Curate a small set of theorem and mechanism leaves from actual source. A source
+  presence row with no matched receipt is intentionally conservative; it does
+  not say the theorem is unproved elsewhere.
+
+The present data has 478 inventory rows: 300 seeded definitions and 15 other
+named type/definition audits, 26 distinct named theorem receipts, 34 source-only
+or editorial-source records and 103 proposed records (100 semantic labels and
+three editorial mechanisms without a matched native declaration).
+These counts are **not molecule counts**. Current source revision and exact proof
+revision are separate keys. One older EnergyLib prefix-capacity receipt does not
+match the current source blob, and one bridge workflow was inaccessible during
+the metadata scan; neither is counted as a current named proof from that basis.
+
+## Validation
+
+Offline: `node --test docs/elements/inventory/inventory.test.mjs`.
+Tests reject duplicate declarations, stale source/receipt blobs, false proof labels,
+definition-based task closure and failed receipt metadata. Browser tests exercise
+the published entry route, search, filters, exact links and mobile viewport.
+No network request is needed to browse the catalog after loading these static files.
+
+Opt-in public pin recheck:
+
+```sh
+node scripts/verify-elements-pins.mjs --network
+node scripts/verify-elements-pins.mjs --network --runs
+```
+
+The first checks raw pinned file bytes using Git blob hashing, source header lines,
+the task/label manifests and the reused MEL taxonomy. The second additionally
+verifies public workflow head and conclusion metadata. Neither authenticates
+issuers or independently runs Lean. A missing source or receipt fails the check;
+it is not silently upgraded to a proof. Source licenses and original native
+receipt links are recorded at immutable revisions.
+
+This snapshot is authored under Lightcone's existing repository license. Source
+and documentation rights remain with their respective libraries; the inventory
+does not relicense third-party dependencies.

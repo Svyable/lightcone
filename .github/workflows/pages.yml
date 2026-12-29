@@ -28,6 +28,10 @@ jobs:
           grep -Fq 'href="molecules/"' "$RUNNER_TEMP/lightcone-site/elements/index.html"
           for f in index.html molecules.json registry.css registry.mjs; do test -s "$RUNNER_TEMP/lightcone-site/elements/molecules/$f"; done
           node --test docs/elements/molecules/registry.test.mjs
+          grep -Fq 'href="inventory/"' "$RUNNER_TEMP/lightcone-site/elements/index.html"
+          for f in index.html inventory.css inventory.mjs app.mjs catalog.json; do test -s "$RUNNER_TEMP/lightcone-site/elements/inventory/$f"; done
+          node --test docs/elements/inventory/inventory.test.mjs
+          node --check "$RUNNER_TEMP/lightcone-site/elements/inventory/app.mjs"
           test -s "$RUNNER_TEMP/lightcone-site/libs/index.html"
           test -s "$RUNNER_TEMP/lightcone-site/libs/field/index.html"
           node --check "$RUNNER_TEMP/lightcone-site/libs/field/field.mjs"
