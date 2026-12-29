@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-29T00:26:09Z",
+  "snapshot": "2026-12-29T01:44:00Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -380,16 +380,32 @@
     {
       "id": 36,
       "title": "Leontief × Woodbury",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Prior native MEL #1448: signed lift, channel-space productivity equivalence, exact output and full coupled-feedback Woodbury inverse; individually sustainable links may be jointly nonproductive.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "a6259fc07bd2bea9ef3045b29300ff8a3f5c8bae",
+        "commit": "https://github.com/Svyable/matheconlib/commit/a6259fc07bd2bea9ef3045b29300ff8a3f5c8bae",
+        "source": "https://github.com/Svyable/matheconlib/blob/a6259fc07bd2bea9ef3045b29300ff8a3f5c8bae/MathEconLibExamples/Macroeconomics/LeontiefCoupledFeedback.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52427033578/job/162176992535",
+        "scope": "Existing authored upstream draft #1448, byte-identical audit-only checkpoint. 3631 jobs; three warning-fatal source modules, 12 standard-only named reports, fresh independent target replay. Existing two-link verified falsifier. No new theorem or upstream merge."
+      }
     },
     {
       "id": 37,
       "title": "Leontief × Schur",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Prior native MEL #1449: productive block elimination iff eliminated and Schur effective technologies are productive; signed balance equivalence reconstructs lost-sector output and adjusts retained final demand.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "935a62f6aa6d606447ee678c9273f31ab76ea8c0",
+        "commit": "https://github.com/Svyable/matheconlib/commit/935a62f6aa6d606447ee678c9273f31ab76ea8c0",
+        "source": "https://github.com/Svyable/matheconlib/blob/935a62f6aa6d606447ee678c9273f31ab76ea8c0/MathEconLibExamples/Macroeconomics/LeontiefElimination.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52426442217/job/162175021385",
+        "scope": "Previously implemented upstream draft #1449, source-identical independent audit checkpoint. Six standard-only reports, fresh target replay. Strict direct check reproduces two existing multiGoal style warnings; warning-fatal succeeds with only that style linter disabled. No new theorem or upstream merge."
+      }
     },
     {
       "id": 38,
@@ -565,9 +581,17 @@
     {
       "id": 52,
       "title": "Cournot × Stackelberg",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Global clipped follower reaction and leader commitment for continuous nonnegative output under native untruncated affine inverse demand; exact Cournot-relative gain d²/(72b), follower loss 7d²/(144b), welfare gain 7d²/(288b), with shutdown and off-path price truncation falsifier.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "d11d1e9429e9420e5127bd4fb38ef7de207c448a",
+        "commit": "https://github.com/Svyable/matheconlib/commit/d11d1e9429e9420e5127bd4fb38ef7de207c448a",
+        "source": "https://github.com/Svyable/matheconlib/blob/d11d1e9429e9420e5127bd4fb38ef7de207c448a/MathEconLib/Competition/Cournot/Stackelberg.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52418710547",
+        "scope": "Native scoped 6379-job build, both focal warning-fatal files, 28 standard-only named audits, both independent fresh replays; Daniel Lyng finite-grid precedent credited, no upstream merge."
+      }
     },
     {
       "id": 53,
@@ -980,9 +1004,17 @@
     {
       "id": 87,
       "title": "Bayes × Le Cam",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Sharp conditional total-variation stability and bounded optimal-value sensitivity on positive-mass evidence; event-local discrepancy bounds the conditioned gap, with rare-event sharpness and null-event limitation.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "2f0bc86ac657d814de3c04e170e1cd1f94dcb1b4",
+        "commit": "https://github.com/Svyable/matheconlib/commit/2f0bc86ac657d814de3c04e170e1cd1f94dcb1b4",
+        "source": "https://github.com/Svyable/matheconlib/blob/2f0bc86ac657d814de3c04e170e1cd1f94dcb1b4/MathEconLib/Probability/FinDist/ConditionalStability.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52422742888/job/162162489141",
+        "scope": "6387 native jobs; warning-fatal proof and client; 14 named standard-only audits; separate fresh source and client kernel replay. Held proof, not upstream. Positive event masses required for actual conditioning."
+      }
     },
     {
       "id": 88,
@@ -1009,9 +1041,17 @@
     {
       "id": 90,
       "title": "Afriat × Kantorovich",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Fixed-price revealed expenditure gap changes are bounded by expected absolute coupled whole-table perturbations; strict closing margin preserves the GARP violation, shared calibration shifts cancel.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "f431f6aee433935882a06c0def5d4ad8c93cb492",
+        "commit": "https://github.com/Svyable/matheconlib/commit/f431f6aee433935882a06c0def5d4ad8c93cb492",
+        "source": "https://github.com/Svyable/matheconlib/blob/f431f6aee433935882a06c0def5d4ad8c93cb492/MathEconLib/RevealedPreference/GapTransport.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52426842729/job/162176361021",
+        "scope": "4451 native build jobs; warning-fatal source/client; eight standard-only audited names; separate source/client independent replay. Attaining two-observation equality-boundary falsifier. Held, not upstream."
+      }
     },
     {
       "id": 91,
