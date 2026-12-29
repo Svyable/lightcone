@@ -1,0 +1,101 @@
+ID,Name as written,Header excerpt
+11,CardLE.of_fibers,"theorem CardLE.of_fibers {t : Set β} (h : t.CardLE x) {f : α → β} (maps : MapsTo f s t) (hy : 0 ≤ y) (fiber : ∀ b ∈ t, {a ∈ s | f a = b}.CardLE y) : s.CardLE (x * y)"
+101,CardLE.image,theorem CardLE.image (h : s.CardLE x) (f : α → β) : (f '' s).CardLE x
+32,cardLE_of_grid_subset,"theorem cardLE_of_grid_subset [CommRing R] [IsDomain R] {S : Set (MvPolynomial ι R)} {U : Set R} (hS : S.CardLE x) (ne_zero : 0 ∉ S) (degree_le : ∀ P ∈ S, P.totalDegree ≤ D) (cover : ∀ t : ι → R, (∀ j, t j ∈ U) → ∃ P ∈ S, eval t P = 0) : U.CardLE (x * D)"
+5,entropy_prod_add_le,"theorem entropy_prod_add_le {γ : Type*} {Z : Ω → γ} (hX : Z.FactorsThrough X) (hY : Z.FactorsThrough Y) : s.entropy (fun ω ↦ (X ω, Y ω)) + s.entropy Z ≤ s.entropy X + s.entropy Y"
+4,card_image_le_of_comp_perm,"theorem card_image_le_of_comp_perm [Fintype α] {β : Type*} [DecidableEq β] {τ : (Fin n → α) → β} (hτ : ∀ w (σ : Equiv.Perm (Fin n)), τ (w ∘ σ) = τ w) : #(univ.image τ) ≤ (n + 1) ^ Fintype.card α"
+15,exists_perm_of_letterCount_eq,"theorem exists_perm_of_letterCount_eq {w w₀ : Fin n → α} (eq : letterCount w = letterCount w₀) : ∃ σ : Equiv.Perm (Fin n), w = w₀ ∘ σ"
+51,ConvexOn.apply_add_eq_of_le_on_line,"theorem ConvexOn.apply_add_eq_of_le_on_line (hf : ConvexOn ℝ Set.univ f) {v : E} {M c : ℝ} (line : ∀ t : ℝ, f (t • v) ≤ M + t * c) (x : E) : f (x + v) = f x + c"
+104,le_of_frequently_nat_mul_le_add_log,"theorem le_of_frequently_nat_mul_le_add_log {a b c d : ℝ} (h : ∃ᶠ n : ℕ in atTop, n * a ≤ n * b + c + d * Real.log (n + 1)) : a ≤ b"
+105,Matrix.PosDef.integral_gaussian,"theorem Matrix.PosDef.integral_gaussian {Q : Matrix ι ι ℝ} (hQ : Q.PosDef) : ∫ u : ι → ℝ, rexp (-π * (u ⬝ᵥ Q *ᵥ u)) = (√Q.det)⁻¹"
+16,card_mul_prod_le,"theorem card_mul_prod_le [Fintype α] {a : α → ℝ} (ha : ∀ i, 0 ≤ a i) : Fintype.card (Rearrangement w₀) * ∏ l, a (w₀ l) ≤ (∑ i, a i) ^ n"
+64,condEntropy_eq_expect,"theorem condEntropy_eq_expect : s.condEntropy X Y = 𝔼 ω ∈ s, (s.fibre Y ω).entropy X"
+65,entropy_pair_add_entropy_le,theorem entropy_pair_add_entropy_le {γ : Type} {Z : SampleSpace → γ} (hX : IsLocal X) (hY : IsLocal Y) (hZX : Z.FactorsThrough X) (hZY : Z.FactorsThrough Y) : entropy (pair X Y) + entropy Z ≤ entropy X + entropy Y
+103,mul_log_eq_mul_log_of_pow_le_pow,"theorem mul_log_eq_mul_log_of_pow_le_pow {a b : ℝ} {M N : ℕ} (hM : 0 < M) (hN : 1 < N) (le : ∀ k j : ℕ, M ^ k ≤ N ^ j → k * a ≤ j * b) (ge : ∀ j k : ℕ, N ^ j ≤ M ^ k → j * b ≤ k * a) : a * Real.log N = b * Real.log M"
+106,norm_tsum_sub_sum_le,"theorem norm_tsum_sub_sum_le {ι E : Type*} [NormedAddCommGroup E] [CompleteSpace E] {f : ι → E} (A : Finset ι) {B : ℝ} (others : ∀ S : Finset ι, (∀ i ∈ S, i ∉ A) → ∑ i ∈ S, ‖f i‖ ≤ B) : ‖∑' i, f i - ∑ i ∈ A, f i‖ ≤ B"
+116,Real.exists_summable_gaussian_translate_le,"theorem Real.exists_summable_gaussian_translate_le {s : ℝ} (hs : 0 < s) (c R : ℝ) : ∃ b : (ι → ℤ) → ℝ, Summable b ∧ ∑' n, b n ≤ (exp ((c + s) ^ 2 / (4 * s) + s * R) * (1 + 2 / s)) ^ Fintype.card ι ∧ ∀ (n : ι → ℤ) (x : ι → ℝ), ‖x‖ ≤ R → exp (c * ∑ i, |x i + n i| - π * s * ∑ i, (x i + n i) ^ 2) ≤ b n"
+2,Monotone.exists_gap,"theorem Monotone.exists_gap {ι α : Type*} [Fintype ι] [LinearOrder α] {u : ℕ → α} (mono : Monotone u) (a : ι → α) : ∃ j ≤ Fintype.card ι, ∀ i, u j < a i → u (j + 1) < a i"
+6,Finsupp.ncard_weight_le_mul_le,"theorem Finsupp.ncard_weight_le_mul_le {σ : Type*} [Finite σ] {w : σ → ℕ} (hw : ∀ v, w v ≠ 0) {e : ℕ} (he : 0 < e) (s : ℕ) : {β : σ →₀ ℕ | weight w β ≤ e * s}.ncard ≤ e ^ Nat.card σ * {β : σ →₀ ℕ | weight w β ≤ s}.ncard"
+7,condEntropy_le_prob_add_of_determines,theorem condEntropy_le_prob_add_of_determines (hs : s.Nonempty) {T D : Ω → Prop} (known : Determines s Y T) (tells : Determines {ω | ω ∈ s ∧ ¬T ω ∧ ¬D ω} Y E) {r : ℝ} (hr : 1 ≤ r) : s.condEntropy E Y ≤ s.prob T + (r⁻¹ + log r * s.prob D)
+10,exists_equiv_of_map_univ_eq,"theorem exists_equiv_of_map_univ_eq {α β γ : Type*} [Fintype α] [Fintype β] {f : α → γ} {g : β → γ} (h : univ.val.map f = univ.val.map g) : ∃ e : α ≃ β, ∀ a, g (e a) = f a"
+12,Real.exists_classes_mul_abs_sub_le,"theorem Real.exists_classes_mul_abs_sub_le {P L : ℝ} (hP : 1 ≤ P) (hL : 1 ≤ L) : ∃ f : ℝ → SignType × ℤ, (f '' {r | |log r| ≤ L}).CardLE (18 * L * P) ∧ ∀ r s, f r = f s → P * |r - s| ≤ |r|"
+14,entropy_eq_add_condEntropy,theorem entropy_eq_add_condEntropy (h : Y.FactorsThrough X) : s.entropy X = s.entropy Y + s.condEntropy X Y
+31,CardLE.of_injOn,theorem CardLE.of_injOn {t : Set β} (h : t.CardLE x) {f : α → β} (maps : MapsTo f s t) (inj : InjOn f s) : s.CardLE x
+34,entropy_le_of_factorsThrough,theorem entropy_le_of_factorsThrough (hX : IsLocal X) (h : Y.FactorsThrough X) : entropy Y ≤ entropy X
+61,sum_le_of_card_mul_prod_le,"theorem sum_le_of_card_mul_prod_le [Fintype α] {a : α → ℝ} {b : ℝ} (hb : 0 ≤ b) (h : ∀ (n : ℕ) (w : Fin n → α), Fintype.card (Rearrangement w) * ∏ l, a (w l) ≤ b ^ n) : ∑ i, a i ≤ b"
+83,exists_passes_eq_sort,"theorem exists_passes_eq_sort (hN : N ≤ 2 ^ t) : ∃ l : List ℕ, l.length ≤ t ^ 2 ∧ ∀ y : Fin N → V, List.ofFn (l.foldr pass y) = (univ.val.map y).sort"
+102,d2_add_sq_le,"theorem d2_add_sq_le (h : k₀.FactorsThrough k) (h' : k₀.FactorsThrough k') : d2 (M.flag k + M.flag k') (M.flag k₀ + M.flag fun x => (k x, k' x)) ^ 2 ≤ info k k' - ent k₀"
+107,sum_Icc_filter_dvd_le,"theorem sum_Icc_filter_dvd_le {f : ℕ → ℝ} (hf : ∀ m, 0 ≤ f m) {q : ℕ} (hq : 0 < q) (M : ℕ) : ∑ m ∈ Icc 1 M with q ∣ m, f m ≤ ∑ k ∈ Icc 1 M, f (q * k)"
+13,entropy_le_expect,"theorem entropy_le_expect (hs : s.Nonempty) {t : Finset α} (ht : ∀ ω ∈ s, X ω ∈ t) (ℓ : α → ℝ) (sum_le : ∑ a ∈ t, exp (-ℓ a) ≤ 1) : s.entropy X ≤ 𝔼 ω ∈ s, ℓ (X ω)"
+22,expect_expect_fibre,"theorem expect_expect_fibre (Y : Ω → β) (f : Ω → ℝ) : 𝔼 ω ∈ s, 𝔼 ω' ∈ s.fibre Y ω, f ω' = 𝔼 ω ∈ s, f ω"
+30,_root_.Int.abs_ncard_triangle_sub_le,"theorem _root_.Int.abs_ncard_triangle_sub_le {β γ : ℝ} (pos : 0 < γ) (n : ℕ) {T : Set (ℤ × ℤ)} (hT : ∀ u v : ℤ, (u, v) ∈ T ↔ 0 ≤ v ∧ (u : ℝ) ∈ Icc (β * v) (β * v + γ * (n - v))) : T.Finite ∧ |(T.ncard : ℝ) - γ / 2 * n ^ 2| ≤ (γ + 1) * (n + 1)"
+47,CardLE.biUnion,"theorem CardLE.biUnion {ι : Type*} (I : Finset ι) {s : ι → Set α} {x : ι → ℝ} (h : ∀ i ∈ I, (s i).CardLE (x i)) : (⋃ i ∈ I, s i).CardLE (∑ i ∈ I, x i)"
+85,HasCircuitOfLevel.exists_solutionCount_eq,"theorem HasCircuitOfLevel.exists_solutionCount_eq {p : (I → Bool) × Ω → Prop} (h : HasCircuitOfLevel ℓ σ s p) : ∃ (A : Type) (_ : Fintype A) (_ : DecidableEq A) (r : I ⊕ A → _ → Bits (ℓ + 8) → _), card A ≤ size Ω + 1 + σ s ∧ ∀ x, solutionCount r (fun i _ => x i) = ∑ ω, propIndicator (p (x, ω))"
+8,Uniform.entropy_le_of_expect_abs_le,"theorem Uniform.entropy_le_of_expect_abs_le (hT : Uniform T) {κ : Γ → Δ → ℤ} {b s : ℝ} (pos : 0 < s) (le : ∀ i, 𝔼 x, |(κ x i : ℝ)| ≤ b) : entropy (κ ∘ T) ≤ Fintype.card Δ * (log (1 + 2 / s) + s * b)"
+9,Uniform.entropy_le_of_expect_sq_le,"theorem Uniform.entropy_le_of_expect_sq_le (hT : Uniform T) {κ : Γ → σ → ℤ} {s : ℝ} (hs : 1 ≤ s) (le : ∀ i, 𝔼 x, (κ x i : ℝ) ^ 2 ≤ s ^ 2) : entropy (κ ∘ T) ≤ card σ * (log s + 4)"
+17,IsBalanced.expect_comp,"theorem IsBalanced.expect_comp [Nonempty Γ] {f : Γ → Δ} (hf : IsBalanced f) (φ : Δ → ℝ) : 𝔼 x, φ (f x) = 𝔼 y, φ y"
+18,Uniform.entropy_pair_add_le,"theorem Uniform.entropy_pair_add_le [Fintype Θ] {S : SampleSpace → Θ} {e u : Θ → Γ} (hS : Uniform S) (hu : IsBalanced u) (same : ∀ p, κ (e p) = κ (u p)) : entropy ((fun p => (e p, u p)) ∘ S) + entropy (κ ∘ T) ≤ 2 * log (card Γ)"
+21,expect_le_expect_of_subset,"theorem expect_le_expect_of_subset {t : Finset Ω} {f g : Ω → ℝ} (subset : t ⊆ s) (outside : ∀ ω ∈ s, ω ∉ t → g ω ≤ f ω) (le : 𝔼 ω ∈ s, f ω ≤ 𝔼 ω ∈ s, g ω) : 𝔼 ω ∈ t, f ω ≤ 𝔼 ω ∈ t, g ω"
+23,exists_add_dist_sq_le,"theorem exists_add_dist_sq_le : ∃ p ∈ K, ∀ y ∈ K, φ p + dist p y ^ 2 ≤ φ y"
+28,Finset.card_filter_card_divisors_le,"theorem Finset.card_filter_card_divisors_le {ι : Type*} {s : Finset ι} {d : ι → ℕ} (ne : ∀ i ∈ s, d i ≠ 0) (closed : ∀ i ∈ s, ∀ j ∈ s, ∃ k ∈ s, IsSquare (d i * d j * d k)) (distinct : ∀ i ∈ s, ∀ j ∈ s, IsSquare (d i * d j) → i = j) (T : ℝ) {E : ℝ} (hE : 0 ≤ E) (le : #s ≤ E ^ 8) : #{i ∈ s | #(d i).divisors ≤ T} ≤ T ^ 4 * E"
+29,_root_.Int.abs_card_Icc_ceil_floor_sub_le,theorem _root_.Int.abs_card_Icc_ceil_floor_sub_le {a b : ℝ} (hab : a ≤ b) : |((Finset.Icc ⌈a⌉ ⌊b⌋).card : ℝ) - (b - a)| ≤ 1
+35,Uniform.entropy_prodMap,theorem Uniform.entropy_prodMap {T : SampleSpace → Γ × Δ} (hT : Uniform T) (f : Γ → α) (g : Δ → β) : entropy (Prod.map f g ∘ T) = entropy ((f ·.1) ∘ T) + entropy ((g ·.2) ∘ T)
+36,sqrt_entropy_le_add,theorem sqrt_entropy_le_add {α β γ : Type} {V : SampleSpace → α} {W : SampleSpace → β} {Z : SampleSpace → γ} (hV : IsLocal V) (hW : IsLocal W) (h : Z.FactorsThrough (pair V W)) : √(entropy Z) ≤ √(entropy V) + √(entropy W)
+37,bijective_lookUp,theorem bijective_lookUp [Finite Γ] : Bijective (lookUp κ)
+39,isBalanced_restrict,"theorem isBalanced_restrict {σ τ : Type} {α : σ → Type} {i : τ → σ} (hi : Injective i) : IsBalanced fun (a : ∀ s, α s) t => a (i t)"
+40,IsLocal.exists_uniform_independent,"theorem IsLocal.exists_uniform_independent [Finite α] [Nonempty α] (hY : IsLocal Y) : ∃ E : SampleSpace → α, Uniform E ∧ Independent E Y"
+44,mul_prob_le_expect,"theorem mul_prob_le_expect {f : Ω → ℝ} {L : ℝ} (hf : ∀ ω ∈ s, 0 ≤ f ω) (hE : ∀ ω ∈ s, E ω → L ≤ f ω) : L * s.prob E ≤ 𝔼 ω ∈ s, f ω"
+45,entropy_le_log_card,"theorem entropy_le_log_card (hs : s.Nonempty) {t : Finset α} (ht : ∀ ω ∈ s, X ω ∈ t) : s.entropy X ≤ log #t"
+67,IsBalanced.prob_comp,theorem IsBalanced.prob_comp [Nonempty Γ] {f : Γ → Δ} (hf : IsBalanced f) (p : Δ → Prop) : univ.prob (p <| f ·) = univ.prob p
+68,uniform_pair_iff,theorem uniform_pair_iff : Uniform (pair E E') ↔ Uniform E ∧ Uniform E' ∧ Independent E E'
+69,dependsOn_iff_factorsThrough,theorem dependsOn_iff_factorsThrough : DependsOn X (I : Set Site) ↔ X.FactorsThrough (pattern I)
+70,sitePartition_union,theorem sitePartition_union (s s' : Set Site) : sitePartition (s ∪ s') = sitePartition s ⊓ sitePartition s'
+71,smul_eq_self_of_disjoint,theorem smul_eq_self_of_disjoint {α : Type*} {X : SampleSpace → α} {I J : Finset Site} {g : LocalPerm} (hX : DependsOn X (J : Set Site)) (hIJ : Disjoint I J) (hg : g ∈ localPermsOn I) : g • X = X
+79,uniformMod_leastResidue,theorem uniformMod_leastResidue (dvd : m ∣ q) ⦃E : SampleSpace → κ → ZMod q⦄ (hE : Uniform E) : UniformMod (Pi.basisFun ℤ κ) m (leastResidue ∘ E)
+80,boxRep_add_smul_boxDiv,theorem boxRep_add_smul_boxDiv : boxRep ω (coordMod ω q x) + q • boxDiv ω q x = x
+82,hasSmallCarry_leastResidue_of_abs_le,"theorem hasSmallCarry_leastResidue_of_abs_le [NeZero q] {K : ℝ} (hK : 1 ≤ K) (small : ∀ d k, K ^ 4 * |(τ d k : ℝ)| ≤ q) : HasSmallCarry (2 * √(Fintype.card κ) / K) leastResidue (cubeMod q ∘ τ) τ"
+84,forall_passesNeighbourTest_iff,"theorem forall_passesNeighbourTest_iff {mates : T → Multiset T} (convex : ∀ t, ∀ w ∈ mates t, ∀ u ∈ Set.uIcc t w, w ∈ mates u) [NeZero n] : (∀ p, PassesNeighbourTest mates (p + 1 = 0) (y p) (y (p + 1))) ↔ ∃ M : Finset T, #M < n ∧ (∀ t ∈ M, ∀ w ∈ mates t, w ∈ M) ∧ y = places n M.sort"
+92,transpose_create_mul,theorem transpose_create_mul : (create R μ)ᵀ * create R ν = (if μ = ν then 1 else 0) - create R ν * (create R μ)ᵀ
+96,IsLocal.exists_eq_comp_pattern,"protected theorem IsLocal.exists_eq_comp_pattern (hX : IsLocal X) : ∃ I f, X = f ∘ pattern I"
+97,expect_expect_fibre_self,"theorem expect_expect_fibre_self (Y : Ω → β) (f : Finset Ω → Ω → ℝ) : 𝔼 ω ∈ s, 𝔼 ω' ∈ s.fibre Y ω, f (s.fibre Y ω) ω' = 𝔼 ω ∈ s, f (s.fibre Y ω) ω"
+108,exists_iteratedDeriv_tent_le,"theorem exists_iteratedDeriv_tent_le (m : ℕ) : ∃ c > (0 : ℝ), ∀ j ≤ m, ∀ t, ‖iteratedDeriv j tent t‖ ≤ c"
+109,le_of_forall_pow_le_pow_mul_exp,"theorem le_of_forall_pow_le_pow_mul_exp {x y c d : ℝ} (hy : 0 ≤ y) (h : ∀ n : ℕ, x ^ n ≤ y ^ n * Real.exp (c + d * Real.log (n + 1))) : x ≤ y"
+19,exists_fixing_dependsOn,"theorem exists_fixing_dependsOn (h : Independent Z Z') (I : Finset Site) : ∃ g : LocalPerm, g • Z = Z ∧ ∃ J : Finset Site, Disjoint I J ∧ DependsOn (g • Z') (J : Set Site)"
+20,independent_of_dependsOn_of_disjoint,theorem independent_of_dependsOn_of_disjoint (hZ : DependsOn Z (I : Set Site)) (hZ' : DependsOn Z' (J : Set Site)) (hIJ : Disjoint I J) : Independent Z Z'
+24,exists_nearest,"theorem exists_nearest (x : X) : ∃ p ∈ K, ∀ y ∈ K, dist x p ^ 2 + dist p y ^ 2 ≤ dist x y ^ 2"
+25,ladderOperator_anticomm,theorem ladderOperator_anticomm (μ ν : I) (b b' : Bool) : ladderOperator μ b * ladderOperator ν b' + ladderOperator ν b' * ladderOperator μ b = if μ = ν ∧ b ≠ b' then 1 else 0
+26,log_card_lowEnergyStates_le,theorem log_card_lowEnergyStates_le (hβ : 0 < β) (m : ℕ) : log #(lowEnergyStates M N X m) ≤ β * m + N * (card X * (1 + 2 / β))
+27,GenusLE.card_le,"theorem GenusLE.card_le (loopless : ∀ v, ∀ d ∈ M v, d.flip ∉ M v) {U : Finset V} {T : Finset (V × V)} (hU : T ⊆ U ×ˢ U) (near : ∀ p ∈ T, ∃ d ∈ M p.1, d.flip ∈ M p.2) : #T ≤ 10 * #U + 12 * γ"
+41,exists_eq_comp_of_independent,"theorem exists_eq_comp_of_independent (h : Uniform E) (hY : Independent E Y) : ∃ (J : Finset Site) (T : SampleSpace → Pattern J) (f : _ → γ), Uniform (pair E T) ∧ Y = f ∘ T"
+46,CardLE.pi,"theorem CardLE.pi {ι : Type*} [Fintype ι] {s : ι → Set α} {x : ι → ℝ} (h : ∀ i, (s i).CardLE (x i)) : (univ.pi s).CardLE (∏ i, x i)"
+49,Set.Finite.exists_natCast_notMem,"theorem Set.Finite.exists_natCast_notMem {R : Type*} [AddMonoidWithOne R] [CharZero R] {B : Set R} (hB : B.Finite) : ∃ n ≤ B.ncard, (n : R) ∉ B"
+52,dist_le_of_lipschitz_sub,theorem dist_le_of_lipschitz_sub (hb' : IsGradientOn K f' b') {δ : ℝ} (lipschitz : f b - f' b - (f b' - f' b') ≤ δ * dist b b') (hδ : 0 ≤ δ) : dist b b' ≤ δ
+53,dist_nearest_le,theorem dist_nearest_le (x' : X) : dist (hj.nearest x) (hj.nearest x') ≤ dist x x'
+54,nearest_smul,theorem nearest_smul : hj.nearest (c • x) = c • hj.nearest x
+55,nearest_coneAdd,"theorem nearest_coneAdd (le : ⟪y, hj.nearest x⟫ ≤ ⟪j y, x⟫) : hj.nearest (x ∔ j y) = hj.nearest x ∔ y"
+56,exists_isFlat_of_norm_sq_le,"theorem exists_isFlat_of_norm_sq_le {ι : Type*} [Fintype ι] {u : ι → X} {s : X} (above : ∀ z, ∑ i, ⟪u i, z⟫ ≤ ⟪s, z⟫) (short : ‖s‖ ^ 2 ≤ ∑ j, ∑ i, ⟪u i, u j⟫) : ∃ K, IsFlat K ∧ ∀ i, u i ∈ K"
+57,map_coneSum,"theorem map_coneSum {Y : Type*} [CatZeroCone Y] {f : X → Y} (map_zero : f 0 = 0) (map_coneAdd : ∀ x y, f (x ∔ y) = f x ∔ f y) (s : Finset ι) (u : ι → X) : f (coneSum s u) = coneSum s fun i => f (u i)"
+58,IsOpposite.inner_add_inner_nonpos,"theorem IsOpposite.inner_add_inner_nonpos (h : IsOpposite n n') (z : X) : ⟪z, n⟫ + ⟪z, n'⟫ ≤ 0"
+59,sum_inner_le_inner_coneSum,"theorem sum_inner_le_inner_coneSum (z : X) (s : Finset ι) (u : ι → X) : ∑ i ∈ s, ⟪z, u i⟫ ≤ ⟪z, coneSum s u⟫"
+72,Within.set_comm,theorem Within.set_comm {N : Model G A} (h : M.Within S) (k : N.Within T) (d : Disjoint S T) (a b s) : N.lens.set b (M.lens.set a s) = M.lens.set a (N.lens.set b s)
+74,exists_apart,"theorem exists_apart (M : Model G (Ω × A)) : ∃ (τ : Aut L) (U : Set Site), C (Aut.graph τ) ∧ On G.sites (Aut.graph τ) ∧ U ⊆ G.sites ∧ (M.restrict .fst).LiesOn τ U ∧ (M.restrict .snd).LiesOn τ (G.sites \ U)"
+75,d2_flag_pair_left,"theorem d2_flag_pair_left : d2 (M.flag k) (M.flag fun x => (k x, k' x)) = √(given k' k)"
+76,d2_flag_le_gap,theorem d2_flag_le_gap : d2 (M.flag k) (M.flag k') ≤ √(2 * gap k k')
+77,d2_shift,theorem d2_shift (t) : d2 (y + line u v t) (z + line u v t) = d2 y z
+78,pair_flag_of_factors,theorem pair_flag_of_factors (h : k.FactorsThrough k') : pair (M.flag k) (M.flag k') = ent k
+89,GenusLE.contract,theorem GenusLE.contract {γ} (hγ : GenusLE M γ) : GenusLE o γ
+91,card_toFinset_le_changes,theorem card_toFinset_le_changes (l : List C) : #l.toFinset ≤ changes l + 1
+93,create_anticomm,theorem create_anticomm : create R μ * create R ν + create R ν * create R μ = 0
+94,energy_mem_Icc_of_createDifference_ne_zero,"theorem energy_mem_Icc_of_createDifference_ne_zero {j : Fin N → Fin (2 * M)} {y : Fin N → X} {g h : Fin N → State M X} (ne : ∀ i, createDifference (j i) (y i) (g i) (h i) ≠ 0) : energy g + N * M ∈ Set.Icc (energy h + ∑ i, (j i : ℕ)) (energy h + ∑ i, (j i : ℕ) + N)"
+95,exists_levelTerm_eq_sum_bond,"theorem exists_levelTerm_eq_sum_bond (K : ℕ) (s : Bool) : ∃ enter leave : bond M N m X K s → lowEnergyStates M N X m → _ → ℤ, ∀ h x y, levelTerm K h x y = ∑ b, enter b (h s) y * leave b (h !s) x"
+110,given_omits,theorem given_omits [Fintype Ω] [Nonempty Ω] [Fintype (Spare k N)] [Nonempty (Spare k N)] (S : Finset (Fin N)) : given id (omits k S) = S.card * given id k
+111,hides_iff,"theorem hides_iff {α : Type*} {S : Finset Reg} {k : States S → α} {s s'} : hides S k s s' ↔ k (S.restrict s) = k (S.restrict s') ∧ ∀ r ∉ S, s r = s' r"
+112,law_add_of_joint,theorem law_add_of_joint (h : joint y z = y.law.prod z.law) (e : y.law = gaussianReal 0 a.toNNReal) (f : z.law = gaussianReal 0 b.toNNReal) (p : 0 ≤ a) (q : 0 ≤ b) : (y + z).law = gaussianReal 0 (a + b).toNNReal
+113,eq_of_le,theorem eq_of_le (p : ‖y‖ ^ 2 ≤ a) (q : ‖z‖ ^ 2 ≤ a) (h : a ≤ pair y z) : y = z
+114,info_le_pair_flag,theorem info_le_pair_flag [Fintype Ω] : info k k' ≤ 2 * pair (M.flag k) (M.flag k')
+115,perm_trans,theorem perm_trans (l : Lens Ω A) (m : Lens A B) (γ) : (l.trans m).perm γ = l.perm (m.perm γ)
+43,prob_product_and,theorem prob_product_and {t : Finset Ω'} (E : Ω → Prop) (G : Ω' → Prop) : (s ×ˢ t).prob (fun ω ↦ E ω.1 ∧ G ω.2) = (s ×ˢ t).prob (E ·.1) * (s ×ˢ t).prob (G ·.2)
+62,surprisal_eq_log_sub,theorem surprisal_eq_log_sub (hω : ω ∈ s) : s.surprisal X (X ω) = log #s - log #(s.fibre X ω)
+63,sum_exp_neg_surprisal,"theorem sum_exp_neg_surprisal [DecidableEq α] (hs : s.Nonempty) : ∑ a ∈ s.image X, exp (-s.surprisal X a) = 1"
+86,ShortList.card_le,theorem ShortList.card_le [Fintype α] : card (ShortList α) ≤ (card α + 1) ^ 4
+90,exists_hasFaces,"theorem exists_hasFaces (nodup : w.Nodup) (paired : ∀ d ∈ w, d.flip ∈ w) {Entry : Set (Dart E)} (later : ∀ d ∈ Entry, [d.flip, d].Sublist w) (one : ∀ ψ : E → FreeGroup Bool, (∀ d ∈ Entry, ψ d.1 = 1) → wordValue ψ w = 1) {n} (short : w.length < n) : ∃ ν F, HasFaces ν w F ∧ F w.length = 0 ∧ (∀ d, (markOf ν d).IsEntry ↔ d ∈ Entry) ∧ ∀ d, ν d ∈ insertNone (range n ×ˢ range n)"

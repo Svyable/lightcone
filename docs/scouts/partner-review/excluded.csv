@@ -1,0 +1,17 @@
+ID,Mechanism,Proposal,Reason,Source
+1,Determines,future_promotion_equiv_iff,Covered by LibLib promotion summary branch,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Combinatorics/Setoid.lean#L3
+3,Finset.exists_two_pow_card_le_of_symmDiff_mem,xorProbe,Separate affine probe experiment underway in Lightcone,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Combinatorics/SymmDiffClosed.lean#L6
+33,entropy_comp_injective,losslessRename,Injective relabelling alone gives no new decoder guarantee,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Entropy/Basic.lean#L41
+38,card_fibre,equalQuota,Equal quota is already the balanced-fibre statement,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Probability/Balanced.lean#L52
+42,fibre_prod,jointKey,Key intersection is definitional without a join algorithm,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Probability/Uniform.lean#L43
+48,letterCount_comp_perm,anonymousVotes,A tally alone restates permutation invariance,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Entropy/MethodOfTypes.lean#L12
+50,comap_iInf,jointAudit,Immediate Galois connection consequence in the donor,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Combinatorics/Setoid.lean#L13
+60,dist_smul_smul,radialError,Common scaling does not cover unequal gain errors,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/CatZeroCone/Basic.lean#L78
+66,Uniform.entropy_eq,uniformRate,Uniform entropy already exact in donor,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Entropy/Basic.lean#L37
+73,Within.get_set,readBack,Read-after-write is a lens law alone,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/FiniteCovers/Entropy/FlagCalculus/Registers.lean#L62
+81,boxRep_injective,distinctCells,No new property beyond representative injectivity,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Probability/UniformLatticeBox.lean#L50
+87,propIndicator_forall,allPeriods,Indicator product alone gives no policy theorem,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Circuit/Defs.lean#L29
+88,eq_of_places_eq,decodePlaces,Encoding extensionality without a concrete schema,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Circuit/Defs.lean#L52
+98,prob_eq_zero_iff,zeroViolations,Uniform zero-probability restatement,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Probability/Uniform.lean#L113
+99,prob_or_le,multiRisk,Union bound without extra farm constraints,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Probability/Uniform.lean#L130
+100,lookUp_congr,localSwap,Congruence proves only one direction after projection,https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Probability/FibreResampling.lean#L50
