@@ -2,7 +2,7 @@
 
 [Ranked matrix](frontier.csv) · [Direct imports](imports.csv) · [Coverage](coverage.csv) · [Revision ledger](revisions.txt) · [Snowball controls](https://github.com/Svyable/snowball/blob/88d923db9f592cee635bced67b8a13c0c6b436a0/references/fibre-transfer.md)
 
-29 December 2026. Two experiments passed focused Lean checks. Both are drafts. No evidence of independent adoption is claimed. The other 98 records describe questions, including 3 native reuse routes and 7 that require substantive model bridges.
+29 December 2026. Three experiments passed focused Lean checks. LibLib #29 and Lightcone #34 have merged. Erdős 460 #360 is a draft finite reduction. No evidence of independent adoption is claimed. The other 97 records describe questions, including 3 native reuse routes and 7 that require substantive model bridges.
 
 ## What passed
 
@@ -10,6 +10,8 @@
 |---|---|---|---|
 | [LibLib #29](https://github.com/Svyable/LibLib/pull/29) | [43441c4](https://github.com/Svyable/LibLib/blob/43441c4a6f5d029bfb93ab6df6e280f84916c2f9/LibLib/PromotionSummary.lean) | [Registry](https://github.com/Svyable/LibLib/actions/runs/52544851626) | [Public registry](https://github.com/Svyable/LibLib/actions/runs/52544851679) |
 | [Lightcone #34](https://github.com/Svyable/lightcone/pull/34) | [526ec75](https://github.com/Svyable/lightcone/blob/526ec7587703e2e74e5dab936c96eb6b605874a7/experiments/probes/Retrofit.lean) | [Affine sensors](https://github.com/Svyable/lightcone/actions/runs/52546233691) | [Studio](https://github.com/Svyable/lightcone/actions/runs/52546233472) |
+
+See [the threshold and blocker update](same-endpoint.md) for the new Erdős 460 proof, the updated LibLib integration checks, the two merge receipts and separate computational follow-up. The table above preserves the two original experiment heads.
 
 ### Late evidence and information partitions
 
@@ -47,7 +49,7 @@ Each matrix row links the exact donor line. Headers are excerpts with whitespace
 
 ## Next checks with named destinations
 
-1. **Atlas 460.** The monotone gap only avoids a finite list of entries for one threshold step. It does not control simultaneous rejection or the reciprocal mass in that band. The [FC file](https://github.com/google-deepmind/formal-conjectures/blob/b3f74032089e6fd903462c297f4f5ce28d00cfb9/FormalConjectures/ErdosProblems/460.lean) proves roughSum_eq while parts i–iii have placeholders at this pin. Likewise [650](https://github.com/google-deepmind/formal-conjectures/blob/b3f74032089e6fd903462c297f4f5ce28d00cfb9/FormalConjectures/ErdosProblems/650.lean) needs a theorem about actual windows. None of the counting leads settles it.
+1. **Atlas 460.** The finite joint loss theorem now bounds simultaneous deficits. The remaining step is to beat the charge uniformly across growing scales. The [FC file](https://github.com/google-deepmind/formal-conjectures/blob/b3f74032089e6fd903462c297f4f5ce28d00cfb9/FormalConjectures/ErdosProblems/460.lean) proves roughSum_eq while parts i–iii have placeholders at this pin. Likewise [650](https://github.com/google-deepmind/formal-conjectures/blob/b3f74032089e6fd903462c297f4f5ce28d00cfb9/FormalConjectures/ErdosProblems/650.lean) needs a theorem about actual windows. None of the counting leads settles it.
 2. **FormalChem.** Check whether the [isotope model](https://github.com/Svyable/FormalChem/blob/3c3e60299b12af005aab0eb51773dff7f870401e/FormalChem.lean) exposes exchangeable sites. The type count bound needs an invariant observable. Position-sensitive fragments are a negative control.
 3. **MEL.** In [CountingBounds](https://github.com/matheconlib/matheconlib/blob/8532720f9c94542cc0f921f96a712f0512816049/MathEconLib/Matching/Classical/Marriage/CountingBounds.lean), obtain a genuinely smaller maximum completion count before proposing a refinement. In [RedundantSignal](https://github.com/matheconlib/matheconlib/blob/8532720f9c94542cc0f921f96a712f0512816049/MathEconLib/ContractTheory/RedundantSignal.lean), pass from uniform frequencies to arbitrary FinDist weights before claiming a general entropy price.
 4. **Physlib.** The [module index](https://github.com/Svyable/Physlib/blob/c998a537b81322e35af78a2465f0e9de2b4d6252/Physlib.lean) is a starting point. Compare real transpose and complex adjoint conventions before transferring occupation operators.
