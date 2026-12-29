@@ -1,0 +1,50 @@
+{
+  "AgriLib": [
+    "Svyable/AgriLib",
+    "467c5035dd600dd9734706971c132855da13c36b"
+  ],
+  "EnergyLib": [
+    "Svyable/EnergyLib",
+    "7b8eee49e26c0da1c26fb6c9fec01ab5268f3ba3"
+  ],
+  "WaveLib": [
+    "Svyable/WaveLib",
+    "91982e36c3bcfcd7d2971dd09e04bdc29aa99ce4"
+  ],
+  "LibLib": [
+    "Svyable/LibLib",
+    "91075afc2e02b334677638f996bbaa91192081aa"
+  ],
+  "lightcone": [
+    "Svyable/lightcone",
+    "adbbf411e6db2b0b3b4af92d4402efda18a244d9"
+  ],
+  "Snowball": [
+    "Svyable/Snowball",
+    "173c6a7e8ce794968b50a7b8eb6e84e26eeed5bf"
+  ],
+  "matheconlib": [
+    "matheconlib/matheconlib",
+    "8532720f9c94542cc0f921f96a712f0512816049"
+  ],
+  "physlib": [
+    "leanprover-community/physlib",
+    "c2066dcff2e944d6c82bc48c39cbc74c8cca5827"
+  ],
+  "FormalChem": [
+    "FormalChem/FormalChem",
+    "a87b61af0511edc93adf8abd148279577d28de5b"
+  ],
+  "formal-conjectures": [
+    "google-deepmind/formal-conjectures",
+    "5428d8b6dacbc7b18abb878fea80989a572c3e66"
+  ],
+  "mathlib": [
+    "leanprover-community/mathlib4",
+    "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+  ],
+  "gln": [
+    "constantterm/gln",
+    "9924a353b78b2920c20fdf585ae0e302d6206451"
+  ]
+}
