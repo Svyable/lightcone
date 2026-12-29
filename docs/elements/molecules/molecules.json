@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-28T20:13:00Z",
+  "snapshot": "2026-12-29T00:26:09Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -191,9 +191,17 @@
     {
       "id": 17,
       "title": "Shannon × Farkas",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Shared finite report/kernel conditional moment feasibility iff a signed-price obstruction is absent; null reports are explicit.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "06f3fa3f9daf4a6bca845dadf11216264b6983e0",
+        "commit": "https://github.com/Svyable/matheconlib/commit/06f3fa3f9daf4a6bca845dadf11216264b6983e0",
+        "source": "https://github.com/Svyable/matheconlib/blob/06f3fa3f9daf4a6bca845dadf11216264b6983e0/MathEconLib/Probability/FinDist/ReportMomentFeasibility.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52404383571",
+        "scope": "Exact hosted scoped build, warning-fatal proof, standard-only audit and independent target replay; held source, not upstream merge."
+      }
     },
     {
       "id": 18,
@@ -308,9 +316,17 @@
     {
       "id": 28,
       "title": "Bellman × Kantorovich",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Matched-menu discounted value sensitivity under supplied transition couplings and reference-value regularity: (ρ+βLε)/(1−β), with sharp finite control.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "ad9e517592f18448f75c69d26e0910bc3e590b0b",
+        "commit": "https://github.com/Svyable/matheconlib/commit/ad9e517592f18448f75c69d26e0910bc3e590b0b",
+        "source": "https://github.com/Svyable/matheconlib/blob/ad9e517592f18448f75c69d26e0910bc3e590b0b/MathEconLib/DynamicProgramming/BellmanTransport.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52415002534",
+        "scope": "Exact hosted scoped build, warning-fatal proof, standard-only audit and independent target replay; held source, not upstream merge."
+      }
     },
     {
       "id": 29,
@@ -400,9 +416,17 @@
     {
       "id": 40,
       "title": "Coase × Hotelling",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "local-verified",
+      "result": "Bargained resource retiming: physical surplus and transferable compensation under explicit transaction losses and finite constraints.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "4548e2b7b4ae34faa5214c33307d1f5f0632c876",
+        "commit": "https://github.com/Svyable/matheconlib/commit/4548e2b7b4ae34faa5214c33307d1f5f0632c876",
+        "source": "https://github.com/Svyable/matheconlib/blob/4548e2b7b4ae34faa5214c33307d1f5f0632c876/MathEconLibExamples/Resources/BargainedRetiming.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/4548e2b7b4ae34faa5214c33307d1f5f0632c876/docs/research/bargained-retiming.md",
+        "hostedRun": null,
+        "scope": "Local warning-fatal source, standard-only audit and independent target replay, documentation-only source-identical receipt where linked; no hosted/full fresh claim."
+      }
     },
     {
       "id": 41,
@@ -511,16 +535,32 @@
     {
       "id": 50,
       "title": "Coase × Musgrave",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Minimum additional grant after lossy earmark transfer: max(0,b−eB−ηAB(eA−a)), with sufficient donor funds and explicit delivery constraints.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "15526db7000e257dcca130c42b267482efe0b55a",
+        "commit": "https://github.com/Svyable/matheconlib/commit/15526db7000e257dcca130c42b267482efe0b55a",
+        "source": "https://github.com/Svyable/matheconlib/blob/15526db7000e257dcca130c42b267482efe0b55a/MathEconLibExamples/Choice/EarmarkedFinance.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/ccfcc53f6f1f7230667e1ee9ef3ce9b3aecbca6c/docs/research/earmarked-finance-candidate.md",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52411914868",
+        "scope": "Exact hosted scoped build, warning-fatal proof, standard-only audit and independent target replay; held source, not upstream merge."
+      }
     },
     {
       "id": 51,
       "title": "Cournot × Pigou",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Joint correction for market power and pollution τ*=d−bq*; exact welfare loss under pollution-only correction and numerical subsidy boundary.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "3d3c554c74024c5de74d5eb62deb9439442f35a2",
+        "commit": "https://github.com/Svyable/matheconlib/commit/3d3c554c74024c5de74d5eb62deb9439442f35a2",
+        "source": "https://github.com/Svyable/matheconlib/blob/3d3c554c74024c5de74d5eb62deb9439442f35a2/MathEconLib/Competition/Cournot/Pigou.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52407108242",
+        "scope": "Exact hosted scoped build, warning-fatal proof, standard-only audit and independent target replay; held source, not upstream merge."
+      }
     },
     {
       "id": 52,
@@ -665,9 +705,17 @@
     {
       "id": 64,
       "title": "Shapley × Hall",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Minimum universal-access reserve equals maximum Hall deficit, with Shapley-style singleton shortfall upper bound and strict converse falsifier.",
+      "evidence": {
+        "repo": "Svyable/lightcone",
+        "revision": "662a1fef3bf44b5a11cfbb1bba3e3b0a3f1f0446",
+        "commit": "https://github.com/Svyable/lightcone/commit/662a1fef3bf44b5a11cfbb1bba3e3b0a3f1f0446",
+        "source": "https://github.com/Svyable/lightcone/blob/662a1fef3bf44b5a11cfbb1bba3e3b0a3f1f0446/experiments/fair-hall/FairHall.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/lightcone/actions/runs/52410557095",
+        "scope": "Exact hosted scoped build, warning-fatal proof, standard-only audit and independent target replay; held source, not upstream merge."
+      }
     },
     {
       "id": 65,
@@ -754,9 +802,17 @@
     {
       "id": 73,
       "title": "Markowitz × Black–Scholes",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "local-verified",
+      "result": "Finite hedge residual Pythagorean gap, cash adjustment preserves variance but changes hedge cost, incomplete-market price counterexample.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "cc05ed7d7288132afd281eef1b50d33380f3aa08",
+        "commit": "https://github.com/Svyable/matheconlib/commit/cc05ed7d7288132afd281eef1b50d33380f3aa08",
+        "source": "https://github.com/Svyable/matheconlib/blob/cc05ed7d7288132afd281eef1b50d33380f3aa08/MathEconLib/AssetMarket/HedgeResidual.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/cc05ed7d7288132afd281eef1b50d33380f3aa08/docs/verification/finite-hedge-residual.md",
+        "hostedRun": null,
+        "scope": "Local warning-fatal source, standard-only audit and independent target replay, documentation-only source-identical receipt where linked; no hosted/full fresh claim."
+      }
     },
     {
       "id": 74,
@@ -768,9 +824,17 @@
     {
       "id": 75,
       "title": "Arrow–Debreu × Kantorovich",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Closed weak binary transport interval vs open strictly arbitrage-free price interval, sharp payoff extrema, degenerate singleton and independence admissible but not identified.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "29544bf2329b696948626cc3ee84659f7edc3073",
+        "commit": "https://github.com/Svyable/matheconlib/commit/29544bf2329b696948626cc3ee84659f7edc3073",
+        "source": "https://github.com/Svyable/matheconlib/blob/29544bf2329b696948626cc3ee84659f7edc3073/MathEconLib/AssetMarket/BinaryCoupling.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52412283027",
+        "scope": "Exact hosted scoped build, warning-fatal proof, standard-only audit and independent target replay; held source, not upstream merge."
+      }
     },
     {
       "id": 76,
@@ -819,9 +883,17 @@
     {
       "id": 80,
       "title": "Fisher × Kantorovich",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Laspeyres–Paasche price-index spread bounded by expected relative-price transport cost using base-value expenditure-share laws; sharp two-good spread 3 and unequal base-price falsifier of quantity weights.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "487f44a0d0ad7d975747b4afec91f73fc7c5c1a6",
+        "commit": "https://github.com/Svyable/matheconlib/commit/487f44a0d0ad7d975747b4afec91f73fc7c5c1a6",
+        "source": "https://github.com/Svyable/matheconlib/blob/487f44a0d0ad7d975747b4afec91f73fc7c5c1a6/MathEconLib/IndexNumber/TransportComposition.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52415030352",
+        "scope": "Exact hosted scoped native build (6,541 jobs), warning-fatal focal sources, seven named standard-only audits and two independent fresh kernel replays; #619 prerequisite held, not upstream merge."
+      }
     },
     {
       "id": 81,
