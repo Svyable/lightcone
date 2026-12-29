@@ -1,0 +1,6 @@
+import Sharp
+#print axioms MathEconLib.Matching.MarriageMarket.StableMatching.partnerCode_injective
+#print axioms MathEconLib.Matching.MarriageMarket.StableMatching.card_le_partnerCode
+#print axioms MathEconLib.Matching.MarriageMarket.StableMatching.card_le_erase_one
+#print axioms MathEconLibExamples.Matching.DistributiveMarriage.erase_both_fails
+#print axioms MathEconLibExamples.Matching.DistributiveMarriage.two_stable
