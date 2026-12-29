@@ -1,0 +1,61 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Silo Desk · Dated grain transfers</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5vw 48px;background:#f6f4ed;color:#173b35;font:16px/1.5 system-ui;max-width:1230px}header,nav,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header,b,small{font:700 12px/1.6 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase}header{padding-bottom:14px;border-bottom:1px solid #a9b9ae}a{color:inherit}h1,h2,h3{font:normal 54px/1 Georgia;margin:26px 0 12px;letter-spacing:-1px}h2{font-size:30px;margin:0 0 18px}h3{font-size:22px;letter-spacing:0}p{max-width:78ch;margin:10px 0 20px}button,input{font:inherit;color:inherit;background:white;border:1px solid #aabbb0;border-radius:7px;padding:8px 11px}button{cursor:pointer;font-size:14px}button:hover{background:#ffe0a3}main{display:grid;grid-template-columns:36% 1fr;gap:20px;margin:20px 0}section,article{background:white;padding:24px;border:1px solid #dadfd6;border-radius:19px;min-width:0}article{background:#153e37;color:#f5f3e7}label,.pair{display:grid;grid-template-columns:1fr 23% 23%;gap:6px;align-items:center;font-size:14px;margin:7px 0}input{width:100%;min-width:0;padding:7px 3px 7px 6px;font-variant-numeric:tabular-nums}label>input:only-child{grid-column:2/4}hr{border:0;border-top:1px solid #d4dfd6;margin:20px 0}.pair{text-align:center}strong{font:normal 48px Georgia;color:#ffd580;display:block;font-variant-numeric:tabular-nums}article p{color:#cce2d6}svg{display:block;width:100%;margin:12px 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}td,th{text-align:right;padding:7px 0;border-bottom:1px solid #779489}td:first-child,th:first-child{text-align:left}footer{font-size:14px}#feedback{color:#922900}#facts{font-size:15px}nav{justify-content:start}small{color:#ffda91} @media(max-width:850px){main{grid-template-columns:1fr}section,article{padding:16px}h1{font-size:42px}strong{font-size:40px}body{padding:18px 4vw}td,th{font-size:13px}}
+</style>
+<header><span>Field Desk &nbsp; / &nbsp; A013</span><a href="https://svyable.github.io/lightcone/libs/field/FarmLink.html">Farm Link ↗</a></header>
+<h1>What is a silo slot worth?</h1>
+<p>Two farms ship grain to a shared silo today. Tomorrow each lot goes to its own buyer. See which lot gets space first and how much you can afford to pay for it.</p>
+<nav><button id=reset>Lean example</button><button id=rent>Rent at $7/t</button><button id=flip>Prioritize East</button><button id=loss>Broken cold chain</button></nav>
+<main><section><h2>Plan the transfer</h2><form id=form></form><p id=feedback role=alert></p></section>
+<article id=result aria-live=polite></article></main>
+<footer><h3>How to read this plan</h3>
+<p>Each lot has its own origin and buyer. Without these routes all orders are purchased locally. Freight is charged on gross dispatch at each leg. The silo limit applies after inbound loss. The plan fills slots in order of positive savings per stored tonne. Equal rates favor West. The rental offer charges for the entire block, including unused space. The chart excludes rent.</p>
+<p>The Lean case has 80%, 80% and 75% retention. Its proven savings are 6 × min(K, 4) + 6 × min(K, 10) dollars for any nonnegative capacity K. Edited cases use a floating-point calculator rounded for display. Loads are divisible. No mixing, fixed trips, uncertain yields, resale, competing uses or other costs. Illustrative prices only.</p>
+<a href="https://github.com/Svyable/AgriLib/blob/31741a66ea3a0330949e2140047772846adc0a6c/Bridges/Silo.lean">Lean proof of the example ↗</a> · <a href="https://github.com/Svyable/AgriLib/blob/31741a66ea3a0330949e2140047772846adc0a6c/Bridges/SpaceTime.lean">Network theorem</a> · OpenAI Codex assisted with implementation and testing.</footer>
+<script>
+const names=['West','East'],defaults=[6,0,80,80,75,1.6,1.25,5,7.5,2.4,3.6,25,15]
+const el=id=>document.getElementById(id)
+const field=(n,t)=>'<input type=number required step=any min=0 max='+(n>=2&&n<=4?100:100000)+' aria-label="'+t+'" value="'+defaults[n]+'">'
+el('form').innerHTML=['Silo block · t','Rent · $/t','Inbound kept · %','Overnight kept · %','Outbound kept · %','Inbound · $/t','Outbound · $/t'].map((t,n)=>'<label>'+t+field(n,t)+'</label>').join('')+'<hr><div class=pair><b>Lot</b><b>West</b><b>East</b></div>'+['Harvest · t','Order · t','Replace · $/t'].map((t,j)=>'<div class=pair><span style="text-align:left">'+t+'</span>'+names.map((s,i)=>field(7+2*j+i,s+' '+t)).join('')+'</div>').join('')
+const inputs=[...document.querySelectorAll('input')]
+function solve([K,r,u,v,w,c,d,...z]){
+ u/=100;v/=100;w/=100
+ const rows=names.map((s,i)=>{
+ let q=v*w,limit=q?Math.min(z[i]*u,z[i+2]/q):0,rate=u?z[i+4]*q-c/u-v*d:0
+ return {s,i,limit,rate,order:z[i+2]}
+ })
+ let left=K,gain=0,used=0,optimal=0,points=[[0,0]],best=0
+ for(let a of [...rows].sort((a,b)=>b.rate-a.rate)){
+ let x=a.rate>0?Math.min(left,a.limit):0
+ left-=x;used+=x;gain+=x*a.rate
+ if(a.rate>r)optimal+=x
+ Object.assign(a,{x,inbound:u?x/u:0,out:x*v,del:x*v*w,short:Math.max(0,a.order-x*v*w)})
+ if(a.rate>0&&a.limit){best+=a.limit*a.rate;points.push([points.at(-1)[0]+a.limit,best])}
+ }
+ return {rows,gain,used,points,optimal,net:gain-K*r,best}
+}
+const f=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}),cash=n=>(n<0?'−':'')+'$'+f(Math.abs(n))
+function draw(){
+ let bad=inputs.some(i=>!i.checkValidity())
+ el('feedback').textContent=bad?'Enter values from 0 to 100,000 and retention from 0 to 100%.':''
+ el('result').hidden=bad
+ if(bad){el('result').innerHTML='';return}
+ let data=inputs.map(i=>i.valueAsNumber),K=data[0],{rows,gain,used,points,optimal,net,best}=solve(data)
+ let max=Math.max(K,points.at(-1)[0]*1.15,1),X=n=>12+n/max*466,Y=n=>139-n/(best||1)*116
+ let line=[...points,[max,best]].map(([x,y])=>X(x)+','+Y(y)).join(' ')
+ el('result').innerHTML=`<small>Savings before rent</small><strong>${cash(gain)}</strong>
+ <div class=flex><span>${f(used)} of ${f(K)} t occupied</span><span>${cash(net)} after rent</span></div>
+ <svg role=img aria-label="Savings by capacity up to ${f(max)} tonnes" viewBox="0 0 490 170">
+ <path d="M12 23H478 M12 81H478 M12 139H478" stroke="#65877a" stroke-dasharray="3 5"/>
+ <polygon points="${line} 478,139" fill="#81b997" opacity=".16"/><polyline points="${line}" stroke="#ffd580" stroke-width="4" fill="none"/>
+ <path d="M${X(K)} 139 V${Y(gain)}" stroke="white"/><circle cx="${X(K)}" cy="${Y(gain)}" r="6" fill="white"/>
+ <g fill="#e1efe5" font-size="13"><text x="10" y="161">0 t</text><text x="478" y="161" text-anchor="end">${f(max)} t</text><text x="478" y="14" text-anchor="end">${cash(best)} ceiling</text></g></svg>
+ <div id=facts>${rows.map(a=>a.s+' '+cash(a.rate)+'/t').join(' &nbsp; · &nbsp; ')} per stored tonne</div>
+ <p>${optimal>0?'If space can be rented by the tonne, take '+f(optimal)+' t within this block.':'No slot earns more than its rent.'} ${net<0?'Decline the full block.':net===0?'The full block breaks even.':'The full block pays for itself.'}</p>
+ <table><thead><tr><th>Grain ledger · t</th><th>West</th><th>East</th></tr></thead><tbody>${[['inbound','Today · ship'],['x','Store overnight'],['out','Tomorrow · ship'],['del','Buyer receives'],['short','Buy locally']].map(([k,t])=>'<tr><td>'+t+'</td>'+rows.map(a=>'<td>'+f(a[k])+'</td>').join('')+'</tr>').join('')}</tbody></table>`
+}
+function set(over){inputs.forEach((x,i)=>x.value=over[i]??defaults[i]);draw()}
+el('form').oninput=draw;el('form').onsubmit=e=>e.preventDefault()
+el('rent').onclick=()=>set({1:7});el('flip').onclick=()=>set({12:30});el('loss').onclick=()=>set({3:0});el('reset').onclick=()=>set({});draw()
+</script></html>
