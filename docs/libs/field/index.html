@@ -14,7 +14,8 @@
 <p class="small">W081 · WaveLib.Channels.additiveChannel_safe_iff. Use peak bounds in the same units. The filter brief above covers the one-pole model only.</p><div class="receipts"><a href="https://github.com/Svyable/WaveLib/blob/771625c3c9c40338527c48b0c932d09e564c3478/WaveLib/Headroom.lean">W081 source</a> · <a href="https://github.com/Svyable/WaveLib/actions/runs/52361481589">Kernel replay</a></div>
 <h3>Can a smaller input produce a bigger peak?</h3>
 <p>With clipped adjacent sums followed by a difference, full-scale corners reach only 1 mV. A zero in the middle lets the output reach 2 mV. Inspect the maximizing input and each intermediate code.</p>
-<p>In online mode the 18-stage preset reaches 1 mV with a constant input. One interval check rules out any larger peak after 19 seed steps. Try nine differences to see 838 duplicate successors merge and 24 branches get cut. The solver replays the winning input.</p>
+<p>Try nine differences in adaptive mode. A complete ten-sample trial raises the best peak from 0 to 1 mV after the first layer. The search uses 3 transitions and 10 trial steps. Fixed-seed mode uses 1,782 transitions. Both replay a ten-sample seed, and the displayed search counts exclude bound checks, final replay and the separate corner calculation.</p>
+<p><a href="https://github.com/Svyable/WaveLib/pull/21">Adaptive proof</a> · <a href="https://github.com/Svyable/snowball/pull/27">Exhaustive checks</a></p>
 <p>Switch to full graph mode for every signed response. The 18-stage example has 153,111 transitions before minimization and 1,155 afterward. Either mode can still require exponential work.</p>
 <p><a href="https://github.com/Svyable/WaveLib/pull/20">Online peak proof</a> · <a href="https://github.com/Svyable/snowball/pull/25">Pruning controls</a></p>
 <p><a href="https://github.com/Svyable/WaveLib/pull/19">Minimality proof</a> · <a href="https://github.com/Svyable/snowball/pull/21">Continuation tests</a></p>
