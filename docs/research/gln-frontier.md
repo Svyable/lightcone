@@ -30,3 +30,9 @@ The conceptual sources are gln's ker_pair and FibreResampling. The actual groupi
 The source link is conceptual. The new Lean proof combines AgriLib cancellation with Mathlib finite sums and image cardinality. It imports no gln module. A useful regression checks the endpoints of [0,4] and its midpoint on the same pooled report. Equal weights on yields 0 and 4 pass both endpoints and lose one unit at 2.
 
 Before promoting a survey row, check for stronger merged work. [Lightcone #34](https://github.com/Svyable/lightcone/pull/34) already treats the affine sensor case including installed readings. [LibLib #29](https://github.com/Svyable/LibLib/pull/29) identifies the observation information needed for future promotion queries. Keep proof revisions, merge evidence and downstream use in separate fields.
+
+## A053 · Robust error for one report
+
+[AgriLib.Risk.report_spread_iff](https://github.com/Svyable/AgriLib/blob/513ea93e4a279fbca2b6036d8bca17eb53d57dc7/AgriLib/ReportSpread.lean) extends the interval test to a uniform additive error over all real targets and all nonnegative weights. For unit mass, the worst error is one quarter of the largest within-label spread on a nonempty scenario set. Grouping yields 0 and 4 loses one unit at the midpoint with equal weights. Isolating the endpoints of the full sample still fails if an interior label groups 1 and 3, which alone can lose half a unit.
+
+Keep a separate record for the donor partition idea, the imported AgriLib cancellation identity and the two-point lower-bound witness. The proof uses no Langlands assumption. For the next client, ask how many labels enforce error ε. On sorted real yields, test a greedy cover by intervals of width 4ε against a packing of points more than 4ε apart. Recheck the argument before imposing forbidden pairings or label costs.
