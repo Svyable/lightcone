@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2026-12-29",
-  "scope": "Elements-first pinned source inventory for six libraries; not the 600-molecule program and not a proof counter.",
+  "scope": "Pinned source inventory: five research libraries and LibLib verification infrastructure, which is excluded from competitive research-element and molecule targets.",
   "catalogMethod": "Native task/label manifests read from frozen repository revisions, declaration headers matched against exact pinned source files; named receipt files checked against actual successful workflow head and proof-source blob. Source presence is not kernel verification. Receipt verification refers to its proof revision and dependency pins, never automatically to a later main head.",
   "libraries": [
     {
@@ -43,7 +43,8 @@
         "path": "elements/catalog.json",
         "note": "23 original editorial element labels reused; representative native declarations were inspected anew.",
         "blob": "ac6eed8846b47e82d46c84b20226b85ce5cef373"
-      }
+      },
+      "role": "research"
     },
     {
       "id": "AgriLib",
@@ -86,7 +87,8 @@
         "kind": "seed-task-manifest",
         "count": 100
       },
-      "notes": "100 defined operations with proposed theorem tasks; seed definition audits do not close those tasks. Curated theorem and mechanism leaves are listed separately."
+      "notes": "100 defined operations with proposed theorem tasks; seed definition audits do not close those tasks. Curated theorem and mechanism leaves are listed separately.",
+      "role": "research"
     },
     {
       "id": "EnergyLib",
@@ -130,7 +132,8 @@
         "kind": "seed-task-manifest",
         "count": 100
       },
-      "notes": "100 defined operations with proposed theorem tasks; seed definition audits do not close those tasks. Curated theorem and mechanism leaves are listed separately."
+      "notes": "100 defined operations with proposed theorem tasks; seed definition audits do not close those tasks. Curated theorem and mechanism leaves are listed separately.",
+      "role": "research"
     },
     {
       "id": "WaveLib",
@@ -173,7 +176,8 @@
         "kind": "seed-task-manifest",
         "count": 100
       },
-      "notes": "100 defined operations with proposed theorem tasks; seed definition audits do not close those tasks. Curated theorem and mechanism leaves are listed separately."
+      "notes": "100 defined operations with proposed theorem tasks; seed definition audits do not close those tasks. Curated theorem and mechanism leaves are listed separately.",
+      "role": "research"
     },
     {
       "id": "TokenLib",
@@ -201,7 +205,8 @@
         "kind": "proposed-label-manifest",
         "count": 100
       },
-      "notes": "100 proposed semantic labels, not model-tokenizer IDs or proved Lean declarations; actual typed token and interaction APIs are separate."
+      "notes": "100 proposed semantic labels, not model-tokenizer IDs or proved Lean declarations; actual typed token and interaction APIs are separate.",
+      "role": "research"
     },
     {
       "id": "LibLib",
@@ -221,7 +226,8 @@
         "LibLib/ConsumerLock.lean": "4820e1606c0b933d64f4a70a7a8c0671fa9a2e6f",
         "checks/RegistryAudit.lean": "4099536b96d6ab3a69097dab2c57d243273b1b1c"
       },
-      "notes": "Curated native evidence-register declarations. The 550-repository discovery catalogue is neither 550 native elements nor proof validation. Consumer-lock direct-dependency promotion now included; source inspection and synthetic observation controls are not actual compiled reuse."
+      "notes": "Directory and leaderboard evidence infrastructure only; separate from competitive research elements or molecule goals. Native claims are not proof authenticity, and synthetic compiled observations are not actual reuse.",
+      "role": "infrastructure"
     }
   ],
   "receipts": [
