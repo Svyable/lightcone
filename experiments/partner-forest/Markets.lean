@@ -11,18 +11,20 @@ import MathEconLibExamples.Matching.DistributiveMarriage
 open MathEconLib.Matching MarriageMarket
 namespace MathEconLibExamples.Matching.DistributiveMarriage
 
-def rank : Fin 2 ⊕ Fin 2 → ℕ
+def pathRank : Fin 2 ⊕ Fin 2 → ℕ
   | .inl i => i.val
   | .inr w => 2 * w.val
 
-theorem one_bit : market.checksForest ∅ {(0,0)} rank = true := by decide
+theorem one_bit : market.checksForest ∅ {(0,0)} pathRank = true := by decide
 
 theorem zero_bits_fail : menBest.matching 0 ≠ womenBest.matching 0 := by decide
 
 /-- One query attains the counting bound in the MEL square. -/
 theorem tight : Nat.card market.StableMatching = 2 := by
   apply Nat.le_antisymm
-  · simpa using StableMatching.card_le_bits (market.forest_of_check one_bit)
+  · have hg := market.forest_of_check one_bit
+    rw [Finset.coe_empty, Finset.coe_singleton] at hg
+    simpa using StableMatching.card_le_bits hg
   · let pick : Bool → market.StableMatching := fun b => if b then menBest else womenBest
     have inj : Function.Injective pick := by
       intro i j h
@@ -63,6 +65,8 @@ theorem best_cover_attained : market.partnerCoverBound {0} = some 2 := by decide
 theorem unique_stable : Nat.card market.StableMatching = 1 := by
   have : Nonempty market.StableMatching := ⟨⊥⟩
   apply Nat.le_antisymm _ Nat.card_pos
-  simpa using StableMatching.card_le_bits (market.forest_of_check no_questions)
+  have hg := market.forest_of_check no_questions
+  rw [Finset.coe_empty, Finset.coe_empty] at hg
+  simpa using StableMatching.card_le_bits hg
 
 end FiveVertexPath

@@ -12,7 +12,7 @@ import Markets
 #print axioms MathEconLib.Matching.MarriageMarket.decidableResidual
 #print axioms MathEconLib.Matching.MarriageMarket.checksForest
 #print axioms MathEconLib.Matching.MarriageMarket.forest_of_check
-#print axioms MathEconLibExamples.Matching.DistributiveMarriage.rank
+#print axioms MathEconLibExamples.Matching.DistributiveMarriage.pathRank
 #print axioms MathEconLibExamples.Matching.DistributiveMarriage.one_bit
 #print axioms MathEconLibExamples.Matching.DistributiveMarriage.zero_bits_fail
 #print axioms MathEconLibExamples.Matching.DistributiveMarriage.tight
