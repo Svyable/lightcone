@@ -32,6 +32,10 @@ jobs:
           for f in index.html inventory.css inventory.mjs app.mjs catalog.json; do test -s "$RUNNER_TEMP/lightcone-site/elements/inventory/$f"; done
           node --test docs/elements/inventory/inventory.test.mjs
           node --check "$RUNNER_TEMP/lightcone-site/elements/inventory/app.mjs"
+          grep -Fq 'href="cohort/"' "$RUNNER_TEMP/lightcone-site/elements/index.html"
+          for f in index.html cohort.css cohort.mjs app.mjs cohort.json; do test -s "$RUNNER_TEMP/lightcone-site/elements/cohort/$f"; done
+          node --test docs/elements/cohort/cohort.test.mjs
+          node --check "$RUNNER_TEMP/lightcone-site/elements/cohort/app.mjs"
           test -s "$RUNNER_TEMP/lightcone-site/libs/index.html"
           test -s "$RUNNER_TEMP/lightcone-site/libs/field/index.html"
           node --check "$RUNNER_TEMP/lightcone-site/libs/field/field.mjs"

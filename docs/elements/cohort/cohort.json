@@ -1,0 +1,1420 @@
+{
+  "schemaVersion": 1,
+  "scope": "First typed planning cohort; targets are candidate mathematical statements, not proved results. Existing references are excluded from new candidate counts; cross-tags never count twice.",
+  "inventory": {
+    "revision": "7c891ed48115c7647fdaca9382522f6958a77caf",
+    "path": "docs/elements/inventory/catalog.json",
+    "blob": "df16d8bd66e1adeb5a361fa1aa4b2b14cb978d99"
+  },
+  "targetPerLibrary": 100,
+  "checkpoint": 50,
+  "existingMEL": "../molecules/",
+  "gaps": {
+    "AgriLib": [
+      "Need native heterogeneous crop/soil trajectory carriers, stochastic agronomic calibration and validated nutrient upper/lower standards; avoid using seed definitions as empirical models.",
+      "Current sharing/forecast work is already occupied; treat exact #6–8 heads as dependency, not new tasks."
+    ],
+    "EnergyLib": [
+      "Need explicit joint AC/DC feasibility, heterogeneous uncertainty and chronology carriers before cross-network claims; current lossless relaxations are not physical grid guarantees.",
+      "Current nonanticipative warning and prefix-capacity exposure already occupied."
+    ],
+    "WaveLib": [
+      "Need explicit finite joint noise sets, continuous–discrete sampling bridge and hardware timing models; avoid asserting reconstruction from Nyquist alone.",
+      "Native signed path and stage clipping proofs already cover unconstrained box cascades."
+    ],
+    "TokenLib": [
+      "Only 11 native atoms; 100 proposed semantic labels are not executable declarations. First add typed context transport, duplicate semantics, sparse interaction records, and honest checker-composition APIs before expanding.",
+      "General Boolean coalition, probability, graph and uncertainty labels remain proposals until native contexts and executable checks exist."
+    ],
+    "LibLib": [
+      "Only 14 curated native atoms; need provenance authenticity, revocation/version policy, independent issuer semantics, artifact dependency closure and sound source-hash verification before expanding.",
+      "Catalogue discovery count is not proof count; do not equate receipt presence with validity."
+    ]
+  },
+  "rows": [
+    {
+      "id": "AgriLib:lossy-route-inventory",
+      "owner": "AgriLib",
+      "title": "Lossy storage and transfer deadline",
+      "atoms": [
+        "AgriLib:A011",
+        "AgriLib:A013",
+        "AgriLib:A081",
+        "AgriLib:A087"
+      ],
+      "compatibility": "All stock and flows same mass units; retention in (0,1], finite deadline, divisible shipment.",
+      "target": "For a shipment x arriving after k periods, required source reserve grows by x/r^k; derive exact source reserve threshold when shipment and future local withdrawals share stock.",
+      "boundary": "r=0 can make positive delivery impossible rather than infinitely priced.",
+      "client": "Grain cooperative deciding whether to stage deliveries one season earlier.",
+      "rank": 1,
+      "state": "candidate",
+      "tags": [
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "AgriLib:water-pump-power-cap",
+      "owner": "AgriLib",
+      "title": "Water allocation under shared pump capacity",
+      "atoms": [
+        "AgriLib:A021",
+        "AgriLib:A022",
+        "AgriLib:A024",
+        "AgriLib:A030",
+        "EnergyLib:E024"
+      ],
+      "compatibility": "Common time slot, fixed positive head and efficiencies, divisible water, electricity budget expressed in joules.",
+      "target": "Maximum delivered need fraction under linear electrical consumption; sorted per-m³ energy tariff has an attained greedy optimum (equal value per m³).",
+      "boundary": "A high-head farm can exhaust the budget before lower-head farms; equal gross water shares are suboptimal.",
+      "client": "Irrigation district rationing pump energy.",
+      "rank": 2,
+      "state": "candidate",
+      "tags": [
+        "AgriLib",
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "AgriLib:food-upper-repair",
+      "owner": "AgriLib",
+      "title": "Nutrient repair with upper limits",
+      "atoms": [
+        "AgriLib:A031",
+        "AgriLib:A032",
+        "AgriLib:A033",
+        "AgriLib:AgriLib.Nutrition.feasible_iff_fullStock"
+      ],
+      "compatibility": "Linear nonnegative nutrient yields, fixed upper/ lower bounds, bounded divisible food quantities.",
+      "target": "Feasibility with upper limits iff lower/upper/stock LP feasible; Farkas multiplier certificate distinguishes toxicity/quantity/cash infeasibility.",
+      "boundary": "Full stock with A=1, upper=1, available=2 is not an admissible basket while quantity1 is.",
+      "client": "Diet planning evidence without nutritional advice.",
+      "rank": 3,
+      "state": "candidate",
+      "tags": [
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "AgriLib:liquidity-retained-stock",
+      "owner": "AgriLib",
+      "title": "Spoilage-aware liquidity minimum",
+      "atoms": [
+        "AgriLib:A011",
+        "AgriLib:A018",
+        "AgriLib:A044",
+        "AgriLib:A047",
+        "AgriLib:A048"
+      ],
+      "compatibility": "Inventory and cash tracked separately, all sales given, nonnegative retention, dated cashflows.",
+      "target": "Minimum initial cash preserving every dated payment equals maximum cumulative funding deficit after incorporating realized retained-stock sales.",
+      "boundary": "Positive end balance with earlier negative prefix still fails liquidity.",
+      "client": "Seasonal grain marketing loan planner.",
+      "rank": 4,
+      "state": "candidate",
+      "tags": [
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "AgriLib:cooperative-reserve-weights",
+      "owner": "AgriLib",
+      "title": "Protected contribution scheduling",
+      "atoms": [
+        "AgriLib:A093",
+        "AgriLib:A094",
+        "AgriLib:A096",
+        "AgriLib:A098",
+        "AgriLib:A100"
+      ],
+      "compatibility": "Member essential cash reserves individually feasible before pooling; nonnegative bill, divisible transfers.",
+      "target": "Exact external-funding gap is attained by bounded contributions; proportional shares admissible iff each share ≤ individual contribution cap.",
+      "boundary": "Two members caps0,10 and equal weights, bill8: pool suffices but equal shares fail.",
+      "client": "Equipment-sharing cooperative cash contribution plan.",
+      "rank": 5,
+      "state": "candidate",
+      "tags": [
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "AgriLib:seed-yield-risk",
+      "owner": "AgriLib",
+      "title": "Seed requirement with survival uncertainty",
+      "atoms": [
+        "AgriLib:A007",
+        "AgriLib:A008",
+        "AgriLib:A054",
+        "AgriLib:A067"
+      ],
+      "compatibility": "Finite positive scenario germination×survival rates; uniform target stand; possibly correlated rates.",
+      "target": "Minimum robust seed count equals maximum target divided by each scenario establishment rate, with zero-rate blocker and strict shortage probability curve.",
+      "boundary": "Products of mean germination/survival fail for anticorrelated rates.",
+      "client": "Seed reserve planning.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "AgriLib:soil-carbon-budget",
+      "owner": "AgriLib",
+      "title": "Soil area and carbon inventory",
+      "atoms": [
+        "AgriLib:A001",
+        "AgriLib:A002",
+        "AgriLib:A004",
+        "AgriLib:A010"
+      ],
+      "compatibility": "Dry density measured consistently, nonnegative depth/area and carbon fraction.",
+      "target": "Area allocation under total installed stock requirement gives feasible interval determined by per-area stock extrema; attainment by two parcel types.",
+      "boundary": "Mean density times mean depth fails with correlated depth/density.",
+      "client": "Field sampling and soil stock reporting.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "AgriLib:fertilizer-water-bottleneck",
+      "owner": "AgriLib",
+      "title": "Balanced fertilizer purchase under water cap",
+      "atoms": [
+        "AgriLib:A061",
+        "AgriLib:A062",
+        "AgriLib:A063",
+        "AgriLib:A072"
+      ],
+      "compatibility": "Modeled saturation y=P f/(f+k), k>0, water cap W≤P, cost per unit positive.",
+      "target": "For target τ<P and τ≤W, least f=kτ/(P−τ); τ≥P cannot be attained at finite f if P>0.",
+      "boundary": "More nutrient cannot recover output when water cap lies below target.",
+      "client": "Input purchasing and irrigation scheduling.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "AgriLib:unit-procurement-loss",
+      "owner": "AgriLib",
+      "title": "Usable procurement at minimum delivered cost",
+      "atoms": [
+        "AgriLib:A031",
+        "AgriLib:A039",
+        "AgriLib:A081",
+        "AgriLib:A088"
+      ],
+      "compatibility": "Positive edible and route retention fractions, per-source purchase and freight charges, bounded divisible quantities.",
+      "target": "Least cost for one usable ingredient via greedy allocation sorted by usable-unit cost; characterize capacity infeasibility.",
+      "boundary": "Cheapest raw supplier loses after high spoilage.",
+      "client": "Emergency meal procurement.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "AgriLib:cold-chain-budget",
+      "owner": "AgriLib",
+      "title": "Capacity and retention threshold",
+      "atoms": [
+        "AgriLib:A015",
+        "AgriLib:A017",
+        "AgriLib:A087",
+        "AgriLib:A089"
+      ],
+      "compatibility": "Fixed positive unit value, two storage methods with retention fractions, capacity constraints.",
+      "target": "At fixed demand date, threshold added storage fee equals incremental retained value net of existing fee when both plans feasible.",
+      "boundary": "Higher retention may be valueless under insufficient storage room.",
+      "client": "Cold-chain upgrade appraisal.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "AgriLib:farm-risk-budget",
+      "owner": "AgriLib",
+      "title": "Downside and liquidity risk",
+      "atoms": [
+        "AgriLib:A047",
+        "AgriLib:A048",
+        "AgriLib:A053",
+        "AgriLib:A054",
+        "AgriLib:A056"
+      ],
+      "compatibility": "Finite probability law; scenario-specific peak funding need D≥0.",
+      "target": "For credit cap B≥0, expected unfinanced deficit equals E[(D−B)+]; piecewise affine breakpoints at distinct D; derivative on gaps = negative shortage probability.",
+      "boundary": "Same expected deficit can accompany distinct default probabilities.",
+      "client": "Agricultural lender stress desk.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "AgriLib:transport-service-count",
+      "owner": "AgriLib",
+      "title": "Truck allocations to service targets",
+      "atoms": [
+        "AgriLib:A081",
+        "AgriLib:A083",
+        "AgriLib:A090",
+        "AgriLib:A099"
+      ],
+      "compatibility": "Identical positive truck capacity, per-destination trips not shareable, sites and demands finite integer mass with exact conversion.",
+      "target": "Minimum trip count with dedicated destinations equals sum ceil(d_i/C); pooled count ceil(sum d_i/C) lower bound, exact remainder criterion.",
+      "boundary": "Two one-unit deliveries with capacity2 require two dedicated trips but one pooled trip.",
+      "client": "Fleet sizing with dedicated loading windows.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "AgriLib:harvest-cash-price",
+      "owner": "AgriLib",
+      "title": "Loss-adjusted farm break-even price",
+      "atoms": [
+        "AgriLib:A016",
+        "AgriLib:A041",
+        "AgriLib:A043",
+        "AgriLib:A050"
+      ],
+      "compatibility": "Single sale commodity, usable output positive, explicit operating costs and debt service.",
+      "target": "Least uniform sale price covering all operating and debt obligations equals total cost / usable output; zero usable output case exact.",
+      "boundary": "Positive gross yield does not imply positive usable yield when grade fraction zero.",
+      "client": "Harvest break-even dashboard.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "AgriLib:two-stage-water-tariff",
+      "owner": "AgriLib",
+      "title": "Tiered irrigation tariff allocation",
+      "atoms": [
+        "AgriLib:A022",
+        "AgriLib:A029",
+        "AgriLib:A030",
+        "AgriLib:A072"
+      ],
+      "compatibility": "Nonnegative marginal price tiers with high≥low; each farm efficiency positive; fixed charges already incurred.",
+      "target": "Delivery target served at minimum variable cost by filling cheap effective-price tranches first, each raw tier converted to delivered quantity.",
+      "boundary": "Sorting raw price instead of per-delivered-volume price can choose wrong farm.",
+      "client": "Cooperative water bill minimization.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "AgriLib:sharing-native",
+      "owner": "AgriLib",
+      "title": "Directed grain sharing and connection value",
+      "atoms": [
+        "AgriLib:A013",
+        "AgriLib:A081",
+        "AgriLib:A083",
+        "AgriLib:AgriLib.SeasonsStorage.openingReserve_least"
+      ],
+      "compatibility": "Lossless one-window trade, fixed local continuation, nonnegative freight.",
+      "target": "Worst-cut expansion, local storage room obstruction and exact connection fee already staged.",
+      "boundary": "Local capacity too small cannot be repaired by transport.",
+      "client": "AgriLib #6 cooperative storage desk.",
+      "rank": null,
+      "state": "existing-draft",
+      "tags": [
+        "AgriLib"
+      ],
+      "existing": {
+        "repository": "Svyable/AgriLib",
+        "pull": 6,
+        "head": "b11ded4acaa2fec430c121d0ba362c2b82018dbf",
+        "checks": [
+          {
+            "id": 52400820410,
+            "name": "Docs inventory and assets",
+            "conclusion": "success"
+          },
+          {
+            "id": 52400820392,
+            "name": "Lean verification",
+            "conclusion": "success"
+          },
+          {
+            "id": 52400820614,
+            "name": "Cooperative routing and prices",
+            "conclusion": "success"
+          }
+        ],
+        "scope": "Open exact-head source; not merged, not counted as a new candidate or theorem."
+      }
+    },
+    {
+      "id": "AgriLib:warning-label-native",
+      "owner": "AgriLib",
+      "title": "Optimal homogeneous warning labels",
+      "atoms": [
+        "AgriLib:A030",
+        "AgriLib:A081",
+        "AgriLib:AgriLib.SeasonsStorage.openingReserve_least",
+        "WaveLib:W090"
+      ],
+      "compatibility": "One future shortage, stocked depot, dedicated spokes and deterministic labels.",
+      "target": "Optimal k=ceil(N/m) bound and strict dominance against single-axis upgrade already staged.",
+      "boundary": "Seven-farm example: 5/8 roads tie, 3/4 reverse.",
+      "client": "AgriLib #7 GrainWarningDesk.",
+      "rank": null,
+      "state": "existing-draft",
+      "tags": [
+        "AgriLib",
+        "WaveLib"
+      ],
+      "existing": {
+        "repository": "Svyable/AgriLib",
+        "pull": 7,
+        "head": "c0b39179b297de774c0ff06fbbb335da3580db2b",
+        "checks": [
+          {
+            "id": 52413738857,
+            "name": "Cooperative routing and prices",
+            "conclusion": "success"
+          },
+          {
+            "id": 52413738863,
+            "name": "Docs inventory and assets",
+            "conclusion": "success"
+          }
+        ],
+        "scope": "Open exact-head source; not merged, not counted as a new candidate or theorem."
+      }
+    },
+    {
+      "id": "AgriLib:warning-curve-native",
+      "owner": "AgriLib",
+      "title": "Heterogeneous warning curve and minimum bits",
+      "atoms": [
+        "AgriLib:A013",
+        "AgriLib:A081",
+        "AgriLib:AgriLib.SeasonsStorage.openingReserve_least",
+        "WaveLib:W076",
+        "EnergyLib:EnergyLib.Storage.minimum_capacity_attained"
+      ],
+      "compatibility": "Finite heterogeneous schedules, deterministic code, downward-closed loading, observed erasures.",
+      "target": "Reserve curve and reliable bit criterion in existing draft; native bridge requires Energy module exposure.",
+      "boundary": "Three pairwise feasible four-tonne scenarios fail jointly; universal erasure consumes warning benefit.",
+      "client": "AgriLib #8 BandwidthDesk.",
+      "rank": null,
+      "state": "existing-draft",
+      "tags": [
+        "AgriLib",
+        "WaveLib",
+        "EnergyLib"
+      ],
+      "existing": {
+        "repository": "Svyable/AgriLib",
+        "pull": 8,
+        "head": "f412014a2ad8146d9311a8ab664203625037b580",
+        "checks": [
+          {
+            "id": 52423553976,
+            "name": "Docs inventory and assets",
+            "conclusion": "success"
+          },
+          {
+            "id": 52423553964,
+            "name": "Physical bandwidth",
+            "conclusion": "success"
+          },
+          {
+            "id": 52423553955,
+            "name": "Lean verification",
+            "conclusion": "success"
+          }
+        ],
+        "scope": "Open exact-head source; not merged, not counted as a new candidate or theorem."
+      }
+    },
+    {
+      "id": "EnergyLib:lossy-time-shift",
+      "owner": "EnergyLib",
+      "title": "Peak avoidance with loss and power cap",
+      "atoms": [
+        "EnergyLib:E016",
+        "EnergyLib:E017",
+        "EnergyLib:E021",
+        "EnergyLib:E024",
+        "EnergyLib:E025",
+        "EnergyLib:E035"
+      ],
+      "compatibility": "Two prescribed positive intervals; all energy in kWh, power in kW, ηcηd>0; no simultaneous charge/discharge. Baseline state empty above reserve, no standing loss; storage cap understood as deliverable grid energy.",
+      "target": "Derive exact maximum peak reduction x=min(peak deficit, charge-headroom×ηrt/d_peak, deliverable stored energy/d_peak, discharge power), with charge-headroom measured in kWh; construct charge/discharge schedule.",
+      "boundary": "Energy-preserving load shift is not equivalent to lossy battery shifting.",
+      "client": "Industrial demand charge management.",
+      "rank": 1,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:emission-storage",
+      "owner": "EnergyLib",
+      "title": "Carbon value of battery cycling",
+      "atoms": [
+        "EnergyLib:E035",
+        "EnergyLib:E081",
+        "EnergyLib:E084",
+        "EnergyLib:E088",
+        "EnergyLib:E098"
+      ],
+      "compatibility": "No leakage, battery charges c, discharges ηrt c, positive marginal carbon and price signals fixed.",
+      "target": "Joint positive-profit and avoided-emission iff ηrt p_sell>p_buy and ηrt e_displaced>e_charge for c>0.",
+      "boundary": "Price arbitrage can increase emissions if cheap charging is carbon-intensive.",
+      "client": "Industrial storage dispatch screening.",
+      "rank": 2,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:ramp-startup",
+      "owner": "EnergyLib",
+      "title": "Exact two-period reserve under ramp",
+      "atoms": [
+        "EnergyLib:E052",
+        "EnergyLib:E053",
+        "EnergyLib:E054",
+        "EnergyLib:E056",
+        "EnergyLib:E066"
+      ],
+      "compatibility": "One dispatchable online unit, fixed ramp, demand profile, reserve provided by unrestricted outside unit.",
+      "target": "Minimum outside reserve per slot equals positive shortfall at maximal feasible unit trajectory; feasibility with prescribed starting output.",
+      "boundary": "Nameplate adequate but ramp too slow for demand jump.",
+      "client": "Plant backup planning.",
+      "rank": 3,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:heat-pump-storage",
+      "owner": "EnergyLib",
+      "title": "Heat-demand electricity peak certificate",
+      "atoms": [
+        "EnergyLib:E009",
+        "EnergyLib:E037",
+        "EnergyLib:E021",
+        "EnergyLib:E022",
+        "EnergyLib:E027"
+      ],
+      "compatibility": "Fixed positive COP and thermal capacitance, two intervals, state and heat losses consistent.",
+      "target": "Maximum offset of future electric heat load given initial thermal reserve and retention; exact electricity equivalent of heat storage threshold.",
+      "boundary": "COP changes cannot be absorbed by one common multiplier.",
+      "client": "Building heat storage plan.",
+      "rank": 4,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:tail-reliability",
+      "owner": "EnergyLib",
+      "title": "Separate probability and expected energy shortage",
+      "atoms": [
+        "EnergyLib:E061",
+        "EnergyLib:E062",
+        "EnergyLib:E069",
+        "EnergyLib:E070"
+      ],
+      "compatibility": "Finite normalized scenario weights and loss vector; positive known minimum and maximum positive loss.",
+      "target": "Sharp inequalities minPos·P(shortage) ≤ EUE ≤ maxPos·P(shortage), then tail-excess budget curve exact at finite thresholds; all-zero loss handled separately.",
+      "boundary": "Equal EUE can mean rare deep or frequent shallow outages.",
+      "client": "Reliability metric comparison.",
+      "rank": 5,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:startup-vs-merit",
+      "owner": "EnergyLib",
+      "title": "Two-period cheapest dispatch with startup",
+      "atoms": [
+        "EnergyLib:E055",
+        "EnergyLib:E056",
+        "EnergyLib:E060"
+      ],
+      "compatibility": "Two always-available units, divisible load, one cheaper unit requires nonnegative startup fee.",
+      "target": "Cheaper unit's startup justified iff achievable merit-exchange savings exceed fee; quantify tie and no-on case.",
+      "boundary": "Merit-order alone ignores setup cost.",
+      "client": "Generator commitment desk.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:ramp-reserve-corridor",
+      "owner": "EnergyLib",
+      "title": "Two-region ramp-constrained delivery",
+      "atoms": [
+        "EnergyLib:E054",
+        "EnergyLib:E066",
+        "EnergyLib:E077",
+        "EnergyLib:E078"
+      ],
+      "compatibility": "Fixed source surplus after ramp, one directed feeder with efficiency>0, target shortage, no storage.",
+      "target": "Least corridor addition solving shortage equals max(0, deficit/η−base) iff ramp-limited source surplus ≥ deficit/η.",
+      "boundary": "A larger line cannot help when ramp-limited source insufficient.",
+      "client": "Regional emergency dispatch.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:water-energy-hydro",
+      "owner": "EnergyLib",
+      "title": "Water reserve and energy co-budget",
+      "atoms": [
+        "EnergyLib:E044",
+        "EnergyLib:E001",
+        "AgriLib:A023",
+        "AgriLib:A028"
+      ],
+      "compatibility": "Fixed head and efficiency, positive durations, release volume equals flow×seconds in SI.",
+      "target": "Exact maximum hydro energy compatible with downstream water reserve from safe release, zero-surplus blocker.",
+      "boundary": "Rated turbine power may exceed safely releasable flow equivalent.",
+      "client": "Irrigation/hydro reservoir co-planning.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib",
+        "AgriLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:renewable-complement",
+      "owner": "EnergyLib",
+      "title": "Complementarity versus average availability",
+      "atoms": [
+        "EnergyLib:E046",
+        "EnergyLib:E047",
+        "EnergyLib:E049",
+        "EnergyLib:E064"
+      ],
+      "compatibility": "Same finite aligned time slots, nonnegative output, fixed demand and no storage.",
+      "target": "Minimum firm top-up equals max positive demand minus combined outputs; strict diversification gain criterion in terms of joint minima relative to summed individual minima.",
+      "boundary": "Equal means but coincident zero outputs still need full backup.",
+      "client": "Hybrid wind/solar sizing.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:co2-price-threshold",
+      "owner": "EnergyLib",
+      "title": "Exact carbon-adjusted merit order",
+      "atoms": [
+        "EnergyLib:E055",
+        "EnergyLib:E060",
+        "EnergyLib:E081",
+        "EnergyLib:E085",
+        "EnergyLib:E089"
+      ],
+      "compatibility": "Two generators same delivered kWh, constant marginal costs and unequal emissions intensity.",
+      "target": "Price threshold for cleaner generation is Δcost/Δintensity; equality ties and zero intensity difference case.",
+      "boundary": "If dirty generator also cheaper, emissions budget alone does not choose cheapest policy absent cap/price.",
+      "client": "Power purchase carbon valuation.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:cycle-efficiency-audit",
+      "owner": "EnergyLib",
+      "title": "Energy conservation under leakage",
+      "atoms": [
+        "EnergyLib:E021",
+        "EnergyLib:E022",
+        "EnergyLib:E030",
+        "EnergyLib:E032",
+        "EnergyLib:E036"
+      ],
+      "compatibility": "Finite battery trajectory, 0≤retention≤1 and positive discharge efficiency, state cyclic.",
+      "target": "Grid roundtrip losses split exactly into charge/discharge inefficiency and standing losses; zero total loss iff each nonnegative component zero.",
+      "boundary": "Nonzero inventory with leakage invalidates a lossless cyclic balance.",
+      "client": "Battery energy reconciliation.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:variable-duration-price",
+      "owner": "EnergyLib",
+      "title": "Unequal-duration dispatch pricing",
+      "atoms": [
+        "EnergyLib:E005",
+        "EnergyLib:E007",
+        "EnergyLib:E055",
+        "EnergyLib:E091"
+      ],
+      "compatibility": "Positive interval durations and fixed discount dates; no affine tariff beyond linear energy price.",
+      "target": "Duration-weighted mean tariff via energy weights gives exact total bill; arithmetic average not generally correct.",
+      "boundary": "1 MW at 2h and 1 MW at1h with prices1,4 yields mean2 not2.5.",
+      "client": "Industrial energy billing audit.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:load-shift-emissions",
+      "owner": "EnergyLib",
+      "title": "Conservation under scheduling changes",
+      "atoms": [
+        "EnergyLib:E016",
+        "EnergyLib:E017",
+        "EnergyLib:E081",
+        "EnergyLib:E082"
+      ],
+      "compatibility": "Two periods with fixed energy total, heterogeneous marginal carbon, nonnegative capacities.",
+      "target": "Minimum and maximum emissions via transfer from dirtier to cleaner feasible slot; exact boundary transfer limited by both slots.",
+      "boundary": "Reducing peak may raise carbon if lower-demand slot has higher intensity.",
+      "client": "Flexible load sustainability planning.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:portfolio-payback",
+      "owner": "EnergyLib",
+      "title": "Portfolio credit with mutually exclusive projects",
+      "atoms": [
+        "EnergyLib:E091",
+        "EnergyLib:E092",
+        "EnergyLib:E096",
+        "EnergyLib:E097",
+        "EnergyLib:E099"
+      ],
+      "compatibility": "Finite indivisible project selection, additive net benefit only for compatible projects, cash budget.",
+      "target": "Finite optimum exists; a feasible project with higher capacity benefit/cost can dominate only under explicit exchange conditions.",
+      "boundary": "Ratio greedy fails 0/1 budget (costs2,3; benefits3,4; B=3).",
+      "client": "Resilience project procurement.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "EnergyLib"
+      ]
+    },
+    {
+      "id": "EnergyLib:prefix-capacity-native",
+      "owner": "EnergyLib",
+      "title": "Prefix capacity module exposure",
+      "atoms": [
+        "EnergyLib:E021",
+        "EnergyLib:E022",
+        "EnergyLib:EnergyLib.Storage.minimum_capacity_attained"
+      ],
+      "compatibility": "Prescribed finite ideal storage net schedule, reserve and fixed units.",
+      "target": "Existing exact capacity result; module exposure and irrigation client in #2. Do not re-prove.",
+      "boundary": "Aggregate net zero can hide a positive prefix drawdown.",
+      "client": "Native irrigation/storage client.",
+      "rank": null,
+      "state": "existing-draft",
+      "tags": [
+        "EnergyLib"
+      ],
+      "existing": {
+        "repository": "Svyable/EnergyLib",
+        "pull": 2,
+        "head": "fb75282f4e6dfb4475e4a4faa1429d9eb987a134",
+        "checks": [
+          {
+            "id": 52362748397,
+            "name": "Build and deploy Pages",
+            "conclusion": "success"
+          },
+          {
+            "id": 52362748424,
+            "name": "Lean source verification",
+            "conclusion": "success"
+          }
+        ],
+        "scope": "Open exact-head source; not merged, not counted as a new candidate or theorem."
+      }
+    },
+    {
+      "id": "EnergyLib:warning-retirement-native",
+      "owner": "EnergyLib",
+      "title": "Advance notice and nonanticipative retirement",
+      "atoms": [
+        "EnergyLib:EnergyLib.Regional.optimal_interval",
+        "EnergyLib:E065",
+        "EnergyLib:E066"
+      ],
+      "compatibility": "Common fleet and equal decisions on equal histories, perfect line warnings.",
+      "target": "Exact attainable interval, notice monotonicity and fee already staged.",
+      "boundary": "Two-feeder example 2→4 kW with one interval notice.",
+      "client": "EnergyLib #14 Warning desk.",
+      "rank": null,
+      "state": "existing-draft",
+      "tags": [
+        "EnergyLib"
+      ],
+      "existing": {
+        "repository": "Svyable/EnergyLib",
+        "pull": 14,
+        "head": "addbe1d36275ae5418ed82e1ae87178105793ab3",
+        "checks": [
+          {
+            "id": 52402154369,
+            "name": "Build and deploy Pages",
+            "conclusion": "success"
+          },
+          {
+            "id": 52402154408,
+            "name": "Lean source verification",
+            "conclusion": "success"
+          }
+        ],
+        "scope": "Open exact-head source; not merged, not counted as a new candidate or theorem."
+      }
+    },
+    {
+      "id": "WaveLib:bounded-slew-fir",
+      "owner": "WaveLib",
+      "title": "Exact FIR peak under amplitude and slew constraints",
+      "atoms": [
+        "WaveLib:W031",
+        "WaveLib:W033",
+        "WaveLib:W049",
+        "WaveLib:W029"
+      ],
+      "compatibility": "Real causal finite tap output; |x|≤B, |x(n+1)−x(n)|≤S; fixed startup index.",
+      "target": "Finite LP over actually accessed input samples attains exact peak; two opposite taps with lag d gives min(2B,dS) away from startup.",
+      "boundary": "Sign-aligned unrestricted witness can violate the slew premise.",
+      "client": "Measurement filter headroom under rate-limited sensors.",
+      "rank": 1,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:finite-clock-interp",
+      "owner": "WaveLib",
+      "title": "Sample interpolation and time uncertainty",
+      "atoms": [
+        "WaveLib:W001",
+        "WaveLib:W002",
+        "WaveLib:W010",
+        "WaveLib:W049"
+      ],
+      "compatibility": "Positive sample period T, piecewise linear interpolation between samples with adjacent amplitude change ≤S.",
+      "target": "Uniform time error Δt produces amplitude error ≤(S/T)Δt including across multiple intervals; attain with monotone linear ramp.",
+      "boundary": "Small timing error does not guarantee amplitude accuracy without slew bound.",
+      "client": "Clock jitter budget for sampled instrumentation.",
+      "rank": 2,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:feedback-quantization",
+      "owner": "WaveLib",
+      "title": "Quantized feedback recurrence error",
+      "atoms": [
+        "WaveLib:W041",
+        "WaveLib:W043",
+        "WaveLib:W047",
+        "WaveLib:W072",
+        "WaveLib:W073"
+      ],
+      "compatibility": "Stable real first-order recurrence |a|<1, rounded state each sample, same input, no clipping, step s>0.",
+      "target": "For equal initial states, |e_n|≤(s/2)∑_{k<n}|a|^k; independent admissible additive residuals attain bound, quantizer realization separate.",
+      "boundary": "At a=1 same-sign error can accumulate linearly.",
+      "client": "Fixed-point controller precision planning.",
+      "rank": 3,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:quantizer-deadzone",
+      "owner": "WaveLib",
+      "title": "Guaranteed distinguishability after bounded additive noise",
+      "atoms": [
+        "WaveLib:W071",
+        "WaveLib:W072",
+        "WaveLib:W081",
+        "WaveLib:W090"
+      ],
+      "compatibility": "Two deterministic real amplitudes, positive uniform step, bounded noise intervals, half-up rule.",
+      "target": "Exact distinguishability iff attainable integer-code intervals disjoint, endpoints evaluated under actual quantizer convention.",
+      "boundary": "Distance below one bin does not imply ambiguity when intervals lie on opposite sides of a boundary.",
+      "client": "Sensor threshold decoding calibration.",
+      "rank": 4,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:finite-spectral-error",
+      "owner": "WaveLib",
+      "title": "Windowed spectral reconstruction error",
+      "atoms": [
+        "WaveLib:W064",
+        "WaveLib:W067",
+        "WaveLib:W068",
+        "WaveLib:W022",
+        "WaveLib:W028"
+      ],
+      "compatibility": "Finite nonempty complex signals, real window |w|≤1; native DFT convention and aligned indices.",
+      "target": "Parseval transfers squared error exactly from time to frequency; windowing cannot increase squared error; single-tone sharp control.",
+      "boundary": "Coherent gain alone does not bound peak error for arbitrary spectra.",
+      "client": "Spectral instrument uncertainty audit.",
+      "rank": 5,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:lag-correlation-l2",
+      "owner": "WaveLib",
+      "title": "Exact two-path energy cross term",
+      "atoms": [
+        "WaveLib:W022",
+        "WaveLib:W030",
+        "WaveLib:W038",
+        "WaveLib:W040"
+      ],
+      "compatibility": "Finite aligned cyclic representation or explicitly zero-padded boundary, real gains.",
+      "target": "Energy of a direct+lag path equals a²E(x)+b²E(shift x)+2ab inner(x,shift x); retain boundary norm rather than assuming preservation.",
+      "boundary": "Opposite gains can cancel constant signal but reinforce alternating signal.",
+      "client": "Echo characterization for metrology.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:onepole-input-rate",
+      "owner": "WaveLib",
+      "title": "Feedback headroom via slew and steady error",
+      "atoms": [
+        "WaveLib:W041",
+        "WaveLib:W042",
+        "WaveLib:W043",
+        "WaveLib:W049"
+      ],
+      "compatibility": "Stable a∈[0,1), bounded input differences, initialized at DC equilibrium for x0.",
+      "target": "Lag tracking error versus DC output bounded by finite geometric tail times slew/(1−a), with explicit constant-ramp finite-horizon attainment.",
+      "boundary": "Steady-state value alone fails for rapidly changing input.",
+      "client": "Slow sensor response error budget.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:decimation-delay-commute",
+      "owner": "WaveLib",
+      "title": "Delay and decimation phase compatibility",
+      "atoms": [
+        "WaveLib:W003",
+        "WaveLib:W004",
+        "WaveLib:W005"
+      ],
+      "compatibility": "Natural indices, zero-padded delay, factor m>0; delays divisible by factor for same-phase simple formula.",
+      "target": "decimate m p ∘ delay(md) = delay d ∘ decimate m p when 0≤p<m; precise startup correction if phase exceeds factor.",
+      "boundary": "Phase p≥m can sample nonzero data before coarse delayed origin.",
+      "client": "Multi-rate acquisition architecture.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:moving-average-step",
+      "owner": "WaveLib",
+      "title": "Moving-average onset and latency",
+      "atoms": [
+        "WaveLib:W012",
+        "WaveLib:W035",
+        "WaveLib:W036",
+        "WaveLib:W097"
+      ],
+      "compatibility": "Positive window length L, unit step at natural index, causal zero padding.",
+      "target": "Exact first time trailing mean reaches fraction α∈[0,1] by ceil(Lα) samples; finite timeline boundary convention.",
+      "boundary": "Large window reduces peaks without eliminating transient lag.",
+      "client": "Threshold alarm smoothing latency.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:window-loss-calibration",
+      "owner": "WaveLib",
+      "title": "Minimum RMS error in DC gain correction",
+      "atoms": [
+        "WaveLib:W064",
+        "WaveLib:W065",
+        "WaveLib:W066",
+        "WaveLib:W027"
+      ],
+      "compatibility": "Finite nonempty real window with nonzero coherent mean; constant desired input; gain correction divides by mean.",
+      "target": "RMS of correction error squared equals energyGain/coherentGain²−1; zero iff constant window.",
+      "boundary": "Unity corrected mean does not eliminate per-sample distortion.",
+      "client": "Amplitude calibration.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:spectrum-perturb-centroid",
+      "owner": "WaveLib",
+      "title": "Spectral centroid stability with nonzero energy",
+      "atoms": [
+        "WaveLib:W069",
+        "WaveLib:W070",
+        "WaveLib:W028"
+      ],
+      "compatibility": "Fixed nonnegative bin frequencies in [0,F], nonzero total energies, compare normalized energy vectors.",
+      "target": "|centroid difference|≤F·TV(normalized spectra); condition lower energy floors for conversion from power perturbation.",
+      "boundary": "Tiny absolute power change near all-zero spectrum can swing centroid across full band.",
+      "client": "Spectral quality diagnostics.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:zero-input-gain-falsifier",
+      "owner": "WaveLib",
+      "title": "Gain versus perturbation gain",
+      "atoms": [
+        "WaveLib:W091",
+        "WaveLib:W098",
+        "WaveLib:W099"
+      ],
+      "compatibility": "Real signal transformers, common input peak domain; use linearity or explicit Lipschitz premise to promote.",
+      "target": "Linear peak gain implies perturbation Lipschitz gain; nonlinear zero-input bound does not imply same constant.",
+      "boundary": "Saturating discontinuous sign map bounded by1 but arbitrarily large incremental ratio near zero.",
+      "client": "Prevent invalid propagation of component tolerances.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:quantizer-cascade-bound",
+      "owner": "WaveLib",
+      "title": "Quantizer grid compatibility",
+      "atoms": [
+        "WaveLib:W071",
+        "WaveLib:W072",
+        "WaveLib:W073",
+        "WaveLib:W080"
+      ],
+      "compatibility": "Positive coarse step s and finer s/m, integer m>0, deterministic half-up nearest.",
+      "target": "Coarse grid fixed under finer quantization; characterize exact re-quantization error for coarse-after-fine, with double rounding counterexample.",
+      "boundary": "s=1, fine step .5, x=.26: rounds .5 then1 although direct rounds0.",
+      "client": "ADC/DSP precision upgrade.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:signed-gain-noise-split",
+      "owner": "WaveLib",
+      "title": "Correlated error and gain cancellation",
+      "atoms": [
+        "WaveLib:W081",
+        "WaveLib:W083",
+        "WaveLib:W087",
+        "WaveLib:W098",
+        "WaveLib:W099"
+      ],
+      "compatibility": "Scalar cascade with actual per-stage noise constraint, paired errors possibly constrained together.",
+      "target": "Exact output error bound from signed linear combination over stated joint admissible noise set; independent boxes specialize to sum absolute weighted error.",
+      "boundary": "Identical noise in opposite-sign paths cancels, not worst independent box.",
+      "client": "Instrument uncertainty ledger.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "WaveLib"
+      ]
+    },
+    {
+      "id": "WaveLib:fir-peak-native",
+      "owner": "WaveLib",
+      "title": "Exact FIR peak and attaining taps",
+      "atoms": [
+        "WaveLib:W031",
+        "WaveLib:W033",
+        "WaveLib:W091"
+      ],
+      "compatibility": "Independent bounded samples, startup accounted at n≥K−1.",
+      "target": "Exact W033 peak and sign-aligned witness already staged.",
+      "boundary": "[1,−1] taps have zero DC gain but peak2.",
+      "client": "WaveLib #4 silent FIR Desk.",
+      "rank": null,
+      "state": "existing-draft",
+      "tags": [
+        "WaveLib"
+      ],
+      "existing": {
+        "repository": "Svyable/WaveLib",
+        "pull": 4,
+        "head": "bf85fd5c8df05a033e9ae78ec432f873ae3a535c",
+        "checks": [
+          {
+            "id": 52387336346,
+            "name": "Lean proof",
+            "conclusion": "success"
+          },
+          {
+            "id": 52387336404,
+            "name": "WaveLib Pages inventory",
+            "conclusion": "success"
+          }
+        ],
+        "scope": "Open exact-head source; not merged, not counted as a new candidate or theorem."
+      }
+    },
+    {
+      "id": "WaveLib:cascade-peak-native",
+      "owner": "WaveLib",
+      "title": "Signed path cancellation and exact cascade budget",
+      "atoms": [
+        "WaveLib:W086",
+        "WaveLib:W095",
+        "WaveLib:W099",
+        "WaveLib:WaveLib.Verification.chain_safe_iff"
+      ],
+      "compatibility": "Finite causal paths, independent sample box, native rail and quantizer hypotheses.",
+      "target": "Use existing named chain theorem instead of opening redundant W099 cancellation proof.",
+      "boundary": "[1,1] and [1,−1] cancel middle paths; budget2 not4.",
+      "client": "Chain Desk.",
+      "rank": null,
+      "state": "native-reference",
+      "tags": [
+        "WaveLib"
+      ],
+      "existing": {
+        "scope": "Already present in the pinned elements inventory; consult named receipts on linked atoms."
+      }
+    },
+    {
+      "id": "TokenLib:set-positional-seam",
+      "owner": "TokenLib",
+      "title": "Repeated occurrences versus set interactions",
+      "atoms": [
+        "TokenLib:TokenLib.finiteWeight",
+        "TokenLib:TokenLib.OrderInvariant",
+        "TokenLib:TokenLib.reconstruct_positional"
+      ],
+      "compatibility": "Integer valuation factoring through membership on lists; fixed distinct symbol universe.",
+      "target": "Derive duplicate-occurrence weight from aggregate set coefficient with sign (−1)^(multiplicity−1) for each repeated symbol; group positional expansion by support.",
+      "boundary": "Order invariance alone does not imply duplicate collapse; v(xs)=length xs.",
+      "client": "Semantic evidence aggregation with duplicate records.",
+      "rank": 1,
+      "state": "candidate",
+      "tags": [
+        "TokenLib"
+      ]
+    },
+    {
+      "id": "TokenLib:minimality-weight-gap",
+      "owner": "TokenLib",
+      "title": "TRILOCK versus signed synergy",
+      "atoms": [
+        "TokenLib:TokenLib.Trilock",
+        "TokenLib:TokenLib.tripleWeight",
+        "TokenLib:TokenLib.pairWeight"
+      ],
+      "compatibility": "Native integer TripleValuation, normalize each coalition to target threshold; separate raw scores.",
+      "target": "For threshold-indicator valuation and target-minimal triple, third-order coefficient exactly1; raw-score triple coefficient need not positive.",
+      "boundary": "Raw proper pairs each just below target and full reaches target can yield negative tripleWeight.",
+      "client": "Mechanism role explanation without causal claim.",
+      "rank": 2,
+      "state": "candidate",
+      "tags": [
+        "TokenLib"
+      ]
+    },
+    {
+      "id": "TokenLib:interaction-null-role",
+      "owner": "TokenLib",
+      "title": "Exact null-role pruning",
+      "atoms": [
+        "TokenLib:TokenLib.finiteWeight",
+        "TokenLib:TokenLib.OrderInvariant",
+        "TokenLib:TokenLib.reconstruct_positional"
+      ],
+      "compatibility": "v(x::context)=v(context) for every context and x designated null; order invariance.",
+      "target": "Every positional interaction containing x vanishes; inserting/deleting x preserves reconstruction.",
+      "boundary": "A role non-pivotal only on full coalition may still have nonzero interactions.",
+      "client": "Pruning redundant feature annotations.",
+      "rank": 3,
+      "state": "candidate",
+      "tags": [
+        "TokenLib"
+      ]
+    },
+    {
+      "id": "TokenLib:interaction-reconstruction-audit",
+      "owner": "TokenLib",
+      "title": "Sparse interaction certificate",
+      "atoms": [
+        "TokenLib:TokenLib.finiteWeight",
+        "TokenLib:TokenLib.reconstruct_positional"
+      ],
+      "compatibility": "Finite positions, signed integer coefficients, complete support enumeration; proposed truncation leaves explicit remainder.",
+      "target": "If every order>k coefficient zero then lower-order reconstruction exact; possible error ≤sum absolute omitted weights.",
+      "boundary": "Zero pair coefficients does not exclude triple effect.",
+      "client": "Explaining model dependencies in a declared finite context.",
+      "rank": 4,
+      "state": "candidate",
+      "tags": [
+        "TokenLib"
+      ]
+    },
+    {
+      "id": "TokenLib:semantic-contract-composition",
+      "owner": "TokenLib",
+      "title": "Executable conjunction semantics",
+      "atoms": [
+        "TokenLib:TokenLib.SemanticToken",
+        "TokenLib:TokenLib.checkTrilock_iff"
+      ],
+      "compatibility": "Same typed Context, two exact token checks, stable keys and no implicit tokenizer semantics.",
+      "target": "Construct conjunction token with Bool.and and prove iff conjunction of native predicates; disjunction dual.",
+      "boundary": "Different contexts cannot be conjoined without explicit transport.",
+      "client": "Evidence labels for research tasks.",
+      "rank": 5,
+      "state": "candidate",
+      "tags": [
+        "TokenLib"
+      ]
+    },
+    {
+      "id": "TokenLib:interaction-invariance-transport",
+      "owner": "TokenLib",
+      "title": "Relabeling preserves interaction coefficients",
+      "atoms": [
+        "TokenLib:TokenLib.finiteWeight",
+        "TokenLib:TokenLib.TripleContext",
+        "TokenLib:TokenLib.OrderInvariant"
+      ],
+      "compatibility": "Bijective relabeling objects and transported valuation via inverse, same integer units.",
+      "target": "Finite weights and target-minimal triple invariant under relabeling, native role distinctness preserved.",
+      "boundary": "Noninjective merge of two roles changes proper-coalition semantics.",
+      "client": "Interoperable semantic context exports.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "TokenLib"
+      ]
+    },
+    {
+      "id": "TokenLib:interaction-commute-native",
+      "owner": "TokenLib",
+      "title": "Positional permutation and reconstruction",
+      "atoms": [
+        "TokenLib:TokenLib.finiteWeight_perm",
+        "TokenLib:TokenLib.directionalDifference_commute",
+        "TokenLib:TokenLib.reconstruct_positional"
+      ],
+      "compatibility": "Native list and order-invariance assumptions.",
+      "target": "Use existing #2 named results; no second permutation-proof campaign.",
+      "boundary": "Set collapse fails for duplicate occurrences.",
+      "client": "TokenLib existing exact interaction module.",
+      "rank": null,
+      "state": "native-reference",
+      "tags": [
+        "TokenLib"
+      ],
+      "existing": {
+        "scope": "Already present in the pinned elements inventory; consult named receipts on linked atoms."
+      }
+    },
+    {
+      "id": "LibLib:gate-monotonic",
+      "owner": "LibLib",
+      "title": "Evidence gate under conservative import",
+      "atoms": [
+        "LibLib:LibLib.Ledger.mem_merge",
+        "LibLib:LibLib.Ledger.hasRequiredEvidence_iff"
+      ],
+      "compatibility": "Exact ArtifactId, trusted membership claim model, no receipt revocation.",
+      "target": "Prove gate monotonic in ledger inclusion; characterize which missing kinds new imported ledger supplies; separate authenticity.",
+      "boundary": "Monotone receipt presence cannot detect issuer revocation.",
+      "client": "Proof migration audit board.",
+      "rank": 1,
+      "state": "candidate",
+      "tags": [
+        "LibLib"
+      ]
+    },
+    {
+      "id": "LibLib:merge-stale-pin",
+      "owner": "LibLib",
+      "title": "Stale revision noninheritance across federation",
+      "atoms": [
+        "LibLib:LibLib.ArtifactId",
+        "LibLib:LibLib.Ledger.required_merge_iff"
+      ],
+      "compatibility": "Same project/declaration but artifact key differs in revision or dependency digest.",
+      "target": "Receipts exclusively on old key cannot satisfy new artifact gate, even if every evidence kind present; exact new-key evidence repair set.",
+      "boundary": "Matching display name cannot establish artifact identity.",
+      "client": "Prevent stale green evidence after source change.",
+      "rank": 2,
+      "state": "candidate",
+      "tags": [
+        "LibLib"
+      ]
+    },
+    {
+      "id": "LibLib:dedup-graph",
+      "owner": "LibLib",
+      "title": "Cross-repository edge count under overlap",
+      "atoms": [
+        "LibLib:LibLib.Ledger.merge",
+        "LibLib:LibLib.ReuseEdge",
+        "LibLib:LibLib.Ledger.distinctReuseEdges"
+      ],
+      "compatibility": "Finite exact edge lists, dedup under structural equality; receipt provenance distinct from edge identity.",
+      "target": "Distinct edge union count = counts sum−intersection size; new distinct reuse marginal independent of duplicate citations.",
+      "boundary": "Two receipts with same edge from different issuers count as one edge, two receipts.",
+      "client": "Lightcone reuse network statistics.",
+      "rank": 3,
+      "state": "candidate",
+      "tags": [
+        "LibLib"
+      ]
+    },
+    {
+      "id": "LibLib:bundle-edge-coverage",
+      "owner": "LibLib",
+      "title": "Certified-edge subset under upgrade",
+      "atoms": [
+        "LibLib:LibLib.Ledger.HasCrossRepositoryReuseBundle",
+        "LibLib:LibLib.Ledger.hasRequiredEvidence_iff",
+        "LibLib:LibLib.ArtifactId"
+      ],
+      "compatibility": "Finite graph of candidate exact edges, evidence gate evaluated for both endpoints.",
+      "target": "Partition edges into eligible and blocked by at least one missing endpoint obligation; upgrading one artifact removes only its missing endpoint blockers.",
+      "boundary": "A locally verified caller cannot validate an unverified callee.",
+      "client": "Dependency graph preparation for upstream review.",
+      "rank": 4,
+      "state": "candidate",
+      "tags": [
+        "LibLib"
+      ]
+    },
+    {
+      "id": "LibLib:minimal-gap-closure",
+      "owner": "LibLib",
+      "title": "Least distinct evidence-kind additions",
+      "atoms": [
+        "LibLib:LibLib.EvidenceKind",
+        "LibLib:LibLib.Ledger.hasKind_iff",
+        "LibLib:LibLib.Ledger.hasRequiredEvidence_iff"
+      ],
+      "compatibility": "Finite required evidence-kind list, one artifact, freely available distinct reference claims (not proof production).",
+      "target": "Minimum number of distinct new kinds equals cardinality of absent required-kind set; constructing claims does not authenticate them.",
+      "boundary": "Ten duplicate build attestations cannot replace a missing kernel receipt.",
+      "client": "Workflow backlog prioritization.",
+      "rank": 5,
+      "state": "candidate",
+      "tags": [
+        "LibLib"
+      ]
+    },
+    {
+      "id": "LibLib:independent-receipts",
+      "owner": "LibLib",
+      "title": "Required independent issuers gap",
+      "atoms": [
+        "LibLib:LibLib.Evidence",
+        "LibLib:LibLib.Ledger.merge",
+        "LibLib:LibLib.Ledger.hasKind_iff"
+      ],
+      "compatibility": "Add explicit issuer distinctness policy, finite exact artifact/kind claim set, not independence of authorship inferred from strings.",
+      "target": "Issuer-distinct count invariant under duplicate reimports and monotone under additional distinct claims; existing gate insufficient for two-issuer requirement.",
+      "boundary": "Identical issuer with two references is not independent corroboration.",
+      "client": "Review policy diagnostics.",
+      "rank": null,
+      "state": "candidate",
+      "tags": [
+        "LibLib"
+      ]
+    },
+    {
+      "id": "LibLib:federation-native",
+      "owner": "LibLib",
+      "title": "Evidence union and bundle gate",
+      "atoms": [
+        "LibLib:LibLib.Ledger.mem_merge",
+        "LibLib:LibLib.Ledger.merge_assoc",
+        "LibLib:LibLib.Ledger.merge_idem",
+        "LibLib:LibLib.Ledger.required_merge_iff"
+      ],
+      "compatibility": "Exact receipt membership and key equality.",
+      "target": "Native union, associative/idempotent membership and exact gate already present; do not duplicate.",
+      "boundary": "Matching labels across different artifact revisions cannot combine required kinds.",
+      "client": "Current LibLib evidence ledger.",
+      "rank": null,
+      "state": "native-reference",
+      "tags": [
+        "LibLib"
+      ],
+      "existing": {
+        "scope": "Already present in the pinned elements inventory; consult named receipts on linked atoms."
+      }
+    }
+  ]
+}

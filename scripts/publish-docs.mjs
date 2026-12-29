@@ -40,6 +40,7 @@ authored.push("libs/discovery/atlas.css","libs/discovery/atlas.mjs","libs/discov
 authored.push('libs/milestones/index.html','libs/milestones/milestones.json','libs/milestones/milestones.mjs');
 authored.push('libs/field/SurplusDesk.html');
 authored.push('elements/inventory/index.html','elements/inventory/inventory.css','elements/inventory/app.mjs','elements/inventory/inventory.mjs','elements/inventory/catalog.json');
+authored.push('elements/cohort/index.html','elements/cohort/cohort.css','elements/cohort/cohort.mjs','elements/cohort/app.mjs','elements/cohort/cohort.json');
 const separate = outIndex >= 0;
 const publication = [...files,...(separate?authored:[])];
 for (const name of publication) {
