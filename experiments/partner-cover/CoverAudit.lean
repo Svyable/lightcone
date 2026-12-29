@@ -1,0 +1,17 @@
+import MathEconLibTest.Matching.PartnerCover
+#print axioms MathEconLib.Matching.MarriageMarket.mutualPartners
+#print axioms MathEconLib.Matching.MarriageMarket.decidableMemMutualPartners
+#print axioms MathEconLib.Matching.MarriageMarket.partnerConflictGraph
+#print axioms MathEconLib.Matching.MarriageMarket.checksPartnerCover
+#print axioms MathEconLib.Matching.MarriageMarket.checksPartnerCover_iff
+#print axioms MathEconLib.Matching.MarriageMarket.StableMatching.mem_mutualPartners
+#print axioms MathEconLib.Matching.MarriageMarket.StableMatching.restrict_injective_of_isVertexCover
+#print axioms MathEconLib.Matching.MarriageMarket.StableMatching.card_partner_range_le
+#print axioms MathEconLib.Matching.MarriageMarket.StableMatching.card_le_of_isVertexCover
+#print axioms MathEconLib.Matching.MarriageMarket.partnerCoverBound
+#print axioms MathEconLib.Matching.MarriageMarket.card_le_of_partnerCoverBound
+#print axioms MathEconLibTest.Matching.PartnerCover.covers
+#print axioms MathEconLibTest.Matching.PartnerCover.with_isolated
+#print axioms MathEconLibTest.Matching.PartnerCover.misses
+#print axioms MathEconLibTest.Matching.PartnerCover.two_stable
+#print axioms MathEconLibTest.Matching.PartnerCover.isolated_report_fails

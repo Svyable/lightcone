@@ -1,0 +1,23 @@
+name: Replay pinned MEL partner cover
+on:
+  push:
+    branches: [research/partner-cover-replay]
+    paths: ['experiments/partner-cover/**', '.github/workflows/partner-cover.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.36
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify exact MEL commit, replay two modules and audit public declarations
+        run: bash experiments/partner-cover/verify.sh
