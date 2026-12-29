@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-29T02:46:00Z",
+  "snapshot": "2026-12-29T04:19:00Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -82,9 +82,17 @@
     {
       "id": 6,
       "title": "Coase × Farkas",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Attained minimum per-agent participation top-up under capped, lossy directed transfers equals the maximum normalized node-price deficit. A three-agent half-delivery path needs 1/7 each despite positive gross surplus.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "9b6a0785e3805da11d64c085ae422199f39b623d",
+        "commit": "https://github.com/Svyable/matheconlib/commit/9b6a0785e3805da11d64c085ae422199f39b623d",
+        "source": "https://github.com/Svyable/matheconlib/blob/9b6a0785e3805da11d64c085ae422199f39b623d/MathEconLib/Competition/TransferParticipation.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52446658278/job/162242422909",
+        "scope": "Fixed physical action and quasilinear participation; physical delivery efficiencies in [0,1]. Native #1361 finite LP duality, 20 standard-only audited declarations; focal warning-fatal and two fresh transitive replays. No behavioral or full market claim."
+      }
     },
     {
       "id": 7,
@@ -118,9 +126,17 @@
     {
       "id": 10,
       "title": "Nash × Kantorovich",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "A supplied coupling of latent-state laws controls all mixed deviations via the Lipschitz modulus of deviation gains directly. A genuinely mixed incumbent attains regret one despite a common shock of 100.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "d763ef45aec382d401b28461b627bed9a9219d45",
+        "commit": "https://github.com/Svyable/matheconlib/commit/d763ef45aec382d401b28461b627bed9a9219d45",
+        "source": "https://github.com/Svyable/matheconlib/blob/d763ef45aec382d401b28461b627bed9a9219d45/MathEconLib/GameTheory/Strategic/StateTransport.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52441653668/job/162225916620",
+        "scope": "Finite ex ante common unobserved state and fixed action sets; no strategy-distance or optimal W1 coupling claim. 19 standard-only named audits, focal warning-fatal and two independent fresh replays."
+      }
     },
     {
       "id": 11,
@@ -192,9 +208,17 @@
     {
       "id": 16,
       "title": "Weitzman × Blackwell",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Exact final-inspection garbling loss equals the sum of cancellation between positive and negative report-weighted gains. Zero-loss iff no coarse report mixes opposite signs; posterior threshold and null reports covered.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "d18088762ad3fb99f675730598be183e053581f8",
+        "commit": "https://github.com/Svyable/matheconlib/commit/d18088762ad3fb99f675730598be183e053581f8",
+        "source": "https://github.com/Svyable/matheconlib/blob/d18088762ad3fb99f675730598be183e053581f8/MathEconLib/Choice/PandoraReport.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52444726600/job/162236113378",
+        "scope": "Fixed last-inspection outside option, randomized inspect/stop. Native correlated prize witness gives 1/4 loss, not a full correlated search theorem. 18 standard-only named audits, focal warning-fatal and both fresh replays."
+      }
     },
     {
       "id": 17,
@@ -266,16 +290,32 @@
     {
       "id": 22,
       "title": "Bellman × Farkas",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Prior finite constrained stationary occupancy proof gives attained optimal prices/flows and complementary slackness; verifies zero occupancy and infeasible cases without a Slater requirement in the polyhedral model.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "24aecf1ca7f995836427ec5c3c9c4d1a855cecd8",
+        "commit": "https://github.com/Svyable/matheconlib/commit/24aecf1ca7f995836427ec5c3c9c4d1a855cecd8",
+        "source": "https://github.com/Svyable/matheconlib/blob/24aecf1ca7f995836427ec5c3c9c4d1a855cecd8/MathEconLib/DynamicProgramming/ConstrainedDuality.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52436439589/job/162208574578",
+        "scope": "Existing #216 proof original exact 4778a52714bda10c20fa1317cf8d49e98921e095; source-identical independent audit child, seven warning-fatal source/client files, 14 standard-only audits and three fresh replays. Not new declarations or upstream merge."
+      }
     },
     {
       "id": 23,
       "title": "Markov × Poisson",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Prior merged reward-corrector theorem gives RMS error and asymptotic variance rate through martingale innovations. IID and alternating same one-period reward law yield rates 1 vs 0; alternating attains the RMS endpoint.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "a54aae10b7f1a8eac43d8134185cbdb23ae0d10a",
+        "commit": "https://github.com/Svyable/matheconlib/commit/a54aae10b7f1a8eac43d8134185cbdb23ae0d10a",
+        "source": "https://github.com/Svyable/matheconlib/blob/a54aae10b7f1a8eac43d8134185cbdb23ae0d10a/MathEconLib/Probability/FinDist/RewardVariance.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52439520232/job/162218813048",
+        "scope": "Existing upstream MEL #1315 source original 053c5d3f5989a9ea95fa25fd8118f97c54ee7820; source-identical audit child, eight standard-only audits, warning-fatal source/client and both fresh replays. Not new mathematical declarations."
+      }
     },
     {
       "id": 24,
