@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-29T01:44:00Z",
+  "snapshot": "2026-12-29T02:46:00Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -162,9 +162,17 @@
     {
       "id": 14,
       "title": "Le Cam × Bellman",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "A support-free report-law perturbation certificate on native finite-horizon hidden-state policies. Common report mass propagates history-specific future error, unmatched mass 2TV charges the remaining continuation bound. Optimized gap bounded by the maximum budgets of two attaining policies; sharp disjoint report witness.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "ba70cd0c086d06a0ebd3e925e7eb150be9ebf31b",
+        "commit": "https://github.com/Svyable/matheconlib/commit/ba70cd0c086d06a0ebd3e925e7eb150be9ebf31b",
+        "source": "https://github.com/Svyable/matheconlib/blob/ba70cd0c086d06a0ebd3e925e7eb150be9ebf31b/MathEconLib/DynamicProgramming/SignalOverlap.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52433003320/job/162196985154",
+        "scope": "Warning-fatal focal source/client, 12 standard-only audits, two independent fresh transitive replays. Native #217 finite hidden-state model, policy-local overlap recursion, no KL support assumption; sharp 2-period Bool witness values -2/0, budget2. Held; no upstream merge."
+      }
     },
     {
       "id": 15,
@@ -469,9 +477,17 @@
     {
       "id": 43,
       "title": "Rawls × Blackwell",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Ex post minimum welfare ≤ ex ante minimum welfare, with equality iff a single group is worst in every positive-probability outcome. One simulated common randomized policy preserves both under garbling; exact policy ranking reversal.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "79118890e8643210a39fb2696fed1895ce5e3c99",
+        "commit": "https://github.com/Svyable/matheconlib/commit/79118890e8643210a39fb2696fed1895ce5e3c99",
+        "source": "https://github.com/Svyable/matheconlib/blob/79118890e8643210a39fb2696fed1895ce5e3c99/MathEconLib/Welfare/PublicInformationFloors.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52429149761/job/162184021204",
+        "scope": "3429 jobs, 7 named standard-only audits, warning-fatal focal source/client and donor, two independent fresh kernel replays. Finite nonempty groups on common cardinal utility scale; randomized common policies, no ordinal or empirical claim. Held, not upstream."
+      }
     },
     {
       "id": 44,
@@ -596,9 +612,17 @@
     {
       "id": 53,
       "title": "Vickrey × Myerson",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Exact finite iid two-bidder reserve-step revenue decomposes into single-buyer price increment plus positive atom/tie correction. Discrete monopoly and second-price reserve comparisons can reverse.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "97661b20b8fdaa7469238041aabb3f73d062455d",
+        "commit": "https://github.com/Svyable/matheconlib/commit/97661b20b8fdaa7469238041aabb3f73d062455d",
+        "source": "https://github.com/Svyable/matheconlib/blob/97661b20b8fdaa7469238041aabb3f73d062455d/MathEconLibExamples/Mechanism/DiscreteReserveStep.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52429052200/job/162183677658",
+        "scope": "3429 native jobs; warning-fatal source; 15 named standard-only reports; independent target replay. Two iid draws, adjacent represented values, sell on equality, comparison within reserve family only. Held, no upstream merge."
+      }
     },
     {
       "id": 54,
@@ -1079,9 +1103,17 @@
     {
       "id": 93,
       "title": "Farkas × Edmonds",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Finite normalized monotone submodular full-base allocation with additional linear resource constraints has an attained exact support-price dual: max feasible w·x = min_{p≥0}(support_f(w−Aᵀp)+b·p). Signed adjusted weights and side prices recover an optimum where ordinary greedy alone can violate a cap.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "3ce4344604c3442253f36ec9cc0efec789f05be8",
+        "commit": "https://github.com/Svyable/matheconlib/commit/3ce4344604c3442253f36ec9cc0efec789f05be8",
+        "source": "https://github.com/Svyable/matheconlib/blob/3ce4344604c3442253f36ec9cc0efec789f05be8/MathEconLib/Optimization/EdmondsSidePrices.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52429514198/job/162185235176",
+        "scope": "6395 jobs; warning-fatal focal source/client; 16 named standard-only audits; both fresh independent replays. Native staged #1606 and #1361 dependencies; two-user cap example optimum 2 and side price 2, no strict feasibility or algorithmic complexity claim. Held, no upstream merge."
+      }
     },
     {
       "id": 94,
@@ -1093,9 +1125,17 @@
     {
       "id": 95,
       "title": "Shapley × Blackwell",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Coalition-specific Blackwell refinement improves every coalition value, but a member's Shapley/random-order allocation can decrease; exact individual share-change and grand-minus-empty gain identities, increasing-differences sufficient condition.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "e7d3b542c886d981ee28fa34c5c9fd729e943d60",
+        "commit": "https://github.com/Svyable/matheconlib/commit/e7d3b542c886d981ee28fa34c5c9fd729e943d60",
+        "source": "https://github.com/Svyable/matheconlib/blob/e7d3b542c886d981ee28fa34c5c9fd729e943d60/MathEconLibExamples/GameTheory/InformationSharing.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52425990598/job/162173497103",
+        "scope": "6387 build jobs, explicit warning-fatal focal and donor files, 17 standard-only audits, two fresh transitive kernel replays; inherited deprecations and separate test line-length advisory only. Native binary example share falls 1/2 to 1/4. Held source, depends on #676/#1299, no upstream merge."
+      }
     },
     {
       "id": 96,
