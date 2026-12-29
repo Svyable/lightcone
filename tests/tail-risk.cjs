@@ -62,3 +62,29 @@ for(let m=1;m<=100;m++)for(let s=1;s<=99;s++){
 }
 assert.equal(price(50,1,1,201).ratio,100)
 console.log(cases,'price boundary comparisons')
+const bayes=vm.runInNewContext(html.split('<script id="bayesMath">')[1].split('</script>')[0]+'\nbayes')
+function fill(m,rows){
+ let cost=0
+ for(const [x,p] of rows.sort((a,b)=>b[0]-a[0])){
+   const q=Math.min(p,m)
+   cost+=q*x;m-=q
+ }
+ assert.equal(m,0)
+ return cost
+}
+let bc=0
+for(let t=1;t<=100;t++){
+ assert.equal(bayes(t,t,t,100).ratio,100/t)
+ for(let w of [0,1,19,50,90,100,t])for(let h of [0,1,32,70,100,t])for(let a=0;a<=100;a++){
+  const x=bayes(t,w,h,a),safe=fill(100*t,[[a,w*100],[0,(100-w)*100]])
+  const risky=fill(100*t,[[100,w*h],[0,w*(100-h)],[0,(100-w)*100]])
+  const local=fill(t,[[100,h],[0,100-h]])
+  const rest=a*t===local?Math.max(safe,risky):a*t<local?safe:risky
+  assert.equal(x.rest,rest/(10000*t))
+  assert.equal(x.best,Math.min(safe,risky)/(10000*t))
+  assert(rest*t<=100*Math.min(safe,risky))
+  assert(rest-Math.min(safe,risky)<=100*t*(100-t))
+  bc++
+ }
+}
+console.log(bc,'fixed-prior tail comparisons')
