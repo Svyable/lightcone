@@ -1,4 +1,4 @@
-import {validateCatalog, filterElements, summarize, statusLabels, kindLabels,
+import {validateCatalog, filterElements, summarize, summarizeResearch, summarizeInfrastructure, statusLabels, kindLabels,
   sourceUrl, receiptUrl, pinnedUrl} from "./inventory.mjs";
 
 const $ = id => document.getElementById(id);
@@ -31,7 +31,8 @@ function fillFamilies() {
   if (families.includes(current)) $("family").value = current;
 }
 function renderTotals() {
-  const n = summarize(data);
+  const n = summarizeResearch(data), infra=summarizeInfrastructure(data);
+  $("infraCount").textContent=infra.rows+" verification-infrastructure declarations · "+infra.definitions+" definition/type audits · "+infra.theorems+" named theorem receipts (excluded from research totals)";
   $("seedCount").textContent = n.seeds;
   $("definitionCount").textContent = n.definitions;
   $("theoremCount").textContent = n.theorems;
@@ -50,7 +51,7 @@ function renderLibraries() {
     if(n.theorems) parts.push(n.theorems+" theorem receipts");
     if(n.definitions) parts.push(n.definitions+" definition/type audits");
     if(n.proposedLabels) parts.push(n.proposedLabels+" proposed labels");
-    button.append(make("strong",lib.name),make("span",lib.revision.slice(0,10),"inv-rev"),
+    button.append(make("strong",lib.name+(lib.role==="infrastructure"?" · infrastructure":"")),make("span",lib.revision.slice(0,10),"inv-rev"),
       make("span",parts.join(" · "),"inv-libnums"),make("span",lib.notes,"inv-desc"));
     button.addEventListener("click",() => {
       $("library").value = $("library").value===lib.id ? "" : lib.id;
@@ -66,7 +67,7 @@ function entryCard(row) {
   const card = make("article",null,"inv-card");
   card.dataset.elementId = row.id; card.dataset.status = row.status;
   const top = make("div",null,"inv-card-top");
-  top.append(make("span",lib.name+" · "+row.family,"inv-family"),
+  top.append(make("span",lib.name+(lib.role==="infrastructure"?" · infrastructure":"")+" · "+row.family,"inv-family"),
     make("span",statusLabels[row.status],"inv-status "+row.status));
   card.append(top,make("h3",row.name),make("p",row.purpose));
   if(row.source) card.append(make("code",row.source.declaration));

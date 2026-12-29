@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
-  "scope": "First typed planning cohort; targets are candidate mathematical statements, not proved results. Existing references are excluded from new candidate counts; cross-tags never count twice.",
+  "scope": "Typed research planning for AgriLib, EnergyLib, WaveLib and TokenLib; MEL has its separate registry. LibLib is directory/leaderboard infrastructure and its retained historical candidate IDs form an infrastructure backlog, excluded from research-molecule goals or counts.",
   "inventory": {
-    "revision": "7c891ed48115c7647fdaca9382522f6958a77caf",
-    "path": "docs/elements/inventory/catalog.json",
-    "blob": "df16d8bd66e1adeb5a361fa1aa4b2b14cb978d99"
+    "revision": "375549115ebc9161912e4257ed098cf5e2fedc4e",
+    "blob": "ace169fb7f2d1f1ee1455e4dfafe61b8bfc3d01d",
+    "path": "docs/elements/inventory/catalog.json"
   },
-  "targetPerLibrary": 100,
   "checkpoint": 50,
   "existingMEL": "../molecules/",
   "gaps": {
@@ -27,7 +26,7 @@
       "General Boolean coalition, probability, graph and uncertainty labels remain proposals until native contexts and executable checks exist."
     ],
     "LibLib": [
-      "Only 14 curated native atoms; need provenance authenticity, revocation/version policy, independent issuer semantics, artifact dependency closure and sound source-hash verification before expanding.",
+      "37 native evidence-infrastructure declarations; no 100-molecule goal. Authentication, revocation and dependency export remain infrastructure work.",
       "Catalogue discovery count is not proof count; do not equate receipt presence with validity."
     ]
   },
@@ -1297,7 +1296,17 @@
       "state": "candidate",
       "tags": [
         "LibLib"
-      ]
+      ],
+      "progress": {
+        "status": "partial",
+        "scope": "Exact arbitrary-inclusion coverage, required-gate and compiled-promotion monotonicity proved. Prior required_merge_iff describes receipt-kind union.",
+        "remaining": "No new named theorem computing the exact missing-kind repair set; issuer authenticity and revocation external.",
+        "evidence": [
+          "LibLib:LibLib.Ledger.covers_mono",
+          "LibLib:LibLib.Ledger.required_mono",
+          "LibLib:LibLib.Ledger.promotion_mono"
+        ]
+      }
     },
     {
       "id": "LibLib:merge-stale-pin",
@@ -1315,7 +1324,16 @@
       "state": "candidate",
       "tags": [
         "LibLib"
-      ]
+      ],
+      "progress": {
+        "status": "partial",
+        "scope": "Exact rejection under wrong consumer lock, including same source with restamped synthetic edge. Original registry exact-key receipt rejection remains intact.",
+        "remaining": "Exact minimum new-key evidence-kind repair set is not yet proved. Digest validation remains external.",
+        "evidence": [
+          "LibLib:LibLib.Ledger.not_promotion_of_wrong_lock",
+          "LibLib:LibLib.Ledger.hasPromotion_iff"
+        ]
+      }
     },
     {
       "id": "LibLib:dedup-graph",
@@ -1353,7 +1371,23 @@
       "state": "candidate",
       "tags": [
         "LibLib"
-      ]
+      ],
+      "progress": {
+        "status": "partial",
+        "scope": "Exact candidate partition under the stricter compiled-observation promotion gate; no created or lost candidate edges, no overlap.",
+        "remaining": "Endpoint-specific blocker attribution and exact delta from one artifact upgrade not yet proved.",
+        "evidence": [
+          "LibLib:LibLib.Ledger.mem_eligibleEdges",
+          "LibLib:LibLib.Ledger.mem_blockedEdges",
+          "LibLib:LibLib.Ledger.partition_membership",
+          "LibLib:LibLib.Ledger.partition_disjoint"
+        ],
+        "pilot": {
+          "status": "blocked",
+          "scope": "Actual irrigation free_tank_iff source checked, but no compiled immediate-dependency export at recorded consumer lock; synthetic direct checks are not real reuse.",
+          "url": "https://github.com/Svyable/LibLib/blob/2a0acc7af76a6d900ff01e1e7e1c757cf9cf9008/checks/consumer-lock-pilot.md"
+        }
+      }
     },
     {
       "id": "LibLib:minimal-gap-closure",
@@ -1416,5 +1450,20 @@
         "scope": "Already present in the pinned elements inventory; consult named receipts on linked atoms."
       }
     }
+  ],
+  "previousInventory": {
+    "revision": "7c891ed48115c7647fdaca9382522f6958a77caf",
+    "path": "docs/elements/inventory/catalog.json",
+    "blob": "df16d8bd66e1adeb5a361fa1aa4b2b14cb978d99"
+  },
+  "targetPerResearchLibrary": 100,
+  "researchOwners": [
+    "AgriLib",
+    "EnergyLib",
+    "WaveLib",
+    "TokenLib"
+  ],
+  "infrastructureOwners": [
+    "LibLib"
   ]
 }

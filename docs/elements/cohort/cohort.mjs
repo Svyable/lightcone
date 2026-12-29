@@ -1,10 +1,15 @@
 export const owners=["AgriLib","EnergyLib","WaveLib","TokenLib","LibLib"];
+export const progressLabels={unstarted:"Unstarted candidate",partial:"Partial · verified seam",verified:"Verified full target",blocked:"Blocked",reference:"Existing reference"};
+export const progressOf=r=>r.progress?.status??(r.state==="candidate"?"unstarted":"reference");
+export const researchOwners=owners.filter(o=>o!=="LibLib");
+export const researchRows=d=>d.rows.filter(r=>researchOwners.includes(r.owner));
+export const infrastructureRows=d=>d.rows.filter(r=>r.owner==="LibLib");
 export const states=["candidate","existing-draft","native-reference"];
 const sha=s=>typeof s==="string"&&/^[a-f0-9]{40}$/.test(s);
 const assert=(b,m)=>{if(!b)throw Error(m)};
 const nonempty=s=>typeof s==="string"&&s.trim().length>0;
 export function validate(d,c){
- assert(d.schemaVersion===1&&d.targetPerLibrary===100&&d.checkpoint===50,"unknown cohort schema or target");
+ assert(d.schemaVersion===1&&d.targetPerResearchLibrary===100&&d.researchOwners.join(",")===researchOwners.join(",")&&d.infrastructureOwners.join(",")==="LibLib"&&d.checkpoint===50,"unknown cohort schema or target");
  assert(sha(d.inventory?.revision)&&sha(d.inventory?.blob)&&d.inventory.path==="docs/elements/inventory/catalog.json","invalid inventory pin");
  const atoms=new Map(c.elements.map(e=>[e.id,e])),ids=new Set(),titles=new Set();
  for(const r of d.rows){
@@ -18,6 +23,14 @@ export function validate(d,c){
   const tagset=new Set(r.tags);assert(tagset.size===r.tags.length&&tagset.has(r.owner)&&[...tagset].every(t=>owners.includes(t)||t==="MEL"),"invalid cross tag");
   assert(r.atoms.every(id=>tagset.has(atoms.get(id).library)),"missing source library tag");
   assert(!("verified" in r)&&!("proofCount" in r)&&!("receipt" in r),"planning row is not a proof receipt");
+  if(r.progress){
+    const p=r.progress;
+    assert(r.state==="candidate"&&["partial","verified","blocked"].includes(p.status)&&nonempty(p.scope),"invalid proof progress");
+    assert(typeof p.remaining==="string"&&(p.status==="verified"?p.remaining.trim()==="":nonempty(p.remaining)),"progress boundary missing or claimed verified despite remaining work");
+    assert(Array.isArray(p.evidence)&&new Set(p.evidence).size===p.evidence.length&&(p.status==="blocked"||p.evidence.length>0),"progress lacks distinct theorem receipts");
+    for(const id of p.evidence){const a=atoms.get(id),receipt=c.receipts.find(x=>x.id===a?.receipt);assert(a?.status==="named-theorem"&&a.kind==="theorem"&&a.source?.role==="native"&&receipt?.status==="success"&&receipt.names.includes(a.source.declaration)&&receipt.files[a.source.path]===a.source.blob,"progress evidence is not an exact named theorem receipt: "+id)}
+    if(p.pilot)assert(p.pilot.status==="blocked"&&nonempty(p.pilot.scope)&&/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/blob\/[a-f0-9]{40}\//.test(p.pilot.url),"invalid blocked pilot evidence boundary");
+  }
   if(r.state==="candidate")assert(!r.existing,"candidate cannot claim existing proof");
   else assert(r.rank===null&&r.existing,"reference must not enter shortlist");
   if(r.state==="existing-draft"){
@@ -29,14 +42,14 @@ export function validate(d,c){
  for(const o of owners){
   const own=d.rows.filter(r=>r.owner===o),ranks=own.filter(r=>r.rank!==null).map(r=>r.rank).sort();
   assert(ranks.join(",")==="1,2,3,4,5","shortlist not exactly five distinct ranks "+o);
-  assert(own.filter(r=>r.state==="candidate").length<=d.checkpoint,"cohort exceeds checkpoint");
+  assert(!researchOwners.includes(o)||own.filter(r=>r.state==="candidate").length<=d.checkpoint,"cohort exceeds checkpoint");
   assert(Array.isArray(d.gaps[o])&&d.gaps[o].length>0,"missing expansion gaps "+o);
  }
  return true
 }
 export const counts=d=>Object.fromEntries(owners.map(o=>[o,{candidates:d.rows.filter(r=>r.owner===o&&r.state==="candidate").length,references:d.rows.filter(r=>r.owner===o&&r.state!=="candidate").length}]));
-export function select(d,c,{query="",owner="",state="",top=false,tag=""}={}){
+export function select(d,c,{query="",owner="",state="",top=false,tag="",progress=""}={}){
  const atoms=new Map(c.elements.map(e=>[e.id,e]));const terms=query.toLowerCase().trim().split(/\s+/).filter(Boolean);
- return d.rows.filter(r=>(!owner||r.owner===owner)&&(!state||r.state===state)&&(!top||r.rank!==null)&&(!tag||r.tags.includes(tag))&&terms.every(t=>[r.id,r.title,r.compatibility,r.target,r.boundary,r.client,...r.tags,...r.atoms.flatMap(id=>[id,atoms.get(id)?.name,atoms.get(id)?.source?.declaration])].join(" ").toLowerCase().includes(t))).sort((a,b)=>owners.indexOf(a.owner)-owners.indexOf(b.owner)||(a.rank??99)-(b.rank??99)||a.title.localeCompare(b.title))
+ return d.rows.filter(r=>(!owner||r.owner===owner)&&(!state||r.state===state)&&(!top||r.rank!==null)&&(!tag||r.tags.includes(tag))&&(!progress||progressOf(r)===progress)&&terms.every(t=>[r.id,r.title,r.compatibility,r.target,r.boundary,r.client,r.progress?.scope,r.progress?.remaining,r.progress?.pilot?.scope,...r.tags,...r.atoms.flatMap(id=>[id,atoms.get(id)?.name,atoms.get(id)?.source?.declaration])].join(" ").toLowerCase().includes(t))).sort((a,b)=>owners.indexOf(a.owner)-owners.indexOf(b.owner)||(a.rank??99)-(b.rank??99)||a.title.localeCompare(b.title))
 }
 export function sourceUrl(c,id){const a=c.elements.find(e=>e.id===id);const l=c.libraries.find(l=>l.id===a.library);return "https://github.com/"+l.repository+"/blob/"+a.source.revision+"/"+a.source.path+"#L"+a.source.line}
