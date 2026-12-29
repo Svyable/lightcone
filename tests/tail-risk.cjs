@@ -46,3 +46,19 @@ for(let m=1;m<=100;m++)for(let d=0;d<=20;d++)for(let h=0;h<=20;h++){
  assert(r.best<=r.opt&&r.opt<=r.worst);k++
 }
 console.log(k,'adaptive cases match greedy tail filling')
+const price=vm.runInNewContext(html.split('<script id="priceMath">')[1].split('</script>')[0]+'\nprice')
+let cases=0
+for(let m=1;m<=100;m++)for(let s=1;s<=99;s++){
+ const t=price(m,s,1,1).first
+ for(const n of [t-1,t])for(const d of [0,1,20]){
+   const v=price(m,s,d,n)
+   // Sum the normalized tail using integer units of 1/(100n).
+   const paid=Math.min(100,n*m)*100, sure=s*n*m
+   assert.equal(v.risk,d&&paid<=sure?1:s/100)
+   assert.equal(v.mode==='Strict reversal',!!d&&n===t)
+   assert.equal(v.mode==='Local tie',!!d&&paid===sure)
+   cases++
+ }
+}
+assert.equal(price(50,1,1,201).ratio,100)
+console.log(cases,'price boundary comparisons')
