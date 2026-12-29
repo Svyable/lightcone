@@ -16,7 +16,9 @@
 <p>With clipped adjacent sums followed by a difference, full-scale corners reach only 1 mV. A zero in the middle lets the output reach 2 mV. Inspect the maximizing input and each intermediate code.</p>
 <p>Try nine differences in adaptive mode. A complete ten-sample trial raises the best peak from 0 to 1 mV after the first layer. The search uses 3 transitions and 10 trial steps. Fixed-seed mode uses 1,782 transitions. Both replay a ten-sample seed, and the displayed search counts exclude bound checks, final replay and the separate corner calculation.</p>
 <p><a href="https://github.com/Svyable/WaveLib/pull/21">Adaptive proof</a> · <a href="https://github.com/Svyable/snowball/pull/27">Exhaustive checks</a></p>
-<p>Switch to full graph mode for every signed response. The 18-stage example has 153,111 transitions before minimization and 1,155 afterward. Either mode can still require exponential work.</p>
+<p><a href="https://svyable.github.io/WaveLib/windows/#anytime">Try a limited search</a> on nine differences. At zero search transitions the witness reaches 0 mV and 1 mV is safe. Set the cap to 3 to replay a 1 mV witness and close the gap. The cap excludes witness probes and bound checks.</p>
+<p><a href="https://github.com/Svyable/WaveLib/pull/22">Anytime proof</a> · <a href="https://github.com/Svyable/snowball/pull/30">Checkpoint tests</a></p>
+<p>Switch to full graph mode for every signed response. The 18-stage example has 153,111 transitions before minimization and 1,155 afterward. All modes can still require exponential work.</p>
 <p><a href="https://github.com/Svyable/WaveLib/pull/20">Online peak proof</a> · <a href="https://github.com/Svyable/snowball/pull/25">Pruning controls</a></p>
 <p><a href="https://github.com/Svyable/WaveLib/pull/19">Minimality proof</a> · <a href="https://github.com/Svyable/snowball/pull/21">Continuation tests</a></p>
 <a class="launch" href="https://svyable.github.io/WaveLib/windows/">Open Window Desk ↗</a>
