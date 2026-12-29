@@ -11,8 +11,8 @@ try{
   await page.locator('a[href="inventory/"]').first().click();
   await page.waitForURL("**/elements/inventory/");
   await page.waitForFunction(()=>document.querySelector("#seedCount").textContent==="300");
-  assert.equal(await page.locator("#definitionCount").textContent(),"307");
-  assert.equal(await page.locator("#theoremCount").textContent(),"20");
+  assert.equal(await page.locator("#definitionCount").textContent(),"336");
+  assert.equal(await page.locator("#theoremCount").textContent(),"77");
   assert.equal(await page.locator("#labelCount").textContent(),"100");
   assert.match(await page.locator("#infraCount").textContent(),/37 verification-infrastructure declarations.*18 named theorem receipts/);
   await page.locator("#library").selectOption("AgriLib");
@@ -40,8 +40,13 @@ try{
   await page.locator("#status").selectOption("named-theorem");
   await page.locator('[data-element-id="LibLib:LibLib.Ledger.promotion_mono"]').waitFor();
   assert.match(await page.getByRole("link",{name:/Receipt 2a0acc7a/}).getAttribute("href"),/runs\/52430564317/);
+  await page.locator("#library").selectOption("EnergyLib");
+  await page.locator("#query").fill("minimum_electricInput");
+  await page.locator("#status").selectOption("named-theorem");
+  await page.locator('[data-element-id="EnergyLib:EnergyLib.Storage.HeatPump.minimum_electricInput"]').waitFor();
+  assert.match(await page.getByRole("link",{name:/Receipt 7373badb/}).getAttribute("href"),/52433004512/);
   await page.locator("#clear").click();
-  assert.match(await page.locator("#resultCount").textContent(),/501 matching rows/);
+  assert.match(await page.locator("#resultCount").textContent(),/587 matching rows/);
   await page.locator("#more").click();
   assert.equal(await page.locator(".inv-card").count(),96);
   await page.screenshot({path:"artifacts/elements-inventory-desktop.png",fullPage:false});

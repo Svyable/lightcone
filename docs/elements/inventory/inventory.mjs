@@ -27,6 +27,7 @@ function unique(items, key, label) {
     seen.add(value);
   }
 }
+export function sourceSnapshot(lib,revision){return lib.revision===revision?lib:(lib.sourceSnapshots||[]).find(x=>x.revision===revision)??null}
 export function expectedStatus(element, receipts) {
   const receipt = element.receipt ? receipts.get(element.receipt) : null;
   if (element.kind === "editorial") return element.source ? "related-source" : "proposed";
@@ -55,6 +56,15 @@ export function validateCatalog(data) {
       sha.test(lib.umbrellaBlob), "Missing umbrella pin: " + lib.id);
     for (const [path, blob] of Object.entries(lib.files))
       ok(safePath(path) && sha.test(blob), "Invalid file pin: " + lib.id + "/" + path);
+    if(lib.sourceSnapshots){
+      ok(Array.isArray(lib.sourceSnapshots),"Malformed source snapshots: "+lib.id);
+      const revisions=new Set([lib.revision]);
+      for(const p of lib.sourceSnapshots){
+        ok(sha.test(p.revision)&&!revisions.has(p.revision)&&nonempty(p.note)&&p.files&&Object.keys(p.files).length>0,"Duplicate or malformed source snapshot: "+lib.id);revisions.add(p.revision);
+        for(const [path,blob] of Object.entries(p.files))ok(safePath(path)&&sha.test(blob),"Invalid additive snapshot file pin: "+lib.id+"/"+path);
+        ok(sha.test(p.files[lib.umbrellaPath])&&p.files[lib.licensePath]===lib.licenseBlob,"Additive snapshot lacks umbrella/compatible license pin: "+lib.id);
+      }
+    }
     if (lib.manifest) {
       ok(safePath(lib.manifest.path) && lib.files[lib.manifest.path] === lib.manifest.blob &&
         Number.isSafeInteger(lib.manifest.count) && lib.manifest.count >= 0 &&
@@ -82,8 +92,8 @@ export function validateCatalog(data) {
     ok(Array.isArray(r.manifests) && r.manifests.length > 0, "Missing native receipt provenance: " + r.id);
     for (const m of r.manifests) {
       ok(safePath(m.path) && sha.test(m.revision) && sha.test(m.blob), "Invalid native receipt pointer");
-      if (m.revision === libraries.get(r.library).revision)
-        ok(libraries.get(r.library).files[m.path] === m.blob, "Stale native receipt pointer: " + r.id);
+      const snapshot=sourceSnapshot(libraries.get(r.library),m.revision);
+      if(snapshot)ok(snapshot.files[m.path]===m.blob,"Stale native receipt pointer: "+r.id);
     }
   }
   const native = new Set();
@@ -96,8 +106,9 @@ export function validateCatalog(data) {
       Object.hasOwn(kindLabels, row.kind), "Malformed element: " + row.id);
     const s = row.source;
     if (s) {
-      ok(s.revision === lib.revision && safePath(s.path) && s.path.endsWith(".lean") &&
-        lib.files[s.path] === s.blob && sha.test(s.blob) && Number.isSafeInteger(s.line) && s.line > 0 &&
+      const snapshot=sourceSnapshot(lib,s.revision);
+      ok(snapshot && safePath(s.path) && s.path.endsWith(".lean") &&
+        snapshot.files[s.path] === s.blob && sha.test(s.blob) && Number.isSafeInteger(s.line) && s.line > 0 &&
         s.module === s.path.slice(0,-5).replaceAll("/",".") && nonempty(s.declaration) &&
         nonempty(s.header) && leanKinds[s.leanKind],
         "Stale or invalid source pin: " + row.id);

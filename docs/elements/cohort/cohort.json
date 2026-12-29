@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "scope": "Typed research planning for AgriLib, EnergyLib, WaveLib and TokenLib; MEL has its separate registry. LibLib is directory/leaderboard infrastructure and its retained historical candidate IDs form an infrastructure backlog, excluded from research-molecule goals or counts.",
   "inventory": {
-    "revision": "375549115ebc9161912e4257ed098cf5e2fedc4e",
-    "blob": "ace169fb7f2d1f1ee1455e4dfafe61b8bfc3d01d",
+    "revision": "e043fe42e4305e2513784d06852f2aa0d49d49f3",
+    "blob": "e568bd92f5319d6a42ded9d42ce0f60d0df8004a",
     "path": "docs/elements/inventory/catalog.json"
   },
   "checkpoint": 50,
@@ -49,7 +49,18 @@
       "state": "candidate",
       "tags": [
         "AgriLib"
-      ]
+      ],
+      "progress": {
+        "status": "partial",
+        "scope": "Exact least and largest dispatch, existence, attainment, zero-retention case and two consecutive retention factors compose. Actual positive route retention can be supplied as an aggregate; local future obligations and prior missed deadlines are checked.",
+        "remaining": "No named arbitrary k-period r^k route-composition specialization to the original delayAdjustedDelivery carrier is present in this proof module. One-route loss-adjusted dispatch interval is attained; arbitrary repeated route periods remain a requested seam.",
+        "evidence": [
+          "AgriLib:AgriLib.Logistics.delivered_compose",
+          "AgriLib:AgriLib.Logistics.dispatch_iff",
+          "AgriLib:AgriLib.Logistics.least_dispatch",
+          "AgriLib:AgriLib.Logistics.zero_retention_iff"
+        ]
+      }
     },
     {
       "id": "AgriLib:water-pump-power-cap",
@@ -112,7 +123,16 @@
       "state": "candidate",
       "tags": [
         "AgriLib"
-      ]
+      ],
+      "progress": {
+        "status": "partial",
+        "scope": "Exact two-date nonnegative departure freight bill and later receipt; least feasible loading also minimizes the bridge. Actual pre-arrival and local reserve constraints kept.",
+        "remaining": "Original target is maximum cumulative funding deficit over every dated payment after realized retained-stock sales; the new proof covers one bill and one later receipt, not arbitrary cashflow horizon or sales/retention composition.",
+        "evidence": [
+          "AgriLib:AgriLib.Logistics.dated_cash_iff",
+          "AgriLib:AgriLib.Logistics.funded_dispatch_iff"
+        ]
+      }
     },
     {
       "id": "AgriLib:cooperative-reserve-weights",
@@ -485,7 +505,19 @@
       "state": "candidate",
       "tags": [
         "EnergyLib"
-      ]
+      ],
+      "progress": {
+        "status": "partial",
+        "scope": "Exact one-cycle delivered fraction including retention; operational net carbon slope and nonincrease iff, carbon-adjusted margin, allowance optimum and signed price thresholds proved.",
+        "remaining": "Original target asks one named joint strict positive unpriced margin and strictly avoided emission iff. The actual separate identities and weak nonincrease criterion do not by themselves supply that combined named strict statement in the inventory.",
+        "evidence": [
+          "EnergyLib:EnergyLib.Storage.CarbonShift.empty_cycle_iff",
+          "EnergyLib:EnergyLib.Storage.CarbonShift.netCarbon_eq",
+          "EnergyLib:EnergyLib.Storage.CarbonShift.no_carbon_increase_iff",
+          "EnergyLib:EnergyLib.Storage.CarbonShift.margin_spread",
+          "EnergyLib:EnergyLib.Storage.CarbonShift.optimal_iff"
+        ]
+      }
     },
     {
       "id": "EnergyLib:ramp-startup",
@@ -527,7 +559,19 @@
       "state": "candidate",
       "tags": [
         "EnergyLib"
-      ]
+      ],
+      "progress": {
+        "status": "verified",
+        "scope": "For the supplied retained initial thermal reserve and positive discharge efficiency/COP, the exact thermal headroom and feasible withdrawal interval, minimum electrical input at the largest feasible withdrawal, and avoided electric kWh=q/COP prove the stated modeled offset. This is the requested future service interval, not arbitrary dynamic building or upstream charging design.",
+        "remaining": "",
+        "evidence": [
+          "EnergyLib:EnergyLib.Storage.HeatPump.closing_floor_iff",
+          "EnergyLib:EnergyLib.Storage.HeatPump.feasible_iff",
+          "EnergyLib:EnergyLib.Storage.HeatPump.service_exists_iff",
+          "EnergyLib:EnergyLib.Storage.HeatPump.minimum_electricInput",
+          "EnergyLib:EnergyLib.Storage.HeatPump.avoided_electricInput"
+        ]
+      }
     },
     {
       "id": "EnergyLib:tail-reliability",
@@ -1163,7 +1207,18 @@
       "state": "candidate",
       "tags": [
         "TokenLib"
-      ]
+      ],
+      "progress": {
+        "status": "verified",
+        "scope": "Under explicit SupportInvariant (not just order invariance), finiteWeight_support_sign gives (−1)^(length−distinct length) times supportWeight; support_class_exact and support_class_absent give exact grouped positional contributions, including missing support.",
+        "remaining": "",
+        "evidence": [
+          "TokenLib:TokenLib.finiteWeight_support_sign",
+          "TokenLib:TokenLib.support_class_exact",
+          "TokenLib:TokenLib.support_class_absent",
+          "TokenLib:TokenLib.reconstruct_support"
+        ]
+      }
     },
     {
       "id": "TokenLib:minimality-weight-gap",
@@ -1201,7 +1256,17 @@
       "state": "candidate",
       "tags": [
         "TokenLib"
-      ]
+      ],
+      "progress": {
+        "status": "verified",
+        "scope": "With order-invariant valuation and front-null role, every positional coefficient containing the role vanishes; nullRole_iff_zero_interactions and existing positional reconstruction certify zero contribution and preserve reconstructed value under role insertion/deletion in the declared permutation-invariant context.",
+        "remaining": "",
+        "evidence": [
+          "TokenLib:TokenLib.finiteWeight_zero_of_nullRole",
+          "TokenLib:TokenLib.nullRole_iff_zero_interactions",
+          "TokenLib:TokenLib.reconstruct_positional"
+        ]
+      }
     },
     {
       "id": "TokenLib:interaction-reconstruction-audit",
@@ -1219,7 +1284,17 @@
       "state": "candidate",
       "tags": [
         "TokenLib"
-      ]
+      ],
+      "progress": {
+        "status": "partial",
+        "scope": "Exact two-sided native positional transform: extracting from a reconstructed arbitrary coefficient table returns the original; reconstructing valuation at every list iff all coefficients match native extraction.",
+        "remaining": "The proposed sparse cutoff at order k and named quantitative omitted-tail absolute error bound are not yet proved in the native module. Full reconstruction alone is not counted as truncated reconstruction certificate.",
+        "evidence": [
+          "TokenLib:TokenLib.finiteWeight_fromInteractions",
+          "TokenLib:TokenLib.reconstruction_audit_iff",
+          "TokenLib:TokenLib.reconstruct_positional"
+        ]
+      }
     },
     {
       "id": "TokenLib:semantic-contract-composition",
@@ -1452,9 +1527,9 @@
     }
   ],
   "previousInventory": {
-    "revision": "7c891ed48115c7647fdaca9382522f6958a77caf",
-    "path": "docs/elements/inventory/catalog.json",
-    "blob": "df16d8bd66e1adeb5a361fa1aa4b2b14cb978d99"
+    "revision": "375549115ebc9161912e4257ed098cf5e2fedc4e",
+    "blob": "ace169fb7f2d1f1ee1455e4dfafe61b8bfc3d01d",
+    "path": "docs/elements/inventory/catalog.json"
   },
   "targetPerResearchLibrary": 100,
   "researchOwners": [
@@ -1465,5 +1540,17 @@
   ],
   "infrastructureOwners": [
     "LibLib"
+  ],
+  "inventoryHistory": [
+    {
+      "revision": "7c891ed48115c7647fdaca9382522f6958a77caf",
+      "path": "docs/elements/inventory/catalog.json",
+      "blob": "df16d8bd66e1adeb5a361fa1aa4b2b14cb978d99"
+    },
+    {
+      "revision": "375549115ebc9161912e4257ed098cf5e2fedc4e",
+      "blob": "ace169fb7f2d1f1ee1455e4dfafe61b8bfc3d01d",
+      "path": "docs/elements/inventory/catalog.json"
+    }
   ]
 }

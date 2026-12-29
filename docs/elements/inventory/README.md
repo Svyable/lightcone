@@ -29,11 +29,11 @@ The December 29 snapshot is derived from public immutable repository APIs:
   presence row with no matched receipt is intentionally conservative; it does
   not say the theorem is unproved elsewhere.
 
-The refreshed data has 501 inventory rows: 300 seeded definitions and 26 other
-named type/definition audits, 38 distinct named theorem receipts, 34 source-only
+The refreshed data has 587 inventory rows: 300 seeded definitions and 55 other
+named type/definition audits, 95 distinct named theorem receipts, 34 source-only
 or editorial-source records and 103 proposed records (100 semantic labels and
 three editorial mechanisms without a matched native declaration).
-These counts are **not molecule counts**. Of 501 inventory rows, 464 belong to research libraries (307 definition/type audits and 20 named theorem receipts). The other 37 are verification infrastructure (19 definition/type audits and 18 named theorem receipts), shown separately and excluded from competitive research totals. Current source revision and exact proof
+These counts are **not molecule counts**. Of 587 inventory rows, 550 belong to research libraries (336 definition/type audits and 77 named theorem receipts). The other 37 are verification infrastructure (19 definition/type audits and 18 named theorem receipts), shown separately and excluded from competitive research totals. Current source revision and exact proof
 revision are separate keys. One older EnergyLib prefix-capacity receipt does not
 match the current source blob, and one bridge workflow was inaccessible during
 the metadata scan; neither is counted as a current named proof from that basis.
@@ -67,3 +67,7 @@ does not relicense third-party dependencies.
 ## Consumer-lock refresh
 
 LibLib #6 merged at `19b85658b073a6f99905844583985d642839d965`. The 23 new native core declarations (11 definitions/types, 12 theorems) have source blob `4820e1606c0b933d64f4a70a7a8c0671fa9a2e6f`, identical to exact proven head `2a0acc7af76a6d900ff01e1e7e1c757cf9cf9008` with 107 named standard-axiom audits and five target-module independent replays. The 41 added audit entries include tests; synthetic test declarations do not become native elements. The actual irrigation source is checked, but compiled-use export remains unavailable. No rank, score or compiled-reuse credit is changed.
+
+## Additive research source refresh
+
+Native merged-source snapshots are additive: old source revision/manifest pins remain frozen, including TokenLib's founding 100 proposed labels (its current dictionary has 103, not 103 proof elements). Every new declaration must be represented by an exact source header and named audit under its immutable proof revision; the merged source blob is matched. Added 86 reusable native declarations, 29 definition/type audits and 57 theorem receipts: EnergyLib CarbonShift/HeatPump (32), AgriLib LossyRouteInventory (14), TokenLib support/interaction (40). Four concrete Energy native regression examples and all test-module/donor-only audit names are excluded from new element totals. No new proposed semantic label or seed theorem closure is inherited from a definition audit. LibLib's directory infrastructure remains separate and unchanged.
