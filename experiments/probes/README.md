@@ -1,9 +1,9 @@
 # How many extra fault sensors do we need?
 
-For a nonempty finite collection $A$ of binary fault patterns, assume $x\\triangle y\\triangle z\\in A$ whenever $x,y,z\\in A$. A fixed background fault is allowed. A probe reads one coordinate without noise. Let $I$ be installed sites and $P$ accessible candidates. Require that $I\\cup P$ already separates every pair. Pick **any** reference $x\\in A$ and form its cell $C_x=\\{y\\in A:y\\cap I=x\\cap I\\}$.
+For a nonempty finite collection $A$ of binary fault patterns, assume $x\triangle y\triangle z\in A$ whenever $x,y,z\in A$. A fixed background fault is allowed. A probe reads one coordinate without noise. Let $I$ be installed sites and $P$ accessible candidates. Require that $I\cup P$ already separates every pair. Pick **any** reference $x\in A$ and form its cell $C_x=\{y\in A:y\cap I=x\cap I\}$.
 
 $$
-\\min_{Q\\subseteq P:\\ I\\cup Q\\text{ separates }A}|Q|=\\log_2 |C_x|.
+\min_{Q\subseteq P:\ I\cup Q\text{ separates }A}|Q|=\log_2 |C_x|.
 $$
 
 The same $Q$ works for all readings. Even unrestricted extra sites cannot improve its count. Lean states the integer equality as a power, avoiding logarithm conventions. This is an existence certificate for minimum count. Prices, noise, adaptivity and an efficient synthesis algorithm are outside the model.
