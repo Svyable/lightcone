@@ -1,0 +1,44 @@
+name: Affine sensor retrofit
+on:
+  pull_request:
+    paths: ['experiments/probes/**', '.github/workflows/probes.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check both modules and public declarations
+        working-directory: experiments/probes
+        run: |
+          set -euo pipefail
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          lake exe cache get Mathlib.Data.Finset.SymmDiff Mathlib.Data.Finset.Powerset Mathlib.Data.Fintype.Basic
+          lake build Probe Retrofit
+          for source in Probe Retrofit; do
+            lake env lean -DwarningAsError=true "$source.lean"
+            lake env leanchecker --verbose "$source"
+          done
+          lake env lean -DwarningAsError=true Audit.lean | tee audit.log
+          python3 - <<'PY'
+          import pathlib, re
+          lines = pathlib.Path("audit.log").read_text().splitlines()
+          names = [s.split()[-1] for s in pathlib.Path("Audit.lean").read_text().splitlines() if s.startswith("#print axioms ")]
+          assert len(names) == len(lines) == 8
+          for name, line in zip(names, lines):
+              a = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]", line)
+              assert a and a[1] == name and set(a[2].split(", ")) <= {"propext","Classical.choice","Quot.sound"}, line
+          PY
