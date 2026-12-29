@@ -1,6 +1,6 @@
 # One clock at one endpoint
 
-29 December 2026 · [Matrix ID 2](frontier.csv) · [Lean source](https://github.com/Svyable/erdos-460/tree/15ceca812e57b3190fe6df79ad8620c9e8ead63a/research/threshold-owners) · [Exact source workflow](https://github.com/Svyable/erdos-460/actions/runs/52556616621)
+29 December 2026 · [Matrix ID 2](frontier.csv) · [Lean source](https://github.com/Svyable/erdos-460/tree/e5401aee779de76ae179358f172bccf5b6cd9151/research/threshold-owners) · [Exact source workflow](https://github.com/Svyable/erdos-460/actions/runs/52558664483)
 
 ## Receipts
 
@@ -8,15 +8,21 @@
 
 [Lightcone #34](https://github.com/Svyable/lightcone/pull/34) merged at [adbbf41](https://github.com/Svyable/lightcone/commit/adbbf411e6db2b0b3b4af92d4402efda18a244d9). The probe files and dedicated workflow are identical to the checked PR head. The merge also contains #35's distinct matching experiment.
 
-[Erdős 460 #360](https://github.com/Svyable/erdos-460/pull/360) remains a finite research result. Seven modules including two native dependencies replayed. The 27 public definitions and theorems in the new files passed named axiom checks. No Comparator or conjecture acceptance is inferred.
+[Erdős 460 #360](https://github.com/Svyable/erdos-460/pull/360) remains a finite research result. Eight modules including two native dependencies replayed. The 31 public definitions and theorems in the new files passed named axiom checks. No Comparator or conjecture acceptance is inferred.
 
 ## Transfer
 
-The [donor gap](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Combinatorics/CardBound.lean) uses a monotone sequence and finitely many threshold locations. In the anchored scan, a prime has one actual acquisition time. For a self-rough comparison its first possible occurrence is the first residue. Use selected targets through a switch c and rough targets after c. Charge a prime at its acquisition time if acquired by c and at its first residue otherwise. Tests against the relevant frozen prefix are essential.
+The [donor gap](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Combinatorics/CardBound.lean) uses a monotone sequence and finitely many threshold locations. In the anchored scan, a prime has one actual acquisition time. For a self-rough comparison its first possible occurrence is the first residue. The first version uses selected targets through a switch c and rough targets after c. Charge a prime at its acquisition time if acquired by c and at its first residue otherwise. Tests against the relevant frozen prefix are essential.
 
-A band suffering a new loss must contain one of those times. With Cᵢₚ the local weight threatened by p, the total loss is at most the sum over p of the **maximum** Cᵢₚ over bands. If demand exceeds this bill plus all drought caps, one cap must fail. This is conditional on the explicit finite comparison. The reverse order does not admit this argument. At 43 prime 5 defeats roughness at offset 8 and greedy selection at 38 in separate bands. At 73 a later open target excludes a possible owner through a different factor.
+A band suffering a new loss must contain one of those times. With Cᵢₚ the local weight threatened by p, the total loss is at most the sum over p of the **maximum** Cᵢₚ over bands. If demand exceeds this bill plus all drought caps, one cap must fail. This is conditional on the explicit finite comparison. At 73 a later open target excludes a possible owner through a different factor.
 
-[Snowball ablation](https://github.com/Svyable/snowball/blob/372e2c5fc70d20566b1c68b3aa82b73fd7222534/references/threshold-ablation.md) showed why this needs a second mechanism. The later-target exclusion has no effect on fully prefix-tested rough targets.
+### Removing the ordering restriction
+
+[Mixed.lean](https://github.com/Svyable/erdos-460/blob/e5401aee779de76ae179358f172bccf5b6cd9151/research/threshold-owners/Mixed.lean) proves a stronger charging criterion. Each offset can ask independently for greedy selection or self-roughness. All targets need only pass selected marks through the left cut. Use the actual acquisition time for every prime. If a target was rejected, use a prime shared with an earlier selected owner. If it was selected but fails a rough query, it is itself the owner of a small divisor. Its first residue was rejected. Both cases give an acquisition in the target band. The predicate Risk in this version includes both possibilities, so prices must be recomputed.
+
+At n=43 the fixed choice of prime 5 fails, since it defeats roughness at 8 and greedy selection at 38 in separate bands. That example does **not** refute the existence of a consistent choice. For offset 8 use 7 owned at 1, then for 38 use 5 owned at 18. The independent mixed check exhausted all criterion assignments on the selected test grids for n from 2 to 18, totaling 74,414 systems.
+
+[Snowball ablation](https://github.com/Svyable/snowball/blob/173022df6b16b9cfb6e85ad6cf7304e4779dd13d/references/threshold-ablation.md) showed why this needs a second mechanism. The later-target exclusion has no effect on fully prefix-tested rough targets.
 
 ## A sharp row price
 
@@ -26,7 +32,7 @@ $$
 1/p + 1/(3p)=4/(3p).
 $$
 
-See [Wheel.lean](https://github.com/Svyable/erdos-460/blob/15ceca812e57b3190fe6df79ad8620c9e8ead63a/research/threshold-owners/Wheel.lean) for the integer-weight version. At n=40 and p=5 the offsets 5 and 15 attain the bound. The endpoint 35 breaks it if included. No statement that many labels can simultaneously attain their individual maxima follows.
+See [Wheel.lean](https://github.com/Svyable/erdos-460/blob/e5401aee779de76ae179358f172bccf5b6cd9151/research/threshold-owners/Wheel.lean) for the integer-weight version. At n=40 and p=5 the offsets 5 and 15 attain the bound. The endpoint 35 breaks it if included. No statement that many labels can simultaneously attain their individual maxima follows.
 
 ## What the computation suggests next
 
