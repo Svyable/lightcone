@@ -16,6 +16,7 @@ function add(repo,revision,path,blob){
 }
 for(const l of data.libraries){
   for(const [path,blob] of Object.entries(l.files)) add(l.repository,l.revision,path,blob);
+  for(const s of l.sourceSnapshots??[]) for(const [path,blob] of Object.entries(s.files)) add(l.repository,s.revision,path,blob);
   if(l.editorialProvenance){const p=l.editorialProvenance;add(p.repository,p.revision,p.path,p.blob);}
 }
 for(const r of data.receipts){

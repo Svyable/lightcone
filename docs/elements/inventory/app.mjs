@@ -51,7 +51,7 @@ function renderLibraries() {
     if(n.theorems) parts.push(n.theorems+" theorem receipts");
     if(n.definitions) parts.push(n.definitions+" definition/type audits");
     if(n.proposedLabels) parts.push(n.proposedLabels+" proposed labels");
-    button.append(make("strong",lib.name+(lib.role==="infrastructure"?" · infrastructure":"")),make("span",lib.revision.slice(0,10),"inv-rev"),
+    button.append(make("strong",lib.name+(lib.role==="infrastructure"?" · infrastructure":"")),make("span",lib.revision.slice(0,10)+(lib.sourceSnapshots?.length?" · +"+lib.sourceSnapshots.length+" additive source pin(s)":""),"inv-rev"),
       make("span",parts.join(" · "),"inv-libnums"),make("span",lib.notes,"inv-desc"));
     button.addEventListener("click",() => {
       $("library").value = $("library").value===lib.id ? "" : lib.id;
@@ -79,7 +79,7 @@ function entryCard(row) {
   if(row.task || row.proposal) refs.append(link(row.task?"Open theorem task manifest":"Proposed dictionary",
     pinnedUrl(lib,lib.revision,lib.manifest.path)));
   if(row.relatedPR) refs.append(link("Related MEL #"+row.relatedPR,"https://github.com/matheconlib/matheconlib/pull/"+row.relatedPR));
-  refs.append(link("License",pinnedUrl(lib,lib.revision,lib.licensePath)));
+  refs.append(link("License",pinnedUrl(lib,row.source?.revision??lib.revision,lib.licensePath)));
   card.append(refs);
   const details = make("details"); details.append(make("summary","Inspect assumptions and evidence"));
   label(details,"Kind",kindLabels[row.kind]);

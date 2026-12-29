@@ -10,8 +10,8 @@ const firstProof = d=>d.elements.find(e=>e.status==="named-theorem");
 test("six pinned shelves, 300 seed definitions, proposed labels and theorem receipts are distinct",()=>{
   assert.equal(validateCatalog(data),data);
   assert.deepEqual(data.libraries.map(x=>x.id),["MEL","AgriLib","EnergyLib","WaveLib","TokenLib","LibLib"]);
-  assert.deepEqual(summarize(data),{rows:501,seeds:300,proposedLabels:100,definitions:326,
-    theorems:38,nativeSourceOnly:14,editorial:20,proposed:103});
+  assert.deepEqual(summarize(data),{rows:587,seeds:300,proposedLabels:100,definitions:355,
+    theorems:95,nativeSourceOnly:14,editorial:20,proposed:103});
   for(const lib of ["AgriLib","EnergyLib","WaveLib"]){
     const rows=data.elements.filter(e=>e.library===lib&&e.task);
     assert.equal(rows.length,100);
@@ -69,7 +69,22 @@ test("ConsumerLock merged source and exact proof receipt are separate, synthetic
 });
 
 test("research tallies exclude LibLib infrastructure",()=>{
- assert.deepEqual(summarizeResearch(data),{rows:464,seeds:300,proposedLabels:100,definitions:307,theorems:20,nativeSourceOnly:14,editorial:20,proposed:103});
+ assert.deepEqual(summarizeResearch(data),{rows:550,seeds:300,proposedLabels:100,definitions:336,theorems:77,nativeSourceOnly:14,editorial:20,proposed:103});
  assert.deepEqual(summarizeInfrastructure(data),{rows:37,seeds:0,proposedLabels:0,definitions:19,theorems:18,nativeSourceOnly:0,editorial:0,proposed:0});
  assert.throws(()=>validateCatalog(changed(d=>d.libraries.find(l=>l.id==="LibLib").role="research")),/Invalid inventory role/);
+});
+
+test("additive source snapshots preserve historical seeds and named evidence without counting test controls",()=>{
+ const newRows=data.elements.filter(e=>["energy-carbon-shift","energy-heat-pump","agri-lossy-route","token-positional-seam"].includes(e.receipt));
+ assert.equal(newRows.length,86);assert.equal(newRows.filter(e=>e.kind==="theorem").length,57);assert.equal(newRows.filter(e=>e.kind==="definition").length,29);
+ assert.ok(newRows.every(e=>!e.source.declaration.includes("Test.")&&!e.task&&!e.proposal));
+ assert.ok(!newRows.some(e=>/profitable_but_polluting|abatement_can_pay|changing_COP_reverses|thermal_power_boundary/.test(e.source.declaration)));
+ const token=data.libraries.find(l=>l.id==="TokenLib");assert.equal(token.revision,"848854b0b28fcefc9331f260187cfd7531bf07ad");assert.equal(token.manifest.count,100);assert.equal(token.manifest.blob,"b06766780bee450d6a531b0d9a48c82cbd3bf38d");
+ const carbon=newRows.find(e=>e.id==="EnergyLib:EnergyLib.Storage.CarbonShift.no_carbon_increase_iff");
+ assert.equal(carbon.source.revision,"037efac1e96595ceaa0d66d94bd2e715cd046350");
+ const rec=data.receipts.find(r=>r.id===carbon.receipt);assert.equal(rec.proofRevision,"3b10157bd8b32c0bf694d00ac70cb6741b6588b4");
+ assert.match(receiptUrl(data.libraries.find(l=>l.id==="EnergyLib"),rec),/52430755943/);
+ assert.throws(()=>validateCatalog(changed(d=>{d.libraries.find(l=>l.id==="EnergyLib").sourceSnapshots=[]})),/Stale.*source pin/);
+ assert.throws(()=>validateCatalog(changed(d=>{d.libraries.find(l=>l.id==="EnergyLib").sourceSnapshots[0].files["EnergyLib/Storage/CarbonShift.lean"]="a".repeat(40)})),/Stale.*source pin/);
+ assert.throws(()=>validateCatalog(changed(d=>{const l=d.libraries.find(l=>l.id==="EnergyLib");l.sourceSnapshots.push(l.sourceSnapshots[0])})),/Duplicate.*source snapshot/);
 });
