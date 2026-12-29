@@ -1,0 +1,22 @@
+import Star
+#print axioms PartnerSearch.covers
+#print axioms PartnerSearch.best
+#print axioms PartnerSearch.best_spec
+#print axioms MathEconLib.Matching.MarriageMarket.conflicts
+#print axioms MathEconLib.Matching.MarriageMarket.covers_iff
+#print axioms MathEconLib.Matching.MarriageMarket.reportCost
+#print axioms MathEconLib.Matching.MarriageMarket.cheapestCover
+#print axioms MathEconLib.Matching.MarriageMarket.cheapestCover_spec
+#print axioms MathEconLib.Matching.MarriageMarket.cheapestCover_checked
+#print axioms MathEconLib.Matching.MarriageMarket.card_le_cheapestCover
+#print axioms Star.men
+#print axioms Star.women
+#print axioms Star.men_inj
+#print axioms Star.women_inj
+#print axioms Star.market
+#print axioms Star.empty_rejected
+#print axioms Star.center
+#print axioms Star.leaves
+#print axioms Star.chooses_leaves
+#print axioms Star.cost
+#print axioms Star.unique_stable

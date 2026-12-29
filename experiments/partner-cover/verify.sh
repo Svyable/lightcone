@@ -31,3 +31,6 @@ assert len(ns)==16 and re.findall(r"'([^']+)' (?:depends on axioms|does not depe
 assert all(set(q.replace(',',' ').split())<={'Classical.choice','propext','Quot.sound'} for q in re.findall(r'axioms: \[([^\]]*)\]',s))
 print('16/16 audited')
 PY
+cp "$here"/{Star.lean,BestCover.lean,OptAudit.lean,VerifyOpt.sh} .
+export LEAN_PATH="$(lake env printenv LEAN_PATH)"
+bash VerifyOpt.sh
