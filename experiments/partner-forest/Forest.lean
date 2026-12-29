@@ -132,7 +132,7 @@ theorem eq_of_forest {S : Set M} {Q : Set (M × W)} (hg : (mkt.residual S Q).IsA
         fun he => h.2 ((hb _ _ he).mpr h.1), ν.mem_mutualPartners h.1⟩
   have asym : ∀ {x y}, μ.move ν x y → μ.move ν y x → False := by
     intro x y h k
-    cases x <;> cases y <;> simp only [move] at h k <;> first | contradiction | exact h.2 k.1
+    cases x <;> cases y <;> simp only [move] at h k <;> exact h.2 k.1
   apply ext mkt
   apply PEquiv.ext
   intro i
