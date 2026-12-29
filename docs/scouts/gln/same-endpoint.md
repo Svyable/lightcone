@@ -2,7 +2,13 @@
 
 29 December 2026 · [Matrix ID 2](frontier.csv) · [Lean source](https://github.com/Svyable/erdos-460/tree/e5401aee779de76ae179358f172bccf5b6cd9151/research/threshold-owners) · [Exact source workflow](https://github.com/Svyable/erdos-460/actions/runs/52558664483)
 
-## Receipts
+## Follow-up on the six-slot score
+
+[Lean counterexample](https://github.com/Svyable/erdos-460/blob/01a94c2fc65e79141a31862a14f01b4bd0b34054/research/threshold-owners/Blind.lean) · [Proof and definitions](https://github.com/Svyable/erdos-460/blob/01a94c2fc65e79141a31862a14f01b4bd0b34054/research/threshold-owners/Obstruction.md) · [GLₙ transfer audit](langlands-460.md) · [Dedicated run](https://github.com/Svyable/erdos-460/actions/runs/52574274023)
+
+For every bound Z on the wheel cutoff, every natural B and every lower limit N, there is one n≥N and one prefix x<n with forced reciprocal mass above B, yet the deduplicated score is below −B for every z≤Z at once. The score uses exact rational weights. The rounded finite experiment below remains reproducible. Its success on one sample cannot justify a uniform estimate. Adaptive cuts and growing wheels remain open. This gives no bounded subsequence for #460.
+
+## Earlier receipts
 
 [LibLib #29](https://github.com/Svyable/LibLib/pull/29) merged at [7ee0926](https://github.com/Svyable/LibLib/commit/7ee0926233825350554fc3dfd0023a0dfaeb732f). After integrating failure domains from #30, the [verification run](https://github.com/Svyable/LibLib/actions/runs/52553338313) and [registry checks](https://github.com/Svyable/LibLib/actions/runs/52553338294) passed on 0299d571. The merge tree matches that revision. The combined run covered 126 named audits and nine module replays.
 
