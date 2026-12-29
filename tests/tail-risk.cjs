@@ -88,3 +88,18 @@ for(let t=1;t<=100;t++){
  }
 }
 console.log(bc,'fixed-prior tail comparisons')
+const oddsCase=vm.runInNewContext(html.split('<script id="oddsMath">')[1].split('</script>')[0]+'\noddsCase')
+let od=0
+for(const t of [1,5,25,50,90,100])for(let k=100;k<=300;k+=5)
+for(let d=0;d<=10;d++)for(let r=1;r<=10;r++)for(const discount of [0,1,25]){
+ const v=oddsCase(t,k,d,r,discount)
+ let q=v.e
+ for(let i=0;i<d;i++)q=k*q/(k*q+100*(1-q))
+ const premium=Math.min(q,v.tau)/v.tau*(100-discount)/100
+ const ratio=d?Math.max(1,premium/v.e):1
+ assert(Math.abs(v.ratio-ratio)<1e-12*ratio)
+ assert(v.ratio<=v.bound*(1+1e-12))
+ assert(v.ratio>=1)
+ od++
+}
+console.log(od,'distortion checks via sequential renormalization')
