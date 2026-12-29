@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
-  "scope": "First typed planning cohort; proof progress links exact native theorem receipts but a partial seam is not a closed molecule. Existing references remain excluded from candidate counts; cross-tags count once.",
+  "scope": "Typed research planning for AgriLib, EnergyLib, WaveLib and TokenLib; MEL has its separate registry. LibLib is directory/leaderboard infrastructure and its retained historical candidate IDs form an infrastructure backlog, excluded from research-molecule goals or counts.",
   "inventory": {
-    "revision": "36f66d361b4c6113f5a75972c4d11d5449c09154",
-    "blob": "cdfd4988f81775e43285a3de4e5ad15b27b880ae",
+    "revision": "375549115ebc9161912e4257ed098cf5e2fedc4e",
+    "blob": "ace169fb7f2d1f1ee1455e4dfafe61b8bfc3d01d",
     "path": "docs/elements/inventory/catalog.json"
   },
-  "targetPerLibrary": 100,
   "checkpoint": 50,
   "existingMEL": "../molecules/",
   "gaps": {
@@ -27,7 +26,7 @@
       "General Boolean coalition, probability, graph and uncertainty labels remain proposals until native contexts and executable checks exist."
     ],
     "LibLib": [
-      "37 curated native atoms including exact ConsumerLock gate, but provenance authenticity, revocation/version policy, independent issuer semantics, dependency closure and validated source hashing remain missing.",
+      "37 native evidence-infrastructure declarations; no 100-molecule goal. Authentication, revocation and dependency export remain infrastructure work.",
       "Catalogue discovery count is not proof count; do not equate receipt presence with validity."
     ]
   },
@@ -1456,5 +1455,15 @@
     "revision": "7c891ed48115c7647fdaca9382522f6958a77caf",
     "path": "docs/elements/inventory/catalog.json",
     "blob": "df16d8bd66e1adeb5a361fa1aa4b2b14cb978d99"
-  }
+  },
+  "targetPerResearchLibrary": 100,
+  "researchOwners": [
+    "AgriLib",
+    "EnergyLib",
+    "WaveLib",
+    "TokenLib"
+  ],
+  "infrastructureOwners": [
+    "LibLib"
+  ]
 }

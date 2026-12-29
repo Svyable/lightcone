@@ -45,6 +45,7 @@ export function validateCatalog(data) {
   const libraries = new Map(data.libraries.map(x => [x.id, x]));
   const receipts = new Map(data.receipts.map(x => [x.id, x]));
   for (const lib of data.libraries) {
+    ok(lib.role===(lib.id==="LibLib"?"infrastructure":"research"), "Invalid inventory role: "+lib.id);
     ok(repoRE.test(lib.repository) && sha.test(lib.revision), "Invalid library revision: " + lib.id);
     ok(nonempty(lib.name) && nonempty(lib.sourceLicense) && nonempty(lib.dataLicense),
       "Missing library provenance: " + lib.id);
@@ -163,6 +164,8 @@ export function filterElements(data, filters = {}) {
     return words.every(word => haystack.includes(word));
   });
 }
+export function summarizeResearch(data){return summarize({...data,elements:data.elements.filter(e=>data.libraries.find(l=>l.id===e.library).role==="research")})}
+export function summarizeInfrastructure(data){return summarize({...data,elements:data.elements.filter(e=>data.libraries.find(l=>l.id===e.library).role==="infrastructure")})}
 export function summarize(data, library = "") {
   const rows = data.elements.filter(e => !library || e.library === library);
   const count = (status) => rows.filter(e => e.status === status).length;

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {readFileSync} from "node:fs";
-import {validateCatalog, filterElements, summarize, sourceUrl, receiptUrl} from "./inventory.mjs";
+import {validateCatalog, filterElements, summarize, summarizeResearch, summarizeInfrastructure, sourceUrl, receiptUrl} from "./inventory.mjs";
 const data = JSON.parse(readFileSync(new URL("./catalog.json", import.meta.url),"utf8"));
 const changed = (mutate) => { const d=structuredClone(data); mutate(d); return d; };
 const firstNative = d=>d.elements.find(e=>e.kind==="definition" && e.receipt);
@@ -66,4 +66,10 @@ test("ConsumerLock merged source and exact proof receipt are separate, synthetic
  const r=data.receipts.find(x=>x.id==="liblib-consumer-lock");
  assert.equal(r.proofRevision,"2a0acc7af76a6d900ff01e1e7e1c757cf9cf9008");assert.equal(r.names.length,107);
  assert.match(r.note,/compiled dependency export unavailable/);
+});
+
+test("research tallies exclude LibLib infrastructure",()=>{
+ assert.deepEqual(summarizeResearch(data),{rows:464,seeds:300,proposedLabels:100,definitions:307,theorems:20,nativeSourceOnly:14,editorial:20,proposed:103});
+ assert.deepEqual(summarizeInfrastructure(data),{rows:37,seeds:0,proposedLabels:0,definitions:19,theorems:18,nativeSourceOnly:0,editorial:0,proposed:0});
+ assert.throws(()=>validateCatalog(changed(d=>d.libraries.find(l=>l.id==="LibLib").role="research")),/Invalid inventory role/);
 });

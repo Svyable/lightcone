@@ -1,7 +1,7 @@
 # Elements-first source inventory
 
 The [static inventory](index.html) is a pinned, searchable foundation for the proposed
-100-molecule program across MEL, AgriLib, EnergyLib, WaveLib, TokenLib and LibLib.
+100-molecule research program across MEL, AgriLib, EnergyLib, WaveLib and TokenLib. LibLib is directory/leaderboard infrastructure, not a research-molecule participant.
 It is **not** a claim that 600 molecules have been proved. FraudLib is a separate,
 lower-priority evidence project. Snowball and Lightcone organize shared method and
 evidence rather than duplicating the library-level counts.
@@ -33,7 +33,7 @@ The refreshed data has 501 inventory rows: 300 seeded definitions and 26 other
 named type/definition audits, 38 distinct named theorem receipts, 34 source-only
 or editorial-source records and 103 proposed records (100 semantic labels and
 three editorial mechanisms without a matched native declaration).
-These counts are **not molecule counts**. Current source revision and exact proof
+These counts are **not molecule counts**. Of 501 inventory rows, 464 belong to research libraries (307 definition/type audits and 20 named theorem receipts). The other 37 are verification infrastructure (19 definition/type audits and 18 named theorem receipts), shown separately and excluded from competitive research totals. Current source revision and exact proof
 revision are separate keys. One older EnergyLib prefix-capacity receipt does not
 match the current source blob, and one bridge workflow was inaccessible during
 the metadata scan; neither is counted as a current named proof from that basis.

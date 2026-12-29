@@ -11,9 +11,10 @@ try{
   await page.locator('a[href="inventory/"]').first().click();
   await page.waitForURL("**/elements/inventory/");
   await page.waitForFunction(()=>document.querySelector("#seedCount").textContent==="300");
-  assert.equal(await page.locator("#definitionCount").textContent(),"326");
-  assert.equal(await page.locator("#theoremCount").textContent(),"38");
+  assert.equal(await page.locator("#definitionCount").textContent(),"307");
+  assert.equal(await page.locator("#theoremCount").textContent(),"20");
   assert.equal(await page.locator("#labelCount").textContent(),"100");
+  assert.match(await page.locator("#infraCount").textContent(),/37 verification-infrastructure declarations.*18 named theorem receipts/);
   await page.locator("#library").selectOption("AgriLib");
   await page.locator("#query").fill("bulkDensity");
   await page.locator('[data-element-id="AgriLib:A001"]').waitFor();

@@ -1,12 +1,15 @@
 export const owners=["AgriLib","EnergyLib","WaveLib","TokenLib","LibLib"];
 export const progressLabels={unstarted:"Unstarted candidate",partial:"Partial · verified seam",verified:"Verified full target",blocked:"Blocked",reference:"Existing reference"};
 export const progressOf=r=>r.progress?.status??(r.state==="candidate"?"unstarted":"reference");
+export const researchOwners=owners.filter(o=>o!=="LibLib");
+export const researchRows=d=>d.rows.filter(r=>researchOwners.includes(r.owner));
+export const infrastructureRows=d=>d.rows.filter(r=>r.owner==="LibLib");
 export const states=["candidate","existing-draft","native-reference"];
 const sha=s=>typeof s==="string"&&/^[a-f0-9]{40}$/.test(s);
 const assert=(b,m)=>{if(!b)throw Error(m)};
 const nonempty=s=>typeof s==="string"&&s.trim().length>0;
 export function validate(d,c){
- assert(d.schemaVersion===1&&d.targetPerLibrary===100&&d.checkpoint===50,"unknown cohort schema or target");
+ assert(d.schemaVersion===1&&d.targetPerResearchLibrary===100&&d.researchOwners.join(",")===researchOwners.join(",")&&d.infrastructureOwners.join(",")==="LibLib"&&d.checkpoint===50,"unknown cohort schema or target");
  assert(sha(d.inventory?.revision)&&sha(d.inventory?.blob)&&d.inventory.path==="docs/elements/inventory/catalog.json","invalid inventory pin");
  const atoms=new Map(c.elements.map(e=>[e.id,e])),ids=new Set(),titles=new Set();
  for(const r of d.rows){
@@ -39,7 +42,7 @@ export function validate(d,c){
  for(const o of owners){
   const own=d.rows.filter(r=>r.owner===o),ranks=own.filter(r=>r.rank!==null).map(r=>r.rank).sort();
   assert(ranks.join(",")==="1,2,3,4,5","shortlist not exactly five distinct ranks "+o);
-  assert(own.filter(r=>r.state==="candidate").length<=d.checkpoint,"cohort exceeds checkpoint");
+  assert(!researchOwners.includes(o)||own.filter(r=>r.state==="candidate").length<=d.checkpoint,"cohort exceeds checkpoint");
   assert(Array.isArray(d.gaps[o])&&d.gaps[o].length>0,"missing expansion gaps "+o);
  }
  return true
