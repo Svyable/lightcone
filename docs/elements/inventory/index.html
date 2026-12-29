@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Elements inventory · Open Library Snowball</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="inventory.css">
+</head>
+<body class="inventory">
+<a class="skip" href="#main">Skip to the inventory</a>
+<header class="inv-topbar">
+  <a class="inv-brand" href="../"><span aria-hidden="true">∴</span><span><strong>Elements first</strong><small>OPEN LIBRARY SNOWBALL</small></span></a>
+  <nav aria-label="Research navigation">
+    <a href="../">Economic Elements</a><a href="../molecules/">Molecule evidence</a><a href="../../libs/">Libraries</a>
+    <button id="theme" type="button" aria-label="Switch appearance">☼ Classic</button>
+  </nav>
+</header>
+<main id="main" class="inv-wrap">
+  <section class="inv-hero">
+    <p class="eyebrow">01 / NATIVE INGREDIENTS</p>
+    <h1>Elements before <em>molecules.</em></h1>
+    <p class="inv-lead">Search the actual ingredients: definitions, typed carriers, theorem receipts and proposed concepts. Combine compatible operations only after their assumptions and source pins are known.</p>
+    <div class="inv-note"><strong>Six libraries · one evidence discipline</strong><span>Definition audits are not theorem closures. An editorial label is not a declaration. An exact source revision is not a new proof. The 100-molecule target per library is a separate research program.</span></div>
+    <p class="inv-links"><a href="catalog.json" download>Download pinned JSON</a><a href="#method">How to read the evidence</a><span id="asOf">Loading inventory…</span></p>
+  </section>
+  <section aria-label="Inventory totals" class="inv-totals">
+    <article><span>Seed definitions</span><strong id="seedCount">…</strong><small>Agri · Energy · Wave</small></article>
+    <article><span>Named definition / type audits</span><strong id="definitionCount">…</strong><small>Not theorem proofs</small></article>
+    <article><span>Named theorem receipts</span><strong id="theoremCount">…</strong><small>Exact source-linked claims</small></article>
+    <article><span>Proposed semantic labels</span><strong id="labelCount">…</strong><small>Not model tokenizer IDs</small></article>
+  </section>
+  <section class="inv-section" aria-labelledby="libTitle">
+    <div class="inv-section-head"><div><p class="eyebrow">02 / LIBRARY SHELVES</p><h2 id="libTitle">Choose a carrier.</h2></div><p>Click a shelf to inspect its native and proposed ingredients.</p></div>
+    <div id="libraries" class="inv-libraries"></div>
+  </section>
+  <section class="inv-section" aria-labelledby="searchTitle">
+    <div class="inv-section-head"><div><p class="eyebrow">03 / SOURCE INSPECTOR</p><h2 id="searchTitle">Find an exact ingredient.</h2></div><p>Every native source link is pinned. Every receipt shows its own proof revision.</p></div>
+    <div class="inv-controls">
+      <label class="inv-search"><span>Search</span><input id="query" type="search" placeholder="Try reserve, Bellman, finiteWeight_perm, A013…"></label>
+      <label><span>Library</span><select id="library"><option value="">All libraries</option></select></label>
+      <label><span>Evidence</span><select id="status"><option value="">All evidence</option></select></label>
+      <label><span>Kind</span><select id="kind"><option value="">All kinds</option></select></label>
+      <label><span>Family</span><select id="family"><option value="">All families</option></select></label>
+      <label class="inv-check"><input id="featured" type="checkbox" checked> Curated starting shelf</label>
+      <button id="clear" type="button">Clear filters</button>
+    </div>
+    <p class="inv-result" id="resultCount" role="status" aria-live="polite">Loading…</p>
+    <div id="results" class="inv-results"></div>
+    <p id="empty" class="inv-empty" hidden>No elements match the current filters.</p>
+    <button id="more" class="inv-more" type="button" hidden>Show more elements</button>
+  </section>
+  <section class="inv-method" id="method">
+    <p class="eyebrow">04 / EVIDENCE CONTRACT</p><h2>Do not confuse an ingredient with a proof.</h2>
+    <div class="inv-method-grid">
+      <article><h3>Named theorem receipt</h3><p>An observed successful workflow and named audit refer to the exact proof revision and matching source blob. The recorded dependency context belongs to that proof revision; it is not automatically a fresh verification of a later integration commit.</p></article>
+      <article><h3>Named definition / type audit</h3><p>The operation or carrier is compilable and named in an audit. An open follow-up theorem task remains open. A definition is never counted as a theorem proof.</p></article>
+      <article><h3>Native source only</h3><p>A declaration header was found at the pinned source. This inventory has not attached a matching named receipt; it does not assert that the declaration has never been verified elsewhere.</p></article>
+      <article><h3>Editorial / proposed</h3><p>The 23 MEL labels are a research taxonomy, with representative native declarations where available. TokenLib's proposed vocabulary is separate from real typed definitions and does not name tokenizer IDs.</p></article>
+    </div>
+    <p class="inv-note" id="methodNote">This static snapshot consults pinned manifests and successful CI run metadata. It does not independently execute Lean or authenticate evidence issuers.</p>
+    <ul id="holds" class="inv-holds"></ul>
+  </section>
+</main>
+<footer class="inv-footer"><span>Open Library Snowball · source-linked inventory</span><nav><a href="../">Economic Elements</a><a href="../../libs/">Library atlas</a><a href="catalog.json">Raw JSON</a></nav></footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

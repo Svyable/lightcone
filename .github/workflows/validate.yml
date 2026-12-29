@@ -25,6 +25,8 @@ jobs:
           node scripts/publish-docs.mjs --check
           node --check docs/libs/ecosystem.mjs
           node --test docs/elements/molecules/registry.test.mjs
+          node --test docs/elements/inventory/inventory.test.mjs
+          node --check docs/elements/inventory/app.mjs
           node --test docs/libs/gameboard/score.test.mjs docs/libs/milestones/milestones.test.mjs
           node --test docs/libs/discovery/atlas.test.mjs docs/libs/snowball-lab/engine.test.mjs docs/libs/snowball-lab/lab.test.mjs
       - name: Install pinned test tools only
@@ -62,6 +64,7 @@ jobs:
           node tests/browser.mjs
           node tests/gameboard-browser.mjs
           node tests/discovery-lab-browser.mjs
+          node tests/elements-inventory-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
