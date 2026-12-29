@@ -2,7 +2,6 @@ name: Replay pinned MEL partner cover
 on:
   push:
     branches: [research/partner-cover-replay]
-    paths: ['experiments/partner-cover/**', '.github/workflows/partner-cover.yml']
 permissions:
   contents: read
 jobs:
