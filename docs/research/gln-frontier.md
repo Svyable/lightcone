@@ -22,3 +22,11 @@ The conceptual sources are gln's ker_pair and FibreResampling. The actual groupi
 - The star-algebra spectral sum exchange requires the test function to vanish at zero. A constant test on rectangular factors counts different dimensions.
 - The CAT projection inequality needs commuting restrictions. Nearly parallel lines through the origin give small individual errors for a point near both, while the intersection can be far away.
 - A positive-part payoff under a signal is a candidate for MathEconLib.Probability.FinDist. First compare native conditional expectation and support semantics, including null reports, before proposing any upstream interface.
+
+## Follow-up on universal reports
+
+[AgriLib #15 at bd7d153](https://github.com/Svyable/AgriLib/blob/bd7d153609b9fdf970557def7aa4934caa6c34b2/AgriLib/DownsideReport.lean) gives an exact label count for any target interval of positive width. Within each positive-weight report cell, the clipped yield must be constant. Sending that clipped yield achieves the minimum number of used labels. Weighted net deficits still require cell weights and weighted yield sums. A code alone cannot reconstruct those totals.
+
+The source link is conceptual. The new Lean proof combines AgriLib cancellation with Mathlib finite sums and image cardinality. It imports no gln module. A useful regression checks the endpoints of [0,4] and its midpoint on the same pooled report. Equal weights on yields 0 and 4 pass both endpoints and lose one unit at 2.
+
+Before promoting a survey row, check for stronger merged work. [Lightcone #34](https://github.com/Svyable/lightcone/pull/34) already treats the affine sensor case including installed readings. [LibLib #29](https://github.com/Svyable/LibLib/pull/29) identifies the observation information needed for future promotion queries. Keep proof revisions, merge evidence and downstream use in separate fields.
