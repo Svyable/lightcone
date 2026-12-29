@@ -1,0 +1,24 @@
+# GLn source audit and the A053 application
+
+This research note records a source survey and one separately checked application. It makes no change to the verification ledger.
+
+## Scope
+
+At [constantterm/gln 9924a35](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451) the audit read all 767 Lean files under ForMathlib plus 14 selected files in each of GaussianModel, AbcConjecture and Results. The sampled files were checked against Git blob IDs. Import edges are module-level. No donor build was run. [MIT tracks independent verification](https://math.mit.edu/~drew/gln/) of the author's challenge separately.
+
+The [ranked matrix](gln-matrix.tsv) gives each proposal a donor line, application, proof obligation, boundary test and suggested declaration. A suffix match flags possible overlap. Zero hits cannot establish novelty, especially for aliases and generated additive lemmas. Scores are editorial priorities, calculated as three times significance plus twice reuse plus twice feasibility, with five points for an actual draft. A draft is distinct from downstream adoption.
+
+## One checked application
+
+[AgriLib #15](https://github.com/Svyable/AgriLib/pull/15) uses native weighted downside exposure. Pairing labels with a below-target flag refines their fibres. In each fibre b the pooled estimate discards exactly min(D_b,U_b), where D_b and U_b are weighted deficit and surplus. The flag eliminates cancellation at the specified target. Equal weights on 0 and 4 at target 2 give 1 before pooling, 0 after pooling and 1 after refinement.
+
+[Source](https://github.com/Svyable/AgriLib/blob/c06aae5b3f1458f086483887fc88c982abc79173/AgriLib/DownsideReport.lean) and [examples](https://github.com/Svyable/AgriLib/blob/c06aae5b3f1458f086483887fc88c982abc79173/AgriLibTest/DownsideReport.lean) passed local warning-fatal builds and module replay. Fresh replay of the test import closure passed. Seven named theorem checks used only standard axioms. [CI run for the draft](https://github.com/Svyable/AgriLib/actions/runs/52545663483).
+
+The conceptual sources are gln's ker_pair and FibreResampling. The actual grouping dependency is Mathlib's Finset.sum_fiberwise. No donor theorem was imported. This distinction matters for every future ledger edge.
+
+## Reasons to hold a port
+
+- The square-class filter in ForMathlib/Combinatorics/SymmDiffClosed.lean requires closure and distinct classes. Neither follows merely from the greedy blocker definition in Erdős #460. The values 2 and 8 already represent the same square class.
+- The star-algebra spectral sum exchange requires the test function to vanish at zero. A constant test on rectangular factors counts different dimensions.
+- The CAT projection inequality needs commuting restrictions. Nearly parallel lines through the origin give small individual errors for a point near both, while the intersection can be far away.
+- A positive-part payoff under a signal is a candidate for MathEconLib.Probability.FinDist. First compare native conditional expectation and support semantics, including null reports, before proposing any upstream interface.
