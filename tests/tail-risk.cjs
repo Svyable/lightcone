@@ -23,3 +23,26 @@ for(let a=0;a<=4;a++)for(let b=0;b<=4;b++)for(let c=0;c<=4;c++){
  }
 }
 console.log(n,'robust objectives match full enumeration')
+const timing=vm.runInNewContext(html.split('<script id="timingMath">')[1].split('</script>')[0]+'\ntiming')
+const demo=timing(50,6,10,0)
+assert.deepEqual([demo.best,demo.low,demo.worst],[250,300,300])
+const tie=timing(50,10,10,0)
+assert.deepEqual([tie.best,tie.low,tie.worst],[250,250,500])
+let k=0
+for(let m=1;m<=100;m++)for(let d=0;d<=20;d++)for(let h=0;h<=20;h++){
+ const w=(d+h)%11, r=timing(m,d,h,w), scores=[]
+ for(const p of r.policies){
+   const x=[p.a?h:d,p.a?0:d,p.b?2:w,p.b?2:w]
+   let left=m, sum=0
+   for(const i of [0,1,2,3].sort((i,j)=>x[j]-x[i])){
+     const take=Math.min(left,i<2?25:50)
+     sum+=take*x[i];left-=take
+   }
+   assert.equal(sum,p.z)
+   const wait=h*(m-Math.max(0,m-50))
+   if((p.a?wait<=m*d:wait>=m*d)&&(p.b?w>=2:w<=2))scores.push(sum)
+ }
+ assert.equal(r.low,Math.min(...scores));assert.equal(r.worst,Math.max(...scores))
+ assert(r.best<=r.opt&&r.opt<=r.worst);k++
+}
+console.log(k,'adaptive cases match greedy tail filling')
