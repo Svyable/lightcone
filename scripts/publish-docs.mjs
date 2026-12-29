@@ -42,6 +42,7 @@ authored.push('libs/field/SurplusDesk.html');
 authored.push('libs/field/FarmLink.html');
 authored.push('libs/field/SiloDesk.html');
 authored.push('libs/field/RoadAlert.html');
+authored.push('libs/field/CapacityDesk.html');
 authored.push('elements/inventory/index.html','elements/inventory/inventory.css','elements/inventory/app.mjs','elements/inventory/inventory.mjs','elements/inventory/catalog.json');
 authored.push('elements/cohort/index.html','elements/cohort/cohort.css','elements/cohort/cohort.mjs','elements/cohort/app.mjs','elements/cohort/cohort.json');
 authored.push('libs/contribute/index.html');
