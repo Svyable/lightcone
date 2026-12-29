@@ -1,0 +1,50 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Capacity Desk · Grain network planning</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5vw 48px;background:#f6f4ed;color:#173b35;font:16px/1.5 system-ui;max-width:1230px}header,nav,.flex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header,b,small{font:700 12px/1.6 ui-monospace,monospace;letter-spacing:1.3px;text-transform:uppercase}header{padding-bottom:14px;border-bottom:1px solid #a9b9ae}a{color:inherit}h1,h2,h3{font:normal 54px/1 Georgia;margin:26px 0 12px;letter-spacing:-1px}h2{font-size:30px;margin:0 0 18px}h3{font-size:22px;letter-spacing:0}p{max-width:78ch;margin:10px 0 20px}button,input{font:inherit;color:inherit;background:white;border:1px solid #aabbb0;border-radius:7px;padding:8px 11px}button{cursor:pointer;font-size:14px}button:hover{background:#ffe0a3}main{display:grid;grid-template-columns:36% 1fr;gap:20px;margin:20px 0}section,article{background:white;padding:24px;border:1px solid #dadfd6;border-radius:19px;min-width:0}article{background:#153e37;color:#f5f3e7}label,.pair{display:grid;grid-template-columns:1fr 23% 23%;gap:6px;align-items:center;font-size:14px;margin:7px 0}input{width:100%;min-width:0;padding:7px 3px 7px 6px;font-variant-numeric:tabular-nums}label>input:only-child{grid-column:2/4}hr{border:0;border-top:1px solid #d4dfd6;margin:20px 0}.pair{text-align:center}strong{font:normal 48px Georgia;color:#ffd580;display:block;font-variant-numeric:tabular-nums}article p{color:#cce2d6}svg{display:block;width:100%;margin:12px 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}td,th{text-align:right;padding:7px 0;border-bottom:1px solid #779489}td:first-child,th:first-child{text-align:left}footer{font-size:14px}#feedback{color:#922900}#facts{font-size:15px}nav{justify-content:start}small{color:#ffda91} @media(max-width:850px){main{grid-template-columns:1fr}section,article{padding:16px}h1{font-size:42px}strong{font-size:40px}body{padding:18px 4vw}td,th{font-size:13px}}
+</style>
+<header><span>Field Desk / A013</span><a href="./RoadAlert.html">Road Alert ↗</a></header>
+<h1>Build capacity or buy a forecast?</h1>
+<p>A cooperative can stage grain before a possible shortage, send a late truck or buy locally. Try an upgrade and see how much a perfect warning is worth with and without it.</p>
+<nav><button id=store>More storage</button><button id=road>Wider early road</button><button id=late>Faster backup</button><button id=idle>Idle upgrade</button></nav>
+<main><section><h2>Network inputs</h2><form id=fields></form><p id=feedback role=alert></p></section><article id=result aria-live=polite></article></main>
+<footer><h3>What changes the sign?</h3><p>Early shipments use both the inbound road and the silo. Improving one helps only up to the other’s limit. Backup capacity can reduce the value of knowing demand when late deliveries replace grain you would otherwise have staged. A negative interaction can still accompany a worthwhile upgrade.</p>
+<p>One planning period. Either the full shortage occurs or none does. Without warning the same quantity must be staged in both states. With perfect warning nothing is staged on a good day. Late delivery responds to demand in both plans. Costs include all variable charges. Unlimited local replacement, no losses, resale or partial forecasts. Use comparable per-period fees. Equal margins favor early shipment. Figures use rounded display values.</p>
+<a href="https://github.com/Svyable/AgriLib/pull/25">Lean network bounds and two-route proof ↗</a> · OpenAI Codex assisted with implementation and testing.</footer>
+<script>
+const $=id=>document.getElementById(id),base=[10,50,6,8,16,4,8,6,2,0,10,5]
+$('fields').innerHTML=['Shortage · t','Chance · %','Early · $/t','Late · $/t','Local · $/t','Silo · t','Early road · t','Backup road · t','Add silo · t','Add early road · t','Warning fee · $','Upgrade fee · $','Add backup · t'].map((s,i)=>([5,8].includes(i)?'<hr>':'')+'<label>'+s+'<input min=0 max='+(i===1?100:10000)+' step=0.01 required type=number></label>').join('')
+const ins=[...document.querySelectorAll('input')]
+function solve([D,q,e,l,p,S,E,R,s,t,f,k,r]){
+ q/=100
+ const a=q*(p-e),b=q*(p-l),c=q*p-e
+ function plan(up,w){
+ let cap=Math.min(D,S+up*s,E+up*t),late=Math.min(D,R+up*r)
+ let x=w||c>=b?cap:c>0?Math.min(cap,D-late):0,y=Math.min(late,D-x)
+ return {x,y,z:D-x-y,cost:q*(e*x+l*y+p*(D-x-y))+(w?0:(1-q)*e*x)}
+ }
+ let plans=[plan(0,0),plan(0,1),plan(1,0),plan(1,1)]
+ let [A,B,C,H]=plans.map(v=>v.cost),net=[0,A-B-f,A-C-k,A-H-f-k]
+ return {plans,old:A-B,next:C-H,delta:C-H-A+B,net}
+}
+const money=n=>(n<-.000001?'−':'')+'$'+Math.abs(n).toFixed(2)
+function draw(){
+ let v=ins.map(i=>i.valueAsNumber),bad=ins.some(i=>!i.checkValidity())||v[2]>v[3]||v[3]>v[4]
+ $('feedback').textContent=bad?'Enter nonnegative values up to 10,000, chance up to 100%, and early ≤ late ≤ local prices.':''
+ $('result').hidden=bad
+ if(bad){$('result').innerHTML='';return}
+ let {plans,old,next,delta,net}=solve(v),names=['Neither','Warning','Upgrade','Both'],best=Math.max(...net)
+ $('result').innerHTML=`<small>${delta>1e-7?'Complements':delta< -1e-7?'Substitutes':'Neutral'} · change in warning value</small><strong>${delta>1e-7?'+':''}${money(delta)}</strong>
+ <p>The most to pay for the warning changes from ${money(old)} to ${money(next)} per period.</p>
+ <h3>Where grain moves on a shortage day</h3>
+ <table><tr><th>Plan</th><th>Stage t</th><th>Late t</th><th>Local t</th></tr>${plans.map((o,i)=>'<tr><td>'+names[i]+'</td>'+[o.x,o.y,o.z].map(n=>'<td>'+Math.max(0,n).toFixed(2)+'</td>').join('')+'</tr>').join('')}</table>
+ <h3>Expected savings after fees</h3>${net.map((n,i)=>'<div class=flex><span>'+names[i]+'</span>'+money(n)+'</div><div style="margin:5px 0 12px;background:#36584c;border-radius:5px"><div style="height:8px;border-radius:5px;width:'+100*Math.abs(n)/Math.max(.01,...net.map(Math.abs))+'%;background:'+(n<0?'#f49370':'#ffd580')+'"></div></div>').join('')}
+ <small>Best net return</small><div>${names.filter((_,i)=>best-net[i]<1e-7).join(' or ')} · ${money(best)}</div>`
+}
+function preset(v){ins.forEach((x,i)=>x.value=v[i]??0);draw()}
+$('store').onclick=()=>preset(base)
+$('road').onclick=()=>preset([10,50,6,8,16,8,4,6,0,2,10,5])
+$('late').onclick=()=>preset([10,50,6,8,16,4,8,6,0,0,10,5,2])
+$('idle').onclick=()=>preset([10,50,6,8,16,4,8,4,0,0,10,5,1])
+$('fields').oninput=draw;$('fields').onsubmit=e=>e.preventDefault();preset(base)
+</script></html>
