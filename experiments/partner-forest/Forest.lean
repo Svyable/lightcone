@@ -121,8 +121,8 @@ theorem eq_of_forest {S : Set M} {Q : Set (M × W)} (hg : (mkt.residual S Q).IsA
     {μ ν : mkt.StableMatching} (ha : ∀ i ∈ S, μ.matching i = ν.matching i)
     (hb : ∀ i w, (i,w) ∈ Q → (μ.matching i = some w ↔ ν.matching i = some w)) :
     μ = ν := by
-  letI := Fintype.ofFinite M
-  letI := Fintype.ofFinite W
+  let _ := Fintype.ofFinite M
+  let _ := Fintype.ofFinite W
   have edge : ∀ {x y}, μ.move ν x y → (mkt.residual S Q).Adj x y := by
     intro x y h
     cases x <;> cases y <;> simp only [move] at h
