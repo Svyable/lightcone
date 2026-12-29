@@ -3,6 +3,7 @@ import Markets
 #print axioms PartnerForest.acyclic_of_rank
 #print axioms MathEconLib.Matching.MarriageMarket.residualAdj
 #print axioms MathEconLib.Matching.MarriageMarket.residual
+#print axioms MathEconLib.Matching.MarriageMarket.residual_of_cover
 #print axioms MathEconLib.Matching.MarriageMarket.StableMatching.move
 #print axioms MathEconLib.Matching.MarriageMarket.StableMatching.move_next
 #print axioms MathEconLib.Matching.MarriageMarket.StableMatching.eq_of_forest

@@ -37,7 +37,7 @@ theorem forces_cycle {V : Type*} [Finite V] {G : SimpleGraph V}
       rw [← h1, ← h2] at hr
       exact (asym (hf x) hr).elim
   have le := Nat.card_le_card_of_injective e inj
-  rw [Nat.card_coe_set_eq] at le
+  rw [Nat.card_coe_set_eq H.edgeSet] at le
   have lt : H.edgeSet.ncard + 1 ≤ Nat.card D := (hg.induce D).ncard_edgeSet_add_one_le_card
   omega
 
@@ -74,6 +74,16 @@ def residual (S : Set M) (Q : Set (M × W)) : SimpleGraph (M ⊕ W) where
   symm := ⟨by intro x y; cases x <;> cases y <;> exact id⟩
   loopless := ⟨by intro x; cases x <;> exact id⟩
 
+/-- A cover is the depth-one case. Any additional pair probes are harmless. -/
+theorem residual_of_cover {S : Set M} (h : mkt.partnerConflictGraph.IsVertexCover S)
+    (Q : Set (M × W)) : (mkt.residual S Q).IsAcyclic := by
+  apply PartnerForest.acyclic_of_rank _ (Sum.elim (fun _ => 1) (fun _ => 0))
+  intro x y z hy hz hxy hxz
+  cases x <;> cases y <;> cases z <;>
+    simp [residual, residualAdj] at hy hz hxy hxz ⊢
+  by_contra ne
+  exact (h ⟨ne, _, hy.2.2, hz.2.2⟩).elim hy.1 hz.1
+
 namespace StableMatching
 variable {mkt} [Finite M] [Finite W]
 
@@ -86,7 +96,6 @@ def move (μ ν : mkt.StableMatching) : M ⊕ W → M ⊕ W → Prop
 theorem move_next (μ ν : mkt.StableMatching) {x y} (h : μ.move ν x y) :
     ∃ z, μ.move ν y z := by
   cases x <;> cases y <;> simp only [move] at h
-  · contradiction
   · rename_i i w
     cases e : ν.matching.symm w with
     | none =>
@@ -106,22 +115,21 @@ theorem move_next (μ ν : mkt.StableMatching) {x y} (h : μ.move ν x y) :
     | some v =>
       refine ⟨.inr v, e, fun eq => ?_⟩
       exact h.2 (e.trans (eq.symm.trans h.1))
-  · contradiction
 
 /-- The joint report separates stable outcomes whenever the residual graph is a forest. -/
 theorem eq_of_forest {S : Set M} {Q : Set (M × W)} (hg : (mkt.residual S Q).IsAcyclic)
     {μ ν : mkt.StableMatching} (ha : ∀ i ∈ S, μ.matching i = ν.matching i)
     (hb : ∀ i w, (i,w) ∈ Q → (μ.matching i = some w ↔ ν.matching i = some w)) :
     μ = ν := by
+  letI := Fintype.ofFinite M
+  letI := Fintype.ofFinite W
   have edge : ∀ {x y}, μ.move ν x y → (mkt.residual S Q).Adj x y := by
     intro x y h
     cases x <;> cases y <;> simp only [move] at h
-    · contradiction
     · exact ⟨fun hi => h.2 ((ha _ hi).symm.trans h.1),
         fun he => h.2 ((hb _ _ he).mp h.1), μ.mem_mutualPartners h.1⟩
     · exact ⟨fun hi => h.2 ((ha _ hi).trans h.1),
         fun he => h.2 ((hb _ _ he).mpr h.1), ν.mem_mutualPartners h.1⟩
-    · contradiction
   have asym : ∀ {x y}, μ.move ν x y → μ.move ν y x → False := by
     intro x y h k
     cases x <;> cases y <;> simp only [move] at h k <;> first | contradiction | exact h.2 k.1
