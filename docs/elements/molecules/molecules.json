@@ -542,7 +542,7 @@
         "revision": "15526db7000e257dcca130c42b267482efe0b55a",
         "commit": "https://github.com/Svyable/matheconlib/commit/15526db7000e257dcca130c42b267482efe0b55a",
         "source": "https://github.com/Svyable/matheconlib/blob/15526db7000e257dcca130c42b267482efe0b55a/MathEconLibExamples/Choice/EarmarkedFinance.lean",
-        "receipt": "https://github.com/Svyable/matheconlib/blob/ccfcc53f6f1f7230667e1ee9ef3ce9b3aecbca6c/docs/research/earmarked-finance-candidate.md",
+        "receipt": null,
         "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52411914868",
         "scope": "Exact hosted scoped build, warning-fatal proof, standard-only audit and independent target replay; held source, not upstream merge."
       }
