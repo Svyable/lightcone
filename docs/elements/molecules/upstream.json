@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T21:34:01Z",
-  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus four newly opened drafts, with twelve source-inspected positive matches. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
+  "snapshot": "2026-12-30T21:52:46Z",
+  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus six newly opened drafts, with fourteen source-inspected positive matches. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
   "rows": [
     {
       "id": 4,
@@ -46,6 +46,20 @@
       "note": "Exact audited module bytes at newly opened draft head; prior focused verified donor receipt, current upstream CI pending at observation."
     },
     {
+      "id": 13,
+      "repo": "matheconlib/matheconlib",
+      "number": 2049,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2049",
+      "source": "https://github.com/Svyable/matheconlib/blob/275766434cc2a46a13ef6331fbff12951a2fc233/MathEconLib/Decision/QuadraticInformation.lean",
+      "revision": "275766434cc2a46a13ef6331fbff12951a2fc233",
+      "sourceBlob": "4c32d7ae64bea8b4d16b63f07c7eaa87dbb17cfa",
+      "auditedBlob": "4c32d7ae64bea8b4d16b63f07c7eaa87dbb17cfa",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact audited module and test blobs at newly opened draft, original focused seven audits and fresh transitive replay. Full current upstream native CI separate."
+    },
+    {
       "id": 23,
       "repo": "matheconlib/matheconlib",
       "number": 1315,
@@ -58,6 +72,20 @@
       "match": "exact-source",
       "mergedAt": "2026-12-27T01:52:37Z",
       "note": "Exact audited reward-corrector source at the actual merge commit."
+    },
+    {
+      "id": 25,
+      "repo": "matheconlib/matheconlib",
+      "number": 2050,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2050",
+      "source": "https://github.com/Svyable/matheconlib/blob/8cbf57b224ede0a98a05e03782772e37f1b1c339/MathEconLib/DynamicProgramming/ProjectiveResidual.lean",
+      "revision": "8cbf57b224ede0a98a05e03782772e37f1b1c339",
+      "sourceBlob": "b10ab3471f96fdf52c72641dbb36372a9d3fa4c3",
+      "auditedBlob": "b10ab3471f96fdf52c72641dbb36372a9d3fa4c3",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact audited production module at newly opened draft; audit test packaging adds standard copyright and module header, all nine commands unchanged. Full upstream native CI separate."
     },
     {
       "id": 28,
