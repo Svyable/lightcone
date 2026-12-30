@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T20:53:24Z",
+  "snapshot": "2026-12-30T21:00:47Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -283,9 +283,17 @@
     {
       "id": 21,
       "title": "Bellman × Topkis",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Finite-horizon monotone greedy policy: increasing differences at every actual Bellman iterate and strongly ordered feasible menus yield least and greatest state-monotone optimal actions simultaneously for all horizons; policy evaluation attains the corresponding Bellman iterates.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "1e7ddaa71ee1897dc1aa1094db917dd78884e564",
+        "commit": "https://github.com/Svyable/matheconlib/commit/1e7ddaa71ee1897dc1aa1094db917dd78884e564",
+        "source": "https://github.com/Svyable/matheconlib/blob/1e7ddaa71ee1897dc1aa1094db917dd78884e564/MathEconLibTest/DynamicProgramming/MonotoneGreedyHorizon.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52838217562/job/163564850676",
+        "scope": "Held finite-horizon client of open MEL #929 exact parent 252d82a59184c084926ebe44d612c3de77aa0bf7. 3507 native jobs, warning-fatal checks, four standard-only named audits and both independent fresh target replays. Assumes increasing differences at every actual iterate; no primitive preservation, stationary-policy or upstream merge claim."
+      }
     },
     {
       "id": 22,
