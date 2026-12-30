@@ -35,6 +35,20 @@ jobs:
           ref: 74e35c41d170e6f860496eb7cf3f05fe73904626
           path: .agri
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Svyable/WaveLib
+          ref: 13031d2eba67ec6b6e348e7ae48918126acedb89
+          path: .wave
+          persist-credentials: false
+          sparse-checkout: WaveLib/Seed
+      - uses: actions/checkout@v4
+        with:
+          repository: matheconlib/matheconlib
+          ref: 9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e
+          path: .mel
+          persist-credentials: false
+          sparse-checkout: MathEconLib/Econometrics
       - name: Check source heads and install pinned Lean
         run: |
           set -euo pipefail
@@ -42,6 +56,8 @@ jobs:
           test "$(git -C .token rev-parse HEAD)" = 4ef6b8d00a975acbc6966be3d67ecb0807028e1a
           test "$(git -C .fraud rev-parse HEAD)" = b78bcd6c6585df5cc369f243c3234041a6cea984
           test "$(git -C .agri rev-parse HEAD)" = 74e35c41d170e6f860496eb7cf3f05fe73904626
+          test "$(git -C .wave rev-parse HEAD)" = 13031d2eba67ec6b6e348e7ae48918126acedb89
+          test "$(git -C .mel rev-parse HEAD)" = 9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e
           curl -fsSL --retry 4 https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
@@ -50,6 +66,7 @@ jobs:
         run: |
           set -euo pipefail
           export AGRI_ROOT="$PWD" TOKEN_ROOT="$GITHUB_WORKSPACE/.token" FRAUD_ROOT="$GITHUB_WORKSPACE/.fraud"
-          lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Fintype.Basic Mathlib.Data.Fintype.Prod Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Data.Finset.Max
+          export WAVE_ROOT="$GITHUB_WORKSPACE/.wave" MEL_ROOT="$GITHUB_WORKSPACE/.mel"
+          lake exe cache get Mathlib.Data.Set.Image Mathlib.Data.Finset.Card Mathlib.Data.Fintype.Card Mathlib.Data.Fintype.Pi Mathlib.Basic.Real.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Fintype.Basic Mathlib.Data.Fintype.Prod Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Data.Finset.Max
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
           lake env bash "$GITHUB_WORKSPACE/experiments/report-recovery/verify.sh"

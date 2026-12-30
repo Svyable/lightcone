@@ -1,6 +1,7 @@
 -- SPDX-License-Identifier: 0BSD
 import Harvest
 import Rounded
+import Sensor
 
 namespace ReportRecovery.Controls
 
@@ -41,5 +42,37 @@ theorem no_exact_total :
   have hp := (Rounded.error_iff 3 1 0 2 (by decide) (by decide) (by decide)
     (fun _ => 0)).mp h 1 (by decide)
   exact (by decide : ¬ Rounded.upper 3 1 2 1 - FraudLib.minimumTotal 3 1 1 0 ≤ 2 * 0) hp
+
+/-- Bands [-1,1] and [1,3] touch. Moving the second lower endpoint to
+two changes exact identification while preserving both targets. -/
+theorem touching (k : ℤ) (hk : 1 ≤ k) (hk' : k ≤ 3) :
+    (∀ r, (∃ x : Bool, (if x then k else (-1 : ℤ)) ≤ r ∧
+        r ≤ (if x then (3 : ℤ) else 1)) →
+      MathEconLib.Identification.IsPointIdentified
+        {z : Bool × ℤ | (if z.1 then k else -1) ≤ z.2 ∧ z.2 ≤ (if z.1 then 3 else 1)}
+        Prod.snd (fun z => if z.1 then (1 : ℤ) else 0) r) ↔ 1 < k := by
+  rw [Sensor.identifies_iff (fun x : Bool => if x then k else -1)
+    (fun x => if x then 3 else 1) (fun x => if x then 1 else 0)]
+  constructor
+  · intro h
+    have sep := h false true
+    simp only [Bool.false_eq_true, ite_false, ite_true] at sep
+    omega
+  · intro h x y overlap
+    cases x <;> cases y <;> simp_all <;> omega
+
+/-- An unreachable reading has no identified value, even for a constant target. -/
+theorem missed :
+    ¬ MathEconLib.Identification.IsPointIdentified Set.univ
+      (fun _ : Unit => false) (fun _ => (0 : ℤ)) true := by
+  rw [MathEconLib.Identification.isPointIdentified_iff]
+  simp
+
+/-- If the codomain is empty, no total map can fill an unused label. -/
+theorem empty_target :
+    (∀ r : Unit, (∃ _x : Empty, False) →
+      MathEconLib.Identification.IsPointIdentified (∅ : Set (Empty × Unit))
+        Prod.snd Prod.fst r) ∧ ¬ Nonempty (Unit → Empty) := by
+  exact ⟨fun _ h => h.elim (fun x => nomatch x), fun ⟨d⟩ => nomatch d ()⟩
 
 end ReportRecovery.Controls

@@ -27,12 +27,26 @@
       "decl": "FraudLib.sampleFor_correct"
     },
     {
+      "repo": "Svyable/WaveLib",
+      "head": "13031d2eba67ec6b6e348e7ae48918126acedb89",
+      "role": "existing signal refinement and total decoder",
+      "decl": "WaveLib.Experiment.factor_iff"
+    },
+    {
+      "repo": "matheconlib/matheconlib",
+      "head": "9c7e56b7468dcde6736b49f83b382cf6d8b6bf5e",
+      "role": "existing point identification API by Tetsuya Kaji",
+      "decl": "MathEconLib.Identification.isPointIdentified_iff"
+    },
+    {
       "repo": "Svyable/lightcone",
       "role": "isolated integration",
       "branch": "experiments/integer-report-recovery",
       "clients": [
         "ReportRecovery.minimum_joint",
-        "ReportRecovery.Rounded.error_iff"
+        "ReportRecovery.Rounded.error_iff",
+        "ReportRecovery.Sensor.feasible_iff",
+        "ReportRecovery.Sensor.identifies_iff"
       ],
       "gate": "exact source CI, human review"
     }

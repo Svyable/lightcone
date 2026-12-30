@@ -24,6 +24,15 @@ import Lean
 #print axioms ReportRecovery.Controls.boundary
 #print axioms ReportRecovery.Controls.no_exact_total
 
+#print axioms MathEconLib.Identification.isPointIdentified_iff
+#print axioms WaveLib.Experiment.factor_iff
+#print axioms ReportRecovery.Sensor.feasible_iff
+#print axioms ReportRecovery.Sensor.bands_iff
+#print axioms ReportRecovery.Sensor.identifies_iff
+#print axioms ReportRecovery.Controls.touching
+#print axioms ReportRecovery.Controls.missed
+#print axioms ReportRecovery.Controls.empty_target
+
 -- Adapted from Svyable/LibLib checks/FraudLibRefs.lean (0BSD), see README.
 open Lean Elab Command
 run_cmd do
@@ -40,7 +49,12 @@ run_cmd do
     (``ReportRecovery.Rounded.attain, ``FraudLib.sampleFor_correct),
     (``ReportRecovery.Rounded.error_iff, ``ReportRecovery.Rounded.attain),
     (``ReportRecovery.Rounded.error_iff, ``TokenLib.ReportDecoder.interval_iff),
-    (``ReportRecovery.Rounded.error_iff, ``FraudLib.checkReport_eq_true_iff)]
+    (``ReportRecovery.Rounded.error_iff, ``FraudLib.checkReport_eq_true_iff),
+    (``ReportRecovery.Sensor.feasible_iff, ``WaveLib.Experiment.factor_iff),
+    (``ReportRecovery.Sensor.feasible_iff, ``MathEconLib.Identification.isPointIdentified_iff),
+    (``ReportRecovery.Sensor.bands_iff, ``TokenLib.ReportDecoder.interval_iff),
+    (``ReportRecovery.Sensor.identifies_iff, ``ReportRecovery.Sensor.feasible_iff),
+    (``ReportRecovery.Sensor.identifies_iff, ``ReportRecovery.Sensor.bands_iff)]
   for (client, donor) in edges do
     let some decl := env.find? client | throwError "missing client {client}"
     let some proof := decl.value? (allowOpaque := true) | throwError "missing proof {client}"

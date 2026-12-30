@@ -43,3 +43,21 @@ def harvest():
 if __name__=='__main__':
     intervals()
     harvest()
+
+def instrument():
+    from itertools import product
+    states=list(product(range(-1,2),repeat=2))
+    tested=0
+    for bands in product(states,repeat=2):
+        for t in product(range(-2,3),repeat=2):
+            for a,b in product(range(3),repeat=2):
+                pred=all(t[i]-t[j]<=a+b or max(bands[i][0],bands[j][0])>min(bands[i][1],bands[j][1]) for i,j in product(range(2),repeat=2))
+                actual=all(any(all(t[i]-a<=out<=t[i]+b for i,(l,u) in enumerate(bands) if l<=r<=u) for out in range(-4,5)) for r in range(-1,2))
+                assert pred==actual
+                tested+=1
+    assert set(range(-1,2))&set(range(1,4))=={1}
+    assert not set(range(-1,2))&set(range(2,5))
+    print('Two-state integer sensor configurations',tested)
+
+if __name__=='__main__':
+    instrument()
