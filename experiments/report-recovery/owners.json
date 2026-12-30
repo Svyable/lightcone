@@ -1,0 +1,40 @@
+{
+  "snapshot": "2026-12-30",
+  "mechanism": "integer-report-recovery",
+  "owner": "Svyable / Codex",
+  "status": "owner-side integration, no independent adoption",
+  "scope": "Optional composition, no additions to the 100 economic candidates",
+  "base": "9aafba4bf674562b3fa85ef16c82affbeefa7e06",
+  "lanes": [
+    {
+      "repo": "Svyable/TokenLib",
+      "head": "4ef6b8d00a975acbc6966be3d67ecb0807028e1a",
+      "role": "shared proof",
+      "decl": "TokenLib.ReportDecoder.interval_iff",
+      "pr": 20,
+      "check": "https://github.com/Svyable/TokenLib/actions/runs/52857758464"
+    },
+    {
+      "repo": "Svyable/AgriLib",
+      "head": "74e35c41d170e6f860496eb7cf3f05fe73904626",
+      "role": "existing pooling and packing",
+      "decl": "AgriLib.Risk.report_spread_iff"
+    },
+    {
+      "repo": "Svyable/FraudLib",
+      "head": "b78bcd6c6585df5cc369f243c3234041a6cea984",
+      "role": "existing sample witnesses",
+      "decl": "FraudLib.sampleFor_correct"
+    },
+    {
+      "repo": "Svyable/lightcone",
+      "role": "isolated integration",
+      "branch": "experiments/integer-report-recovery",
+      "clients": [
+        "ReportRecovery.minimum_joint",
+        "ReportRecovery.Rounded.error_iff"
+      ],
+      "gate": "exact source CI, human review"
+    }
+  ]
+}
