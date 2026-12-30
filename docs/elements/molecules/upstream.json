@@ -1,8 +1,22 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T21:08:36Z",
-  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus two newly opened drafts, with ten source-inspected positive matches. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
+  "snapshot": "2026-12-30T21:34:01Z",
+  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus four newly opened drafts, with twelve source-inspected positive matches. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
   "rows": [
+    {
+      "id": 4,
+      "repo": "matheconlib/matheconlib",
+      "number": 2048,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2048",
+      "source": "https://github.com/Svyable/matheconlib/blob/5529d023f087ecb9106f63e9eb8b703b9d9ee9a6/MathEconLib/Competition/PigouGroves.lean",
+      "revision": "5529d023f087ecb9106f63e9eb8b703b9d9ee9a6",
+      "sourceBlob": "23c1f76ffc89f1e36b2cf762f1d18efd7ee61d40",
+      "auditedBlob": "23c1f76ffc89f1e36b2cf762f1d18efd7ee61d40",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact module blob in newly opened draft matches current-base focused hosted audit. Native full upstream CI is a separate gate; no merge claim."
+    },
     {
       "id": 8,
       "repo": "matheconlib/matheconlib",
@@ -114,6 +128,20 @@
       "match": "adapted-source",
       "mergedAt": null,
       "note": "All four original declaration signatures unchanged. Three proof bodies unchanged; reversal proof invokes newly factored corner_weight_threshold instead of inline algebra. Source changed, so the prior hosted receipt is not an exact receipt for this head."
+    },
+    {
+      "id": 69,
+      "repo": "matheconlib/matheconlib",
+      "number": 2047,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2047",
+      "source": "https://github.com/Svyable/matheconlib/blob/ca8be16f3f95dce81e41a2689d053cb2b9c8255c/MathEconLib/GameTheory/Strategic/PayoffPerturbation.lean",
+      "revision": "ca8be16f3f95dce81e41a2689d053cb2b9c8255c",
+      "sourceBlob": "ce7519e7ba53fbaabab7bd26e3e141ff2a91140f",
+      "auditedBlob": "ce7519e7ba53fbaabab7bd26e3e141ff2a91140f",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact module blob in newly opened draft matches current-base focused hosted audit. Native full upstream CI is a separate gate; no merge claim."
     },
     {
       "id": 71,
