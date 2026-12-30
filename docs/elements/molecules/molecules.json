@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T22:43:48Z",
+  "snapshot": "2026-12-30T23:10:07Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -1213,9 +1213,17 @@
     {
       "id": 94,
       "title": "Kantorovich × Ostrom",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Pure-freight emergency reserve routing without replacement grain: on the nonempty compact native lossless flow set, the least nonnegative freight is attained. Its existence is exactly local storage room and every incoming cut capacity covering regional net need. Two-farm client certifies four tonnes at $12; zero road capacity blocks physical sharing although a $40 local-purchase plan is attainable.",
+      "evidence": {
+        "repo": "Svyable/AgriLib",
+        "revision": "6bf2460d698580256cadddd6091fe6d62b2424c0",
+        "commit": "https://github.com/Svyable/AgriLib/commit/6bf2460d698580256cadddd6091fe6d62b2424c0",
+        "source": "https://github.com/Svyable/AgriLib/blob/6bf2460d698580256cadddd6091fe6d62b2424c0/Bridges/FreightOnly.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/AgriLib/actions/runs/52858141576/job/163632549210",
+        "scope": "Held native AgriLib source, #94 closes the no-purchase freight objective not provided by #6 freight-plus-procurement optimization. Production blob c7adb241b76c7f85f91a19dd0000d66e4075203a; regression blob f9a80c8342e25e9df596e7c50e2f05a518d99245. Exact pinned AidEntry donor reused; Lean 4.36.0 native 2,089 jobs, strict source and regression exit 0, six named standard-only audits, independent fresh replays of FreightOnly and FreightOnlyExample. Example source https://github.com/Svyable/AgriLib/blob/6bf2460d698580256cadddd6091fe6d62b2424c0/Bridges/FreightOnlyExample.lean. One lossless divisible settlement before independent future continuations, positive retention, nonnegative distance/rate, no fixed charges, no general min-cost cut formula or MEL adoption claim."
+      }
     },
     {
       "id": 95,
