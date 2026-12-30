@@ -10,11 +10,12 @@ test("reject forged proof on proposed, duplicate IDs, unpinned links and hosted 
 
 import {validateLedger,dispositionCounts,filterDisposition} from "./upstream.mjs";
 const ledger=JSON.parse(readFileSync(new URL("./upstream.json",import.meta.url),"utf8"));
-test("reconciled 74 molecules and independent upstream disposition",()=>{
+test("reconciled 75 molecules and independent upstream disposition",()=>{
  assert.equal(validateLedger(ledger,data),ledger);
- const c=summarize(data.rows);assert.deepEqual(c,{total:100,verified:74,hosted:50,local:24,pinned:73,proposed:26});
- assert.deepEqual(dispositionCounts(ledger,data),{draft:13,open:1,merged:1,unclassified:59,proposed:26});
+ const c=summarize(data.rows);assert.deepEqual(c,{total:100,verified:75,hosted:51,local:24,pinned:74,proposed:25});
+ assert.deepEqual(dispositionCounts(ledger,data),{draft:13,open:1,merged:1,unclassified:60,proposed:25});
  const row97=data.rows.find(r=>r.id===97);assert.equal(row97.status,"hosted-verified");assert.equal(row97.evidence.repo,"Svyable/EnergyLib");assert.equal(row97.evidence.revision,"f48af87d42954e8ae323f9f88b26deb99b2ac19f");assert.match(row97.evidence.hostedRun,/52769622314\/job\/163330766854/);assert.match(row97.evidence.scope,/52771510350\/job\/163337179718/);assert.match(row97.evidence.scope,/350a60ca50e5f28f2d2984e31fb5f603818378ab/);assert.equal(ledger.rows.some(r=>r.id===97),false);assert.equal(data.rows.find(r=>r.id===94).status,"hosted-verified");
+ const row26=data.rows.find(r=>r.id===26);assert.equal(row26.status,"hosted-verified");assert.equal(row26.evidence.revision,"51432be2a0d7caf5824d40adbcc8f00ecbb3a3b8");assert.match(row26.evidence.hostedRun,/52864171810\/job\/163653021213/);assert.match(row26.evidence.scope,/28 named public\/private standard-only axiom audits/);assert.match(row26.evidence.scope,/c4be3afd1231e8cf4c4ce2a1f843de53e7f2d780/);assert.equal(ledger.rows.some(r=>r.id===26),false);
  const row94=data.rows.find(r=>r.id===94);assert.equal(row94.evidence.repo,"Svyable/AgriLib");assert.equal(row94.evidence.revision,"6bf2460d698580256cadddd6091fe6d62b2424c0");assert.match(row94.evidence.hostedRun,/52858141576\/job\/163632549210/);assert.match(row94.evidence.scope,/six named standard-only audits, independent fresh replays/);assert.equal(ledger.rows.some(r=>r.id===94),false);
  const row34=data.rows.find(r=>r.id===34);assert.equal(row34.status,"hosted-verified");assert.equal(row34.evidence.revision,"d38b3d5508c693600d4aeaa3bb0eb9858dc0e1d9");assert.match(row34.evidence.hostedRun,/52851709690\/job\/163610720255/);assert.match(row34.evidence.scope,/independent fresh replays/);const match34=ledger.rows.find(r=>r.id===34);assert.equal(match34.number,2051);assert.equal(match34.status,"draft");assert.equal(match34.revision,"d497e76aa7e9c7168985c035af4863496f583934");assert.equal(match34.sourceBlob,"6161c7025d54e6d273a4244e7a85d29ee6674e05");assert.equal(match34.sourceBlob,match34.auditedBlob);
  const row25=data.rows.find(r=>r.id===25);assert.match(row25.evidence.hostedRun,/52845628197/);assert.equal(ledger.rows.find(r=>r.id===25).number,2050);assert.equal(ledger.rows.find(r=>r.id===13).number,2049);

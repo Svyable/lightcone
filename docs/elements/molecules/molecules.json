@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T23:10:07Z",
+  "snapshot": "2026-12-30T23:49:00Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -374,9 +374,17 @@
     {
       "id": 26,
       "title": "Bellman × Coase",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Finite post-investment renegotiation: cancellation pays the supplied transferable net recovery once, then irreversibly retires the project. Native Bellman backward induction compares that recovery with current cash plus discounted Markov continuation; every precommitted cancellation schedule is dominated even after the same sunk cost. Two-period client earns 7/2 adaptively vs best fixed 2, exact option premium 3/2; at sunk cost 3, net −1 becomes +1/2. Repeated cancellation pays 3, not 6.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "51432be2a0d7caf5824d40adbcc8f00ecbb3a3b8",
+        "commit": "https://github.com/Svyable/matheconlib/commit/51432be2a0d7caf5824d40adbcc8f00ecbb3a3b8",
+        "source": "https://github.com/Svyable/matheconlib/blob/51432be2a0d7caf5824d40adbcc8f00ecbb3a3b8/MathEconLibExamples/DynamicProgramming/RetirementOption.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52864171810/job/163653021213",
+        "scope": "Held native MEL worked example. Semantic source blob c4be3afd1231e8cf4c4ce2a1f843de53e7f2d780 identical to exact verifier 2c8cc0f7b866f8e45b9a730fd9f2ed76f0370b1b. Native build 3,683 jobs; strict warning-fatal exact leaf, 28 named public/private standard-only axiom audits, independent fresh actual source replay passed. Finite-horizon expected-value decision, explicit transferable net recovery, absorbing retired state, no reacquisition or salvage double counting; finite horizon permits discount one. Distinct from #1756 robust staged financial protection and #1413 pre-installation waiting; no general bargaining theorem, upstream submission or merger assertion."
+      }
     },
     {
       "id": 27,
