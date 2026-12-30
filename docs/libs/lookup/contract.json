@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "kind": "source-pinned-route-audit",
+  "owner": "Svyable/lightcone",
+  "canonical_query": "https://svyable.github.io/lightcone/libs/lookup/?repo=Svyable%2FAgriLib&q=ReportCredit",
+  "routes": [
+    {
+      "id": "agrilib",
+      "name": "AgriLib",
+      "owner": "Svyable/AgriLib",
+      "url": "https://svyable.github.io/AgriLib/#catalog",
+      "mode": "native-q",
+      "source_commit": "3c9c7fa17f60880cd4d3a1dc00f0b5bdbb95cf69",
+      "source_path": "docs/app.js",
+      "source_url": "https://github.com/Svyable/AgriLib/blob/3c9c7fa17f60880cd4d3a1dc00f0b5bdbb95cf69/docs/app.js",
+      "observed": "Live q=ReportCredit prefilled the search field."
+    },
+    {
+      "id": "energylib",
+      "name": "EnergyLib",
+      "owner": "Svyable/EnergyLib",
+      "url": "https://svyable.github.io/EnergyLib/#catalog",
+      "mode": "manual",
+      "source_commit": "84b27ce8548e0a9d25db4d4b37a0469756efd370",
+      "source_path": "docs/catalog.v2.js",
+      "source_url": "https://github.com/Svyable/EnergyLib/blob/84b27ce8548e0a9d25db4d4b37a0469756efd370/docs/catalog.v2.js",
+      "observed": "Live theorem search field; no source URL parser."
+    },
+    {
+      "id": "wavelib",
+      "name": "WaveLib",
+      "owner": "Svyable/WaveLib",
+      "url": "https://svyable.github.io/WaveLib/#catalog",
+      "mode": "manual",
+      "source_commit": "671a4d2cc3ad42b5737bb0c00c1c77a37582b264",
+      "source_path": "docs/catalog.mjs",
+      "source_url": "https://github.com/Svyable/WaveLib/blob/671a4d2cc3ad42b5737bb0c00c1c77a37582b264/docs/catalog.mjs",
+      "observed": "Live declaration search field; no source URL parser."
+    },
+    {
+      "id": "tokenlib",
+      "name": "TokenLib",
+      "owner": "Svyable/TokenLib",
+      "url": "https://svyable.github.io/TokenLib/atlas.html#browse",
+      "mode": "manual",
+      "source_commit": "bf01957624b4fc40cce9522c0661fbaf89a4be48",
+      "source_path": "docs/atlas.js",
+      "source_url": "https://github.com/Svyable/TokenLib/blob/bf01957624b4fc40cce9522c0661fbaf89a4be48/docs/atlas.js",
+      "observed": "Live Character Atlas browse; supports view fragment, not query prefill."
+    },
+    {
+      "id": "fraudlib",
+      "name": "FraudLib",
+      "owner": "Svyable/FraudLib",
+      "url": "https://svyable.github.io/FraudLib/world.html",
+      "mode": "manual",
+      "source_commit": "2f16423dd329f00bb4f9debce7baf3232907cd04",
+      "source_path": "docs/world.html",
+      "source_url": "https://github.com/Svyable/FraudLib/blob/2f16423dd329f00bb4f9debce7baf3232907cd04/docs/world.html",
+      "observed": "Live worldwide research records; manual identifier search, not allegation search."
+    },
+    {
+      "id": "snowball",
+      "name": "Snowball",
+      "owner": "Svyable/snowball",
+      "url": "https://github.com/Svyable/snowball",
+      "mode": "repo-only",
+      "source_commit": "319d6f114475234a3dadbf9a90a15f33b50f6159",
+      "source_path": "README.md",
+      "source_url": "https://github.com/Svyable/snowball/blob/319d6f114475234a3dadbf9a90a15f33b50f6159/README.md",
+      "observed": "Direct Pages URL returned 404; repository is the known current route."
+    },
+    {
+      "id": "lightcone",
+      "name": "Lightcone",
+      "owner": "Svyable/lightcone",
+      "url": "https://svyable.github.io/lightcone/libs/discovery/",
+      "mode": "manual",
+      "source_commit": "acd056cbb30bcf42c1511c21fad7ba0ccc370a0f",
+      "source_path": "docs/libs/discovery/atlas.mjs",
+      "source_url": "https://github.com/Svyable/lightcone/blob/acd056cbb30bcf42c1511c21fad7ba0ccc370a0f/docs/libs/discovery/atlas.mjs",
+      "observed": "Live method search; fragment navigation only."
+    },
+    {
+      "id": "liblib",
+      "name": "LibLib",
+      "owner": "Svyable/LibLib",
+      "url": "https://svyable.github.io/LibLib/search/",
+      "mode": "liblib",
+      "source_commit": "177d0899e070dc06acc5efd9d46eef3f36c720bc",
+      "source_path": "docs/search/app.mjs",
+      "source_url": "https://github.com/Svyable/LibLib/blob/177d0899e070dc06acc5efd9d46eef3f36c720bc/docs/search/app.mjs",
+      "observed": "Live Lean search; tab, repo and q parameters implemented."
+    }
+  ],
+  "limitations": [
+    "Route source pin is not a deployment receipt",
+    "A query link does not claim indexing coverage or proof verification",
+    "No independently verified claim of Snowball Pages availability; direct observed URL returned 404",
+    "External owner/repo accepted as LibLib search scope only"
+  ],
+  "proof_gate": "Use assessBraid record validation; its success requires additional independent source review."
+}
