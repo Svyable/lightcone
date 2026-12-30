@@ -12,8 +12,9 @@ import {validateLedger,dispositionCounts,filterDisposition} from "./upstream.mjs
 const ledger=JSON.parse(readFileSync(new URL("./upstream.json",import.meta.url),"utf8"));
 test("reconciled molecule 71 and independent upstream disposition",()=>{
  assert.equal(validateLedger(ledger,data),ledger);
- const c=summarize(data.rows);assert.deepEqual(c,{total:100,verified:70,hosted:46,local:24,pinned:69,proposed:30});
- assert.deepEqual(dispositionCounts(ledger,data),{draft:10,open:1,merged:1,unclassified:58,proposed:30});
+ const c=summarize(data.rows);assert.deepEqual(c,{total:100,verified:71,hosted:47,local:24,pinned:70,proposed:29});
+ assert.deepEqual(dispositionCounts(ledger,data),{draft:12,open:1,merged:1,unclassified:57,proposed:29});
+ const row25=data.rows.find(r=>r.id===25);assert.match(row25.evidence.hostedRun,/52845628197/);assert.equal(ledger.rows.find(r=>r.id===25).number,2050);assert.equal(ledger.rows.find(r=>r.id===13).number,2049);
  const row11=data.rows.find(r=>r.id===11);assert.match(row11.evidence.hostedRun,/52841971242/);assert.equal(ledger.rows.some(r=>r.id===11),false);
  assert.match(data.rows.find(r=>r.id===69).evidence.hostedRun,/52838983699/);assert.match(data.rows.find(r=>r.id===4).evidence.hostedRun,/52842633755/);
  const row8=data.rows.find(r=>r.id===8);assert.match(row8.evidence.hostedRun,/matheconlib\/matheconlib\/actions\/runs\/52209698042/);assert.match(row8.evidence.scope,/not independently rerun/);

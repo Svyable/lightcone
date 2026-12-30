@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T21:34:01Z",
+  "snapshot": "2026-12-30T21:52:46Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -188,7 +188,7 @@
         "source": "https://github.com/Svyable/matheconlib/blob/ac6f9e2f13bcf05d7d16d567c392c483f92b9c3d/MathEconLib/Decision/QuadraticInformation.lean",
         "receipt": null,
         "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52347947669",
-        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+        "scope": "Exact original held focused build, warning-fatal source/regression, seven named standard-only audits and fresh transitive replay of both modules. Source/test and six native dependency modules match new MEL #2049 draft; current upstream CI separate."
       }
     },
     {
@@ -359,9 +359,17 @@
     {
       "id": 25,
       "title": "Bellman × Birkhoff",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Positive log-sum square update with an admissible finite cross ratio: for a supplied additive eigenpair, spread residual R bounds the projective error D in both directions, (1−k)D≤R≤(1+k)D with k=(q−1)/(q+1). Residual yields D≤(q+1)R/2; translation invariance and eigenvector uniqueness modulo constants. The identity refutes strict contraction without positivity.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "1f613ff6c50c6c5f149e126248a20b16bf287ae5",
+        "commit": "https://github.com/Svyable/matheconlib/commit/1f613ff6c50c6c5f149e126248a20b16bf287ae5",
+        "source": "https://github.com/Svyable/matheconlib/blob/1f613ff6c50c6c5f149e126248a20b16bf287ae5/MathEconLib/DynamicProgramming/ProjectiveResidual.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52845628197/job/163590086629",
+        "scope": "Exact native focused 5505 build jobs, direct warning-fatal source, nine named standard-only audits, independent fresh transitive replay, 6561 exact rational controls including 1215 rank-one cases. Reuses Feng Lin's merged #996. Conditional additive eigenpair only, no existence, arbitrary zero-support or ordinary averaging claim; new MEL draft #2050 exact module blob."
+      }
     },
     {
       "id": 26,
