@@ -1,8 +1,22 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T20:54:49Z",
-  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus two newly opened drafts, with eight source-inspected positive matches. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
+  "snapshot": "2026-12-30T21:08:36Z",
+  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus two newly opened drafts, with ten source-inspected positive matches. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
   "rows": [
+    {
+      "id": 8,
+      "repo": "matheconlib/matheconlib",
+      "number": 1687,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/1687",
+      "source": "https://github.com/Svyable/matheconlib/blob/13de9ae836daba1ae7cd915f234eda41b0f157e1/MathEconLibExamples/Choice/HouseholdLiquidity.lean",
+      "revision": "13de9ae836daba1ae7cd915f234eda41b0f157e1",
+      "sourceBlob": "f2a4081c622b6a571255ad52902bdefbb97757f2",
+      "auditedBlob": "f2a4081c622b6a571255ad52902bdefbb97757f2",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact native build/proof-integrity tested draft source; eight standard-only audits and independent replay reported in the PR, not rerun here."
+    },
     {
       "id": 10,
       "repo": "matheconlib/matheconlib",
@@ -44,6 +58,20 @@
       "match": "exact-source",
       "mergedAt": null,
       "note": "Exact audited module bytes at newly opened draft head; prior focused verified donor receipt, current upstream CI pending at observation."
+    },
+    {
+      "id": 33,
+      "repo": "matheconlib/matheconlib",
+      "number": 1766,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/1766",
+      "source": "https://github.com/Svyable/matheconlib/blob/e051101033f0332931e1141f665a57ed3b15287c/MathEconLibExamples/Macroeconomics/LeontiefBudget.lean",
+      "revision": "e051101033f0332931e1141f665a57ed3b15287c",
+      "sourceBlob": "c8d17e8e4a94840a73a081add2afbd775908db69",
+      "auditedBlob": "c8d17e8e4a94840a73a081add2afbd775908db69",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact source at upstream CI-tested draft head. Seven standard-only audits and independent replay reported by PR author, not rerun here; native build and proof-integrity receipt verified."
     },
     {
       "id": 36,

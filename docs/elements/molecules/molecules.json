@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T21:00:47Z",
+  "snapshot": "2026-12-30T21:08:36Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -112,9 +112,17 @@
     {
       "id": 8,
       "title": "Ostrom × Farkas",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Serviceable finite household systems with nonnegative project costs and household caps: attained minimum grant separates the whole-versus-fractional procurement gap from the fractional optimum-versus-affordable stable receipts gap. Supporting prices certify optimal receipts, with zero price at slack caps and finite-change bounds.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "13de9ae836daba1ae7cd915f234eda41b0f157e1",
+        "commit": "https://github.com/Svyable/matheconlib/commit/13de9ae836daba1ae7cd915f234eda41b0f157e1",
+        "source": "https://github.com/Svyable/matheconlib/blob/13de9ae836daba1ae7cd915f234eda41b0f157e1/MathEconLibExamples/Choice/HouseholdLiquidity.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/matheconlib/matheconlib/actions/runs/52209698042/job/161450483029",
+        "scope": "Existing MEL draft #1687 stacked on #1673 and fractional LP duality. Exact upstream native build, proof integrity and docs workflow passed. Eight standard-only named audits and independent leanchecker replay reported in PR body; not independently rerun here. No welfare, novelty or upstream merge claim."
+      }
     },
     {
       "id": 9,
@@ -415,9 +423,17 @@
     {
       "id": 33,
       "title": "Leontief × Edmonds",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Indivisible unequal-cost Leontief retrofits: normalized monotone diminishing savings and positive costs/budget yield a feasible modified density-greedy portfolio worth at least 5/14 of each feasible alternative. Independent price ceiling and naive-density failure example (2 vs N); approximation constant not claimed sharp.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "e051101033f0332931e1141f665a57ed3b15287c",
+        "commit": "https://github.com/Svyable/matheconlib/commit/e051101033f0332931e1141f665a57ed3b15287c",
+        "source": "https://github.com/Svyable/matheconlib/blob/e051101033f0332931e1141f665a57ed3b15287c/MathEconLibExamples/Macroeconomics/LeontiefBudget.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/matheconlib/matheconlib/actions/runs/52321346094/job/161816623544",
+        "scope": "Existing MEL draft #1766, stacked on #1743. Native upstream build, linters, proof integrity passed at exact head (https://github.com/matheconlib/matheconlib/actions/runs/52321346094/job/161816623544). Seven standard-only audits and independent leanchecker replay reported in PR body; not independently rerun for this registry update. Existing result; no novelty, sharp approximation factor, or merge claim."
+      }
     },
     {
       "id": 34,

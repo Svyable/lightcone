@@ -42,7 +42,7 @@ export function validateIndex(index){
   const prefix="https://github.com/"+e.repo+"/";
   if(e.commit!==prefix+"commit/"+e.revision)throw Error("Unpinned commit link.");
   for(const field of ["source","receipt"])if(e[field]&&!e[field].startsWith(prefix+"blob/"+e.revision+"/"))throw Error("Unpinned proof link.");
-  if(row.status==="hosted-verified"&&(!e.hostedRun||!e.hostedRun.startsWith(prefix+"actions/runs/")))throw Error("Missing hosted run.");
+  if(row.status==="hosted-verified"&&(!e.hostedRun||![prefix+"actions/runs/",...(e.repo==="Svyable/matheconlib"?["https://github.com/matheconlib/matheconlib/actions/runs/"]:[])].some(p=>e.hostedRun.startsWith(p)&&/^\d+(?:\/job\/\d+)?$/.test(e.hostedRun.slice(p.length)))))throw Error("Missing hosted run.");
   if(row.status==="local-verified"&&e.hostedRun)throw Error("Local verification has hosted claim.");
  }
  return index;
