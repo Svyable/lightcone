@@ -13,13 +13,13 @@ const ledger=JSON.parse(readFileSync(new URL("./upstream.json",import.meta.url),
 test("reconciled molecule 71 and independent upstream disposition",()=>{
  assert.equal(validateLedger(ledger,data),ledger);
  const c=summarize(data.rows);assert.deepEqual(c,{total:100,verified:66,hosted:41,local:25,pinned:65,proposed:34});
- assert.deepEqual(dispositionCounts(ledger,data),{draft:4,open:1,merged:1,unclassified:60,proposed:34});
+ assert.deepEqual(dispositionCounts(ledger,data),{draft:6,open:1,merged:1,unclassified:58,proposed:34});
  const row=data.rows.find(r=>r.id===71);assert.match(row.evidence.hostedRun,/52451325801/);
  assert.deepEqual(filterDisposition(ledger.rows,{status:"draft",match:"adapted-source"}).map(r=>r.id),[46,81]);
  assert.deepEqual(filterDisposition(ledger.rows,{status:"merged"}).map(r=>r.id),[23]);
 });
 test("disposition ledger fails closed on proposed, duplicate, wrong source, and ambiguous match",()=>{
  for(const mutate of [
-  r=>r[0].id=100,r=>r[1].id=r[0].id,r=>r[0].source=r[0].source.replace(r[0].revision,"main"),r=>r[0].match="adapted-source",r=>r[0].mergedAt=null,r=>r[0].pr="https://example.com/"
+  r=>r[0].id=100,r=>r[1].id=r[0].id,r=>r[0].source=r[0].source.replace(r[0].revision,"main"),r=>r[0].match="adapted-source",r=>r.find(x=>x.status==="merged").mergedAt=null,r=>r[0].pr="https://example.com/"
  ]){const copy=structuredClone(ledger);mutate(copy.rows);assert.throws(()=>validateLedger(copy,data));}
 });

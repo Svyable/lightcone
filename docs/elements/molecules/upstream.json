@@ -1,8 +1,22 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T20:53:24Z",
-  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026); six source-inspected positive matches. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
+  "snapshot": "2026-12-30T20:54:49Z",
+  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus two newly opened drafts, with eight source-inspected positive matches. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
   "rows": [
+    {
+      "id": 10,
+      "repo": "matheconlib/matheconlib",
+      "number": 2046,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2046",
+      "source": "https://github.com/Svyable/matheconlib/blob/ce33e91714441c29570c1c89b97b01f41c8d6a7a/MathEconLib/GameTheory/Strategic/StateTransport.lean",
+      "revision": "ce33e91714441c29570c1c89b97b01f41c8d6a7a",
+      "sourceBlob": "1ebb3de0cfc936ccdfef68b1b375134a51812c8f",
+      "auditedBlob": "1ebb3de0cfc936ccdfef68b1b375134a51812c8f",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact audited module bytes at newly opened draft head; prior focused verified donor receipt, current upstream CI pending at observation."
+    },
     {
       "id": 23,
       "repo": "matheconlib/matheconlib",
@@ -16,6 +30,20 @@
       "match": "exact-source",
       "mergedAt": "2026-12-27T01:52:37Z",
       "note": "Exact audited reward-corrector source at the actual merge commit."
+    },
+    {
+      "id": 28,
+      "repo": "matheconlib/matheconlib",
+      "number": 2045,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2045",
+      "source": "https://github.com/Svyable/matheconlib/blob/2bbb2931ba9acee946db62f7d1004b85c19f3496/MathEconLib/DynamicProgramming/BellmanTransport.lean",
+      "revision": "2bbb2931ba9acee946db62f7d1004b85c19f3496",
+      "sourceBlob": "5d078f56f96c36622f4099f571caa61ca670f4b8",
+      "auditedBlob": "5d078f56f96c36622f4099f571caa61ca670f4b8",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact audited module bytes at newly opened draft head; prior focused verified donor receipt, current upstream CI pending at observation."
     },
     {
       "id": 36,

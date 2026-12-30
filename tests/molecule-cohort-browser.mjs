@@ -11,7 +11,7 @@ const b=await chromium.launch({headless:true});try{
   await page.waitForFunction(()=>document.querySelector("#count-verified").textContent==="66");assert.equal(await page.locator("#count-proposed").textContent(),"34");
   await page.fill("#search-molecules","#71");assert.match(await page.locator("#registry").textContent(),/Markowitz × Poisson/);assert.match(await page.getByRole("link",{name:"Hosted run",exact:true}).getAttribute("href"),/52451325801/);
   await page.getByRole("link",{name:"Upstream disposition",exact:true}).click();
-  await page.waitForFunction(()=>document.querySelector("#count-unclassified").textContent==="60");assert.equal(await page.locator("#upstream-cards article").count(),6);
+  await page.waitForFunction(()=>document.querySelector("#count-unclassified").textContent==="58");assert.equal(await page.locator("#upstream-cards article").count(),8);
   await page.selectOption("#upstream-filter","draft");await page.selectOption("#match-filter","adapted-source");assert.equal(await page.locator("#upstream-cards article").count(),2);
   assert.match(await page.locator("#disposition-46 a").first().getAttribute("href"),/pull\/1846/);
   await page.selectOption("#match-filter","");await page.selectOption("#upstream-filter","open");assert.equal(await page.locator("#upstream-cards article").count(),1);
