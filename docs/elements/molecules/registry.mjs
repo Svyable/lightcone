@@ -38,7 +38,7 @@ export function validateIndex(index){
   if(row.status==="proposed"){if(row.result!==null||e!==null)throw Error("Unverified proposal has proof claim.");continue;}
   if(typeof row.result!=="string"||!row.result)throw Error("Missing checked result.");
   if(row.status==="local-unpublished"){if(e!==null)throw Error("Unconfirmed source has link.");continue;}
-  if(!e||!/^[0-9a-f]{40}$/.test(e.revision)||!["Svyable/matheconlib","Svyable/lightcone"].includes(e.repo))throw Error("Invalid pinned evidence.");
+  if(!e||!/^[0-9a-f]{40}$/.test(e.revision)||!["Svyable/matheconlib","Svyable/lightcone","Svyable/EnergyLib"].includes(e.repo))throw Error("Invalid pinned evidence.");
   const prefix="https://github.com/"+e.repo+"/";
   if(e.commit!==prefix+"commit/"+e.revision)throw Error("Unpinned commit link.");
   for(const field of ["source","receipt"])if(e[field]&&!e[field].startsWith(prefix+"blob/"+e.revision+"/"))throw Error("Unpinned proof link.");

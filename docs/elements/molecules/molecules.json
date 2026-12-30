@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T22:31:01Z",
+  "snapshot": "2026-12-30T22:43:48Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -1242,9 +1242,17 @@
     {
       "id": 97,
       "title": "Stokes × Farkas",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Finite directed conservative routing: internal flows cancel exactly in each cut identity. A feasible lossless dispatch exists iff every regional net demand is at most its incoming capacity; infeasibility iff a strictly deficient cut exists. Grid Desk client certifies 3 kWh unmet when an 8 kWh need faces 5 kWh carry capacity.",
+      "evidence": {
+        "repo": "Svyable/EnergyLib",
+        "revision": "f48af87d42954e8ae323f9f88b26deb99b2ac19f",
+        "commit": "https://github.com/Svyable/EnergyLib/commit/f48af87d42954e8ae323f9f88b26deb99b2ac19f",
+        "source": "https://github.com/Svyable/EnergyLib/blob/f48af87d42954e8ae323f9f88b26deb99b2ac19f/EnergyLib/Grid/Frontier.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/EnergyLib/actions/runs/52769622314/job/163330766854",
+        "scope": "Previously merged own-library result (EnergyLib #31); recovered evidence, not a new theorem or an MEL submission. Frontier.lean blob b7b56e897118f8b601cfd54d50c6bbb9b696e82b and Islands.lean blob 350a60ca50e5f28f2d2984e31fb5f603818378ab byte-identical at replay pin 21959c97179a4280e18123fa1f72ca982c099bdb and PR pin. Exact-head warning-fatal native CI 52771510350/job/163337179718 green; 63 named standard-only declarations and one instance, fresh EnergyLib.Grid replay passed, false 2 kWh witness rejected. Cut identity: https://github.com/Svyable/EnergyLib/blob/f48af87d42954e8ae323f9f88b26deb99b2ac19f/EnergyLib/Grid/Islands.lean. Finite divisible energy, lossless directed arcs, free curtailment, no continuum Stokes or physical engineering validation."
+      }
     },
     {
       "id": 98,
