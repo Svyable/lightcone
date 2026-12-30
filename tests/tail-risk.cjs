@@ -103,3 +103,25 @@ for(let d=0;d<=10;d++)for(let r=1;r<=10;r++)for(const discount of [0,1,25]){
  od++
 }
 console.log(od,'distortion checks via sequential renormalization')
+
+const pathCase=vm.runInNewContext(html.split('<script id="pathMath">')[1].split('</script>')[0]+'\npathCase')
+let pathsChecked=0
+for(const t of [1,5,25,50,90,100])for(const M of [1,2,4,17,64])for(const s of [0,10,50,77,100])
+for(const r of [1,3,5,9])for(const F of [1,100,1e4,1e8])for(const b of [1,4,16,100,255,1000]){
+ const v=pathCase(t,M,s,r,F,b)
+ const step=(p,k)=>p*k/(1-p+p*k)
+ const q=step(step(v.e,M**(s/100)),M**(1-s/100))
+ assert(Math.abs(q-v.at)<1e-12)
+ assert(Math.abs(step(v.early,1/F)-v.last)<1e-8)
+ assert(v.limited.ratio<=v.cap+1e-9)
+ for(const [k,x] of [[M,v.limited],[F,v.late]]){
+   const den=10**r
+   const buy=BigInt(Math.min(b,den))*BigInt(t)*BigInt(den-1+k)<=100n*BigInt(k)*BigInt(den)
+   assert.equal(x.buy,buy)
+ }
+ pathsChecked++
+}
+const lateCase=pathCase(25,4,50,5,1e4,100)
+assert.equal(lateCase.limited.ratio,1)
+assert(Math.abs(lateCase.late.ratio-100)<1e-9)
+console.log(pathsChecked,'adaptive spending and terminal correction checks')
