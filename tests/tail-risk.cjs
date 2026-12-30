@@ -125,3 +125,27 @@ const lateCase=pathCase(25,4,50,5,1e4,100)
 assert.equal(lateCase.limited.ratio,1)
 assert(Math.abs(lateCase.late.ratio-100)<1e-9)
 console.log(pathsChecked,'adaptive spending and terminal correction checks')
+
+const auditTiming=vm.runInNewContext(html.split('<script id="auditMath">')[1].split('</script>')[0]+'\nauditTiming')
+function auditThreshold(x,w,t){
+ const m=t*w.reduce((a,b)=>a+b,0)
+ return Math.min(...x.map(z=>z*m+100*x.reduce((a,v,i)=>a+w[i]*Math.max(v-z,0),0)))
+}
+let schedules=0
+for(let j=0;j<400;j++){
+ const args=[1+j%100,1+(j*7)%100,j*31%101,j*19%101,1+j%10,1+j*7%10,j*13%101,j*17%101,j*29%101]
+ let prior=Infinity
+ for(let k=0;k<=3;k++){
+   const v=auditTiming(...args,k),oracle=auditTiming(...args,k,auditThreshold)
+   assert.deepEqual(v.plans,oracle.plans)
+   assert(v.best.risk>=v.optimal&&v.best.risk<=prior)
+   prior=v.best.risk
+   assert.equal(v.plans.length,[1,6,13,16][k])
+   schedules+=v.plans.length
+ }
+}
+for(const [a,n,s,k,cost,mask] of [[42,20,40,1,5.5,12],[42,25,55,1,28.5,1],[28,25,55,1,28,0],[28,25,55,2,5.5,9]]){
+ const x=auditTiming(25,25,2,9,5,3,a,n,s,k)
+ assert.equal(x.best.risk/x.unit,cost);assert.equal(x.best.mask,mask)
+}
+console.log(schedules,'audit schedules compared with a threshold sweep')
