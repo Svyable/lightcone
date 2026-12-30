@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T21:52:46Z",
+  "snapshot": "2026-12-30T22:31:01Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -454,9 +454,17 @@
     {
       "id": 34,
       "title": "Leontief × Markowitz",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Invertible Leontief balance transports demand covariance exactly as LΣLᵀ and priced resource exposure as BL. Equal marginal demand means/variances but different correlations change first gross-output variance from 1/4 to 9/4 at mean 9/2.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "d38b3d5508c693600d4aeaa3bb0eb9858dc0e1d9",
+        "commit": "https://github.com/Svyable/matheconlib/commit/d38b3d5508c693600d4aeaa3bb0eb9858dc0e1d9",
+        "source": "https://github.com/Svyable/matheconlib/blob/d38b3d5508c693600d4aeaa3bb0eb9858dc0e1d9/MathEconLibExamples/Macroeconomics/LeontiefRisk.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52851709690/job/163610720255",
+        "scope": "Exact focused native 4,137 jobs; strict source/test, 19 named standard-only audits (8 production and 11 regression), independent fresh replays of both modules. Linear network with invertible I−A for balance, finite demand law and fixed resource rows; not a general investment-equilibrium or upstream adoption claim."
+      }
     },
     {
       "id": 35,

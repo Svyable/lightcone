@@ -10,10 +10,11 @@ test("reject forged proof on proposed, duplicate IDs, unpinned links and hosted 
 
 import {validateLedger,dispositionCounts,filterDisposition} from "./upstream.mjs";
 const ledger=JSON.parse(readFileSync(new URL("./upstream.json",import.meta.url),"utf8"));
-test("reconciled molecule 71 and independent upstream disposition",()=>{
+test("reconciled 72 molecules and independent upstream disposition",()=>{
  assert.equal(validateLedger(ledger,data),ledger);
- const c=summarize(data.rows);assert.deepEqual(c,{total:100,verified:71,hosted:47,local:24,pinned:70,proposed:29});
- assert.deepEqual(dispositionCounts(ledger,data),{draft:12,open:1,merged:1,unclassified:57,proposed:29});
+ const c=summarize(data.rows);assert.deepEqual(c,{total:100,verified:72,hosted:48,local:24,pinned:71,proposed:28});
+ assert.deepEqual(dispositionCounts(ledger,data),{draft:13,open:1,merged:1,unclassified:57,proposed:28});
+ const row34=data.rows.find(r=>r.id===34);assert.equal(row34.status,"hosted-verified");assert.equal(row34.evidence.revision,"d38b3d5508c693600d4aeaa3bb0eb9858dc0e1d9");assert.match(row34.evidence.hostedRun,/52851709690\/job\/163610720255/);assert.match(row34.evidence.scope,/independent fresh replays/);const match34=ledger.rows.find(r=>r.id===34);assert.equal(match34.number,2051);assert.equal(match34.status,"draft");assert.equal(match34.revision,"d497e76aa7e9c7168985c035af4863496f583934");assert.equal(match34.sourceBlob,"6161c7025d54e6d273a4244e7a85d29ee6674e05");assert.equal(match34.sourceBlob,match34.auditedBlob);
  const row25=data.rows.find(r=>r.id===25);assert.match(row25.evidence.hostedRun,/52845628197/);assert.equal(ledger.rows.find(r=>r.id===25).number,2050);assert.equal(ledger.rows.find(r=>r.id===13).number,2049);
  const row11=data.rows.find(r=>r.id===11);assert.match(row11.evidence.hostedRun,/52841971242/);assert.equal(ledger.rows.some(r=>r.id===11),false);
  assert.match(data.rows.find(r=>r.id===69).evidence.hostedRun,/52838983699/);assert.match(data.rows.find(r=>r.id===4).evidence.hostedRun,/52842633755/);
