@@ -31,11 +31,12 @@
       "name": "WaveLib",
       "owner": "Svyable/WaveLib",
       "url": "https://svyable.github.io/WaveLib/#catalog",
-      "mode": "manual",
-      "source_commit": "671a4d2cc3ad42b5737bb0c00c1c77a37582b264",
+      "mode": "native-q",
+      "source_commit": "13031d2eba67ec6b6e348e7ae48918126acedb89",
       "source_path": "docs/catalog.mjs",
-      "source_url": "https://github.com/Svyable/WaveLib/blob/671a4d2cc3ad42b5737bb0c00c1c77a37582b264/docs/catalog.mjs",
-      "observed": "Live declaration search field; no source URL parser."
+      "source_url": "https://github.com/Svyable/WaveLib/blob/13031d2eba67ec6b6e348e7ae48918126acedb89/docs/catalog.mjs",
+      "observed": "WaveLib #36 merged; exact post-merge Pages run 52821739449 succeeded and deployed catalog.mjs matches this pinned source. Native q, family and status prefill; q is passed by this router.",
+      "deployment_receipt": "https://github.com/Svyable/WaveLib/actions/runs/52821739449"
     },
     {
       "id": "tokenlib",
@@ -99,5 +100,15 @@
     "No independently verified claim of Snowball Pages availability; direct observed URL returned 404",
     "External owner/repo accepted as LibLib search scope only"
   ],
-  "proof_gate": "Use assessBraid record validation; its success requires additional independent source review."
+  "proof_gate": "Use assessBraid record validation; its success requires additional independent source review.",
+  "universal_lookup": {
+    "owner": "Svyable/LibLib",
+    "url": "https://svyable.github.io/LibLib/lookup/",
+    "mode": "global-q-only",
+    "source_commit": "2d1270a41170189f65a65ef5164b5b8087b5123e",
+    "source_path": "docs/lookup/core.mjs",
+    "source_url": "https://github.com/Svyable/LibLib/blob/2d1270a41170189f65a65ef5164b5b8087b5123e/docs/lookup/core.mjs",
+    "observed": "Deployed #66 Universal Lookup supports a single q field. It is cross-entity discovery, not a repo-filtered declaration search. No claim about later #68 identity change.",
+    "deployment_receipt": "https://github.com/Svyable/LibLib/actions/runs/52822491749"
+  }
 }
