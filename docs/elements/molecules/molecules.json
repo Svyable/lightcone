@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-29T04:19:00Z",
+  "snapshot": "2026-12-30T20:53:24Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -876,9 +876,17 @@
     {
       "id": 71,
       "title": "Markowitz × Poisson",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Existing stationary Markov reward covariance-rate theorem, positive-semidefinite portfolio form and same-Poisson-reward potential invariance; zero-risk criterion on positive transition support.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "2424f7104b2c41f985e18d008aa3ecad9d1f67e3",
+        "commit": "https://github.com/Svyable/matheconlib/commit/2424f7104b2c41f985e18d008aa3ecad9d1f67e3",
+        "source": "https://github.com/Svyable/matheconlib/blob/2424f7104b2c41f985e18d008aa3ecad9d1f67e3/MathEconLib/Probability/FinDist/RewardCovariance.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52451325801/job/162257878275",
+        "scope": "Existing MEL #1382 original exact source 09a07041be10de5f0e91f7805b03bfa7a8b39ed0; byte-identical audit checkpoint, native build and warning-fatal check, 11 standard-only named reports and both fresh replays. Existing result, no new declaration or merge."
+      }
     },
     {
       "id": 72,

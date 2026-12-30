@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "2026-12-30T20:53:24Z",
+  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026); six source-inspected positive matches. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
+  "rows": [
+    {
+      "id": 23,
+      "repo": "matheconlib/matheconlib",
+      "number": 1315,
+      "status": "merged",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/1315",
+      "source": "https://github.com/matheconlib/matheconlib/blob/f4046b7c61a0d35489605af163d883e46c404eb4/MathEconLib/Probability/FinDist/RewardVariance.lean",
+      "revision": "f4046b7c61a0d35489605af163d883e46c404eb4",
+      "sourceBlob": "867d08d29f88566661734da30eea9aa19d0aa4f8",
+      "auditedBlob": "867d08d29f88566661734da30eea9aa19d0aa4f8",
+      "match": "exact-source",
+      "mergedAt": "2026-12-27T01:52:37Z",
+      "note": "Exact audited reward-corrector source at the actual merge commit."
+    },
+    {
+      "id": 36,
+      "repo": "matheconlib/matheconlib",
+      "number": 1448,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/1448",
+      "source": "https://github.com/Svyable/matheconlib/blob/e514b209e931dbba8e79f2ad016eebec4081543d/MathEconLibExamples/Macroeconomics/LeontiefCoupledFeedback.lean",
+      "revision": "e514b209e931dbba8e79f2ad016eebec4081543d",
+      "sourceBlob": "f471b585eaf32792653daca143f2dece88c92413",
+      "auditedBlob": "f471b585eaf32792653daca143f2dece88c92413",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact audited coupled-feedback module at the recorded draft head."
+    },
+    {
+      "id": 37,
+      "repo": "matheconlib/matheconlib",
+      "number": 1449,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/1449",
+      "source": "https://github.com/Svyable/matheconlib/blob/9275fdea49a77db4402b2990a8c2b8a0d73e33b1/MathEconLibExamples/Macroeconomics/LeontiefElimination.lean",
+      "revision": "9275fdea49a77db4402b2990a8c2b8a0d73e33b1",
+      "sourceBlob": "70c097b4ee5e19efb6f1485a5a37bf99f075bf62",
+      "auditedBlob": "70c097b4ee5e19efb6f1485a5a37bf99f075bf62",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact audited sector-elimination module at the recorded draft head."
+    },
+    {
+      "id": 46,
+      "repo": "matheconlib/matheconlib",
+      "number": 1846,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/1846",
+      "source": "https://github.com/Svyable/matheconlib/blob/7d14c7f24f66e7adea71f641b9433888e64fe0a8/MathEconLib/RevealedPreference/WelfareIdentification.lean",
+      "revision": "7d14c7f24f66e7adea71f641b9433888e64fe0a8",
+      "sourceBlob": "45a557c182d765ca98096326f86cf1be1db56c74",
+      "auditedBlob": "c9e2256751504df354b043413d3e3b57347e0f75",
+      "match": "adapted-source",
+      "mergedAt": null,
+      "note": "All four original declaration signatures unchanged. Three proof bodies unchanged; reversal proof invokes newly factored corner_weight_threshold instead of inline algebra. Source changed, so the prior hosted receipt is not an exact receipt for this head."
+    },
+    {
+      "id": 71,
+      "repo": "matheconlib/matheconlib",
+      "number": 1382,
+      "status": "open",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/1382",
+      "source": "https://github.com/Svyable/matheconlib/blob/09a07041be10de5f0e91f7805b03bfa7a8b39ed0/MathEconLib/Probability/FinDist/RewardCovariance.lean",
+      "revision": "09a07041be10de5f0e91f7805b03bfa7a8b39ed0",
+      "sourceBlob": "aaa1ea7507047b216b6b2a037dc25037aa2a0032",
+      "auditedBlob": "aaa1ea7507047b216b6b2a037dc25037aa2a0032",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact audited stationary covariance module at the recorded open non-draft head."
+    },
+    {
+      "id": 81,
+      "repo": "matheconlib/matheconlib",
+      "number": 1847,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/1847",
+      "source": "https://github.com/Svyable/matheconlib/blob/7afe2ae0e274fd4e1640f8256159965c5a4cc117/MathEconLib/Identification/Residual.lean",
+      "revision": "7afe2ae0e274fd4e1640f8256159965c5a4cc117",
+      "sourceBlob": "2dee71689b1a1954e7d508282dce5400bb9c0b40",
+      "auditedBlob": "2273eb28b56358ad819c808774856a1cd1a406d7",
+      "match": "adapted-source",
+      "mergedAt": null,
+      "note": "All three original declaration statements and proof bodies unchanged. Added identifiedSet_coprod_eq_residual_iff between existing declarations. Source changed, so prior hosted receipt is not an exact receipt for this head."
+    }
+  ]
+}

@@ -7,3 +7,19 @@ test("stable IDs, pinned evidence, verified and proposed distinctions",()=>{asse
 test("counts computed from input status",()=>{const c=summarize(data.rows);assert.equal(c.total,100);assert.equal(c.total,c.verified+c.proposed);assert.equal(c.verified,c.hosted+c.local);assert.equal(c.pinned,data.rows.filter(r=>r.evidence?.commit).length);assert.equal(summarize(data.rows.slice(0,1)).verified,1);});
 test("search by numeric identifier, title, claim and pin; filters combine",()=>{assert.equal(filterRows(data.rows,{query:"#39"})[0].title,"Pigou × Leontief");assert.equal(filterRows(data.rows,{query:"#100"})[0].status,"proposed");const counts=summarize(data.rows);assert.equal(filterRows(data.rows,{status:"verified"}).length,counts.verified);assert.equal(filterRows(data.rows,{status:"proposed"}).length,counts.proposed);assert.equal(filterRows(data.rows,{receipt:"public"}).length,counts.pinned);assert.equal(filterRows(data.rows,{status:"local-unpublished",receipt:"public"}).length,0);assert.equal(filterRows(data.rows,{query:"holmstrom"})[0].id,58);assert.equal(filterRows(data.rows,{query:"cdbbadef4a"}).length,1);assert.ok(filterRows(data.rows,{receipt:"receipt"}).length>=18);assert.equal(filterRows(data.rows,{query:"no such title"}).length,0)});
 test("reject forged proof on proposed, duplicate IDs, unpinned links and hosted claim on local",()=>{const mutate=fn=>{const copy=structuredClone(data);fn(copy.rows);assert.throws(()=>validateIndex(copy))};mutate(r=>{const proposed=r.find(x=>x.status==="proposed")??r[0];Object.assign(proposed,{status:"proposed",evidence:null,result:"fake"})});mutate(r=>r[1].id=1);mutate(r=>r[0].evidence.source="https://github.com/Svyable/matheconlib/blob/main/README.md");mutate(r=>r[6].evidence.hostedRun=r[0].evidence.hostedRun);mutate(r=>r[43].evidence=r[0].evidence);});
+
+import {validateLedger,dispositionCounts,filterDisposition} from "./upstream.mjs";
+const ledger=JSON.parse(readFileSync(new URL("./upstream.json",import.meta.url),"utf8"));
+test("reconciled molecule 71 and independent upstream disposition",()=>{
+ assert.equal(validateLedger(ledger,data),ledger);
+ const c=summarize(data.rows);assert.deepEqual(c,{total:100,verified:66,hosted:41,local:25,pinned:65,proposed:34});
+ assert.deepEqual(dispositionCounts(ledger,data),{draft:4,open:1,merged:1,unclassified:60,proposed:34});
+ const row=data.rows.find(r=>r.id===71);assert.match(row.evidence.hostedRun,/52451325801/);
+ assert.deepEqual(filterDisposition(ledger.rows,{status:"draft",match:"adapted-source"}).map(r=>r.id),[46,81]);
+ assert.deepEqual(filterDisposition(ledger.rows,{status:"merged"}).map(r=>r.id),[23]);
+});
+test("disposition ledger fails closed on proposed, duplicate, wrong source, and ambiguous match",()=>{
+ for(const mutate of [
+  r=>r[0].id=100,r=>r[1].id=r[0].id,r=>r[0].source=r[0].source.replace(r[0].revision,"main"),r=>r[0].match="adapted-source",r=>r[0].mergedAt=null,r=>r[0].pr="https://example.com/"
+ ]){const copy=structuredClone(ledger);mutate(copy.rows);assert.throws(()=>validateLedger(copy,data));}
+});

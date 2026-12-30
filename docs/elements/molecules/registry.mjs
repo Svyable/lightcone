@@ -1,6 +1,6 @@
 // Read-only evidence retrieval. No tracking, no writes, no external data requests.
 export const labels=Object.freeze({
- "hosted-verified":"Hosted verified · held",
+ "hosted-verified":"Hosted verified",
  "local-verified":"Local verified · held",
  "local-unpublished":"Local verified · source unconfirmed",
  "proposed":"Proposed · not verified"
