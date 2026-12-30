@@ -25,8 +25,8 @@ theorem decoder_spread :
 
 variable [Fintype S] [Fintype B] [DecidableEq B]
 
-/-- With a fixed report, every threshold and every nonnegative weighting
-are essential quantifiers. This includes the zero mass case. -/
+/-- For a fixed report the guarantee ranges over all thresholds and all
+nonnegative weightings, including the zero mass case. -/
 theorem decoder_iff_downside :
     (∃ d : B → ℤ, ∀ i, x i - a ≤ d (r i) ∧ d (r i) ≤ x i + b) ↔
     ∀ w : S → ℝ, (∀ i, 0 ≤ w i) → ∀ t : ℝ,

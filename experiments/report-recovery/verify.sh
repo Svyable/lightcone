@@ -44,3 +44,6 @@ PY
 for mod in TokenLib.Semantics.ReportDecoder FraudLib.CountConsistency AgriLib.{Risk,DownsideReport,ReportSpread,ReportCover} Harvest Rounded Controls; do
   leanchecker --verbose "$mod"
 done
+
+# Replay the entire dependency closure of both clients in one fresh environment.
+leanchecker --fresh --verbose Controls
