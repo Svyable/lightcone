@@ -4,9 +4,11 @@ No duplicate crawler. The [lookup page](index.html) routes to each library's act
 
 `https://svyable.github.io/lightcone/libs/lookup/?repo=Svyable%2FAgriLib&q=ReportCredit`
 
-Optional `kind=projects|modules|declarations` (default declarations). The `repo` is an owner/repository slug, not a display name; recognized slugs are normalized to the audited canonical spelling. External slugs go directly to the existing index but no coverage is claimed. Only AgriLib's own current catalog reads q; other native routes remain manual or anchor-only. The Snowball Pages route returned a live 404; we link its existing repository instead.
+Optional `kind=projects|modules|declarations` (default declarations). The `repo` is an owner/repository slug, not a display name; recognized slugs are normalized to the audited canonical spelling. External slugs go directly to the existing index but no coverage is claimed. AgriLib and WaveLib native catalogs read `q`; WaveLib #36 has a successful post-merge Pages deployment, with deployed catalog code matched to the exact source. Other native catalogs remain manual or anchor-only. The Snowball Pages route returned a live 404; we link its existing repository instead.
 
-The [contract](contract.json) records eight audited routes, each with canonical owner, inspected source commit and path, and live observational state. The commits pin the reviewed implementation files, not actual deployment revisions. Site maintainers can add URL-prefill support later by explicitly implementing and testing the query parameter in their local catalog; update the route record only after checking behavior. This page neither crawls nor imports an unverified upstream API, and the global index doesn't guarantee completeness.
+For broad discovery, the optional [Universal Lookup](https://svyable.github.io/LibLib/lookup/?q=ReportCredit) link uses only `q` (never repository or result-kind filters). Keep `/search/` as the canonical scoped Lean search. Universal Lookup refers to deployed LibLib #66, not later pending deployment changes.
+
+The [contract](contract.json) records eight audited routes and the separate Universal Lookup source pin, each with canonical owner, inspected source commit and path, and live observational state. The commits pin the reviewed implementation files, not actual deployment revisions. Site maintainers can add URL-prefill support later by explicitly implementing and testing the query parameter in their local catalog; update the route record only after checking behavior. This page neither crawls nor imports an unverified upstream API, and the global index doesn't guarantee completeness.
 
 ## Braid record shape
 

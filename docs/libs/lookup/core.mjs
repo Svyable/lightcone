@@ -1,5 +1,6 @@
 export const BASE="https://svyable.github.io/lightcone/libs/lookup/";
 export const INDEX="https://svyable.github.io/LibLib/search/";
+export const UNIVERSAL="https://svyable.github.io/LibLib/lookup/";
 const kindSet=new Set(["projects","modules","declarations"]);
 export function readQuery(params,registry){
   const repo=params.get("repo")||"", row=registry.find(x=>x.owner.toLowerCase()===repo.toLowerCase());
@@ -20,7 +21,10 @@ export function links(query,registry){
   if(v.q)index.searchParams.set("q",v.q);
   const local=row?new URL(row.url):null;
   if(row?.mode==="native-q"&&v.q)local.searchParams.set("q",v.q);
-  return {share:shareURL(v,registry),index:index.href,local:local?.href||null,row,localMode:row?.mode||"none"};
+  // Universal lookup accepts a sole q field, no repository or tab filters.
+  const universal=v.q&&!/[\x00-\x1f\x7f]/.test(v.q)?new URL(UNIVERSAL):null;
+  if(universal)universal.searchParams.set("q",v.q);
+  return {share:shareURL(v,registry),index:index.href,universal:universal?.href||null,local:local?.href||null,row,localMode:row?.mode||"none"};
 }
 const hex=x=>typeof x==="string"&&/^[0-9a-f]{40}$/.test(x);
 const slug=x=>typeof x==="string"&&/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(x)&&!x.split("/").includes("..")&&!x.split("/").includes(".");
