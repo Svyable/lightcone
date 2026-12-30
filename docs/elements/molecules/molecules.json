@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T21:08:36Z",
+  "snapshot": "2026-12-30T21:34:01Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -56,12 +56,12 @@
       "result": "Native Pigou and Groves bridge: pivot external-cost payments and truthfulness under opponents-only normalization; report-dependent rebates can break incentives.",
       "evidence": {
         "repo": "Svyable/matheconlib",
-        "revision": "3123c028a8590da9ee5270ee07161dee2c5839c5",
-        "commit": "https://github.com/Svyable/matheconlib/commit/3123c028a8590da9ee5270ee07161dee2c5839c5",
-        "source": "https://github.com/Svyable/matheconlib/blob/3123c028a8590da9ee5270ee07161dee2c5839c5/MathEconLib/Competition/PigouGroves.lean",
+        "revision": "7003187d6af3b94d32ace54b6c4b56bbf1831bf4",
+        "commit": "https://github.com/Svyable/matheconlib/commit/7003187d6af3b94d32ace54b6c4b56bbf1831bf4",
+        "source": "https://github.com/Svyable/matheconlib/blob/7003187d6af3b94d32ace54b6c4b56bbf1831bf4/MathEconLib/Competition/PigouGroves.lean",
         "receipt": null,
-        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52337100951",
-        "scope": "Hosted verification of pinned source; see linked run for exact workflow scope."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52842633755/job/163579884450",
+        "scope": "Current-base focused gate 4283 jobs, 26 named standard-only audits and fresh transitive replay; exact source identical to original verified pin 3123c028a8590da9ee5270ee07161dee2c5839c5 and open upstream draft #2048. Prior full hosted run https://github.com/Svyable/matheconlib/actions/runs/52337100951; current full upstream gate is separate."
       }
     },
     {
@@ -149,9 +149,17 @@
     {
       "id": 11,
       "title": "Blackwell × Bellman",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Exact law-preserving behavioralization of no-delay garbled-history policies: condition compatible latent coarse histories on observed fine action–signal history; a null history receives an arbitrary feasible action. The ordinary fine policy reproduces every hidden-state, action and fine-report trajectory mass of the private-memory simulator, for every initial state and horizon.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "07e270629faf70b267a47b9e47af34f93eac7495",
+        "commit": "https://github.com/Svyable/matheconlib/commit/07e270629faf70b267a47b9e47af34f93eac7495",
+        "source": "https://github.com/Svyable/matheconlib/blob/07e270629faf70b267a47b9e47af34f93eac7495/MathEconLib/DynamicProgramming/BehavioralGarbling.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52841971242/job/163577638886",
+        "scope": "Held stack augmented eb5ccba1; ordinary source 69629f4cdf346b9e097fc80fdc65c3c81112b253 has identical module blob 340cf08662372ed30ee5c0230aa7266739448d89. Exact native gate 6425 jobs, strict module, nine standard-only named audits, fresh replay. No upstream merge or exact upstream module match; #1071/#1197 design remain open."
+      }
     },
     {
       "id": 12,
@@ -877,17 +885,16 @@
     {
       "id": 69,
       "title": "Nash × Kakutani",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Native nominal mixed Nash existence and actual payoff-error band give deviation tolerance ε+u−l, or ε+2δ for absolute error. Exact sharp pure and mixed controls.",
       "evidence": {
         "repo": "Svyable/matheconlib",
-        "revision": "98ac6453b92c8a785d542a833c50e6677c5caa40",
-        "commit": "https://github.com/Svyable/matheconlib/commit/98ac6453b92c8a785d542a833c50e6677c5caa40",
-        "source": "https://github.com/Svyable/matheconlib/blob/98ac6453b92c8a785d542a833c50e6677c5caa40/MathEconLib/GameTheory/Strategic/PayoffPerturbation.lean",
-        "receipt": "https://github.com/Svyable/matheconlib/blob/98ac6453b92c8a785d542a833c50e6677c5caa40/docs/verification/nash-payoff-perturbation.md",
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed.",
-        "note": "Receipt-only checkpoint; links unchanged proof source and distinguishes interrupted full-fresh attempt."
+        "revision": "0a972823d985a5ce3127196b76b2212805eac2f2",
+        "commit": "https://github.com/Svyable/matheconlib/commit/0a972823d985a5ce3127196b76b2212805eac2f2",
+        "source": "https://github.com/Svyable/matheconlib/blob/0a972823d985a5ce3127196b76b2212805eac2f2/MathEconLib/GameTheory/Strategic/PayoffPerturbation.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52838983699/job/163567504152",
+        "scope": "Current-base focused gate 6245 jobs, warning-fatal proof and test, 14 named standard-only audits and independent fresh transitive replay. Exact source identical to previous local pin 98ac6453b92c8a785d542a833c50e6677c5caa40, original local receipt https://github.com/Svyable/matheconlib/blob/98ac6453b92c8a785d542a833c50e6677c5caa40/docs/verification/nash-payoff-perturbation.md. Also same module at open upstream draft #2047; full upstream candidate not certified by this focused receipt."
       }
     },
     {
