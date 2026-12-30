@@ -12,8 +12,9 @@ import {validateLedger,dispositionCounts,filterDisposition} from "./upstream.mjs
 const ledger=JSON.parse(readFileSync(new URL("./upstream.json",import.meta.url),"utf8"));
 test("reconciled molecule 71 and independent upstream disposition",()=>{
  assert.equal(validateLedger(ledger,data),ledger);
- const c=summarize(data.rows);assert.deepEqual(c,{total:100,verified:66,hosted:41,local:25,pinned:65,proposed:34});
- assert.deepEqual(dispositionCounts(ledger,data),{draft:6,open:1,merged:1,unclassified:58,proposed:34});
+ const c=summarize(data.rows);assert.deepEqual(c,{total:100,verified:67,hosted:42,local:25,pinned:66,proposed:33});
+ assert.deepEqual(dispositionCounts(ledger,data),{draft:6,open:1,merged:1,unclassified:59,proposed:33});
+ const row21=data.rows.find(r=>r.id===21);assert.match(row21.evidence.hostedRun,/52838217562/);assert.match(row21.evidence.scope,/increasing differences at every actual iterate/);assert.equal(ledger.rows.some(r=>r.id===21),false);
  const row=data.rows.find(r=>r.id===71);assert.match(row.evidence.hostedRun,/52451325801/);
  assert.deepEqual(filterDisposition(ledger.rows,{status:"draft",match:"adapted-source"}).map(r=>r.id),[46,81]);
  assert.deepEqual(filterDisposition(ledger.rows,{status:"merged"}).map(r=>r.id),[23]);

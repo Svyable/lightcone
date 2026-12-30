@@ -8,10 +8,11 @@ const b=await chromium.launch({headless:true});try{
  for(const width of [320,390,1280]){
   const page=await b.newPage({viewport:{width,height:844}});const errors=[];page.on("pageerror",e=>errors.push(e.message));
   await page.goto("http://127.0.0.1:4173/elements/molecules/");
-  await page.waitForFunction(()=>document.querySelector("#count-verified").textContent==="66");assert.equal(await page.locator("#count-proposed").textContent(),"34");
+  await page.waitForFunction(()=>document.querySelector("#count-verified").textContent==="67");assert.equal(await page.locator("#count-proposed").textContent(),"33");
+  await page.fill("#search-molecules","#21");assert.match(await page.locator("#registry").textContent(),/Bellman × Topkis/);assert.match(await page.getByRole("link",{name:"Hosted run",exact:true}).getAttribute("href"),/52838217562/);
   await page.fill("#search-molecules","#71");assert.match(await page.locator("#registry").textContent(),/Markowitz × Poisson/);assert.match(await page.getByRole("link",{name:"Hosted run",exact:true}).getAttribute("href"),/52451325801/);
   await page.locator("main").getByRole("link",{name:"Upstream disposition",exact:true}).click();
-  await page.waitForFunction(()=>document.querySelector("#count-unclassified").textContent==="58");assert.equal(await page.locator("#upstream-cards article").count(),8);
+  await page.waitForFunction(()=>document.querySelector("#count-unclassified").textContent==="59");assert.equal(await page.locator("#upstream-cards article").count(),8);
   await page.selectOption("#upstream-filter","draft");await page.selectOption("#match-filter","adapted-source");assert.equal(await page.locator("#upstream-cards article").count(),2);
   assert.match(await page.locator("#disposition-46 a").first().getAttribute("href"),/pull\/1846/);
   await page.selectOption("#match-filter","");await page.selectOption("#upstream-filter","open");assert.equal(await page.locator("#upstream-cards article").count(),1);
