@@ -46,6 +46,7 @@ authored.push('libs/field/TailRiskDesk.html');
 authored.push('elements/inventory/index.html','elements/inventory/inventory.css','elements/inventory/app.mjs','elements/inventory/inventory.mjs','elements/inventory/catalog.json');
 authored.push('elements/cohort/index.html','elements/cohort/cohort.css','elements/cohort/cohort.mjs','elements/cohort/app.mjs','elements/cohort/cohort.json');
 authored.push('libs/contribute/index.html');
+authored.push('libs/lookup/index.html','libs/lookup/app.mjs','libs/lookup/core.mjs','libs/lookup/contract.json','libs/lookup/README.md');
 const separate = outIndex >= 0;
 const publication = [...files,...(separate?authored:[])];
 for (const name of publication) {
