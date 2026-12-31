@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T16:34:36Z",
-  "scope": "The 2026-12-31 source/status recheck records 24 positive MEL source matches: 22 exact module-source matches, two adapted-source matches; nineteen drafts, four open non-drafts, one merged. All 22 earlier entries retain their pinned source and disposition; the three newly green prior drafts #2072–#2074 and new #2075 have successful exact PR-head Lean Action CI. Of 24 matches, 23 have succeeded at their recorded PR heads and #2076 is in progress at observation. Three drafts (#1687, #1846, #1847) report not mergeable. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 is historical and does not establish absence of renamed/private submissions. 76 verified targets are unclassified, not necessarily unsubmitted. Original 100 proof records and pins remain unchanged. Source match, prior proof receipt, current CI and review/merge are separate.",
+  "snapshot": "2026-12-31T17:05:12Z",
+  "scope": "The 2026-12-31 source/status recheck records 25 positive MEL source matches: 23 exact module-source matches, two adapted-source matches; twenty drafts, four open non-drafts, one merged. All 24 previous source pins and dispositions rechecked unchanged. All 25 recorded PR-head Lean Action CI runs succeeded; #2076 and #2077 native build, environment linters and proof integrity succeeded, documentation jobs skipped. The 24 unmerged PRs have no submitted review at this observation (not a guarantee that no discussion or informal review occurred); the merged #1315 has two exact-head approvals. Three drafts (#1687, #1846, #1847) report not mergeable. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 is historical and does not establish absence of renamed/private submissions. 75 verified targets are unclassified, not necessarily unsubmitted. Original 100 target statements and source pins remain unchanged; three local proof records gained hosted receipts separately. Source match, prior proof receipt, current CI and review/merge are separate.",
   "rows": [
     {
       "id": 4,
@@ -211,7 +211,7 @@
       "auditedBlob": "d8af4c3fecc23dcb7787d4c9615a9e60c0b57c08",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact production and regression blobs match verified source 5bfe48dd; test c5b2002ad3676873bbf663bbfcebc8cd977a45c4. Prior focused run 52921721808/job/163843186922: 5,507 native jobs, both warning-fatal leaves, 62 named standard-only audits and separate fresh replays. Current exact-head upstream Lean Action CI 52999814308 in progress at observation; no merge or current-head fresh replay claim."
+      "note": "Exact production and regression blobs match verified source 5bfe48dd; test c5b2002ad3676873bbf663bbfcebc8cd977a45c4. Prior focused run 52921721808/job/163843186922: 5,507 native jobs, both warning-fatal leaves, 62 named standard-only audits and separate fresh replays. Current exact-head upstream Lean Action CI 52999814308 completed success (native build, linters and proof integrity; docs skipped); no merge or current-head fresh replay claim."
     },
     {
       "id": 46,
@@ -338,6 +338,20 @@
       "match": "exact-source",
       "mergedAt": null,
       "note": "New exact-source draft; both source and test blob byte-identical to verified semantic revision 0561df6f. Test blob 1174481ed528ae85a16551bc26fd9efc9c9c5370. Prior exact focused hosted verification passed; new upstream native CI is separate and no merge claimed. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52900692385 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
+    },
+    {
+      "id": 96,
+      "repo": "matheconlib/matheconlib",
+      "number": 2077,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2077",
+      "source": "https://github.com/Svyable/matheconlib/blob/07ac1e4ded9479225efde3c004d8b0e0872f5565/MathEconLibExamples/DynamicProgramming/ReversibleNetwork.lean",
+      "revision": "07ac1e4ded9479225efde3c004d8b0e0872f5565",
+      "sourceBlob": "bff8cbae687deb296aa2a6d0f157c287601eccca",
+      "auditedBlob": "bff8cbae687deb296aa2a6d0f157c287601eccca",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact native reversible-network example and regression source blobs match verified semantic source 9e575026; test 14b0c496a1ef869ecefae1c0ddea01228ebe8aac. Prior focused run 52934412634/job/163884886762: 3,401 native jobs, both leaves warning-fatal, 19 named standard-only audits and two independent fresh replays. Current exact-head upstream Lean Action CI 53000946205/job/164106701671 succeeded (native build, environment linters and proof integrity; docs skipped). Weighted one-step detailed balance/self-adjointness, stationary Dirichlet identity and positive-flow path/harmonic zero boundary; classical reversible Markov-chain mathematics, not a Maxwell physics law or a novelty claim. Draft, GitHub mergeable, no submitted review, merge, or current-head fresh replay claim."
     }
   ]
 }

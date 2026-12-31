@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T09:00:08Z",
+  "snapshot": "2026-12-31T17:32:58Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -97,7 +97,7 @@
     {
       "id": 7,
       "title": "Shapley × Edmonds",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Order marginals and their averages lie in the native submodular base; expected prefix slack gives exact objective loss, with a feasible average that is not always optimal.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -105,8 +105,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/85ea7d707e4037c2d01ab1a9bbd040069f958f28",
         "source": "https://github.com/Svyable/matheconlib/blob/85ea7d707e4037c2d01ab1a9bbd040069f958f28/MathEconLibExamples/GameTheory/EdmondsMarginalOrders.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/85ea7d707e4037c2d01ab1a9bbd040069f958f28/docs/research/Molecule07Verification.md",
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53004620115/job/164119064326",
+        "scope": "Original Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed. New shared hosted verifier 4ac26a222ed059e1ab234913e70cf147b09dcbf8, exact original revision and 15 native files verified: 3,421 native jobs, both leaves warning-fatal, 31 named standard-only audits and both independent fresh kernel replays. Actual MOLECULE 7 raw outcome success, aggregate workflow success. Production blob 23830569b34e526838162577594cd139825f1722; worked test MathEconLibTest/Optimization/EdmondsMarginalOrders.lean blob c6f55ef4849c7d86363b3366cd3699199607c9b6. Original source and prior local evidence preserved; evidence-tier promotion only, not new result or upstream mapping."
       }
     },
     {
@@ -172,7 +172,7 @@
     {
       "id": 12,
       "title": "Shannon × Blackwell",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Finite deterministic report pooling has exact information loss; equality iff the posterior is preserved on positive-probability cells. Fair-bit and point-prior controls.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -180,8 +180,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/7e19cd865c2f5490be76e57b14d6faa326ddc499",
         "source": "https://github.com/Svyable/matheconlib/blob/7e19cd865c2f5490be76e57b14d6faa326ddc499/MathEconLib/Decision/PoolingInformation.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/7e19cd865c2f5490be76e57b14d6faa326ddc499/docs/research/Molecule12Verification.md",
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53004620115/job/164119064326",
+        "scope": "Original Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed. New shared hosted verifier 4ac26a222ed059e1ab234913e70cf147b09dcbf8, exact original revision and 8 native files verified: 4,603 native jobs, both leaves warning-fatal, 17 named standard-only audits and both independent fresh kernel replays. Actual MOLECULE 12 raw outcome success, aggregate workflow success. Production blob 11f80df8b6e1d304be1e817a33bc6275fa565dff; worked test MathEconLibTest/Decision/PoolingInformation.lean blob 4ed256c46b664c19651b6c1ed1ff14d49be96ec3. Original source and prior local evidence preserved; evidence-tier promotion only, not new result or upstream mapping."
       }
     },
     {
@@ -217,7 +217,7 @@
     {
       "id": 15,
       "title": "Blackwell × Vickrey",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Native fixed truthful mechanism: finer reports weakly improve optimal agent reporting utility; second-price example has coarse utility 0 and informed utility 1/2.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -225,8 +225,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/8bd8d275649486c598316c60283926dcc69e508d",
         "source": "https://github.com/Svyable/matheconlib/blob/8bd8d275649486c598316c60283926dcc69e508d/MathEconLib/Mechanism/ReportRefinement.lean",
         "receipt": null,
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53004620115/job/164119064326",
+        "scope": "Original Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed. New shared hosted verifier 4ac26a222ed059e1ab234913e70cf147b09dcbf8, exact original revision and 25 native files verified: 3,441 native jobs, both leaves warning-fatal, 28 named standard-only audits and both independent fresh kernel replays. Actual MOLECULE 15 raw outcome success, aggregate workflow success. Production blob 06bc7811b7b4e9da243c99ecc639624255161722; worked example MathEconLibExamples/Mechanism/ReportRefinement.lean blob 61b0d436d99bc29006c196c60ca4fe86c871ff3e. Original source and prior local evidence preserved; evidence-tier promotion only, not new result or upstream mapping."
       }
     },
     {
