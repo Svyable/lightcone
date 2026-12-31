@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T23:51:06Z",
-  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus eight newly opened drafts, with sixteen source-inspected positive matches. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
+  "snapshot": "2026-12-31T00:20:38Z",
+  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus eight later PRs, with sixteen source-inspected positive matches. All sixteen dispositions rechecked; #2045, #2051 and #2052 moved from draft to open non-draft on unchanged exact source heads after successful upstream CI. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
   "rows": [
     {
       "id": 4,
@@ -91,7 +91,7 @@
       "id": 26,
       "repo": "matheconlib/matheconlib",
       "number": 2052,
-      "status": "draft",
+      "status": "open",
       "pr": "https://github.com/matheconlib/matheconlib/pull/2052",
       "source": "https://github.com/Svyable/matheconlib/blob/752c136669b3d399d087c472ed51787a4074a528/MathEconLibExamples/DynamicProgramming/RetirementOption.lean",
       "revision": "752c136669b3d399d087c472ed51787a4074a528",
@@ -99,13 +99,13 @@
       "auditedBlob": "c4be3afd1231e8cf4c4ce2a1f843de53e7f2d780",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact verified source and embedded example bytes in newly opened upstream draft. Prior focused native 3,683 build jobs, 28 named standard-only audits and independent fresh replay passed; only the examples import was added. Full upstream CI 52865301500 was in progress at observation; no merger assertion."
+      "note": "Exact audited module bytes at unchanged head; prior focused proof receipt and full upstream native CI run 52865301500 passed. Marked ready for review after successful exact-head CI. Open non-draft, no merger or maintainer approval claim."
     },
     {
       "id": 28,
       "repo": "matheconlib/matheconlib",
       "number": 2045,
-      "status": "draft",
+      "status": "open",
       "pr": "https://github.com/matheconlib/matheconlib/pull/2045",
       "source": "https://github.com/Svyable/matheconlib/blob/2bbb2931ba9acee946db62f7d1004b85c19f3496/MathEconLib/DynamicProgramming/BellmanTransport.lean",
       "revision": "2bbb2931ba9acee946db62f7d1004b85c19f3496",
@@ -113,7 +113,7 @@
       "auditedBlob": "5d078f56f96c36622f4099f571caa61ca670f4b8",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact audited module bytes at newly opened draft head; prior focused verified donor receipt, current upstream CI pending at observation."
+      "note": "Exact audited module bytes at unchanged head; prior focused proof receipt and full upstream native CI run 52837715439 passed. Marked ready for review after successful exact-head CI. Open non-draft, no merger or maintainer approval claim."
     },
     {
       "id": 33,
@@ -133,7 +133,7 @@
       "id": 34,
       "repo": "matheconlib/matheconlib",
       "number": 2051,
-      "status": "draft",
+      "status": "open",
       "pr": "https://github.com/matheconlib/matheconlib/pull/2051",
       "source": "https://github.com/Svyable/matheconlib/blob/d497e76aa7e9c7168985c035af4863496f583934/MathEconLibExamples/Macroeconomics/LeontiefRisk.lean",
       "revision": "d497e76aa7e9c7168985c035af4863496f583934",
@@ -141,7 +141,7 @@
       "auditedBlob": "6161c7025d54e6d273a4244e7a85d29ee6674e05",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact audited source and test bytes in newly opened draft. Prior focused exact-head 19 named audits and both fresh kernel replays passed. Full native upstream CI run 52853716553 was in progress at observation; no merger claim."
+      "note": "Exact audited module bytes at unchanged head; prior focused proof receipt and full upstream native CI run 52853716553 passed. Marked ready for review after successful exact-head CI. Open non-draft, no merger or maintainer approval claim."
     },
     {
       "id": 36,
