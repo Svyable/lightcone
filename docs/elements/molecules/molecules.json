@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T08:16:49Z",
+  "snapshot": "2026-12-31T08:42:19Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -442,9 +442,17 @@
     {
       "id": 30,
       "title": "Bellman × Wald",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Finite expected-payoff sequential address survey with an independent uniform index bit selecting one of two independent specialist bits. At most two distinct acquisitions, fee c per query: all fixed bundles can optimize terminal prediction, yet a contingent survey buys the index then the selected specialist and attains net payoff 1−2c. All 27 posterior cells and fair-bit transition laws are certified. For 0<c<1/4 the adaptive plan strictly beats every fixed bundle; at c=1/8 adaptive net payoff is 3/4 versus best fixed 5/8. One-query stopping threshold is c≥1/4.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "53da6f7fd722eecfdaaaa638013fa9d2d9b707bc",
+        "commit": "https://github.com/Svyable/matheconlib/commit/53da6f7fd722eecfdaaaa638013fa9d2d9b707bc",
+        "source": "https://github.com/Svyable/matheconlib/blob/53da6f7fd722eecfdaaaa638013fa9d2d9b707bc/MathEconLibExamples/DynamicProgramming/AddressSurvey.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/53da6f7fd722eecfdaaaa638013fa9d2d9b707bc/MathEconLibTest/DynamicProgramming/AddressSurvey.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52929907476/job/163869894366",
+        "scope": "Exact combined verifier 842c886651895e37586a7dd74f6660ddbfa64adf: 3,403 native jobs, strict production/test, 44 named API audits including native donor and 5 regression standard-only audits, four independent fresh replays: AdaptiveObservation, its test, AddressSurvey, its test. Exact source/test blobs 5bff9a5f14ad267db88e76cced70b04b018f9b6b and e11f7f3d90413e65433c739cb258f8ae7c775bb2. Expected-payoff native FinDist client, distinct from minimax or a new generic optimum claim. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 31,
@@ -465,7 +473,7 @@
       "id": 32,
       "title": "Leontief × Sherman–Morrison",
       "status": "hosted-verified",
-      "result": "Two interacting Leontief coefficient cuts with an initially invertible system and stated nonzero feedback denominators: the exact two-by-two Woodbury inverse update equals the sequential update. Scalar cross-interaction accounts for lost downstream exposure; two-sector recycling control has standalone savings 3 versus simultaneous savings 2. The denominator alone does not certify productivity. This card independently passed native build, strict audits and three fresh replays; shared job is red due solely to separate #30/#41 build errors.",
+      "result": "Two interacting Leontief coefficient cuts with an initially invertible system and stated nonzero feedback denominators: the exact two-by-two Woodbury inverse update equals the sequential update. Scalar cross-interaction accounts for lost downstream exposure; two-sector recycling control has standalone savings 3 versus simultaneous savings 2. The denominator alone does not certify productivity. This card independently passed native build, strict audits and three fresh replays; shared job is red due solely to separate #30/#41 build errors in that run; both have later independent receipts.",
       "evidence": {
         "repo": "Svyable/matheconlib",
         "revision": "5ec986f0d59a181565123158308b6c6d6f1c56d1",
@@ -473,7 +481,7 @@
         "source": "https://github.com/Svyable/matheconlib/blob/5ec986f0d59a181565123158308b6c6d6f1c56d1/MathEconLibExamples/Macroeconomics/LeontiefTwoCuts.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/5ec986f0d59a181565123158308b6c6d6f1c56d1/MathEconLibTest/Macroeconomics/LeontiefTwoCuts.lean",
         "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52927648804/job/163862533260",
-        "scope": "Exact verifier 2fda70f995f944c7c24c9aa916498dc8e0c64c31: #32 raw build/strict/audit/fresh all success, 22+10 named standard-only audits, three independent fresh replays (source, regression, audit). Exact production/test blobs e27ca20649e41b82b1eaed2dee962845aeb2f56e and 8226255c36b373b3bf0caf7bb209073c080a61e7. Uses existing Mathlib Woodbury, not a new inverse identity. Aggregate failure only #30/#41; both stay uncounted. Held, no upstream disposition yet."
+        "scope": "Exact verifier 2fda70f995f944c7c24c9aa916498dc8e0c64c31: #32 raw build/strict/audit/fresh all success, 22+10 named standard-only audits, three independent fresh replays (source, regression, audit). Exact production/test blobs e27ca20649e41b82b1eaed2dee962845aeb2f56e and 8226255c36b373b3bf0caf7bb209073c080a61e7. Uses existing Mathlib Woodbury, not a new inverse identity. Historical aggregate failure only #30/#41; both have later independent receipts. Held, no upstream disposition yet."
       }
     },
     {
@@ -599,9 +607,17 @@
     {
       "id": 41,
       "title": "Pareto × Farkas",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Finite lottery over divisible menu allocations, with resource caps and expected utility targets for each group: feasible iff every valid supporting resource/group price bill plus signed unit-mass multiplier is nonnegative. A negative bill certifies unattainable group targets, without a strict-feasibility or initial feasible-plan assumption. Two actions with group utilities (2,−1),(−1,2) achieve (1/2,1/2) by equal mixing but not (1,1); the latter has a bill −1. Refuting a single target does not imply Pareto efficiency; the native gain-vector criterion covers strict coordinatewise improvement separately.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "53da6f7fd722eecfdaaaa638013fa9d2d9b707bc",
+        "commit": "https://github.com/Svyable/matheconlib/commit/53da6f7fd722eecfdaaaa638013fa9d2d9b707bc",
+        "source": "https://github.com/Svyable/matheconlib/blob/53da6f7fd722eecfdaaaa638013fa9d2d9b707bc/MathEconLibExamples/Welfare/WelfareTargets.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/53da6f7fd722eecfdaaaa638013fa9d2d9b707bc/MathEconLibTest/Welfare/WelfareTargets.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52929907476/job/163869894366",
+        "scope": "Exact combined verifier 842c886651895e37586a7dd74f6660ddbfa64adf: 2,375 native jobs, warning-fatal leaves, 21 named standard-only audits and three independent fresh replays (MixedFeasibility, WelfareTargets, test). Exact production/test blobs 603bd11ae2ebc6fb0da75f96d8ea162228994e9b and 19a13a8425fad6a06963355870969f83e2ad31b4. Native mixed feasibility alternative, no new welfare carrier or ordinal interpersonal welfare inference. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 42,
