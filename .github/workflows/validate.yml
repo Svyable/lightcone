@@ -25,6 +25,10 @@ jobs:
           node scripts/publish-docs.mjs --check
           node --check docs/libs/ecosystem.mjs
           node --test docs/elements/molecules/registry.test.mjs
+          node --test docs/elements/chemistry/registry.test.mjs
+          node scripts/publish-docs.mjs --out "$RUNNER_TEMP/lightcone-chemistry-site"
+          node scripts/publish-docs.mjs --check --out "$RUNNER_TEMP/lightcone-chemistry-site"
+          for f in index.html chemistry.css registry.mjs chemistry.json; do cmp "docs/elements/chemistry/$f" "$RUNNER_TEMP/lightcone-chemistry-site/elements/chemistry/$f"; done
           node --test docs/elements/inventory/inventory.test.mjs
           node --check docs/elements/inventory/app.mjs
           node --test docs/elements/cohort/cohort.test.mjs
@@ -68,6 +72,7 @@ jobs:
           node tests/discovery-lab-browser.mjs
           node tests/elements-inventory-browser.mjs
           node tests/molecule-cohort-browser.mjs
+          node docs/elements/chemistry/browser.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
