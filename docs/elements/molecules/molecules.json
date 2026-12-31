@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T05:45:34Z",
+  "snapshot": "2026-12-31T06:25:06Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -419,9 +419,17 @@
     {
       "id": 29,
       "title": "Bellman × Ramsey",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Finite capital-choice budgets and a native discounted Bellman solution: a feasible next-capital change trades current consumption utility against discounted continuation value, with an exact residual error bound. For linear utility and full affordability, the optimal value is resources plus max(β·resources − cost)/(1−β), with a state-independent maximizing savings choice. The two-capital investment threshold is β=1/2 (ties allowed); a constrained state-dependent menu refutes the common-shift formula.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "1b674c3d249cb9262ee6b485ffb0deff31be5820",
+        "commit": "https://github.com/Svyable/matheconlib/commit/1b674c3d249cb9262ee6b485ffb0deff31be5820",
+        "source": "https://github.com/Svyable/matheconlib/blob/1b674c3d249cb9262ee6b485ffb0deff31be5820/MathEconLibExamples/Macroeconomics/RamseySavings.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/1b674c3d249cb9262ee6b485ffb0deff31be5820/MathEconLibTest/Macroeconomics/RamseySavings.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52911280357/job/163809086847",
+        "scope": "Exact combined semantic head 1b674c3d249cb9262ee6b485ffb0deff31be5820 checked by workflow-only verifier 9cc91d0269e2303948010cb1aebd274fe48c66aa: 6,389 native build jobs, both warning-fatal leaves, 26 named standard-only audits and two independent fresh replays. Source/test blobs 8db9706519db75d7ccf091951a12689c71108f62 and 5d28f80aa8bfc744b74acdc9f185ef217dabf7bf. Discrete finite Ramsey model, not a continuous-time Euler equation or transversality claim. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 30,
@@ -858,9 +866,17 @@
     {
       "id": 63,
       "title": "Gale–Shapley × Pareto",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "In a finite strict marriage market, if all men weakly prefer an alternative to a stable incumbent, each strictly gaining man's proposed partner strictly loses, giving an injective map and a participant-count bound. If the alternative is individually rational for women, each strictly losing woman's old partner strictly gains; the two injections yield equal counts, even when the alternative is unstable. Dropping women's individual rationality permits one strict male gainer and two strict female losers.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "1b674c3d249cb9262ee6b485ffb0deff31be5820",
+        "commit": "https://github.com/Svyable/matheconlib/commit/1b674c3d249cb9262ee6b485ffb0deff31be5820",
+        "source": "https://github.com/Svyable/matheconlib/blob/1b674c3d249cb9262ee6b485ffb0deff31be5820/MathEconLibExamples/Matching/MarriageGainLoss.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/1b674c3d249cb9262ee6b485ffb0deff31be5820/MathEconLibTest/Matching/MarriageGainLoss.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52911280357/job/163809086847",
+        "scope": "Exact combined semantic head 1b674c3d249cb9262ee6b485ffb0deff31be5820 checked by workflow-only verifier 9cc91d0269e2303948010cb1aebd274fe48c66aa: 6,427 native build jobs, both warning-fatal leaves, 21 named standard-only audits and two independent fresh replays. Source/test blobs a2dccf6d7d22ac96009f0bdb25d0f569ba8e94b6 and 155224a5de68d8f7b5bda1677252ace4e561f2f4. Uses Kominers's native opposition-of-interests result; counts ordinal strict changes, not cardinal utility or compensation. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 64,
