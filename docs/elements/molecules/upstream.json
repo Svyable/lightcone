@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T18:52:05Z",
-  "scope": "The 2026-12-31 source/status recheck records 28 positive MEL source matches: 25 exact module-source matches and three adapted-source matches; 23 drafts, four open non-drafts, one merged. All prior 25 recorded PR heads/merge pins and dispositions remain unchanged, their recorded PR-head Lean Action CI runs succeeded. New #2079 (docstring-only adaptation independently replayed at the new pin), #2080 and #2081 have successful exact PR-head native CI. Overall 28 recorded PR-head CI successes. Documentation jobs skipped for #2079/#2080/#2081. All 28 recorded PR heads/merge pins and dispositions rechecked unchanged at 18:52 UTC. At the preceding review observation, the 27 unmerged PRs had no submitted review (not a guarantee that no discussion or informal review occurred); the merged #1315 has two exact-head approvals. Three drafts (#1687, #1846, #1847) report not mergeable. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 is historical and does not establish absence of renamed/private submissions. 72 verified targets are unclassified, not necessarily unsubmitted. Original 100 target statements and source pins remain unchanged; nine prior local records and three additional ones have gained hosted receipts separately. Source match, prior proof receipt, current CI and review/merge are separate.",
+  "snapshot": "2026-12-31T19:33:15Z",
+  "scope": "The 2026-12-31 source/status recheck records 30 positive MEL source matches: 27 exact module-source matches and three adapted-source matches; 25 drafts, four open non-drafts, one merged. All prior 28 recorded PR heads/merge pins and dispositions rechecked unchanged at 19:33 UTC; their recorded PR-head native CI receipts succeeded. New #2082 has successful exact PR-head native CI (docs skipped); #2083 matches original source/test exactly and its PR-head native CI is pending at observation. Overall 29 recorded PR-head CI successes, one pending. At the preceding 18:52 snapshot, prior review evidence remained historical; no new review counts inferred. Three drafts (#1687, #1846, #1847) report not mergeable. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 is historical and does not establish absence of renamed/private submissions. 70 verified targets are unclassified, not necessarily unsubmitted. Original 100 target statements and source pins remain unchanged; hosted evidence strengthened separately. Source match, prior proof receipt, current CI and review/merge are separate.",
   "rows": [
     {
       "id": 4,
@@ -128,6 +128,20 @@
       "match": "exact-source",
       "mergedAt": null,
       "note": "New exact-source draft. Both production and worked-test blobs match the original verified source; 11 native dependency and lock pins unchanged. Prior focused run 52911280357: 6,389 native jobs, direct strict leaves, 26 named standard-only audits and independent fresh replay of both leaves. Current exact-head upstream Lean Action CI 52991945358 now succeeded; no merge or independent current-head replay claim."
+    },
+    {
+      "id": 32,
+      "repo": "matheconlib/matheconlib",
+      "number": 2082,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2082",
+      "source": "https://github.com/Svyable/matheconlib/blob/1e64bdf38ce36f4bce3cffc0430435865de2d4ba/MathEconLibExamples/Macroeconomics/LeontiefTwoCuts.lean",
+      "revision": "1e64bdf38ce36f4bce3cffc0430435865de2d4ba",
+      "sourceBlob": "e27ca20649e41b82b1eaed2dee962845aeb2f56e",
+      "auditedBlob": "e27ca20649e41b82b1eaed2dee962845aeb2f56e",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact source and regression 8226255c36b373b3bf0caf7bb209073c080a61e7 match original card pin 5ec986f0d59a181565123158308b6c6d6f1c56d1. Original shared run 52927648804/job/163862533260: designated ID32 individually all raw build/strict/audit/fresh successful, 22+10 named standard-only audits and three independent fresh replays; unrelated IDs30/41 failed that historical shared job, both later independently passed. Current exact PR-head CI 53024087367/job/164184184353 successful, documentation jobs skipped. Existing Mathlib Woodbury identity specialized; no general productivity theorem or new inverse identity. Open draft, not merged."
     },
     {
       "id": 33,
@@ -366,6 +380,20 @@
       "match": "exact-source",
       "mergedAt": null,
       "note": "Exact economic client and shared core blobs match verified source be806094; core 6ea05b8838dcdb2ccc96f1734c7dc27c46f2fdaf. Prior focused run 52927764370/job/163862883762: 2,013 native jobs, both warning-fatal leaves, 35 named standard-only audits and separate fresh replays. Current exact-head upstream Lean Action CI 52995231316 completed success (full build and docs); no merge or current-head fresh replay claim."
+    },
+    {
+      "id": 87,
+      "repo": "matheconlib/matheconlib",
+      "number": 2083,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2083",
+      "source": "https://github.com/Svyable/matheconlib/blob/39b7ec69201ca0cd6c9c7608f07808f07863f808/MathEconLib/Probability/FinDist/ConditionalStability.lean",
+      "revision": "39b7ec69201ca0cd6c9c7608f07808f07863f808",
+      "sourceBlob": "fadd95b5f00a04ad2fd6bc54655b1e0e15172b1a",
+      "auditedBlob": "fadd95b5f00a04ad2fd6bc54655b1e0e15172b1a",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact source and regression a82fd9032c8e6c31c7d3e657f4fef50e6ec093f2 match original card pin 2f0bc86ac657d814de3c04e170e1cd1f94dcb1b4. Original focused run 52422742888/job/162162489141 verified 6,387 native jobs, warning-fatal source/test, 14 named standard-only audits and both independent fresh replays. Current exact PR-head CI 53025632504/job/164189347324 in progress at observation; source match is not current CI success. Positive event masses required; no estimation, KL, or null-event claim. Open draft, not merged."
     },
     {
       "id": 92,

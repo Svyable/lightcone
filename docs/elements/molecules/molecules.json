@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T18:52:05Z",
+  "snapshot": "2026-12-31T19:33:15Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -689,7 +689,7 @@
     {
       "id": 47,
       "title": "Pigou × Rawls",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Balanced transfers require exactly the sum of positive deficits when the aggregate floor is affordable. A finite compensation cap can exclude a welfare-improving expansion; at the exact threshold a strict Pareto improvement is feasible.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -697,8 +697,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/00fea5c49b7d4667c7a8ab591a996fc89d23e2e7",
         "source": "https://github.com/Svyable/matheconlib/blob/00fea5c49b7d4667c7a8ab591a996fc89d23e2e7/MathEconLib/Competition/PigouCompensation.lean",
         "receipt": null,
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53023329048/job/164181641440",
+        "scope": "Exact original pin rechecked by verifier 60d3d625c6e47ac1ee4677ef02dde59429931d4c: MOLECULE 47 EXACT PASS, 19 native/config/receipt pins, 4275 native jobs, warning-fatal production/example, 32 named standard-only audits and both independent fresh kernel replays. Exact production/example blobs 87bb9b284cf2235c17a3ab2fcafefe37176ef116 and 7e9abd91e90881e29b258980af859b4d46494664. Prior local receipt retained; hosted evidence tier strengthened, not a new molecule or upstream disposition."
       }
     },
     {
@@ -885,7 +885,7 @@
     {
       "id": 60,
       "title": "Nash × Vickrey",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Native second-price pure Nash conditions via exact unilateral regret; a bounded integer menu containing truthful bids has no extra equilibria, but inefficient equilibria exist.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -893,8 +893,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/5a4a981f8964df9fcda0d9ee04d7e5d5240f32ab",
         "source": "https://github.com/Svyable/matheconlib/blob/5a4a981f8964df9fcda0d9ee04d7e5d5240f32ab/MathEconLibExamples/Mechanism/SecondPriceNash.lean",
         "receipt": null,
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53023329048/job/164181641440",
+        "scope": "Exact original pin rechecked by verifier 60d3d625c6e47ac1ee4677ef02dde59429931d4c: MOLECULE 60 EXACT PASS, 23 native/config/receipt pins, 2431 native jobs, warning-fatal source, 16 named standard-only audits and one independent fresh kernel replay. Exact source blob c21897850c97e030c0774d339c7401f742efbaa3. Prior local receipt retained; hosted evidence tier strengthened, not a new molecule or upstream disposition."
       }
     },
     {
@@ -1351,7 +1351,7 @@
     {
       "id": 91,
       "title": "Coase × Shannon",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Complementary binary messages can reveal a parity target despite individually useless messages. Native costly-transfer conditions give the exact weak and strict participation threshold for communication.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -1359,9 +1359,9 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/35f33fd874222f93a149639d1f874587fcb15342",
         "source": "https://github.com/Svyable/matheconlib/blob/35f33fd874222f93a149639d1f874587fcb15342/MathEconLibExamples/Competition/ComplementaryCommunication.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/35f33fd874222f93a149639d1f874587fcb15342/docs/research/complementary-communication-candidate.md",
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed.",
-        "note": "Independent source target replay passed; separate test replay not claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53023329048/job/164181641440",
+        "scope": "Exact original pin rechecked by verifier 60d3d625c6e47ac1ee4677ef02dde59429931d4c: MOLECULE 91 EXACT PASS, 21 native/config/receipt pins, 3415 native jobs, warning-fatal production/test, 12 named standard-only audits and both independent fresh kernel replays. Exact production/test blobs d811a327b0bddb7f393b39255622eb4bb3c16438 and baa2cc27d42e4b1477f0ed9b7a0e5374eb53b35d. Prior local receipt retained; hosted evidence tier strengthened, not a new molecule or upstream disposition.",
+        "note": "Earlier local observation: independent source target replay passed; separate test replay not claimed then. The new hosted receipt establishes both fresh source and test replays."
       }
     },
     {
