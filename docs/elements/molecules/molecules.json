@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-30T23:51:06Z",
+  "snapshot": "2026-12-31T00:20:38Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -383,7 +383,7 @@
         "source": "https://github.com/Svyable/matheconlib/blob/51432be2a0d7caf5824d40adbcc8f00ecbb3a3b8/MathEconLibExamples/DynamicProgramming/RetirementOption.lean",
         "receipt": null,
         "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52864171810/job/163653021213",
-        "scope": "Held native MEL worked example. Semantic source blob c4be3afd1231e8cf4c4ce2a1f843de53e7f2d780 identical to exact verifier 2c8cc0f7b866f8e45b9a730fd9f2ed76f0370b1b. Native build 3,683 jobs; strict warning-fatal exact leaf, 28 named public/private standard-only axiom audits, independent fresh actual source replay passed. Finite-horizon expected-value decision, explicit transferable net recovery, absorbing retired state, no reacquisition or salvage double counting; finite horizon permits discount one. Distinct from #1756 robust staged financial protection and #1413 pre-installation waiting; no general bargaining theorem. Later MEL draft #2052 is an exact source match; upstream CI separate and no merger assertion."
+        "scope": "Held native MEL worked example. Semantic source blob c4be3afd1231e8cf4c4ce2a1f843de53e7f2d780 identical to exact verifier 2c8cc0f7b866f8e45b9a730fd9f2ed76f0370b1b. Native build 3,683 jobs; strict warning-fatal exact leaf, 28 named public/private standard-only axiom audits, independent fresh actual source replay passed. Finite-horizon expected-value decision, explicit transferable net recovery, absorbing retired state, no reacquisition or salvage double counting; finite horizon permits discount one. Distinct from #1756 robust staged financial protection and #1413 pre-installation waiting; no general bargaining theorem. MEL #2052 is an exact source match, now open non-draft after separate full upstream CI; no merger assertion."
       }
     },
     {

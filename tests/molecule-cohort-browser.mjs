@@ -23,7 +23,7 @@ const b=await chromium.launch({headless:true});try{
   await page.waitForFunction(()=>document.querySelector("#count-unclassified").textContent==="59");assert.equal(await page.locator("#upstream-cards article").count(),16);assert.match(await page.locator("#disposition-26 a").first().getAttribute("href"),/pull\/2052/);assert.match(await page.locator("#disposition-34 a").first().getAttribute("href"),/pull\/2051/);
   await page.selectOption("#upstream-filter","draft");await page.selectOption("#match-filter","adapted-source");assert.equal(await page.locator("#upstream-cards article").count(),2);
   assert.match(await page.locator("#disposition-46 a").first().getAttribute("href"),/pull\/1846/);
-  await page.selectOption("#match-filter","");await page.selectOption("#upstream-filter","open");assert.equal(await page.locator("#upstream-cards article").count(),1);
+  await page.selectOption("#match-filter","");await page.selectOption("#upstream-filter","open");assert.equal(await page.locator("#upstream-cards article").count(),4);assert.match(await page.locator("#disposition-26").textContent(),/Open non-draft/);assert.match(await page.locator("#disposition-28").textContent(),/Open non-draft/);assert.match(await page.locator("#disposition-34").textContent(),/Open non-draft/);
   assert.match(await page.locator("#disposition-71").textContent(),/Exact audited module bytes/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),true);assert.deepEqual(errors,[]);
   await page.screenshot({path:"artifacts/upstream-disposition-"+width+".png",fullPage:false});await page.close();
