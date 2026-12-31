@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T05:08:19Z",
+  "snapshot": "2026-12-31T05:45:34Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -984,9 +984,17 @@
     {
       "id": 74,
       "title": "Arrow–Debreu × Farkas",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Finite linear state-price criteria with a traded normalized cash asset delivering one in every state for price one. Nonnegative normalized state prices exist iff no nonpositive-cost portfolio has strictly positive delivery in every state; strictly positive normalized prices characterize ordinary no-arbitrage. The weaker criterion also excludes strictly negative-cost, nonnegative delivery. A two-state boundary price (0,1) admits a free positive first-state claim and thus ordinary arbitrage, but no uniformly positive gain.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "6e68b49178a66608c09ca92ab3c2c26967afff09",
+        "commit": "https://github.com/Svyable/matheconlib/commit/6e68b49178a66608c09ca92ab3c2c26967afff09",
+        "source": "https://github.com/Svyable/matheconlib/blob/6e68b49178a66608c09ca92ab3c2c26967afff09/MathEconLib/AssetPricing/CashStatePrices.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/6e68b49178a66608c09ca92ab3c2c26967afff09/MathEconLibTest/AssetPricing/CashStatePrices.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52908094244/job/163798672039",
+        "scope": "Exact verifier 07280287e4bdac57dd3f593b54caad31cce017ed checked semantic head 6e68b49178a66608c09ca92ab3c2c26967afff09: 4,789 native build jobs, both warning-fatal leaves, 14 named standard-only audits and two independent fresh replays. Exact source/test blobs 58e45d299f4e831a1f8ad076cbf6949ed4d7c2c0 and c195985a53ab37bb39b8af7d803251b5fa3f514a. Reuses Raphael Coelho's existing Stiemke/linear FTAP (#724), not a new separation theorem. Explicit finite state space and normalized cash; no prior probability or completeness required. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 75,
