@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T04:22:23Z",
+  "snapshot": "2026-12-31T04:41:53Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -1013,9 +1013,17 @@
     {
       "id": 77,
       "title": "Markowitz × Rockafellar",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Finite capped tail laws at mass 0<τ≤1: τ(E_q X−E_p X)² ≤ (1−τ)Var_p X is sharp, with exact slack given by within-tail and complementary variances. At interior τ equality iff each component is constant on its own positive-mass support. An observed-loss threshold attains the capped expectation maximum and minimum threshold expression, including ties and null states. Equal mean zero and variance one can have different optimal half-tail values 1 and 1/2.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "c7a7fbc912e6f36d0d8f9fe6bf5c3723bd4a4f4f",
+        "commit": "https://github.com/Svyable/matheconlib/commit/c7a7fbc912e6f36d0d8f9fe6bf5c3723bd4a4f4f",
+        "source": "https://github.com/Svyable/matheconlib/blob/c7a7fbc912e6f36d0d8f9fe6bf5c3723bd4a4f4f/MathEconLibExamples/AssetPricing/TailMoments.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/c7a7fbc912e6f36d0d8f9fe6bf5c3723bd4a4f4f/MathEconLibTest/AssetPricing/TailMoments.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52901041041/job/163775628905",
+        "scope": "Exact verifier c006421bddb24586f4d93faacf15f42410b7e967: 3,427 native build jobs, four warning-fatal leaves, 13 named standard-only audits and four independent fresh replays. Source/test blobs 0a209b3b6767304e90e828eed374ba310a80f681 and 363dcff20ba6199232edf87dbd8098bdf9846e79; attained threshold https://github.com/Svyable/matheconlib/blob/c7a7fbc912e6f36d0d8f9fe6bf5c3723bd4a4f4f/MathEconLib/Probability/FinDist/TailAttainment.lean blob 95c947c874d8b2fda6e474c688b22b3308b6db92; threshold controls https://github.com/Svyable/matheconlib/blob/c7a7fbc912e6f36d0d8f9fe6bf5c3723bd4a4f4f/MathEconLibTest/Probability/TailAttainment.lean blob cdae389baff7864127f4f0877dbd7fc6bc688b34. Classical finite moment and Rockafellar–Uryasev risk bounds, not novelty; held dependency #2034, no eligible full-scope upstream match claimed."
+      }
     },
     {
       "id": 78,
