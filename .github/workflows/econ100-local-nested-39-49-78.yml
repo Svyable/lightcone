@@ -1,0 +1,391 @@
+# SPDX-License-Identifier: 0BSD
+name: Econ100 exact nested receipt promotions 39 49 78
+on:
+  push:
+    branches: ["research/econ100-local-nested-39-49-78-gate"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Immutable verifier preflight
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = '5e6131ef68335d783e22bfc68000ce2fd8bf74b4'
+          test "$(git diff --name-only HEAD^ HEAD)" = '.github/workflows/econ100-local-nested-39-49-78.yml'
+          test -z "$(git status --porcelain --untracked-files=no)"
+      - name: Pin original package 39 and resolve exact inherited lock
+        id: setup39
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          git cat-file -e '5e6131ef68335d783e22bfc68000ce2fd8bf74b4^{commit}' || git fetch --no-tags origin '5e6131ef68335d783e22bfc68000ce2fd8bf74b4'
+          test "$(git rev-parse HEAD^)" = '5e6131ef68335d783e22bfc68000ce2fd8bf74b4'
+          cd "$GITHUB_WORKSPACE/experiments/embodied-pigou"
+          test "$(git hash-object --no-filters 'EmbodiedPigou.lean')" = 'e79832197b00dea621ea5205d2acc9adf3d4a65d'
+          test "$(git hash-object --no-filters 'verification.json')" = '2a6d1deda3ddca2b83f6fde33e06390b0ee777e9'
+          test "$(git hash-object --no-filters 'lakefile.toml')" = '46efae993d578a0e6225db2d6a7a32036b0e9d59'
+          test "$(git hash-object --no-filters 'lean-toolchain')" = '00f848359b1cdaf7c12cd6b7acc5b4364752e154'
+          test "$(git hash-object --no-filters 'Audit.lean')" = 'e8567f764bbec69bb6e0c70b67b471421b685b7b'
+          # Original nested manifest was deliberately not tracked. Construct the verifier lock
+          # from the exact donor manifest and unchanged direct dependency declarations.
+          test ! -e lake-manifest.json
+          mkdir -p .lake/packages
+          git clone --no-checkout --filter=blob:none 'https://github.com/Svyable/matheconlib.git' .lake/packages/matheconlib
+          git -C .lake/packages/matheconlib checkout --detach 'c708cc1c96c55914ae487146c8504eb01f409634' || { git -C .lake/packages/matheconlib fetch --no-tags origin 'c708cc1c96c55914ae487146c8504eb01f409634'; git -C .lake/packages/matheconlib checkout --detach 'c708cc1c96c55914ae487146c8504eb01f409634'; }
+          test "$(git -C .lake/packages/matheconlib rev-parse HEAD)" = 'c708cc1c96c55914ae487146c8504eb01f409634'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/lean-toolchain')" = '00f848359b1cdaf7c12cd6b7acc5b4364752e154'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/lakefile.toml')" = '7aa01d272937b510d6fdb0dfd284d215f921dbee'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/lake-manifest.json')" = '47274b816ae86aef78467135b2ccc291721d37e8'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Competition/Pigou.lean')" = '54d38d956408c781674cfcc84496629d7630110b'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Choice/Value.lean')" = 'fcb00e41a752951fb67c16feec43130b9b64b291'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Choice/Basic.lean')" = 'da35a001fdf29c4918ba8959953d00eab32a8f60'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Choice/Maximizers.lean')" = 'c2dafd4fda8dbae11bd953521929cac755ab84da'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Basic.lean')" = '707d2e156ce40456a20f751bce1b1744f2f53e95'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Complete.lean')" = '636f563f1338ccd34eb8ceab268f001e07698403'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Refinement.lean')" = '821cbec44cff863f85998c6963177a45ad95a319'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Representation/Basic.lean')" = '62839bb32e8ddf4bca6f33117afc2c5c463d6502'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Representation/Finite.lean')" = '5e7eddd5ce2ac824dbadc1ba9578e40614a25632'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/ForMathlib/Order/Refinement.lean')" = '5889f987124897345bf5cd5894fc238cc9858830'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Competition/SupportingPrice.lean')" = 'b8481dc08e75ab5fc8abe129a5b5fdbf97db2ebb'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLibExamples/Macroeconomics/LeontiefCaps.lean')" = '7056a958cdf13c1b78c5915d1880863d858d431e'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLibExamples/Macroeconomics/LeontiefProductivity.lean')" = 'bfa86c25422ef1000fc6f455f85df32b787f9c50'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLibExamples/Macroeconomics/LeontiefSavings.lean')" = 'e599440e5c84f92fdbd12f4457ff69ca58de86b4'
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path('.lake/packages/matheconlib/lake-manifest.json').read_text())
+          expected = {"mathlib":"fc4f59e577feb1a4956671bc04ac18aaaf8cd842","plausible":"054b228ce0ac61d767c6e71ba73a24728f191b72","LeanSearchClient":"4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9","importGraph":"8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0","proofwidgets":"2f0f3520daeac2d9310ff25b7a877a0e5cdaa203","aesop":"66ff77cf0c4c898799e4b94d14db55f7a02d0c5a","Qq":"ff055a2fcc835935e0ae607339b455a5f5896b4b","batteries":"b4b25a3886a16daacaf6615c2eea7170a6e8f458","Cli":"50810f72af7618bee62fe9800dc26e806c188703"}
+          assert {p['name']:p['rev'] for p in manifest['packages']} == expected
+          manifest['name'] = 'embodiedPigou'
+          for p in manifest['packages']:
+              if p['name'] == 'mathlib':
+                  p.update(scope='', inputRev=p['rev'], inherited=False)
+          manifest['packages'].insert(0, dict(url='https://github.com/Svyable/matheconlib', type='git', subDir=None,
+              scope='', rev='c708cc1c96c55914ae487146c8504eb01f409634', name='matheconlib', manifestFile='lake-manifest.json',
+              inputRev='c708cc1c96c55914ae487146c8504eb01f409634', inherited=False, configFile='lakefile.toml'))
+          Path('lake-manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
+          Path('/tmp/econ-39-lock.json').write_text(json.dumps(manifest, sort_keys=True))
+          PY
+          echo "MOLECULE 39 SOURCE AND DONOR PINS PASS 5e6131ef68335d783e22bfc68000ce2fd8bf74b4 e79832197b00dea621ea5205d2acc9adf3d4a65d c708cc1c96c55914ae487146c8504eb01f409634"
+      - name: Pin original package 49 and resolve exact inherited lock
+        id: setup49
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          git cat-file -e 'c9e16e71d031054846f40834338ab32ec1e00005^{commit}' || git fetch --no-tags origin 'c9e16e71d031054846f40834338ab32ec1e00005'
+          git worktree add --detach "$RUNNER_TEMP/econ-49" 'c9e16e71d031054846f40834338ab32ec1e00005'
+          test "$(git -C "$RUNNER_TEMP/econ-49" rev-parse HEAD)" = 'c9e16e71d031054846f40834338ab32ec1e00005'
+          cd "$RUNNER_TEMP/econ-49/experiments/cooperative-slots"
+          test "$(git hash-object --no-filters 'CooperativeSlots.lean')" = '11f5223a42c315dcd5906fbb536443fabd72962b'
+          test "$(git hash-object --no-filters 'verification.json')" = 'a956c5ee065dd19f2fda10ae4e512feb47fb1db3'
+          test "$(git hash-object --no-filters 'lakefile.toml')" = 'c60b61ca835aea34fc729040f43fabd6aa085dbd'
+          test "$(git hash-object --no-filters 'lean-toolchain')" = '00f848359b1cdaf7c12cd6b7acc5b4364752e154'
+          test "$(git hash-object --no-filters 'Audit.lean')" = '8298576e7775b662b3d4a7b4741137d875eddb60'
+          # Original nested manifest was deliberately not tracked. Construct the verifier lock
+          # from the exact donor manifest and unchanged direct dependency declarations.
+          test ! -e lake-manifest.json
+          mkdir -p .lake/packages
+          git clone --no-checkout --filter=blob:none 'https://github.com/matheconlib/matheconlib.git' .lake/packages/matheconlib
+          git -C .lake/packages/matheconlib checkout --detach 'c4b8d5674cfe2186e4783210e0c020e6f38fd546' || { git -C .lake/packages/matheconlib fetch --no-tags origin 'c4b8d5674cfe2186e4783210e0c020e6f38fd546'; git -C .lake/packages/matheconlib checkout --detach 'c4b8d5674cfe2186e4783210e0c020e6f38fd546'; }
+          test "$(git -C .lake/packages/matheconlib rev-parse HEAD)" = 'c4b8d5674cfe2186e4783210e0c020e6f38fd546'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/lean-toolchain')" = '00f848359b1cdaf7c12cd6b7acc5b4364752e154'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/lakefile.toml')" = '7aa01d272937b510d6fdb0dfd284d215f921dbee'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/lake-manifest.json')" = '47274b816ae86aef78467135b2ccc291721d37e8'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Matching/Classical/Marriage/Basic.lean')" = '9eb8c531364e8756fd0bdc6a2fd7b2f5b7755ae1'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Matching/Classical/Marriage/RankPreferences.lean')" = '99dcbea58ba8bc05eb6191c9f8e3347304a4fddc'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Matching/Classical/Marriage/Preferences.lean')" = '24ef03a4db8c27ac6c39db6df334d1c8624229a7'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/ForMathlib/Data/PartialMatching.lean')" = '15185b1db6c642796a27976d8d1fe57091bdb5de'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Choice/Induced.lean')" = '0c63af865f88e43af68758006afca08ffa90f4dd'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Complete.lean')" = '636f563f1338ccd34eb8ceab268f001e07698403'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Matching/PartnerComparisons.lean')" = '0ce2a2ac63f4e2808397ed48748db6aef5d7d129'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Choice/Map.lean')" = 'a98f82dec35482cfbaf71eac438571ff7cd1f8af'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Choice/FiniteOption.lean')" = '62699c9d69d92d59f3099e9cc15a48ad481d3b41'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Basic.lean')" = '707d2e156ce40456a20f751bce1b1744f2f53e95'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Choice/Conditions.lean')" = 'db5ac33eb618d090f274864141a8d4f98a567649'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Choice/Basic.lean')" = 'da35a001fdf29c4918ba8959953d00eab32a8f60'
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path('.lake/packages/matheconlib/lake-manifest.json').read_text())
+          expected = {"mathlib":"fc4f59e577feb1a4956671bc04ac18aaaf8cd842","plausible":"054b228ce0ac61d767c6e71ba73a24728f191b72","LeanSearchClient":"4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9","importGraph":"8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0","proofwidgets":"2f0f3520daeac2d9310ff25b7a877a0e5cdaa203","aesop":"66ff77cf0c4c898799e4b94d14db55f7a02d0c5a","Qq":"ff055a2fcc835935e0ae607339b455a5f5896b4b","batteries":"b4b25a3886a16daacaf6615c2eea7170a6e8f458","Cli":"50810f72af7618bee62fe9800dc26e806c188703"}
+          assert {p['name']:p['rev'] for p in manifest['packages']} == expected
+          manifest['name'] = 'cooperativeSlots'
+          for p in manifest['packages']:
+              if p['name'] == 'mathlib':
+                  p.update(scope='', inputRev=p['rev'], inherited=False)
+          manifest['packages'].insert(0, dict(url='https://github.com/matheconlib/matheconlib', type='git', subDir=None,
+              scope='', rev='c4b8d5674cfe2186e4783210e0c020e6f38fd546', name='matheconlib', manifestFile='lake-manifest.json',
+              inputRev='c4b8d5674cfe2186e4783210e0c020e6f38fd546', inherited=False, configFile='lakefile.toml'))
+          Path('lake-manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
+          Path('/tmp/econ-49-lock.json').write_text(json.dumps(manifest, sort_keys=True))
+          PY
+          echo "MOLECULE 49 SOURCE AND DONOR PINS PASS c9e16e71d031054846f40834338ab32ec1e00005 11f5223a42c315dcd5906fbb536443fabd72962b c4b8d5674cfe2186e4783210e0c020e6f38fd546"
+      - name: Pin original package 78 and resolve exact inherited lock
+        id: setup78
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          git cat-file -e 'ac70e692c37680b43bcb501b7da19d75ada55493^{commit}' || git fetch --no-tags origin 'ac70e692c37680b43bcb501b7da19d75ada55493'
+          git worktree add --detach "$RUNNER_TEMP/econ-78" 'ac70e692c37680b43bcb501b7da19d75ada55493'
+          test "$(git -C "$RUNNER_TEMP/econ-78" rev-parse HEAD)" = 'ac70e692c37680b43bcb501b7da19d75ada55493'
+          cd "$RUNNER_TEMP/econ-78/experiments/capital-transfer"
+          test "$(git hash-object --no-filters 'CapitalTransfer.lean')" = '3966491de4636d41a1444761323dedce808f6787'
+          test "$(git hash-object --no-filters 'verification.json')" = 'dea71b1c35729c39e9645da704208666690a8f84'
+          test "$(git hash-object --no-filters 'lakefile.toml')" = 'a9ba21297fece64bbe94bb4761ec3bed62cd5a62'
+          test "$(git hash-object --no-filters 'lean-toolchain')" = '00f848359b1cdaf7c12cd6b7acc5b4364752e154'
+          test "$(git hash-object --no-filters 'Audit.lean')" = 'b665ceeb72de418721d65950516c4e00d981f78d'
+          # Original nested manifest was deliberately not tracked. Construct the verifier lock
+          # from the exact donor manifest and unchanged direct dependency declarations.
+          test ! -e lake-manifest.json
+          mkdir -p .lake/packages
+          git clone --no-checkout --filter=blob:none 'https://github.com/Svyable/matheconlib.git' .lake/packages/matheconlib
+          git -C .lake/packages/matheconlib checkout --detach '2ae29f77b9d5fe6b71832a7d72e5749d55eb4e97' || { git -C .lake/packages/matheconlib fetch --no-tags origin '2ae29f77b9d5fe6b71832a7d72e5749d55eb4e97'; git -C .lake/packages/matheconlib checkout --detach '2ae29f77b9d5fe6b71832a7d72e5749d55eb4e97'; }
+          test "$(git -C .lake/packages/matheconlib rev-parse HEAD)" = '2ae29f77b9d5fe6b71832a7d72e5749d55eb4e97'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/lean-toolchain')" = '00f848359b1cdaf7c12cd6b7acc5b4364752e154'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/lakefile.toml')" = '7aa01d272937b510d6fdb0dfd284d215f921dbee'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/lake-manifest.json')" = '47274b816ae86aef78467135b2ccc291721d37e8'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Competition/BilateralBargaining.lean')" = '163f272541ca36999fcd202f4e481629947acf5a'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/ForMathlib/Analysis/Convex/PositiveValuation.lean')" = 'a94c9c9c825558436c4147c7dd40ef02dbbcbb72'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/ForMathlib/Analysis/Convex/Stiemke.lean')" = '58262f256099f1a50032b7e249c82f617393b116'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Choice/Value.lean')" = 'fcb00e41a752951fb67c16feec43130b9b64b291'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Choice/Basic.lean')" = 'da35a001fdf29c4918ba8959953d00eab32a8f60'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Choice/Maximizers.lean')" = 'c2dafd4fda8dbae11bd953521929cac755ab84da'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Basic.lean')" = '707d2e156ce40456a20f751bce1b1744f2f53e95'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Complete.lean')" = '636f563f1338ccd34eb8ceab268f001e07698403'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Refinement.lean')" = '821cbec44cff863f85998c6963177a45ad95a319'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Representation/Basic.lean')" = '62839bb32e8ddf4bca6f33117afc2c5c463d6502'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/Preferences/Representation/Finite.lean')" = '5e7eddd5ce2ac824dbadc1ba9578e40614a25632'
+          test "$(git hash-object --no-filters '.lake/packages/matheconlib/MathEconLib/ForMathlib/Order/Refinement.lean')" = '5889f987124897345bf5cd5894fc238cc9858830'
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          manifest = json.loads(Path('.lake/packages/matheconlib/lake-manifest.json').read_text())
+          expected = {"mathlib":"fc4f59e577feb1a4956671bc04ac18aaaf8cd842","plausible":"054b228ce0ac61d767c6e71ba73a24728f191b72","LeanSearchClient":"4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9","importGraph":"8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0","proofwidgets":"2f0f3520daeac2d9310ff25b7a877a0e5cdaa203","aesop":"66ff77cf0c4c898799e4b94d14db55f7a02d0c5a","Qq":"ff055a2fcc835935e0ae607339b455a5f5896b4b","batteries":"b4b25a3886a16daacaf6615c2eea7170a6e8f458","Cli":"50810f72af7618bee62fe9800dc26e806c188703"}
+          assert {p['name']:p['rev'] for p in manifest['packages']} == expected
+          manifest['name'] = 'capitalTransfer'
+          for p in manifest['packages']:
+              if p['name'] == 'mathlib':
+                  p.update(scope='', inputRev=p['rev'], inherited=False)
+          manifest['packages'].insert(0, dict(url='https://github.com/Svyable/matheconlib', type='git', subDir=None,
+              scope='', rev='2ae29f77b9d5fe6b71832a7d72e5749d55eb4e97', name='matheconlib', manifestFile='lake-manifest.json',
+              inputRev='2ae29f77b9d5fe6b71832a7d72e5749d55eb4e97', inherited=False, configFile='lakefile.toml'))
+          Path('lake-manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
+          Path('/tmp/econ-78-lock.json').write_text(json.dumps(manifest, sort_keys=True))
+          PY
+          echo "MOLECULE 78 SOURCE AND DONOR PINS PASS ac70e692c37680b43bcb501b7da19d75ada55493 3966491de4636d41a1444761323dedce808f6787 2ae29f77b9d5fe6b71832a7d72e5749d55eb4e97"
+      - name: Restore common exact Mathlib cache once
+        if: steps.setup39.outcome == 'success'
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: experiments/embodied-pigou
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: true
+      - name: Validate common dependency package revisions
+        id: common
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/experiments/embodied-pigou"
+          test "$(git -C '.lake/packages/mathlib' rev-parse HEAD)" = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+          test "$(git -C '.lake/packages/plausible' rev-parse HEAD)" = '054b228ce0ac61d767c6e71ba73a24728f191b72'
+          test "$(git -C '.lake/packages/LeanSearchClient' rev-parse HEAD)" = '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9'
+          test "$(git -C '.lake/packages/importGraph' rev-parse HEAD)" = '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0'
+          test "$(git -C '.lake/packages/proofwidgets' rev-parse HEAD)" = '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203'
+          test "$(git -C '.lake/packages/aesop' rev-parse HEAD)" = '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'
+          test "$(git -C '.lake/packages/Qq' rev-parse HEAD)" = 'ff055a2fcc835935e0ae607339b455a5f5896b4b'
+          test "$(git -C '.lake/packages/batteries' rev-parse HEAD)" = 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'
+          test "$(git -C '.lake/packages/Cli' rev-parse HEAD)" = '50810f72af7618bee62fe9800dc26e806c188703'
+          test "$(git -C .lake/packages/matheconlib rev-parse HEAD)" = 'c708cc1c96c55914ae487146c8504eb01f409634'
+          echo "COMMON EXACT MATHLIB AND ALL 8 TRANSITIVE PACKAGE REVISIONS PASS"
+      - name: Molecule 39 independent exact source gate
+        id: proof39
+        if: steps.setup39.outcome == 'success' && steps.common.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/experiments/embodied-pigou"
+          test "$(git -C .lake/packages/matheconlib rev-parse HEAD)" = 'c708cc1c96c55914ae487146c8504eb01f409634'
+          test "$(git -C '.lake/packages/mathlib' rev-parse HEAD)" = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+          test "$(git -C '.lake/packages/plausible' rev-parse HEAD)" = '054b228ce0ac61d767c6e71ba73a24728f191b72'
+          test "$(git -C '.lake/packages/LeanSearchClient' rev-parse HEAD)" = '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9'
+          test "$(git -C '.lake/packages/importGraph' rev-parse HEAD)" = '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0'
+          test "$(git -C '.lake/packages/proofwidgets' rev-parse HEAD)" = '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203'
+          test "$(git -C '.lake/packages/aesop' rev-parse HEAD)" = '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'
+          test "$(git -C '.lake/packages/Qq' rev-parse HEAD)" = 'ff055a2fcc835935e0ae607339b455a5f5896b4b'
+          test "$(git -C '.lake/packages/batteries' rev-parse HEAD)" = 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'
+          test "$(git -C '.lake/packages/Cli' rev-parse HEAD)" = '50810f72af7618bee62fe9800dc26e806c188703'
+          # Only project-local and native MEL output are deleted. Shared package cache
+          # remains exact and reusable; each adapter and donor is separately compiled.
+          rm -rf .lake/build .lake/packages/matheconlib/.lake/build
+          lake build EmbodiedPigou 2>&1 | tee /tmp/molecule-39-native.log
+          if grep -E 'warning: .*EmbodiedPigou\.lean:' /tmp/molecule-39-native.log; then exit 1; fi
+          lake env lean -DwarningAsError=true 'EmbodiedPigou.lean'
+          lake env lean -DwarningAsError=true Audit.lean | tee /tmp/molecule-39-audits.log
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          text = Path('/tmp/molecule-39-audits.log').read_text()
+          names = re.findall(r'^#print axioms (.+)$', Path('Audit.lean').read_text(), re.M)
+          assert len(names) == 20 and len(set(names)) == 20, names
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in names:
+              m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", text, re.S)
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (name, actual)
+              else:
+                  assert f"'{name}' does not depend on any axioms" in text, name
+          assert json.loads(Path('lake-manifest.json').read_text()) == json.loads(Path('/tmp/econ-39-lock.json').read_text())
+          print(f'MOLECULE 39 {len(names)} named standard-only axiom checks passed')
+          PY
+          lake env leanchecker --fresh --verbose EmbodiedPigou
+          test "$(git hash-object --no-filters 'EmbodiedPigou.lean')" = 'e79832197b00dea621ea5205d2acc9adf3d4a65d'
+          test "$(git hash-object --no-filters 'verification.json')" = '2a6d1deda3ddca2b83f6fde33e06390b0ee777e9'
+          test "$(git hash-object --no-filters 'lakefile.toml')" = '46efae993d578a0e6225db2d6a7a32036b0e9d59'
+          test "$(git hash-object --no-filters 'lean-toolchain')" = '00f848359b1cdaf7c12cd6b7acc5b4364752e154'
+          test "$(git hash-object --no-filters 'Audit.lean')" = 'e8567f764bbec69bb6e0c70b67b471421b685b7b'
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test -z "$(git -C .lake/packages/matheconlib status --porcelain --untracked-files=no)"
+          echo "MOLECULE 39 EXACT PASS 5e6131ef68335d783e22bfc68000ce2fd8bf74b4 e79832197b00dea621ea5205d2acc9adf3d4a65d"
+      - name: Molecule 49 independent exact source gate
+        id: proof49
+        if: steps.setup49.outcome == 'success' && steps.common.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/econ-49/experiments/cooperative-slots"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/mathlib" ".lake/packages/mathlib"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/plausible" ".lake/packages/plausible"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/LeanSearchClient" ".lake/packages/LeanSearchClient"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/importGraph" ".lake/packages/importGraph"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/proofwidgets" ".lake/packages/proofwidgets"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/aesop" ".lake/packages/aesop"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/Qq" ".lake/packages/Qq"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/batteries" ".lake/packages/batteries"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/Cli" ".lake/packages/Cli"
+          test "$(git -C .lake/packages/matheconlib rev-parse HEAD)" = 'c4b8d5674cfe2186e4783210e0c020e6f38fd546'
+          test "$(git -C '.lake/packages/mathlib' rev-parse HEAD)" = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+          test "$(git -C '.lake/packages/plausible' rev-parse HEAD)" = '054b228ce0ac61d767c6e71ba73a24728f191b72'
+          test "$(git -C '.lake/packages/LeanSearchClient' rev-parse HEAD)" = '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9'
+          test "$(git -C '.lake/packages/importGraph' rev-parse HEAD)" = '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0'
+          test "$(git -C '.lake/packages/proofwidgets' rev-parse HEAD)" = '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203'
+          test "$(git -C '.lake/packages/aesop' rev-parse HEAD)" = '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'
+          test "$(git -C '.lake/packages/Qq' rev-parse HEAD)" = 'ff055a2fcc835935e0ae607339b455a5f5896b4b'
+          test "$(git -C '.lake/packages/batteries' rev-parse HEAD)" = 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'
+          test "$(git -C '.lake/packages/Cli' rev-parse HEAD)" = '50810f72af7618bee62fe9800dc26e806c188703'
+          # Only project-local and native MEL output are deleted. Shared package cache
+          # remains exact and reusable; each adapter and donor is separately compiled.
+          rm -rf .lake/build .lake/packages/matheconlib/.lake/build
+          lake build CooperativeSlots 2>&1 | tee /tmp/molecule-49-native.log
+          if grep -E 'warning: .*CooperativeSlots\.lean:' /tmp/molecule-49-native.log; then exit 1; fi
+          lake env lean -DwarningAsError=true 'CooperativeSlots.lean'
+          lake env lean -DwarningAsError=true Audit.lean | tee /tmp/molecule-49-audits.log
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          text = Path('/tmp/molecule-49-audits.log').read_text()
+          names = re.findall(r'^#print axioms (.+)$', Path('Audit.lean').read_text(), re.M)
+          assert len(names) == 29 and len(set(names)) == 29, names
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in names:
+              m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", text, re.S)
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (name, actual)
+              else:
+                  assert f"'{name}' does not depend on any axioms" in text, name
+          assert json.loads(Path('lake-manifest.json').read_text()) == json.loads(Path('/tmp/econ-49-lock.json').read_text())
+          print(f'MOLECULE 49 {len(names)} named standard-only axiom checks passed')
+          PY
+          lake env leanchecker --fresh --verbose CooperativeSlots
+          test "$(git hash-object --no-filters 'CooperativeSlots.lean')" = '11f5223a42c315dcd5906fbb536443fabd72962b'
+          test "$(git hash-object --no-filters 'verification.json')" = 'a956c5ee065dd19f2fda10ae4e512feb47fb1db3'
+          test "$(git hash-object --no-filters 'lakefile.toml')" = 'c60b61ca835aea34fc729040f43fabd6aa085dbd'
+          test "$(git hash-object --no-filters 'lean-toolchain')" = '00f848359b1cdaf7c12cd6b7acc5b4364752e154'
+          test "$(git hash-object --no-filters 'Audit.lean')" = '8298576e7775b662b3d4a7b4741137d875eddb60'
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test -z "$(git -C .lake/packages/matheconlib status --porcelain --untracked-files=no)"
+          echo "MOLECULE 49 EXACT PASS c9e16e71d031054846f40834338ab32ec1e00005 11f5223a42c315dcd5906fbb536443fabd72962b"
+      - name: Molecule 78 independent exact source gate
+        id: proof78
+        if: steps.setup78.outcome == 'success' && steps.common.outcome == 'success'
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/econ-78/experiments/capital-transfer"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/mathlib" ".lake/packages/mathlib"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/plausible" ".lake/packages/plausible"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/LeanSearchClient" ".lake/packages/LeanSearchClient"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/importGraph" ".lake/packages/importGraph"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/proofwidgets" ".lake/packages/proofwidgets"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/aesop" ".lake/packages/aesop"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/Qq" ".lake/packages/Qq"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/batteries" ".lake/packages/batteries"
+          ln -s "$GITHUB_WORKSPACE/experiments/embodied-pigou/.lake/packages/Cli" ".lake/packages/Cli"
+          test "$(git -C .lake/packages/matheconlib rev-parse HEAD)" = '2ae29f77b9d5fe6b71832a7d72e5749d55eb4e97'
+          test "$(git -C '.lake/packages/mathlib' rev-parse HEAD)" = 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842'
+          test "$(git -C '.lake/packages/plausible' rev-parse HEAD)" = '054b228ce0ac61d767c6e71ba73a24728f191b72'
+          test "$(git -C '.lake/packages/LeanSearchClient' rev-parse HEAD)" = '4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9'
+          test "$(git -C '.lake/packages/importGraph' rev-parse HEAD)" = '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0'
+          test "$(git -C '.lake/packages/proofwidgets' rev-parse HEAD)" = '2f0f3520daeac2d9310ff25b7a877a0e5cdaa203'
+          test "$(git -C '.lake/packages/aesop' rev-parse HEAD)" = '66ff77cf0c4c898799e4b94d14db55f7a02d0c5a'
+          test "$(git -C '.lake/packages/Qq' rev-parse HEAD)" = 'ff055a2fcc835935e0ae607339b455a5f5896b4b'
+          test "$(git -C '.lake/packages/batteries' rev-parse HEAD)" = 'b4b25a3886a16daacaf6615c2eea7170a6e8f458'
+          test "$(git -C '.lake/packages/Cli' rev-parse HEAD)" = '50810f72af7618bee62fe9800dc26e806c188703'
+          # Only project-local and native MEL output are deleted. Shared package cache
+          # remains exact and reusable; each adapter and donor is separately compiled.
+          rm -rf .lake/build .lake/packages/matheconlib/.lake/build
+          lake build CapitalTransfer 2>&1 | tee /tmp/molecule-78-native.log
+          if grep -E 'warning: .*CapitalTransfer\.lean:' /tmp/molecule-78-native.log; then exit 1; fi
+          lake env lean -DwarningAsError=true 'CapitalTransfer.lean'
+          lake env lean -DwarningAsError=true Audit.lean | tee /tmp/molecule-78-audits.log
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          text = Path('/tmp/molecule-78-audits.log').read_text()
+          names = re.findall(r'^#print axioms (.+)$', Path('Audit.lean').read_text(), re.M)
+          assert len(names) == 18 and len(set(names)) == 18, names
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name in names:
+              m = re.search(r"'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", text, re.S)
+              if m:
+                  actual = {a.strip() for a in m.group(1).split(',') if a.strip()}
+                  assert actual <= allowed, (name, actual)
+              else:
+                  assert f"'{name}' does not depend on any axioms" in text, name
+          assert json.loads(Path('lake-manifest.json').read_text()) == json.loads(Path('/tmp/econ-78-lock.json').read_text())
+          print(f'MOLECULE 78 {len(names)} named standard-only axiom checks passed')
+          PY
+          lake env leanchecker --fresh --verbose CapitalTransfer
+          test "$(git hash-object --no-filters 'CapitalTransfer.lean')" = '3966491de4636d41a1444761323dedce808f6787'
+          test "$(git hash-object --no-filters 'verification.json')" = 'dea71b1c35729c39e9645da704208666690a8f84'
+          test "$(git hash-object --no-filters 'lakefile.toml')" = 'a9ba21297fece64bbe94bb4761ec3bed62cd5a62'
+          test "$(git hash-object --no-filters 'lean-toolchain')" = '00f848359b1cdaf7c12cd6b7acc5b4364752e154'
+          test "$(git hash-object --no-filters 'Audit.lean')" = 'b665ceeb72de418721d65950516c4e00d981f78d'
+          test -z "$(git status --porcelain --untracked-files=no)"
+          test -z "$(git -C .lake/packages/matheconlib status --porcelain --untracked-files=no)"
+          echo "MOLECULE 78 EXACT PASS ac70e692c37680b43bcb501b7da19d75ada55493 3966491de4636d41a1444761323dedce808f6787"
+      - name: Aggregate raw proof outcomes
+        if: always()
+        env:
+          M39: ${{ steps.proof39.outcome }}
+          M49: ${{ steps.proof49.outcome }}
+          M78: ${{ steps.proof78.outcome }}
+        run: |
+          set -euo pipefail
+          printf 'MOLECULE 39 raw outcome: %s\n' "$M39"
+          printf 'MOLECULE 49 raw outcome: %s\n' "$M49"
+          printf 'MOLECULE 78 raw outcome: %s\n' "$M78"
+          test "$M39" = success && test "$M49" = success && test "$M78" = success
