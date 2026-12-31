@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T21:15:48Z",
+  "snapshot": "2026-12-31T21:35:16Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -577,7 +577,7 @@
     {
       "id": 39,
       "title": "Pigou × Leontief",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Nonnegative productive Leontief accounting and supporting Pigouvian rates on final demand. Native two-sector example: direct 0, embodied 1, supported quadratic marginal damage 2.",
       "evidence": {
         "repo": "Svyable/lightcone",
@@ -585,8 +585,8 @@
         "commit": "https://github.com/Svyable/lightcone/commit/5e6131ef68335d783e22bfc68000ce2fd8bf74b4",
         "source": "https://github.com/Svyable/lightcone/blob/5e6131ef68335d783e22bfc68000ce2fd8bf74b4/experiments/embodied-pigou/EmbodiedPigou.lean",
         "receipt": "https://github.com/Svyable/lightcone/blob/5e6131ef68335d783e22bfc68000ce2fd8bf74b4/experiments/embodied-pigou/verification.json",
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/lightcone/actions/runs/53039421617/job/164234951446",
+        "scope": "Exact original nested source rechecked by verifier 1302f1438eb56a8d9d11fbe88cea3c0cea26dd31: MOLECULE 39 EXACT PASS, 6563 native build jobs, warning-fatal adapter, 20 named standard-only audits and independent fresh kernel replay. Original adapter blob e79832197b00dea621ea5205d2acc9adf3d4a65d; native donor Svyable/matheconlib at c708cc1c96c55914ae487146c8504eb01f409634, donor lock blob 47274b816ae86aef78467135b2ccc291721d37e8 and common Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Original nested manifest was absent; verifier reconstructed a synthetic inherited lock from exact donor manifest and unchanged direct dependencies, not a byte-identical original lock. Native donor source remains distinct from the adapter. Original local receipt retained, hosted evidence tier strengthened, not an upstream merge or new molecule."
       }
     },
     {
@@ -719,7 +719,7 @@
     {
       "id": 49,
       "title": "Ostrom × Gale–Shapley",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Native slot occupancy and facility blocking are equivalent to the cloned matching model. Stability requires individual rationality and absence of cross-facility and internal blocks; a coherent swap can satisfy the first two while failing the third.",
       "evidence": {
         "repo": "Svyable/lightcone",
@@ -727,8 +727,8 @@
         "commit": "https://github.com/Svyable/lightcone/commit/c9e16e71d031054846f40834338ab32ec1e00005",
         "source": "https://github.com/Svyable/lightcone/blob/c9e16e71d031054846f40834338ab32ec1e00005/experiments/cooperative-slots/CooperativeSlots.lean",
         "receipt": "https://github.com/Svyable/lightcone/blob/c9e16e71d031054846f40834338ab32ec1e00005/experiments/cooperative-slots/verification.json",
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed.",
+        "hostedRun": "https://github.com/Svyable/lightcone/actions/runs/53039421617/job/164234951446",
+        "scope": "Exact original nested source rechecked by verifier 1302f1438eb56a8d9d11fbe88cea3c0cea26dd31: MOLECULE 49 EXACT PASS, 6399 native build jobs, warning-fatal adapter, 29 named standard-only audits and independent fresh kernel replay. Original adapter blob 11f5223a42c315dcd5906fbb536443fabd72962b; native donor matheconlib/matheconlib at c4b8d5674cfe2186e4783210e0c020e6f38fd546, donor lock blob 47274b816ae86aef78467135b2ccc291721d37e8 and common Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Original nested manifest was absent; verifier reconstructed a synthetic inherited lock from exact donor manifest and unchanged direct dependencies, not a byte-identical original lock. Native donor source remains distinct from the adapter. Unchanged native Choice.Induced warning under ordinary native dependency policy; adapter warning-fatal. Original local receipt retained, hosted evidence tier strengthened, not an upstream merge or new molecule.",
         "note": "Warning-fatal adapter; native dependency had an inherited warning."
       }
     },
@@ -1156,7 +1156,7 @@
     {
       "id": 78,
       "title": "Modigliani–Miller × Coase",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Complete finite markets with unique positive state prices: exact priced transfer feasibility and loss under friction; native two-state example threshold η≥3/4.",
       "evidence": {
         "repo": "Svyable/lightcone",
@@ -1164,8 +1164,8 @@
         "commit": "https://github.com/Svyable/lightcone/commit/ac70e692c37680b43bcb501b7da19d75ada55493",
         "source": "https://github.com/Svyable/lightcone/blob/ac70e692c37680b43bcb501b7da19d75ada55493/experiments/capital-transfer/CapitalTransfer.lean",
         "receipt": "https://github.com/Svyable/lightcone/blob/ac70e692c37680b43bcb501b7da19d75ada55493/experiments/capital-transfer/verification.json",
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/lightcone/actions/runs/53039421617/job/164234951446",
+        "scope": "Exact original nested source rechecked by verifier 1302f1438eb56a8d9d11fbe88cea3c0cea26dd31: MOLECULE 78 EXACT PASS, 6447 native build jobs, warning-fatal adapter, 18 named standard-only audits and independent fresh kernel replay. Original adapter blob 3966491de4636d41a1444761323dedce808f6787; native donor Svyable/matheconlib at 2ae29f77b9d5fe6b71832a7d72e5749d55eb4e97, donor lock blob 47274b816ae86aef78467135b2ccc291721d37e8 and common Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Original nested manifest was absent; verifier reconstructed a synthetic inherited lock from exact donor manifest and unchanged direct dependencies, not a byte-identical original lock. Native donor source remains distinct from the adapter. Original local receipt retained, hosted evidence tier strengthened, not an upstream merge or new molecule."
       }
     },
     {
