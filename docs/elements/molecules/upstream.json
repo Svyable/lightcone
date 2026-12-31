@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T06:32:59Z",
-  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus ten later PRs, with eighteen source-inspected positive matches. Previous seventeen dispositions retained from the earlier snapshot; #2069 added as an exact-source draft. #2045, #2051 and #2052 remain open non-draft on unchanged exact source heads after successful upstream CI. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay. On 2026-12-31T06:32:59Z, recovered #1454 as the nineteenth exact-source positive match, open draft; all eighteen earlier source/status observations remain their previous dated receipts, not rechecked by this update.",
+  "snapshot": "2026-12-31T15:33:53Z",
+  "scope": "Fresh source and status recheck of all nineteen previously mapped upstream PRs: seventeen exact module-byte matches and two adapted-source matches (#1846, #1847), all exact PR-head Lean Action CI runs successful. Fourteen drafts, four open non-drafts, one merged; three drafts (#1687, #1846, #1847) currently report not mergeable, and fifteen open PRs report mergeable. The prior bounded census examined 494 Svyable-authored MEL PR changed-file lists (458 open, 36 merged since December 1, 2026) plus ten later PRs. The latest forty authored PR metadata records yielded no newer authored PR than #2069, and an additional same-path scan of all 74 presently unclassified MEL-backed public source rows on current upstream main (22e5498540) found no new module at those exact paths. This is not a semantic search of every renamed or privately held source. The 81 remaining verified targets are unclassified, not necessarily unsubmitted. Source relationship and historical CI do not imply review, merge, novelty, or fresh independent proof replay. The original 100 proof records and their immutable evidence pins are unchanged.",
   "rows": [
     {
       "id": 4,
@@ -15,7 +15,7 @@
       "auditedBlob": "23c1f76ffc89f1e36b2cf762f1d18efd7ee61d40",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact module blob in newly opened draft matches current-base focused hosted audit. Native full upstream CI is a separate gate; no merge claim."
+      "note": "Exact module blob in newly opened draft matches current-base focused hosted audit. Native full upstream CI is a separate gate; no merge claim. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52844184764 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 8,
@@ -29,7 +29,7 @@
       "auditedBlob": "f2a4081c622b6a571255ad52902bdefbb97757f2",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact native build/proof-integrity tested draft source; eight standard-only audits and independent replay reported in the PR, not rerun here."
+      "note": "Exact native build/proof-integrity tested draft source; eight standard-only audits and independent replay reported in the PR, not rerun here. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52209698042 succeeded. GitHub currently reports not mergeable; rebase/conflict assessment is separate from the historical green run. CI was inspected, not rerun."
     },
     {
       "id": 10,
@@ -43,7 +43,7 @@
       "auditedBlob": "1ebb3de0cfc936ccdfef68b1b375134a51812c8f",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact audited module bytes at newly opened draft head; prior focused verified donor receipt, current upstream CI pending at observation."
+      "note": "Exact audited module bytes at newly opened draft head; prior focused verified donor receipt, current upstream CI pending at observation. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52837997526 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 13,
@@ -57,7 +57,7 @@
       "auditedBlob": "4c32d7ae64bea8b4d16b63f07c7eaa87dbb17cfa",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact audited module and test blobs at newly opened draft, original focused seven audits and fresh transitive replay. Full current upstream native CI separate."
+      "note": "Exact audited module and test blobs at newly opened draft, original focused seven audits and fresh transitive replay. Full current upstream native CI separate. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52845957698 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 23,
@@ -71,7 +71,7 @@
       "auditedBlob": "867d08d29f88566661734da30eea9aa19d0aa4f8",
       "match": "exact-source",
       "mergedAt": "2026-12-27T01:52:37Z",
-      "note": "Exact audited reward-corrector source at the actual merge commit."
+      "note": "Exact audited reward-corrector source at the actual merge commit. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 51983975899 succeeded. The merged module also remains byte-identical on current main. CI was inspected, not rerun."
     },
     {
       "id": 25,
@@ -85,7 +85,7 @@
       "auditedBlob": "b10ab3471f96fdf52c72641dbb36372a9d3fa4c3",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact audited production module at newly opened draft; audit test packaging adds standard copyright and module header, all nine commands unchanged. Full upstream native CI separate."
+      "note": "Exact audited production module at newly opened draft; audit test packaging adds standard copyright and module header, all nine commands unchanged. Full upstream native CI separate. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52847382724 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 26,
@@ -99,7 +99,7 @@
       "auditedBlob": "c4be3afd1231e8cf4c4ce2a1f843de53e7f2d780",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact audited module bytes at unchanged head; prior focused proof receipt and full upstream native CI run 52865301500 passed. Marked ready for review after successful exact-head CI. Open non-draft, no merger or maintainer approval claim."
+      "note": "Exact audited module bytes at unchanged head; prior focused proof receipt and full upstream native CI run 52865301500 passed. Marked ready for review after successful exact-head CI. Open non-draft, no merger or maintainer approval claim. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52865301500 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 28,
@@ -113,7 +113,7 @@
       "auditedBlob": "5d078f56f96c36622f4099f571caa61ca670f4b8",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact audited module bytes at unchanged head; prior focused proof receipt and full upstream native CI run 52837715439 passed. Marked ready for review after successful exact-head CI. Open non-draft, no merger or maintainer approval claim."
+      "note": "Exact audited module bytes at unchanged head; prior focused proof receipt and full upstream native CI run 52837715439 passed. Marked ready for review after successful exact-head CI. Open non-draft, no merger or maintainer approval claim. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52837715439 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 33,
@@ -127,7 +127,7 @@
       "auditedBlob": "c8d17e8e4a94840a73a081add2afbd775908db69",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact source at upstream CI-tested draft head. Seven standard-only audits and independent replay reported by PR author, not rerun here; native build and proof-integrity receipt verified."
+      "note": "Exact source at upstream CI-tested draft head. Seven standard-only audits and independent replay reported by PR author, not rerun here; native build and proof-integrity receipt verified. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52321346094 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 34,
@@ -141,7 +141,7 @@
       "auditedBlob": "6161c7025d54e6d273a4244e7a85d29ee6674e05",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact audited module bytes at unchanged head; prior focused proof receipt and full upstream native CI run 52853716553 passed. Marked ready for review after successful exact-head CI. Open non-draft, no merger or maintainer approval claim."
+      "note": "Exact audited module bytes at unchanged head; prior focused proof receipt and full upstream native CI run 52853716553 passed. Marked ready for review after successful exact-head CI. Open non-draft, no merger or maintainer approval claim. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52853716553 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 35,
@@ -155,7 +155,7 @@
       "auditedBlob": "f65f32041b01f2a86d8d52c26005f77c2122db2b",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Existing exact-source draft, same current head and source blob as independently checked focused verifier 52915702617/job/163823570587 (7 named standard-only audits and fresh replay). Prior exact upstream build/proof-integrity and docs succeeded in 52054396421; this is recovered existing work, not a new submission or merge."
+      "note": "Existing exact-source draft, same current head and source blob as independently checked focused verifier 52915702617/job/163823570587 (7 named standard-only audits and fresh replay). Prior exact upstream build/proof-integrity and docs succeeded in 52054396421; this is recovered existing work, not a new submission or merge. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52054396421 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 36,
@@ -169,7 +169,7 @@
       "auditedBlob": "f471b585eaf32792653daca143f2dece88c92413",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact audited coupled-feedback module at the recorded draft head."
+      "note": "Exact audited coupled-feedback module at the recorded draft head. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52053182622 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 37,
@@ -183,7 +183,7 @@
       "auditedBlob": "70c097b4ee5e19efb6f1485a5a37bf99f075bf62",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact audited sector-elimination module at the recorded draft head."
+      "note": "Exact audited sector-elimination module at the recorded draft head. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52053185305 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 46,
@@ -197,7 +197,7 @@
       "auditedBlob": "c9e2256751504df354b043413d3e3b57347e0f75",
       "match": "adapted-source",
       "mergedAt": null,
-      "note": "All four original declaration signatures unchanged. Three proof bodies unchanged; reversal proof invokes newly factored corner_weight_threshold instead of inline algebra. Source changed, so the prior hosted receipt is not an exact receipt for this head."
+      "note": "All four original declaration signatures unchanged. Three proof bodies unchanged; reversal proof invokes newly factored corner_weight_threshold instead of inline algebra. Source changed, so the prior hosted receipt is not an exact receipt for this head. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52394974893 succeeded. GitHub currently reports not mergeable; rebase/conflict assessment is separate from the historical green run. CI was inspected, not rerun."
     },
     {
       "id": 54,
@@ -211,7 +211,7 @@
       "auditedBlob": "099f4804f0c6e29f921efba282d2449aa3e0392c",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact audited module bytes at source head, style-clean native focused run 52879252890 passed 14 named audits and both fresh replays. Upstream draft; full CI run 52880471478 separate, no merger or maintainer approval claim."
+      "note": "Exact audited module bytes at source head, style-clean native focused run 52879252890 passed 14 named audits and both fresh replays. Upstream draft; full CI run 52880471478 separate, no merger or maintainer approval claim. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52880471478 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 69,
@@ -225,7 +225,7 @@
       "auditedBlob": "ce7519e7ba53fbaabab7bd26e3e141ff2a91140f",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact module blob in newly opened draft matches current-base focused hosted audit. Native full upstream CI is a separate gate; no merge claim."
+      "note": "Exact module blob in newly opened draft matches current-base focused hosted audit. Native full upstream CI is a separate gate; no merge claim. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52841199966 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 71,
@@ -239,7 +239,7 @@
       "auditedBlob": "aaa1ea7507047b216b6b2a037dc25037aa2a0032",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact audited stationary covariance module at the recorded open non-draft head."
+      "note": "Exact audited stationary covariance module at the recorded open non-draft head. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52160868060 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
       "id": 81,
@@ -253,7 +253,7 @@
       "auditedBlob": "2273eb28b56358ad819c808774856a1cd1a406d7",
       "match": "adapted-source",
       "mergedAt": null,
-      "note": "All three original declaration statements and proof bodies unchanged. Added identifiedSet_coprod_eq_residual_iff between existing declarations. Source changed, so prior hosted receipt is not an exact receipt for this head."
+      "note": "All three original declaration statements and proof bodies unchanged. Added identifiedSet_coprod_eq_residual_iff between existing declarations. Source changed, so prior hosted receipt is not an exact receipt for this head. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52394978536 succeeded. GitHub currently reports not mergeable; rebase/conflict assessment is separate from the historical green run. CI was inspected, not rerun."
     },
     {
       "id": 92,
@@ -267,7 +267,7 @@
       "auditedBlob": "5b72046765c4a031bce4d080f6e08b63c4f41511",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "New exact-source draft; both source and test blob byte-identical to verified semantic revision 0561df6f. Test blob 1174481ed528ae85a16551bc26fd9efc9c9c5370. Prior exact focused hosted verification passed; new upstream native CI is separate and no merge claimed."
+      "note": "New exact-source draft; both source and test blob byte-identical to verified semantic revision 0561df6f. Test blob 1174481ed528ae85a16551bc26fd9efc9c9c5370. Prior exact focused hosted verification passed; new upstream native CI is separate and no merge claimed. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52900692385 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     }
   ]
 }
