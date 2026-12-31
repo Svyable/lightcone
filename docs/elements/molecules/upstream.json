@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T15:40:02Z",
-  "scope": "The 15:33 UTC source/status recheck recorded nineteen previously mapped PRs: seventeen exact module-source matches, two adapted-source matches, and all nineteen exact PR-head Lean Action CI runs successful. Three later actual drafts (#2072, #2073, #2074) have byte-identical audited modules and tests; prior focused receipts apply, current upstream CI was in progress at this observation. Total 22 positive source matches (20 exact, two adapted): seventeen drafts, four open non-drafts, one merged. 78 verified targets are unclassified, not necessarily unsubmitted. On the earlier recheck, three other drafts (#1687, #1846, #1847) reported not mergeable. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 does not establish absence of renamed or private submissions. Original 100 proof records and pins remain unchanged. Source relationship, prior proof receipt, current CI and review/merge are distinct.",
+  "snapshot": "2026-12-31T16:34:36Z",
+  "scope": "The 2026-12-31 source/status recheck records 24 positive MEL source matches: 22 exact module-source matches, two adapted-source matches; nineteen drafts, four open non-drafts, one merged. All 22 earlier entries retain their pinned source and disposition; the three newly green prior drafts #2072–#2074 and new #2075 have successful exact PR-head Lean Action CI. Of 24 matches, 23 have succeeded at their recorded PR heads and #2076 is in progress at observation. Three drafts (#1687, #1846, #1847) report not mergeable. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 is historical and does not establish absence of renamed/private submissions. 76 verified targets are unclassified, not necessarily unsubmitted. Original 100 proof records and pins remain unchanged. Source match, prior proof receipt, current CI and review/merge are separate.",
   "rows": [
     {
       "id": 4,
@@ -127,7 +127,7 @@
       "auditedBlob": "8db9706519db75d7ccf091951a12689c71108f62",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "New exact-source draft. Both production and worked-test blobs match the original verified source; 11 native dependency and lock pins unchanged. Prior focused run 52911280357: 6,389 native jobs, direct strict leaves, 26 named standard-only audits and independent fresh replay of both leaves. Current upstream run 52991945358 in progress when observed; no merge or independent current-head replay claim."
+      "note": "New exact-source draft. Both production and worked-test blobs match the original verified source; 11 native dependency and lock pins unchanged. Prior focused run 52911280357: 6,389 native jobs, direct strict leaves, 26 named standard-only audits and independent fresh replay of both leaves. Current exact-head upstream Lean Action CI 52991945358 now succeeded; no merge or independent current-head replay claim."
     },
     {
       "id": 33,
@@ -200,6 +200,20 @@
       "note": "Exact audited sector-elimination module at the recorded draft head. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52053185305 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
+      "id": 38,
+      "repo": "matheconlib/matheconlib",
+      "number": 2076,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2076",
+      "source": "https://github.com/Svyable/matheconlib/blob/5cfb28f5b22cfaf22e5e3f629d66e6f2bed7c4f3/MathEconLibExamples/Macroeconomics/LeontiefRelativePrice.lean",
+      "revision": "5cfb28f5b22cfaf22e5e3f629d66e6f2bed7c4f3",
+      "sourceBlob": "d8af4c3fecc23dcb7787d4c9615a9e60c0b57c08",
+      "auditedBlob": "d8af4c3fecc23dcb7787d4c9615a9e60c0b57c08",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact production and regression blobs match verified source 5bfe48dd; test c5b2002ad3676873bbf663bbfcebc8cd977a45c4. Prior focused run 52921721808/job/163843186922: 5,507 native jobs, both warning-fatal leaves, 62 named standard-only audits and separate fresh replays. Current exact-head upstream Lean Action CI 52999814308 in progress at observation; no merge or current-head fresh replay claim."
+    },
+    {
       "id": 46,
       "repo": "matheconlib/matheconlib",
       "number": 1846,
@@ -239,7 +253,7 @@
       "auditedBlob": "1390d6f3fe9380b4f5a8e9e2344d5092b39999dd",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "New exact-source draft. Both production and worked-test blobs match the original verified source; 9 native dependency and lock pins unchanged. Prior focused run 52923259967: 3,405 native jobs, direct strict leaves, 19 named standard-only audits and independent fresh replay of both leaves. Current upstream run 52992306774 in progress when observed; no merge or independent current-head replay claim."
+      "note": "New exact-source draft. Both production and worked-test blobs match the original verified source; 9 native dependency and lock pins unchanged. Prior focused run 52923259967: 3,405 native jobs, direct strict leaves, 19 named standard-only audits and independent fresh replay of both leaves. Current exact-head upstream Lean Action CI 52992306774 now succeeded; no merge or independent current-head replay claim."
     },
     {
       "id": 69,
@@ -281,7 +295,7 @@
       "auditedBlob": "d2e7fa615cd2d75fc831f61dec331fceb6cd6223",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "New exact-source draft. Both production and worked-test blobs match the original verified source; 16 native dependency and lock pins unchanged. Prior focused run 52923746582: 3,683 native jobs, direct strict leaves, 35 named standard-only audits and independent fresh replay of both leaves. Current upstream run 52992337036 in progress when observed; no merge or independent current-head replay claim."
+      "note": "New exact-source draft. Both production and worked-test blobs match the original verified source; 16 native dependency and lock pins unchanged. Prior focused run 52923746582: 3,683 native jobs, direct strict leaves, 35 named standard-only audits and independent fresh replay of both leaves. Current exact-head upstream Lean Action CI 52992337036 now succeeded; no merge or independent current-head replay claim."
     },
     {
       "id": 81,
@@ -296,6 +310,20 @@
       "match": "adapted-source",
       "mergedAt": null,
       "note": "All three original declaration statements and proof bodies unchanged. Added identifiedSet_coprod_eq_residual_iff between existing declarations. Source changed, so prior hosted receipt is not an exact receipt for this head. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52394978536 succeeded. GitHub currently reports not mergeable; rebase/conflict assessment is separate from the historical green run. CI was inspected, not rerun."
+    },
+    {
+      "id": 86,
+      "repo": "matheconlib/matheconlib",
+      "number": 2075,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2075",
+      "source": "https://github.com/Svyable/matheconlib/blob/87eff3b3ca59d6d60ad363daaf1d509ac3744be8/MathEconLibExamples/Econometrics/WeakIVRadius.lean",
+      "revision": "87eff3b3ca59d6d60ad363daaf1d509ac3744be8",
+      "sourceBlob": "23b65afa80b8a7260afb632c517f688e97060747",
+      "auditedBlob": "23b65afa80b8a7260afb632c517f688e97060747",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact economic client and shared core blobs match verified source be806094; core 6ea05b8838dcdb2ccc96f1734c7dc27c46f2fdaf. Prior focused run 52927764370/job/163862883762: 2,013 native jobs, both warning-fatal leaves, 35 named standard-only audits and separate fresh replays. Current exact-head upstream Lean Action CI 52995231316 completed success (full build and docs); no merge or current-head fresh replay claim."
     },
     {
       "id": 92,
