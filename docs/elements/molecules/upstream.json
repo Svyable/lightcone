@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T22:00:21Z",
-  "scope": "The 2026-12-31 source/status recheck records 51 positive MEL source matches: 47 exact module-source matches and four adapted-source matches; 46 drafts, four open non-drafts, one merged. All previous 35 recorded PR heads/merge pins and dispositions rechecked unchanged at 21:57 UTC; all 35 recorded workflows pass. Fourteen additional full original-card matches #2089–#2104 have byte-identical focal source and carried tests/examples, including three relocated byte-identical causal-inference tests. All 14 exact native builds succeeded; five overall workflows successful (docs passed or skipped), nine docs/overall workflows pending at observation. #2097 (card #77) omits the original threshold-attainment source and regression and remains uncounted. #2102 (card #98) repaired docstring-only source adaptation and restored byte-identical full original regression; exact repaired native build succeeded, docs and overall workflow pending at observation. Independent replacement of historical unpublished #44 now has hosted proof evidence and exact byte-identical replacement source in draft #2105; upstream native build pending at observation, not recovered historical original proof or a new molecule. Earlier review observations remain historical; no new review counts inferred. Three drafts (#1687, #1846, #1847) reported not mergeable, not a diagnosed conflict. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 is historical and does not establish absence of renamed/private submissions. 49 verified targets are unclassified, not necessarily unsubmitted. Other original statements, source pins and evidence remain unchanged. Source match, prior proof receipt, current CI and review/merge are separate.",
+  "snapshot": "2026-12-31T23:08:23Z",
+  "scope": "The 2026-12-31 source/status recheck records 52 positive MEL source matches: 47 exact module-source matches and five adapted-source matches; 47 drafts, four open non-drafts, one merged. Prior dated observations remain historical unless explicitly updated. All previous 35 recorded PR heads/merge pins and dispositions rechecked unchanged at 21:57 UTC; all 35 recorded workflows pass. Fourteen additional full original-card matches #2089–#2104 have byte-identical focal source and carried tests/examples, including three relocated byte-identical causal-inference tests. All 14 exact native builds succeeded; five overall workflows successful (docs passed or skipped), nine docs/overall workflows pending at observation. #2097 (card #77) now restores full scope with exact TailMoments primary and test bytes plus adapted threshold-attainment companion and tests preserving the original public statements; focused strict audits and independent replay, native build, docs and overall exact-head workflow succeeded. #2102 (card #98) repaired docstring-only source adaptation and restored byte-identical full original regression; exact repaired native build succeeded, docs and overall workflow subsequently successful. Independent replacement of historical unpublished #44 now has hosted proof evidence and exact byte-identical replacement source in draft #2105; upstream native build pending at observation, not recovered historical original proof or a new molecule. Earlier review observations remain historical; no new review counts inferred. Three drafts (#1687, #1846, #1847) reported not mergeable, not a diagnosed conflict. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 is historical and does not establish absence of renamed/private submissions. 48 verified targets are unclassified, not necessarily unsubmitted. Other original statements, source pins and evidence remain unchanged. Source match, prior proof receipt, current CI and review/merge are separate.",
   "rows": [
     {
       "id": 3,
@@ -536,6 +536,36 @@
       "note": "Exact original primary source and MathEconLibTest/AssetPricing/CashStatePrices.lean blob c195985a53ab37bb39b8af7d803251b5fa3f514a at 6e68b49178a66608c09ca92ab3c2c26967afff09. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/52908094244/job/163798672039. Current exact PR-head native build 53042352724/job/164244589591 successful; docs job 164247596674 in progress; overall workflow in progress at observation. Original card scope: Finite linear state-price criteria with a traded normalized cash asset delivering one in every state for price one. Nonnegative normalized state prices exist iff no nonpositive-cost portfolio has strictly positive delivery in every state; strictly positive normalized prices characterize ordinary no-arbitrage. The weaker criterion also excludes strictly negative-cost, nonnegative delivery. A two-state boundary price (0,1) admits a free positive first-state claim and thus ordinary arbitrage, but no uniformly positive gain. Open draft, not merged."
     },
     {
+      "id": 77,
+      "repo": "matheconlib/matheconlib",
+      "number": 2097,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2097",
+      "source": "https://github.com/Svyable/matheconlib/blob/d94f656b22fee64e96e8eff7aeb202c6f0b509ea/MathEconLibExamples/AssetPricing/TailMoments.lean",
+      "revision": "d94f656b22fee64e96e8eff7aeb202c6f0b509ea",
+      "sourceBlob": "0a209b3b6767304e90e828eed374ba310a80f681",
+      "auditedBlob": "0a209b3b6767304e90e828eed374ba310a80f681",
+      "match": "adapted-source",
+      "mergedAt": null,
+      "note": "Full original card scope restored: exact primary TailMoments source and regression 363dcff20ba6199232edf87dbd8098bdf9846e79; adapted carried TailAttainment source and regression retain identical public statements tail_threshold_attained, equal_moments_distinct_tail and null_high_state. A local private threshold bound replaces the pending #2034 dependency, preserving the same finite attained capped optimum, threshold/tie/null-state controls and unequal optimal half-tail values for equal first/second moments. Original proof receipt 52901041041/job/163775628905; exact current focused receipt 53049222956/job/164267214799 successful, 3,405 native jobs, warning-fatal source/test, three named standard-only audits and both independent fresh replays of the adapted companion. Exact upstream workflow 53050423245/job/164271163157 successful; docs job 164273991376 and overall workflow successful. Open draft, not merged; no new public API carrier or novelty claim.",
+      "adaptedCompanions": [
+        {
+          "path": "MathEconLib/Probability/FinDist/TailAttainment.lean",
+          "source": "https://github.com/Svyable/matheconlib/blob/d94f656b22fee64e96e8eff7aeb202c6f0b509ea/MathEconLib/Probability/FinDist/TailAttainment.lean",
+          "auditedSource": "https://github.com/Svyable/matheconlib/blob/c7a7fbc912e6f36d0d8f9fe6bf5c3723bd4a4f4f/MathEconLib/Probability/FinDist/TailAttainment.lean",
+          "sourceBlob": "c9bba2bfd897eabca5b545107b37cd5fabb87f59",
+          "auditedBlob": "95c947c874d8b2fda6e474c688b22b3308b6db92"
+        },
+        {
+          "path": "MathEconLibTest/Probability/TailAttainment.lean",
+          "source": "https://github.com/Svyable/matheconlib/blob/d94f656b22fee64e96e8eff7aeb202c6f0b509ea/MathEconLibTest/Probability/TailAttainment.lean",
+          "auditedSource": "https://github.com/Svyable/matheconlib/blob/c7a7fbc912e6f36d0d8f9fe6bf5c3723bd4a4f4f/MathEconLibTest/Probability/TailAttainment.lean",
+          "sourceBlob": "96654bee07619035caf440fa9c71b5778a91b306",
+          "auditedBlob": "cdae389baff7864127f4f0877dbd7fc6bc688b34"
+        }
+      ]
+    },
+    {
       "id": 79,
       "repo": "matheconlib/matheconlib",
       "number": 2074,
@@ -687,7 +717,7 @@
       "auditedBlob": "5a9b739c5fe849a1c0d5b0c3a53b797852084645",
       "match": "adapted-source",
       "mergedAt": null,
-      "note": "Docstring-only adapted source: exact removal of the one added documentation comment for ActionFiberTransport.action reconstructs original source blob 5a9b739c5fe849a1c0d5b0c3a53b797852084645 without any proof or declaration change. Restored original exact regression blob 4ebef8218df4ceb7cfa975b19ee313d42b03bc37 at MathEconLibTest/DynamicProgramming/ActionFiberTransport.lean, including both missing action-lift and invariant deterministic selector counterexamples. Original card e0cde3ed78e84151ea9da347719d2b10ed3c72d9 verified at hosted run 52353067609. Previous incomplete head failed native documentation lint; repaired exact head native build 53043804158/job/164249425330 successful; docs job 164252479939 and overall workflow in progress at observation. Finite state-dependent feasible-action bijections, Bellman transport, no general invariant selector guarantee. Open draft, not merged."
+      "note": "Docstring-only adapted source: exact removal of the one added documentation comment for ActionFiberTransport.action reconstructs original source blob 5a9b739c5fe849a1c0d5b0c3a53b797852084645 without any proof or declaration change. Restored original exact regression blob 4ebef8218df4ceb7cfa975b19ee313d42b03bc37 at MathEconLibTest/DynamicProgramming/ActionFiberTransport.lean, including both missing action-lift and invariant deterministic selector counterexamples. Original card e0cde3ed78e84151ea9da347719d2b10ed3c72d9 verified at hosted run 52353067609. Previous incomplete head failed native documentation lint; repaired exact head native build 53043804158/job/164249425330 successful; docs job 164252479939 and overall workflow subsequently successful. Finite state-dependent feasible-action bijections, Bellman transport, no general invariant selector guarantee. Open draft, not merged."
     },
     {
       "id": 99,
