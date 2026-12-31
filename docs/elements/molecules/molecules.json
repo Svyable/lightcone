@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T08:00:56Z",
+  "snapshot": "2026-12-31T08:16:49Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -464,9 +464,17 @@
     {
       "id": 32,
       "title": "Leontief × Sherman–Morrison",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Two interacting Leontief coefficient cuts with an initially invertible system and stated nonzero feedback denominators: the exact two-by-two Woodbury inverse update equals the sequential update. Scalar cross-interaction accounts for lost downstream exposure; two-sector recycling control has standalone savings 3 versus simultaneous savings 2. The denominator alone does not certify productivity. This card independently passed native build, strict audits and three fresh replays; shared job is red due solely to separate #30/#41 build errors.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "5ec986f0d59a181565123158308b6c6d6f1c56d1",
+        "commit": "https://github.com/Svyable/matheconlib/commit/5ec986f0d59a181565123158308b6c6d6f1c56d1",
+        "source": "https://github.com/Svyable/matheconlib/blob/5ec986f0d59a181565123158308b6c6d6f1c56d1/MathEconLibExamples/Macroeconomics/LeontiefTwoCuts.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/5ec986f0d59a181565123158308b6c6d6f1c56d1/MathEconLibTest/Macroeconomics/LeontiefTwoCuts.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52927648804/job/163862533260",
+        "scope": "Exact verifier 2fda70f995f944c7c24c9aa916498dc8e0c64c31: #32 raw build/strict/audit/fresh all success, 22+10 named standard-only audits, three independent fresh replays (source, regression, audit). Exact production/test blobs e27ca20649e41b82b1eaed2dee962845aeb2f56e and 8226255c36b373b3bf0caf7bb209073c080a61e7. Uses existing Mathlib Woodbury, not a new inverse identity. Aggregate failure only #30/#41; both stay uncounted. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 33,
@@ -937,7 +945,7 @@
       "id": 65,
       "title": "Arrow × Condorcet",
       "status": "hosted-verified",
-      "result": "Absolute strict-majority triangles on ordinal domains exist iff all three cyclic rankings on some ordered triple are admitted; each triangle forces the three patterns through intersecting majority supporter sets, and three voters attain the minimum. On strict domains, absence of these patterns excludes majority cycles; odd strict electorates yield tournament transitivity. Ties and abstentions use absolute majority, not an unqualified transitivity claim. This card independently passed native build, strict audits and fresh replay; shared job is red solely because separate proposed #86 failed lint.",
+      "result": "Absolute strict-majority triangles on ordinal domains exist iff all three cyclic rankings on some ordered triple are admitted; each triangle forces the three patterns through intersecting majority supporter sets, and three voters attain the minimum. On strict domains, absence of these patterns excludes majority cycles; odd strict electorates yield tournament transitivity. Ties and abstentions use absolute majority, not an unqualified transitivity claim. This card independently passed native build, strict audits and fresh replay; shared job is red solely because the separate #86 leaf failed lint in that run; #86 has a later independent receipt.",
       "evidence": {
         "repo": "Svyable/matheconlib",
         "revision": "8808269ee261524ad4e0ef9546a769112abe3025",
@@ -945,7 +953,7 @@
         "source": "https://github.com/Svyable/matheconlib/blob/8808269ee261524ad4e0ef9546a769112abe3025/MathEconLibExamples/Choice/MajorityDomain.lean",
         "receipt": null,
         "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52925837524/job/163856612049",
-        "scope": "Exact combined verifier cd844213b87b070177be899dc85d726fd3c60774: ID65 raw outcome success, independent strict/audit/fresh PASS. 1,563 native jobs, warning-fatal single leaf, 20 named standard-only audits and one independent fresh replay. Exact source blob 5304fafeed6b5b762dd0b588425b0ecf809df3b4; individual 76c3a9aadff66ffe4c0754d98d4cb7b16b79dd7b. Native preference profile and classical Condorcet/Arrow; not a new impossibility theorem. This card independently passed native build, strict audits and fresh replay; shared job is red solely because separate proposed #86 failed lint. Held, no upstream disposition yet."
+        "scope": "Exact combined verifier cd844213b87b070177be899dc85d726fd3c60774: ID65 raw outcome success, independent strict/audit/fresh PASS. 1,563 native jobs, warning-fatal single leaf, 20 named standard-only audits and one independent fresh replay. Exact source blob 5304fafeed6b5b762dd0b588425b0ecf809df3b4; individual 76c3a9aadff66ffe4c0754d98d4cb7b16b79dd7b. Native preference profile and classical Condorcet/Arrow; not a new impossibility theorem. This card independently passed native build, strict audits and fresh replay; shared job is red solely because the separate #86 leaf failed lint in that run; #86 has a later independent receipt. Held, no upstream disposition yet."
       }
     },
     {
@@ -1252,9 +1260,17 @@
     {
       "id": 86,
       "title": "Wald × Farkas",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "For fixed candidate effect β in finite deterministic shared-intercept weak-IV moments, residuals dᵢ=mᵢ−βvᵢ admit a common intercept within heterogeneous radii rᵢ+λsᵢ iff pairwise compatibility holds. With positive scales, exact least nonnegative relaxation is max(0,maxᵢⱼ[(|dᵢ−dⱼ|−rᵢ−rⱼ)/(sᵢ+sⱼ)]); an attaining intercept and extremizing pair certify the boundary. No division by first-stage strength: zero-stage incompatible data can require radius one for every candidate. Not a sampling or confidence procedure.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "be806094a4a1b7ed01c479efb3e3af47ef604fc5",
+        "commit": "https://github.com/Svyable/matheconlib/commit/be806094a4a1b7ed01c479efb3e3af47ef604fc5",
+        "source": "https://github.com/Svyable/matheconlib/blob/be806094a4a1b7ed01c479efb3e3af47ef604fc5/MathEconLibExamples/Econometrics/WeakIVRadius.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/be806094a4a1b7ed01c479efb3e3af47ef604fc5/MathEconLib/ForMathlib/Order/WeightedIntervalRelaxation.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52927764370/job/163862883762",
+        "scope": "Exact verifier 66d7bc344113697efc95c9a197d7ba4bb6aa968c: 2,013 native jobs, both warning-fatal leaves,35 named standard-only audits and two independent fresh replays. Exact core/client blobs 6ea05b8838dcdb2ccc96f1734c7dc27c46f2fdaf and 23b65afa80b8a7260afb632c517f688e97060747. Fresh complete gate repaired the separate earlier lint failure. Classical finite interval intersection; no inferential or unrestricted IV identification claim. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 87,
@@ -1448,7 +1464,7 @@
       "id": 100,
       "title": "Pólya × Edmonds",
       "status": "hosted-verified",
-      "result": "Native finite matroid trial selection: a supplied greedy rejection trace certifies optimal additive weight over bases by layer-wise rank, with common offset and nonnegative layer increments. For strictly positive diagonal Gram matrices the log determinant is the additive log-diagonal objective, so the certificate also proves optimal determinant selection in that orthogonal setting. A nonorthogonal three-measurement example has greedy Gram determinant 9 versus 36 for another independent pair, even using log row norms. This card independently passed native build, strict audits and fresh replay; shared job is red solely because separate proposed #86 failed lint.",
+      "result": "Native finite matroid trial selection: a supplied greedy rejection trace certifies optimal additive weight over bases by layer-wise rank, with common offset and nonnegative layer increments. For strictly positive diagonal Gram matrices the log determinant is the additive log-diagonal objective, so the certificate also proves optimal determinant selection in that orthogonal setting. A nonorthogonal three-measurement example has greedy Gram determinant 9 versus 36 for another independent pair, even using log row norms. This card independently passed native build, strict audits and fresh replay; shared job is red solely because the separate #86 leaf failed lint in that run; #86 has a later independent receipt.",
       "evidence": {
         "repo": "Svyable/matheconlib",
         "revision": "8808269ee261524ad4e0ef9546a769112abe3025",
@@ -1456,7 +1472,7 @@
         "source": "https://github.com/Svyable/matheconlib/blob/8808269ee261524ad4e0ef9546a769112abe3025/MathEconLib/ForMathlib/TrialSelection.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/8808269ee261524ad4e0ef9546a769112abe3025/MathEconLibExamples/Econometrics/TrialSelection.lean",
         "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52925837524/job/163856612049",
-        "scope": "Exact combined verifier cd844213b87b070177be899dc85d726fd3c60774: ID100 raw outcome success, independent strict/audit/fresh PASS. 4,139 native jobs, both warning-fatal leaves, 30 named standard-only audits and two independent fresh replays. Exact core/client blobs 873c8b4fe19b389d9a6d124269f2133e583af7f9 and dd09db92496f425950aef0fa4070b2d2b4e59456; individual fc9dd6a954622a13f29549c7968e7162b6dcce25. Classical Edmonds matroid greedy mechanism; supplied certificate, not greedy implementation or unrestricted determinant optimality. This card independently passed native build, strict audits and fresh replay; shared job is red solely because separate proposed #86 failed lint. Held, no upstream disposition yet."
+        "scope": "Exact combined verifier cd844213b87b070177be899dc85d726fd3c60774: ID100 raw outcome success, independent strict/audit/fresh PASS. 4,139 native jobs, both warning-fatal leaves, 30 named standard-only audits and two independent fresh replays. Exact core/client blobs 873c8b4fe19b389d9a6d124269f2133e583af7f9 and dd09db92496f425950aef0fa4070b2d2b4e59456; individual fc9dd6a954622a13f29549c7968e7162b6dcce25. Classical Edmonds matroid greedy mechanism; supplied certificate, not greedy implementation or unrestricted determinant optimality. This card independently passed native build, strict audits and fresh replay; shared job is red solely because the separate #86 leaf failed lint in that run; #86 has a later independent receipt. Held, no upstream disposition yet."
       }
     }
   ]
