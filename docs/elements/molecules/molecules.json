@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T19:33:15Z",
+  "snapshot": "2026-12-31T19:56:45Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -810,7 +810,7 @@
     {
       "id": 55,
       "title": "Rochet × Afriat",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Fixed positive observation multipliers align Afriat inequalities to native Rochet report costs; concave envelope and explicit unscaled-cost mismatch.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -818,8 +818,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/0d44634ef820a791f58f10ca92cc63ca622d7ba0",
         "source": "https://github.com/Svyable/matheconlib/blob/0d44634ef820a791f58f10ca92cc63ca622d7ba0/MathEconLib/RevealedPreference/RochetBridge.lean",
         "receipt": null,
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53026248463/job/164191358082",
+        "scope": "Exact original pin rechecked by verifier e3a2297115c81c0cec68821d85c536abaf59b7e0: MOLECULE 55 EXACT PASS, 14 native/config/receipt pins, 4389 native jobs, warning-fatal production/example, 18 named standard-only audits and both independent fresh kernel replays. Exact production/example blobs 59a7f9b8beed7338ba468ee6220aebb73d19559b and 5ad7a104cafe8523abfd90b5cacc2e102f819673. Earlier local evidence retained as historical; hosted evidence tier strengthened, not a new molecule or upstream disposition."
       }
     },
     {
@@ -855,7 +855,7 @@
     {
       "id": 58,
       "title": "Holmström × Blackwell",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Refined performance reports preserve wage feasibility, incentive and participation constraints under a lift; rare-diagnostic bonus yields sharp implementability caps.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -863,14 +863,14 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/eeb8fdcd463f82f0d056687d6127ab2aae1f8585",
         "source": "https://github.com/Svyable/matheconlib/blob/eeb8fdcd463f82f0d056687d6127ab2aae1f8585/MathEconLib/ContractTheory/SignalRefinement.lean",
         "receipt": null,
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53026248463/job/164191358082",
+        "scope": "Exact original pin rechecked by verifier e3a2297115c81c0cec68821d85c536abaf59b7e0: MOLECULE 58 EXACT PASS, 14 native/config/receipt pins, 3411 native jobs, warning-fatal production/example, 27 named standard-only audits and both independent fresh kernel replays. Exact production/example blobs 7ae2728d55319c5ed6c34c1deba4ec7bf858b1c4 and 72b6897cadb674b62d065bd0aaadf2ddc36e9576. Earlier local evidence retained as historical; hosted evidence tier strengthened, not a new molecule or upstream disposition."
       }
     },
     {
       "id": 59,
       "title": "Hurwicz × Farkas",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Finite LP duality characterizes capped truthful payment feasibility by nonnegative weighted row obstructions, with optional individual rationality.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -878,8 +878,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/cdbbadef4a772f5d987be1c4f10bb54fed2da311",
         "source": "https://github.com/Svyable/matheconlib/blob/cdbbadef4a772f5d987be1c4f10bb54fed2da311/MathEconLib/Mechanism/CappedPayments.lean",
         "receipt": null,
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53026248463/job/164191358082",
+        "scope": "Exact original pin rechecked by verifier e3a2297115c81c0cec68821d85c536abaf59b7e0: MOLECULE 59 EXACT PASS, 14 native/config/receipt pins, 2417 native jobs, warning-fatal production/example, 22 named standard-only audits and both independent fresh kernel replays. Exact production/example blobs bd462d7147c1b6b511122aadab20b121bef1524b and dec328b13e6e31183a8c17d441a35e0cc5755ec6. Earlier local evidence retained as historical; hosted evidence tier strengthened, not a new molecule or upstream disposition."
       }
     },
     {
