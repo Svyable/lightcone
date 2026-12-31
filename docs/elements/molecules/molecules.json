@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T18:22:59Z",
+  "snapshot": "2026-12-31T18:52:05Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -840,7 +840,7 @@
     {
       "id": 57,
       "title": "Myerson × Topkis",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Posted-price strong-set and extremal monotonicity under margin-weighted increasing differences. Even native FOSD and regular discrete revenue polygons need not imply higher prices.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -848,8 +848,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/0acc1984d5633ef1231ea01d9d7dc5e9742b3fb1",
         "source": "https://github.com/Svyable/matheconlib/blob/0acc1984d5633ef1231ea01d9d7dc5e9742b3fb1/MathEconLib/ValueDistribution/PostedPriceMonotonicity.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/0acc1984d5633ef1231ea01d9d7dc5e9742b3fb1/docs/research/Molecule57Verification.md",
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53017105701/job/164160904637",
+        "scope": "Earlier local evidence: Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed. New shared hosted verifier 7b217658d3ec3dfd68674710d7e0ef6453c63ed5, exact original revision and 27 native/audit/receipt files verified: 5,645 native jobs, both leaves warning-fatal, 26 named standard-only audits and both independent fresh kernel replays. Actual MOLECULE 57 raw outcome success, aggregate workflow success. Production blob 510f5180c3cd3aac1f431d7ad2c02fe9b02b7930; test MathEconLibTest/ValueDistribution/PostedPriceMonotonicity.lean blob d0b1067e9996a678eabe895e6278235ab8963fbe. Original source and earlier local evidence preserved; evidence-tier promotion only, not new result or upstream mapping."
       }
     },
     {
@@ -1005,7 +1005,7 @@
     {
       "id": 68,
       "title": "Nash × Rosenthal",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Native finite atomic routing Rosenthal potential equals each unit mover’s cost change; joint moves require a signed interaction correction. Finite pure Nash exists; two deviations individually beneficial at the starting profile can jointly increase potential.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -1013,8 +1013,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/391008b6f3e209e66a7f7d45475fc4bb0ff999fd",
         "source": "https://github.com/Svyable/matheconlib/blob/391008b6f3e209e66a7f7d45475fc4bb0ff999fd/MathEconLib/GameTheory/Routing/AtomicPotential.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/391008b6f3e209e66a7f7d45475fc4bb0ff999fd/docs/verification/atomic-routing-potential.md",
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed.",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53017105701/job/164160904637",
+        "scope": "Earlier local evidence: Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed. New shared hosted verifier 7b217658d3ec3dfd68674710d7e0ef6453c63ed5, exact original revision and 7 native/audit/receipt files verified: 2,385 native jobs, both leaves warning-fatal, 31 named standard-only audits and both independent fresh kernel replays. Actual MOLECULE 68 raw outcome success, aggregate workflow success. Production blob 5ca6c761113cb3f3ff8b8f5941632e8de93968c9; test MathEconLibTest/GameTheory/AtomicRoutingPotential.lean blob f93fe836223b15ee6e6ea209a592de79ec8c308d. Original source and earlier local evidence preserved; evidence-tier promotion only, not new result or upstream mapping. Inherited Population donor documentation-style warnings, no target warning.",
         "note": "Receipt-only checkpoint; source unchanged from verified proof commit."
       }
     },
@@ -1081,7 +1081,7 @@
     {
       "id": 73,
       "title": "Markowitz × Black–Scholes",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Finite hedge residual Pythagorean gap, cash adjustment preserves variance but changes hedge cost, incomplete-market price counterexample.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -1089,8 +1089,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/cc05ed7d7288132afd281eef1b50d33380f3aa08",
         "source": "https://github.com/Svyable/matheconlib/blob/cc05ed7d7288132afd281eef1b50d33380f3aa08/MathEconLib/AssetMarket/HedgeResidual.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/cc05ed7d7288132afd281eef1b50d33380f3aa08/docs/verification/finite-hedge-residual.md",
-        "hostedRun": null,
-        "scope": "Local warning-fatal source, standard-only audit and independent target replay, documentation-only source-identical receipt where linked; no hosted/full fresh claim."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53017105701/job/164160904637",
+        "scope": "Earlier local evidence: Local warning-fatal source, standard-only audit and independent target replay, documentation-only source-identical receipt where linked; no hosted/full fresh claim. New shared hosted verifier 7b217658d3ec3dfd68674710d7e0ef6453c63ed5, exact original revision and 11 native/audit/receipt files verified: 4,801 native jobs, both leaves warning-fatal, 29 named standard-only audits and both independent fresh kernel replays. Actual MOLECULE 73 raw outcome success, aggregate workflow success. Production blob ea631cf89577686d83e6ef388812a5c42b056902; test MathEconLibTest/AssetMarket/HedgeResidual.lean blob 803b9f4a1236d022685cf9bc8bc91289e1362763. Original source and earlier local evidence preserved; evidence-tier promotion only, not new result or upstream mapping. Inherited FinDist.Basic deprecation warnings, no target warning."
       }
     },
     {
