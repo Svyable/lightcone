@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T04:41:53Z",
+  "snapshot": "2026-12-31T05:08:19Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -843,9 +843,17 @@
     {
       "id": 62,
       "title": "Gale–Shapley × Tarski",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Cross-market comparative deferred acceptance on a common contract carrier: buyers weakly reduce rejected sets and sellers weakly enlarge them, giving opposed coordinate inclusion and pointwise-order comparison in the native dual-product lattice. Substitutability propagates the order through every same-number round and to both least and greatest fixed points, including finite actual terminal states with differing stopping times. Actual stable contract outcomes can grow or shrink despite the ordered states; one-contract native examples refute either inclusion direction.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "27e690f64005399bf6b5df974adf2c65e3356ec7",
+        "commit": "https://github.com/Svyable/matheconlib/commit/27e690f64005399bf6b5df974adf2c65e3356ec7",
+        "source": "https://github.com/Svyable/matheconlib/blob/27e690f64005399bf6b5df974adf2c65e3356ec7/MathEconLibExamples/Matching/RejectionComparison.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/27e690f64005399bf6b5df974adf2c65e3356ec7/MathEconLibTest/Matching/RejectionComparison.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52904261843/job/163786161491",
+        "scope": "Exact verifier 09049aa1ce0ab66e5a0e5564596bb4ab54399aa9: 6,389 native build jobs, strict warning-fatal source/client, 27 named standard-only audits, both independent fresh replays; 14,641 exact comparison controls. Exact source/test blobs 8e2bd21cb1cc9955067884091ff3b39087645019 and 0b4456962254addc8727a5907f1a858704f409d7. Uses Scott Duke Kominers's existing native contracts operator and convergence, not a reproof of classical matching existence or a utility-preference or rejection-history monotonicity result. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 63,
@@ -1312,9 +1320,17 @@
     {
       "id": 99,
       "title": "Galois × Nash",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Finite homogeneous-action mixed Nash: payoff-preserving player and player-specific action permutations preserve independent expected payoffs and pure deviation gains. At an invariant incumbent, Nash is equivalent to nonpositive gains on any supplied representative set covering every player-action deviation orbit. Symmetric two-player anti-coordination has both asymmetric Nash equilibria and an invariant mixed Nash, but independently averaging the two asymmetric equilibrium marginals creates positive deviation gain 1/4.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "b2f5ca6ba2afc68476fac379a8d6a30da2cb8a01",
+        "commit": "https://github.com/Svyable/matheconlib/commit/b2f5ca6ba2afc68476fac379a8d6a30da2cb8a01",
+        "source": "https://github.com/Svyable/matheconlib/blob/b2f5ca6ba2afc68476fac379a8d6a30da2cb8a01/MathEconLib/GameTheory/Strategic/Mixed/SymmetryCertificate.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/b2f5ca6ba2afc68476fac379a8d6a30da2cb8a01/MathEconLibTest/GameTheory/MixedSymmetryCertificate.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52903390732/job/163783303899",
+        "scope": "Exact verifier 0ba4bf022158fc276fbd8e6b3b27033dea0ed900 checked semantic head b2f5ca6ba2afc68476fac379a8d6a30da2cb8a01: 6,143 native build jobs, strict warning-fatal source/client, 34 named standard-only audits, two independent fresh replays. Exact source/client blobs 3e84d7e0c25c3b16e7daf5fa993a3ecf71e94799 and 9827eae616e4dc690d9c4bc6682cb95e8aeb5f62. Native mixed strategy API; finite homogeneous actions, explicit payoff covariance and invariant law, orbit-cover hypothesis, no abstract group carrier or equilibrium existence claim. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 100,
