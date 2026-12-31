@@ -10,10 +10,11 @@ test("reject forged proof on proposed, duplicate IDs, unpinned links and hosted 
 
 import {validateLedger,dispositionCounts,filterDisposition} from "./upstream.mjs";
 const ledger=JSON.parse(readFileSync(new URL("./upstream.json",import.meta.url),"utf8"));
-test("reconciled 80 molecules and independent upstream disposition",()=>{
+test("reconciled 81 molecules and independent upstream disposition",()=>{
  assert.equal(validateLedger(ledger,data),ledger);
- const c=summarize(data.rows);assert.deepEqual(c,{total:100,verified:80,hosted:56,local:24,pinned:79,proposed:20});
- assert.deepEqual(dispositionCounts(ledger,data),{draft:13,open:4,merged:1,unclassified:62,proposed:20});
+ const c=summarize(data.rows);assert.deepEqual(c,{total:100,verified:81,hosted:57,local:24,pinned:80,proposed:19});
+ assert.deepEqual(dispositionCounts(ledger,data),{draft:13,open:4,merged:1,unclassified:63,proposed:19});
+ const row74=data.rows.find(r=>r.id===74);assert.equal(row74.status,"hosted-verified");assert.equal(row74.evidence.revision,"6e68b49178a66608c09ca92ab3c2c26967afff09");assert.match(row74.evidence.hostedRun,/52908094244\/job\/163798672039/);assert.match(row74.evidence.scope,/14 named standard-only audits and two independent fresh replays/);assert.match(row74.evidence.scope,/c195985a53ab37bb39b8af7d803251b5fa3f514a/);assert.equal(ledger.rows.some(r=>r.id===74),false);
  const row62=data.rows.find(r=>r.id===62);assert.equal(row62.status,"hosted-verified");assert.equal(row62.evidence.revision,"27e690f64005399bf6b5df974adf2c65e3356ec7");assert.match(row62.evidence.hostedRun,/52904261843\/job\/163786161491/);assert.match(row62.evidence.scope,/27 named standard-only audits, both independent fresh replays/);assert.match(row62.evidence.scope,/0b4456962254addc8727a5907f1a858704f409d7/);assert.equal(ledger.rows.some(r=>r.id===62),false);
  const row99=data.rows.find(r=>r.id===99);assert.equal(row99.status,"hosted-verified");assert.equal(row99.evidence.revision,"b2f5ca6ba2afc68476fac379a8d6a30da2cb8a01");assert.match(row99.evidence.hostedRun,/52903390732\/job\/163783303899/);assert.match(row99.evidence.scope,/34 named standard-only audits, two independent fresh replays/);assert.match(row99.evidence.scope,/9827eae616e4dc690d9c4bc6682cb95e8aeb5f62/);assert.equal(ledger.rows.some(r=>r.id===99),false);
  const row77=data.rows.find(r=>r.id===77);assert.equal(row77.status,"hosted-verified");assert.equal(row77.evidence.revision,"c7a7fbc912e6f36d0d8f9fe6bf5c3723bd4a4f4f");assert.match(row77.evidence.hostedRun,/52901041041\/job\/163775628905/);assert.match(row77.evidence.scope,/13 named standard-only audits and four independent fresh replays/);assert.match(row77.evidence.scope,/95c947c874d8b2fda6e474c688b22b3308b6db92/);assert.equal(ledger.rows.some(r=>r.id===77),false);
