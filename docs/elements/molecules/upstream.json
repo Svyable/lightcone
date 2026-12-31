@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T17:05:12Z",
-  "scope": "The 2026-12-31 source/status recheck records 25 positive MEL source matches: 23 exact module-source matches, two adapted-source matches; twenty drafts, four open non-drafts, one merged. All 24 previous source pins and dispositions rechecked unchanged. All 25 recorded PR-head Lean Action CI runs succeeded; #2076 and #2077 native build, environment linters and proof integrity succeeded, documentation jobs skipped. The 24 unmerged PRs have no submitted review at this observation (not a guarantee that no discussion or informal review occurred); the merged #1315 has two exact-head approvals. Three drafts (#1687, #1846, #1847) report not mergeable. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 is historical and does not establish absence of renamed/private submissions. 75 verified targets are unclassified, not necessarily unsubmitted. Original 100 target statements and source pins remain unchanged; three local proof records gained hosted receipts separately. Source match, prior proof receipt, current CI and review/merge are separate.",
+  "snapshot": "2026-12-31T18:22:59Z",
+  "scope": "The 2026-12-31 source/status recheck records 28 positive MEL source matches: 25 exact module-source matches and three adapted-source matches; 23 drafts, four open non-drafts, one merged. All prior 25 recorded PR heads/merge pins and dispositions remain unchanged, their recorded PR-head Lean Action CI runs succeeded. New #2079 (docstring-only adaptation independently replayed at the new pin) and #2080 have successful exact PR-head native CI; #2081 matches the original source exactly and its upstream native CI is pending at observation. Overall 27 recorded PR-head CI successes, one pending. Documentation jobs skipped for #2079/#2080. The 27 unmerged PRs have no submitted review at this observation (not a guarantee that no discussion or informal review occurred); the merged #1315 has two exact-head approvals. Three drafts (#1687, #1846, #1847) report not mergeable. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 is historical and does not establish absence of renamed/private submissions. 72 verified targets are unclassified, not necessarily unsubmitted. Original 100 target statements and source pins remain unchanged; six prior local records and three additional ones have gained hosted receipts separately. Source match, prior proof receipt, current CI and review/merge are separate.",
   "rows": [
     {
       "id": 4,
@@ -228,6 +228,20 @@
       "note": "All four original declaration signatures unchanged. Three proof bodies unchanged; reversal proof invokes newly factored corner_weight_threshold instead of inline algebra. Source changed, so the prior hosted receipt is not an exact receipt for this head. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52394974893 succeeded. GitHub currently reports not mergeable; rebase/conflict assessment is separate from the historical green run. CI was inspected, not rerun."
     },
     {
+      "id": 53,
+      "repo": "matheconlib/matheconlib",
+      "number": 2079,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2079",
+      "source": "https://github.com/Svyable/matheconlib/blob/cc71159c72dbc953a31807538ca549466115d474/MathEconLibExamples/Mechanism/DiscreteReserveStep.lean",
+      "revision": "cc71159c72dbc953a31807538ca549466115d474",
+      "sourceBlob": "cd74b1350d272027b394b6a649b0d6df4e5fd921",
+      "auditedBlob": "f02bf39922eabb2dcd347032a9993051fca70966",
+      "match": "adapted-source",
+      "mergedAt": null,
+      "note": "Docstring-only adapted source: the two original lines describing the atom/tie correction are replaced with nonnegativity conditional on 0 ≤ r; all code, theorem signatures, proof bodies, and example unchanged. Original audited blob f02bf39922eabb2dcd347032a9993051fca70966 differs; new blob cd74b1350d272027b394b6a649b0d6df4e5fd921 has a separate exact-head focused receipt 53012294537/job/164144852579: 3,429 native jobs, warning-fatal source and audit, 15 named standard-only axiom checks, independent fresh replay. Exact current upstream Lean Action CI 53013064035/job/164147431355 successful (native build; docs skipped). Tie correction identity for real reserves, nonnegative only if r ≥ 0. Comparison within stated two-bidder reserve family, not arbitrary optimal reserve or DSIC mechanism characterization. Draft, no submitted review or merge claim."
+    },
+    {
       "id": 54,
       "repo": "matheconlib/matheconlib",
       "number": 2055,
@@ -240,6 +254,34 @@
       "match": "exact-source",
       "mergedAt": null,
       "note": "Exact audited module bytes at source head, style-clean native focused run 52879252890 passed 14 named audits and both fresh replays. Upstream draft; full CI run 52880471478 separate, no merger or maintainer approval claim. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52880471478 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
+    },
+    {
+      "id": 62,
+      "repo": "matheconlib/matheconlib",
+      "number": 2080,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2080",
+      "source": "https://github.com/Svyable/matheconlib/blob/55c1cc7dc2bea6691ddec7c7bbe27bfb4dab7b7c/MathEconLibExamples/Matching/RejectionComparison.lean",
+      "revision": "55c1cc7dc2bea6691ddec7c7bbe27bfb4dab7b7c",
+      "sourceBlob": "8e2bd21cb1cc9955067884091ff3b39087645019",
+      "auditedBlob": "8e2bd21cb1cc9955067884091ff3b39087645019",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original source and test blobs at new draft head, test 0b4456962254addc8727a5907f1a858704f409d7. Prior focused run 52904261843/job/163786161491: 6,389 native jobs, both warning-fatal leaves, 27 named standard-only audits, both independent fresh replays. Exact current PR-head Lean Action CI 53014390892/job/164151854774 successful (native build; docs skipped). Native comparative availability operator under opposed rejection changes, not matching-outcome inclusion or a generic preference improvement claim. Draft; no submitted review, merge, or current-head independent fresh replay claim."
+    },
+    {
+      "id": 65,
+      "repo": "matheconlib/matheconlib",
+      "number": 2081,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2081",
+      "source": "https://github.com/Svyable/matheconlib/blob/847681f0313b89a17988e50bd47a7565bc9e5d2f/MathEconLibExamples/Choice/MajorityDomain.lean",
+      "revision": "847681f0313b89a17988e50bd47a7565bc9e5d2f",
+      "sourceBlob": "5304fafeed6b5b762dd0b588425b0ecf809df3b4",
+      "auditedBlob": "5304fafeed6b5b762dd0b588425b0ecf809df3b4",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original example blob at newly opened draft. Original focused shared run 52925837524/job/163856612049: ID65 individually raw success, 1,563 native jobs, warning-fatal source, 20 named standard-only audits and one independent fresh replay; aggregate failed in separate ID86 (later independently passed). Actual current exact PR-head native CI 53015890727 in progress at observation; source match is not current CI success. Classical restricted ordinal majority-domain acyclicity, not a new impossibility or general transitivity claim. Draft; no submitted review or merge."
     },
     {
       "id": 66,
