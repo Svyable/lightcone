@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T01:41:49Z",
-  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus nine later PRs, with seventeen source-inspected positive matches. All seventeen dispositions rechecked; #2055 added as an exact-source draft. #2045, #2051 and #2052 remain open non-draft on unchanged exact source heads after successful upstream CI. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
+  "snapshot": "2026-12-31T04:22:23Z",
+  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus ten later PRs, with eighteen source-inspected positive matches. Previous seventeen dispositions retained from the earlier snapshot; #2069 added as an exact-source draft. #2045, #2051 and #2052 remain open non-draft on unchanged exact source heads after successful upstream CI. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
   "rows": [
     {
       "id": 4,
@@ -240,6 +240,20 @@
       "match": "adapted-source",
       "mergedAt": null,
       "note": "All three original declaration statements and proof bodies unchanged. Added identifiedSet_coprod_eq_residual_iff between existing declarations. Source changed, so prior hosted receipt is not an exact receipt for this head."
+    },
+    {
+      "id": 92,
+      "repo": "matheconlib/matheconlib",
+      "number": 2069,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2069",
+      "source": "https://github.com/Svyable/matheconlib/blob/a8c6e16e2ebf0962fb459dc35eece4ed8b4423ed/MathEconLibExamples/DynamicProgramming/EqualityQueries.lean",
+      "revision": "a8c6e16e2ebf0962fb459dc35eece4ed8b4423ed",
+      "sourceBlob": "5b72046765c4a031bce4d080f6e08b63c4f41511",
+      "auditedBlob": "5b72046765c4a031bce4d080f6e08b63c4f41511",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "New exact-source draft; both source and test blob byte-identical to verified semantic revision 0561df6f. Test blob 1174481ed528ae85a16551bc26fd9efc9c9c5370. Prior exact focused hosted verification passed; new upstream native CI is separate and no merge claimed."
     }
   ]
 }

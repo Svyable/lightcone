@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T04:19:36Z",
+  "snapshot": "2026-12-31T04:22:23Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -1216,7 +1216,7 @@
         "source": "https://github.com/Svyable/matheconlib/blob/0561df6f974787d78801084e14ad882d151a32c3/MathEconLibExamples/DynamicProgramming/EqualityQueries.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/0561df6f974787d78801084e14ad882d151a32c3/MathEconLibTest/DynamicProgramming/EqualityQueries.lean",
         "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52897558872/job/163764252440",
-        "scope": "Exact hosted verifier 54b12cea; 6,375 native build jobs, both source and test warning-fatal, 37 named standard-only axiom audits and two independent fresh replays. Exact proof and test blobs 5b72046765c4a031bce4d080f6e08b63c4f41511 / 1174481ed528ae85a16551bc26fd9efc9c9c5370. Uses existing FinDist, explicit finite deterministic equality-query model; no arbitrary subset/noisy questions or general prefix-code optimality. Held, no upstream disposition yet."
+        "scope": "Exact hosted verifier 54b12cea; 6,375 native build jobs, both source and test warning-fatal, 37 named standard-only axiom audits and two independent fresh replays. Exact proof and test blobs 5b72046765c4a031bce4d080f6e08b63c4f41511 / 1174481ed528ae85a16551bc26fd9efc9c9c5370. Uses existing FinDist, explicit finite deterministic equality-query model; no arbitrary subset/noisy questions or general prefix-code optimality. Exact source/test match to new MEL draft #2069; no upstream merge or current upstream CI claim."
       }
     },
     {
