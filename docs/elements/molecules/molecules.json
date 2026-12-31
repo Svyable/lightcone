@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T06:32:59Z",
+  "snapshot": "2026-12-31T06:42:51Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -964,9 +964,17 @@
     {
       "id": 70,
       "title": "Shapley × Gale",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "In a finite housing market with strict rankings, shared endowment and unchanged outsider reports, every joint report that weakly benefits all deviators leaves the entire top-trading-cycles allocation unchanged, including outsiders. Thus weak improvement for all plus strict improvement for some is impossible; an earliest member of any nonempty coalition cannot strictly gain, and the singleton restriction gives nonbossiness. Without the all-member weak-gain premise, a losing helper can benefit another coalition member (native three-house example).",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "8b83681270d58d457b3923f8b8c481c421254177",
+        "commit": "https://github.com/Svyable/matheconlib/commit/8b83681270d58d457b3923f8b8c481c421254177",
+        "source": "https://github.com/Svyable/matheconlib/blob/8b83681270d58d457b3923f8b8c481c421254177/MathEconLib/Matching/HousingMarket/CoalitionIncentives.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/8b83681270d58d457b3923f8b8c481c421254177/MathEconLibTest/Matching/HousingMarketCoalition.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52318943216/job/161808401048",
+        "scope": "Recovered existing held fork #345 exact current draft head, not a new discovery. Exact checkout, 6,157 native build jobs, both warning-fatal leaves, 8 named standard-only audits and two independent fresh replays. Source/test blobs f6a5ec7b20f2761635bfd2feec66465dbf9b1a2b and 03a01eccbf9b210b5bd2cce49ef88b650e47093b. Native strict-core uniqueness credited to Arthur Freitas Ramos, David Barros Hulak and Ruy Jose Guerra Barretto de Queiroz; classical Bird, Takamiya and Sandholtz–Tai. Uses native coalition-endowment reassignment/strict ordinal ranks, not unrestricted utility transfer. Held on fork pending #955/#1590, no upstream disposition."
+      }
     },
     {
       "id": 71,
