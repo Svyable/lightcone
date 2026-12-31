@@ -1,8 +1,22 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T19:56:45Z",
-  "scope": "The 2026-12-31 source/status recheck records 30 positive MEL source matches: 27 exact module-source matches and three adapted-source matches; 25 drafts, four open non-drafts, one merged. All 30 recorded PR heads/merge pins and dispositions rechecked unchanged at 19:56 UTC. #2083 now has successful exact PR-head native build, with its docs job and overall workflow pending at observation. Overall 30 recorded native build successes, 29 completed successful workflows and one in progress. Earlier review observations remain historical; no new review counts inferred. Three drafts (#1687, #1846, #1847) report not mergeable. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 is historical and does not establish absence of renamed/private submissions. 70 verified targets are unclassified, not necessarily unsubmitted. Original 100 target statements and source pins remain unchanged; hosted evidence strengthened separately. Source match, prior proof receipt, current CI and review/merge are separate.",
+  "snapshot": "2026-12-31T20:48:33Z",
+  "scope": "The 2026-12-31 source/status recheck records 35 positive MEL source matches: 32 exact module-source matches and three adapted-source matches; 30 drafts, four open non-drafts, one merged. All previous 30 recorded PR heads/merge pins and dispositions rechecked unchanged at 20:48 UTC. The #2083 documentation job and full workflow now pass. New #2084–#2088 are five distinct original molecule cards with byte-identical production and test/example leaves; no duplicate activity or new molecule inferred. All five exact PR-head native builds succeeded; #2084 and #2085 also have successful documentation jobs and completed workflows; #2086, #2087 and #2088 docs and overall workflows in progress at observation. Overall 35 recorded exact native build successes, 32 completed successful workflows and three in progress. Earlier review observations remain historical; no new review counts inferred. Three drafts (#1687, #1846, #1847) reported not mergeable at the previous snapshot. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 is historical and does not establish absence of renamed/private submissions. 65 verified targets are unclassified, not necessarily unsubmitted. Original 100 target statements, source pins and hosted evidence are unchanged. Source match, prior proof receipt, current CI and review/merge are separate.",
   "rows": [
+    {
+      "id": 3,
+      "repo": "matheconlib/matheconlib",
+      "number": 2084,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2084",
+      "source": "https://github.com/Svyable/matheconlib/blob/5163169f429705e5ebd2ec3c0325c7e52a4bfa0a/MathEconLib/Matching/Classical/Marriage/InformationStability.lean",
+      "revision": "5163169f429705e5ebd2ec3c0325c7e52a4bfa0a",
+      "sourceBlob": "d2e1f4a15d4b95d43c3a6b68bc223d835e3fa38c",
+      "auditedBlob": "d2e1f4a15d4b95d43c3a6b68bc223d835e3fa38c",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact production and regression 9ed75f2b38a051c437238bccc5eac1d9a1baa93e match original card 73e013a1b3c4d72170fd19af65db54efcde6efd8. Original hosted focused receipt 52336257940/job/161867741544 successful. The original registry pin is unchanged. Current exact PR-head native build 53033160436/job/164214306707 successful; docs job 164216987698 and overall workflow successful. Finite public information, classical stability in all positive-mass states; deterministic fine-report policy from feasible garbling; revealed-market Gale–Shapley and null-state controls; opposite unique stable matchings need not share a pooled solution. Open draft, not merged."
+    },
     {
       "id": 4,
       "repo": "matheconlib/matheconlib",
@@ -58,6 +72,48 @@
       "match": "exact-source",
       "mergedAt": null,
       "note": "Exact audited module and test blobs at newly opened draft, original focused seven audits and fresh transitive replay. Full current upstream native CI separate. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52845957698 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
+    },
+    {
+      "id": 15,
+      "repo": "matheconlib/matheconlib",
+      "number": 2085,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2085",
+      "source": "https://github.com/Svyable/matheconlib/blob/83f2cb43d6416a8e3ca66110c267697217749d35/MathEconLib/Mechanism/ReportRefinement.lean",
+      "revision": "83f2cb43d6416a8e3ca66110c267697217749d35",
+      "sourceBlob": "06bc7811b7b4e9da243c99ecc639624255161722",
+      "auditedBlob": "06bc7811b7b4e9da243c99ecc639624255161722",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact production and example 61b0d436d99bc29006c196c60ca4fe86c871ff3e match original card 8bd8d275649486c598316c60283926dcc69e508d. Original shared hosted verifier 53004620115/job/164119064326 (ID15 individually exact raw PASS; 3,441 native jobs, 28 named standard-only audits and both independent fresh replays). Current exact PR-head native build 53033377112/job/164215051781 successful; docs job 164218451612 and overall workflow successful. Finite report refinement of a fixed native direct mechanism: coarse policy lifts, null cells give zero gain, strict cell-gain criterion and DSIC truthful upper bound; exact second-price example 0 versus 1/2. Not a mechanism redesign or unrestricted information result. Open draft, not merged."
+    },
+    {
+      "id": 18,
+      "repo": "matheconlib/matheconlib",
+      "number": 2086,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2086",
+      "source": "https://github.com/Svyable/matheconlib/blob/ecc122f0b776f43034a993d30466dee2015a1fb0/MathEconLib/ComparativeStatics/PosteriorTopkis.lean",
+      "revision": "ecc122f0b776f43034a993d30466dee2015a1fb0",
+      "sourceBlob": "63701cb248d14e0e1be547e0051583adaab9ba40",
+      "auditedBlob": "63701cb248d14e0e1be547e0051583adaab9ba40",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact production and regression 4a05b928a5ded5a2fcee6cf85d00711337ac3acb match original card dd190302cae114e4d6c7facd353a0cd5854140f3. Original hosted focused receipt 52357801897/job/161941684705 successful. The original registry pin is unchanged. Current exact PR-head native build 53033707655/job/164216129723 successful; docs job 164219264804 and overall workflow in progress at observation. Finite-state posterior FOSD plus statewise increasing differences and supermodularity give monotone extremal optimizers under the stated existence/order hypotheses; FOSD-alone counterexample. No unconditional monotonicity or distribution-free optimizer existence. Open draft, not merged."
+    },
+    {
+      "id": 19,
+      "repo": "matheconlib/matheconlib",
+      "number": 2087,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2087",
+      "source": "https://github.com/Svyable/matheconlib/blob/76fa04ae498442a7cdefbc81ada6b96a78b78acd/MathEconLib/Welfare/PublicInformation.lean",
+      "revision": "76fa04ae498442a7cdefbc81ada6b96a78b78acd",
+      "sourceBlob": "5e3d4f28c8c20dc6d80082ed8780047187614f45",
+      "auditedBlob": "5e3d4f28c8c20dc6d80082ed8780047187614f45",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact production and regression b7b7d461ebd76a2fc50662b2b7f8921908fcd089 match original card 2f190ecee8c423155fd94e3cb13db954b311af8f. Original hosted focused receipt 52340570173/job/161882546000 successful. The original registry pin is unchanged. Current exact PR-head native build 53033866338/job/164216635855 successful; docs job 164220183996 and overall workflow in progress at observation. Finite public signals and common decision policies: regret nonnegative and zero iff simultaneous individual optima, deterministic refinement and stochastic garbling feasibility with stated finite action conditions. Binary conflicting objectives can prevent common attainment; not a claim that all Pareto-efficient choices jointly attain each individual's maximum. Open draft, not merged."
     },
     {
       "id": 23,
@@ -228,6 +284,20 @@
       "note": "Exact production and regression blobs match verified source 5bfe48dd; test c5b2002ad3676873bbf663bbfcebc8cd977a45c4. Prior focused run 52921721808/job/163843186922: 5,507 native jobs, both warning-fatal leaves, 62 named standard-only audits and separate fresh replays. Current exact-head upstream Lean Action CI 52999814308 completed success (native build, linters and proof integrity; docs skipped); no merge or current-head fresh replay claim."
     },
     {
+      "id": 42,
+      "repo": "matheconlib/matheconlib",
+      "number": 2088,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2088",
+      "source": "https://github.com/Svyable/matheconlib/blob/a316405e276e5f4ef62fa78e2f3881566bc82fb1/MathEconLib/Welfare/FloorSum.lean",
+      "revision": "a316405e276e5f4ef62fa78e2f3881566bc82fb1",
+      "sourceBlob": "bd6aaaa2df07cf886d3f939b020eacf79d2f239b",
+      "auditedBlob": "bd6aaaa2df07cf886d3f939b020eacf79d2f239b",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact production and regression 85fa5c4eb5b568109d1981b73268b2dd794e11ff match original card b98d6c6c43731d235a97ccd853aa458e7ef1e7c3. Original hosted focused receipt 52338641029/job/161875895716 successful. The original registry pin is unchanged. Current exact PR-head native build 53033972563/job/164216986224 successful; docs job 164220344520 and overall workflow in progress at observation. Finite nonempty feasible allocations and finite nonempty agents, preference represented as utility: maximize minimum welfare, then total welfare among tied floor maximizers. Weak Pareto and Pareto-undominated refined choices; floor-only tied dominated control. No unrestricted Rawls welfare theorem or global existence. Open draft, not merged."
+    },
+    {
       "id": 46,
       "repo": "matheconlib/matheconlib",
       "number": 1846,
@@ -393,7 +463,7 @@
       "auditedBlob": "fadd95b5f00a04ad2fd6bc54655b1e0e15172b1a",
       "match": "exact-source",
       "mergedAt": null,
-      "note": "Exact source and regression a82fd9032c8e6c31c7d3e657f4fef50e6ec093f2 match original card pin 2f0bc86ac657d814de3c04e170e1cd1f94dcb1b4. Original focused run 52422742888/job/162162489141 verified 6,387 native jobs, warning-fatal source/test, 14 named standard-only audits and both independent fresh replays. Exact PR-head native build 53025632504/job/164189347324 successful; documentation job 164192215732 and overall workflow still in progress at the 19:56 UTC observation. This supersedes the earlier pending native build observation, not a claim that the overall workflow completed. Positive event masses required; no estimation, KL, or null-event claim. Open draft, not merged."
+      "note": "Exact source and regression a82fd9032c8e6c31c7d3e657f4fef50e6ec093f2 match original card pin 2f0bc86ac657d814de3c04e170e1cd1f94dcb1b4. Original focused run 52422742888/job/162162489141 verified 6,387 native jobs, warning-fatal source/test, 14 named standard-only audits and both independent fresh replays. Exact PR-head native build 53025632504/job/164189347324 successful; documentation job 164192215732 and overall workflow now successful at the 20:48 UTC observation. Earlier pending snapshots superseded. Positive event masses required; no estimation, KL, or null-event claim. Open draft, not merged."
     },
     {
       "id": 92,
