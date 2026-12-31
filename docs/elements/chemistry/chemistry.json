@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T15:37:01Z",
+  "snapshot": "2026-12-31T15:47:13Z",
   "title": "Chemistry Molecules — first research cohort",
   "sourceSnapshots": [
     {
@@ -24,8 +24,6 @@
     "Equilibria & electrochemistry"
   ],
   "calibrationQueue": [
-    "CHEM-006",
-    "CHEM-002",
     "CHEM-004",
     "CHEM-015",
     "CHEM-007",
@@ -33,7 +31,9 @@
     "CHEM-022",
     "CHEM-017",
     "CHEM-023",
-    "CHEM-025"
+    "CHEM-025",
+    "CHEM-005",
+    "CHEM-024"
   ],
   "disclaimer": "Research targets are not proofs. Verified rows require linked source and verification receipt; registered upstream adoption, held native proof and empirical validity are separate. No claim of historical novelty. Queue for future calibration is not a proof count.",
   "rows": [
@@ -87,10 +87,10 @@
         "Positive moments",
         "Vandermonde"
       ],
-      "status": "written",
-      "target": "For a finite positive measure on unit complex phases supported on k distinct phases, complex moments m0..mk determine it uniquely among all finite positive measures on the circle; k samples can fail.",
-      "hypotheses": "Known relaxation correction, coherent complex samples at uniform cadence, positive weights, distinct sampled phases; identify them only modulo cadence aliases.",
-      "falsifier": "Two different rotations of the uniform k-gon have the same moments m0..m(k−1). No claim for signed weights or continuous frequency without alias control.",
+      "status": "verified",
+      "target": "Known common nonzero FID envelope: k+1 complex samples at j=0,…,k determine a finite phase-mass function supported on at most k distinct unit phases against any finite nonnegative competitor. Every k≥1 admits two rotated k-gons indistinguishable for j=0,…,k−1. Supplemental exact result: unknown common positive damping radius and masses are identified when both nonzero positive-mass supports have at most k atoms.",
+      "hypotheses": "Uniform coherent cadence, unit-circle sampled phases, true mass supported on ≤k atoms, competing finite nonnegative weights, common known nonzero envelope for the primary theorem. Unknown radius result assumes both nonzero nonnegative laws and support ≤k with positive shared radii; no unwrapped frequency, noisy superresolution or unequal damping claim.",
+      "falsifier": "Verified two rotated regular k-gons have equal first k moments and unequal moment k. For unknown radius, the rotated-polygon construction with the first k moments also permits radius ambiguity.",
       "sources": [
         {
           "repo": "FormalChem/FormalChem",
@@ -107,15 +107,41 @@
           "label": "Native finite Fourier identities",
           "source": "https://github.com/Svyable/WaveLib/blob/13031d2eba67ec6b6e348e7ae48918126acedb89/WaveLib/Seed/NativeFourier.lean",
           "blob": "48b774666aa874b75db95590d79ffe3dd6bde775"
+        },
+        {
+          "repo": "Svyable/WaveLib",
+          "revision": "60b1bb3c35d0cae0a04c548adf1c8a64f1de6eac",
+          "path": "WaveLib/PositivePhaseMomentsSharp.lean",
+          "label": "Verified all-k sharp sample count",
+          "source": "https://github.com/Svyable/WaveLib/blob/60b1bb3c35d0cae0a04c548adf1c8a64f1de6eac/WaveLib/PositivePhaseMomentsSharp.lean",
+          "blob": "829000240227a0fca2843ba6c5b4ce8087411a56"
+        },
+        {
+          "repo": "Svyable/WaveLib",
+          "revision": "60b1bb3c35d0cae0a04c548adf1c8a64f1de6eac",
+          "path": "WaveLib/PositivePhaseDamping.lean",
+          "label": "Verified supplemental common damping identification",
+          "source": "https://github.com/Svyable/WaveLib/blob/60b1bb3c35d0cae0a04c548adf1c8a64f1de6eac/WaveLib/PositivePhaseDamping.lean",
+          "blob": "17a11825a6bccdcfefd15e4b2c43231504c4dd26"
         }
       ],
       "destination": "FormalChem spectroscopy companion using Mathlib polynomial/Vandermonde; WaveLib application, no dependency on unmerged chemistry source",
       "consumer": "Positive-component spectral reconstruction from FID",
-      "attribution": "Classical positive trigonometric moment problem / Carathéodory–Fejér and Vandermonde.",
-      "overlap": "Existing written research direction, not a new proof; coordinate any active NMR inversion owner before implementation.",
-      "proof": null,
+      "attribution": "Carathéodory–Fejér and Vandermonde moment determinacy; Yang–Xie arXiv:1605.02431. TauCeti already proves stronger measure-level positive Toeplitz moment uniqueness (source roadmap pin 4439b07132087ce79efeeea6c9398909eb6a6baf). Classical mathematics, no novelty claim.",
+      "overlap": "Recovered existing WaveLib native proof; do not duplicate. FormalChem SpinEcho motivation only, no cross-toolchain native import asserted. Supplementary damping depth is part of this card, not another counted molecule.",
+      "proof": {
+        "repo": "Svyable/WaveLib",
+        "revision": "60b1bb3c35d0cae0a04c548adf1c8a64f1de6eac",
+        "path": "WaveLib/PositivePhaseMoments.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/Svyable/WaveLib/blob/60b1bb3c35d0cae0a04c548adf1c8a64f1de6eac/WaveLib/PositivePhaseMoments.lean",
+        "blob": "7149089e827742e777567cff592e3bc09eb45d87",
+        "run": "https://github.com/Svyable/WaveLib/actions/runs/52636155392/job/162886298145",
+        "scope": "Historical exact Lean 4.36 / Mathlib fc4f59e5: 4,331 native jobs, all three source leaves warning-fatal, 24 named standard-only/axiom-free audits, fresh independent replay of PositivePhaseDamping and PositivePhaseMomentsSharp. The older written note's 'uncompiled' label is superseded by this exact successful receipt; no direct FormalChem bridge or current-toolchain recheck.",
+        "adoption": "Recovered hosted-verified held historical WaveLib source, not asserted merged or registered upstream."
+      },
       "proposal": null,
-      "sketch": "Let p(z)=∏(z−z_i). Moments through order k and their conjugates determine ∫|p|²; it is zero for the k-atom law. Positivity forces every alternative atom into the zeros. Vandermonde moments determine the weights."
+      "sketch": null
     },
     {
       "id": "CHEM-003",
@@ -165,10 +191,10 @@
         "Differentiation",
         "Inverse problem"
       ],
-      "status": "proposed",
-      "target": "Recover Δ²=g″(0) and τ=−g″(0)/g‴(0+) from the native Kubo phase g for Δ,τ>0; two distinct positive parameter pairs cannot produce the same relaxation curve.",
-      "hypotheses": "Stationary exponential frequency modulation, single correlation time, no population relaxation, positive Δ and τ.",
-      "falsifier": "Δ=0 gives g≡0 for all τ; third derivative of even extension at 0 must be one-sided.",
+      "status": "written",
+      "target": "Known normalized dipole amplitudes at positive times t and 2t determine both Kubo parameters uniquely for Δ,τ>0. Set g=−log(normalized amplitude), u=t/τ and f(u)=e^(−u)−1+u; g(2t)/g(t)=2+(1−e^(−u))²/f(u), strictly increasing in τ with range (2,4). Then Δ=√(g(t)/(τ² f(t/τ))). The derivative-at-zero identities also identify Δ² and τ.",
+      "hypotheses": "Stationary exponential frequency modulation, single correlation time τ>0, Δ>0, no population relaxation; coherent real dipole amplitude with known nonzero initial normalization, exact observations at t>0 and 2t. Range (2,4) is open, not including singular limits.",
+      "falsifier": "One positive-time normalized observation is insufficient: every positive τ admits a matching positive Δ. At Δ=0 the curve is constant for all τ. Unknown amplitude requires time-zero normalization; derivative of the even extension must be right-sided where relevant.",
       "sources": [
         {
           "repo": "FormalChem/FormalChem",
@@ -182,10 +208,10 @@
       "destination": "FormalChem.SpectroscopyAndPhotochemistry.LineShapeIdentification",
       "consumer": "Distinguish fast and slow fluctuation models from ideal short-time data",
       "attribution": "Kubo, J. Phys. Soc. Japan 9 (1954), 935–944.",
-      "overlap": "Forward derivatives/limits already native; new endpoint is exact parameter recovery, not numerical stability.",
+      "overlap": "Forward Kubo line-shape derivatives/limits already native. Exact two-time inverse is a new written chemistry client, no duplicate branch found in bounded public search; scope/owner approval before proof.",
       "proof": null,
       "proposal": null,
-      "sketch": null
+      "sketch": "Write h=1−e^(−u), f=u−h>0. Then f(2u)=2 f(u)+h². The derivative of h²/f equals 2h e^(−u)(u−sinh u)/f²<0 for u>0. Limits are 2 as u→∞ and 4 as u↓0 (using f(u)~u²/2 and h~u). Hence the ratio has a unique interior inverse; recover Δ from g(t). Independent numerical sanity check at 10,001 log-spaced u∈[10⁻³,100] found no range or monotonicity violation; this is not Lean verification."
     },
     {
       "id": "CHEM-005",
@@ -235,10 +261,10 @@
         "Units",
         "Rank"
       ],
-      "status": "proposed",
-      "target": "Typed path length × concentration × molar absorptivity produces dimensionless absorbance; under coherent units recover scalar optical-depth additivity and full-column-rank inversion unchanged.",
-      "hypotheses": "Homogeneous dilute non-scattering monochromatic model, positive path length, coherent unit scales, full rank only for full concentration recovery. Distinguish natural optical depth from base-10 absorbance by the ln(10) conversion.",
-      "falsifier": "Zero path length or identical absorptivity columns makes inverse nonunique; reject dimension-incompatible inputs.",
+      "status": "verified",
+      "target": "Dimensioned path length, concentration and molar attenuation yield dimensionless optical depth with coherent-unit scalar evaluation, path additivity and native decadic Beer–Lambert conversion. Exact single-channel and transmittance inversion; the supplied typed multichannel recovery uses native full-column-rank OLS.",
+      "hypotheses": "Homogeneous dilute non-scattering monochromatic model, coherent unit scales, nonzero attenuation/path for scalar inversion and positive path plus injective absorptivity matrix for full mixture inversion. Distinguish natural optical depth and base-10 absorbance by ln(10).",
+      "falsifier": "Verified zero path or zero attenuation gives noninjective scalar forward law; full mixture inversion requires full rank.",
       "sources": [
         {
           "repo": "FormalChem/FormalChem",
@@ -268,8 +294,18 @@
       "destination": "FormalChem.AnalyticalChemistry.BeerLambert companion, reusable chains per maintainer design",
       "consumer": "Unit-safe spectrometer calibration and multi-component absorbance",
       "attribution": "Beer–Lambert law and native quantity conventions.",
-      "overlap": "Roadmap TASK-44; no public claim was found in issue search; maintainer scope required before proof.",
-      "proof": null,
+      "overlap": "Recovered earlier TASK-44 held native solution, not new proof. Current upstream roadmap still open. Older integrated candidate passed native source/repository checks but final corpus export refused incomplete independent semantic metadata; current v0.12.0 rebase and maintainer scope/registration are outstanding. Do not repeat source proof or edit catalog before approval.",
+      "proof": {
+        "repo": "Svyable/FormalChem",
+        "revision": "51b9005774a44451a182a7ac094d1eea2deb59e1",
+        "path": "FormalChem/AnalyticalChemistry/BeerLambertQuantities.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/Svyable/FormalChem/blob/51b9005774a44451a182a7ac094d1eea2deb59e1/FormalChem/AnalyticalChemistry/BeerLambertQuantities.lean",
+        "blob": "c5da0e79139c30dbb887cd51a65d4fde17de33f9",
+        "run": "https://github.com/Svyable/FormalChem/actions/runs/52332219244/job/161853941988",
+        "scope": "Historical Lean 4.36, Mathlib fc4f59e5, chemlib 7bf6c287: 8,012 native jobs, warning-fatal leaf, 17 named standard-only audits and independent fresh kernel replay passed. Byte-identical older held integration 492bee63 passed full native/repository checks; final corpus exporter failed for missing independent semantic metadata in run 52335248901. Current Lean 4.37.1 / chemlib v0.35.0 compatibility not reverified.",
+        "adoption": "Historical hosted-verified held TASK-44 source; do not infer upstream merge, registered status, or maintainer scope approval."
+      },
       "proposal": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/roadmap/open_tasks.yaml",
       "sketch": null
     },
@@ -307,9 +343,9 @@
       "destination": "FormalChem.AnalyticalChemistry.PhotometricInterval",
       "consumer": "Instrument reports exact concentration range, no division by near-zero reading",
       "attribution": "Beer–Lambert inverse and interval monotonicity.",
-      "overlap": "Distinct from existing first-order error curve minima and film #198 raw-noise model.",
+      "overlap": "Distinct from existing first-order error curve minima and film #198 raw-noise model. Svyable's older held roadmap proposal TASK-48 (db0b3c2a) asks finite log-ratio error bounds, not the exact feasible interval and unbounded endpoint; no actual proof source for this full scope found. Coordinate that prior proposal before implementation.",
       "proof": null,
-      "proposal": null,
+      "proposal": "https://github.com/Svyable/FormalChem/blob/db0b3c2aa62b3cd8b4e461abc41971a13d4367b8/roadmap/open_tasks.yaml",
       "sketch": null
     },
     {

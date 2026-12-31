@@ -13,16 +13,16 @@ try{
     await page.getByRole('link',{name:/Chemistry Molecules/}).click();
     await page.waitForURL('**/elements/chemistry/');
     await page.locator('#chem-shown').filter({hasText:'25 of 25 research targets'}).waitFor();
-    assert.equal(await page.locator('#count-verified').textContent(),'5');
+    assert.equal(await page.locator('#count-verified').textContent(),'7');
     assert.equal(await page.locator('.chem-card').count(),25);
-    assert.equal(await page.locator('.chem-proof').count(),5);
-    assert.equal(await page.locator('.chem-unverified').count(),20);
+    assert.equal(await page.locator('.chem-proof').count(),7);
+    assert.equal(await page.locator('.chem-unverified').count(),18);
     await page.locator('#chem-status').selectOption('verified');
-    assert.equal(await page.locator('.chem-card').count(),5);
+    assert.equal(await page.locator('.chem-card').count(),7);
     await page.locator('#chem-clear').click();
     await page.locator('#chem-queue').check();
     assert.equal(await page.locator('.chem-card').count(),10);
-    assert.equal(await page.locator('.chem-card').first().getAttribute('id'),'CHEM-006');
+    assert.equal(await page.locator('.chem-card').first().getAttribute('id'),'CHEM-004');
     await page.locator('#chem-clear').click();
     await page.locator('#chem-search').fill('CHEM-014');
     assert.equal(await page.locator('.chem-card').count(),1);
@@ -42,5 +42,5 @@ try{
   assert.equal(await failure.locator('#count-total').textContent(),'—');
   assert.equal(await failure.locator('.chem-card').count(),0);
   await failure.close();
-  console.log('CHEMISTRY_MOLECULES_ENTRYPOINT_PASS 25 IDs, five verified receipts, desktop/mobile, queue, shareable query and missing-data controls');
+  console.log('CHEMISTRY_MOLECULES_ENTRYPOINT_PASS 25 IDs, seven verified receipts, desktop/mobile, queue, shareable query and missing-data controls');
 }finally{await browser.close()}
