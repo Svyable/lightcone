@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T07:25:29Z",
+  "snapshot": "2026-12-31T07:48:12Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -127,9 +127,17 @@
     {
       "id": 9,
       "title": "Coase × Leontief",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Fixed productive nonnegative Leontief technology and fixed final demand: organization-boundary fees are charged on actual intermediate input volumes. Net savings from changing organizational partition are exactly embodied interface gains dotted with final demand; dominance for every nonnegative demand holds iff every embodied gain component is nonnegative. Any negative component supplies a feasible unit-demand counterexample. A two-sector example shows integration can dominate despite a costly interface or reverse by demand.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "942a539ccd3d01fdd518983f27d75b021093538a",
+        "commit": "https://github.com/Svyable/matheconlib/commit/942a539ccd3d01fdd518983f27d75b021093538a",
+        "source": "https://github.com/Svyable/matheconlib/blob/942a539ccd3d01fdd518983f27d75b021093538a/MathEconLibExamples/Macroeconomics/OrganizationExposure.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/942a539ccd3d01fdd518983f27d75b021093538a/MathEconLibTest/Macroeconomics/OrganizationExposure.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52923746582/job/163849817528",
+        "scope": "Exact combined verifier e4ec9f7341096e2c523407f18774ec2b8efa6f4c: 3,647 native jobs, both warning-fatal leaves, 21 named standard-only audits and two independent fresh replays. Production/test blobs d88646a8700f496d5b41eb469c2e89eb1eda01f8 and 55747adbf95d355aeb44f610a5dd5d0e401b32fd; individual 38de45411c25ab2679ac817a5ae952fa38117aa4. Native Coase organization-boundary and Leontief output models; no endogenous prices, capacity, or changing technology. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 10,
@@ -672,9 +680,17 @@
     {
       "id": 48,
       "title": "Farkas × Koopmans",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "For a feasible nonnegative activity incumbent under finitely many linear resource constraints, weak output efficiency is equivalent to nonnegative nonzero supporting output weights; strong output efficiency is equivalent to strictly positive supporting output weights. Native finite LP proofs use bounded auxiliary objectives without globally bounding the activity set. An indivisible three-plan efficient point lacks supporting weights, and a zero weight can conceal domination even in a linear activity model.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "082f437626f150ff78070b01b5535b000e79bf53",
+        "commit": "https://github.com/Svyable/matheconlib/commit/082f437626f150ff78070b01b5535b000e79bf53",
+        "source": "https://github.com/Svyable/matheconlib/blob/082f437626f150ff78070b01b5535b000e79bf53/MathEconLibExamples/Process/ActivityEfficiency.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/082f437626f150ff78070b01b5535b000e79bf53/MathEconLibTest/Process/ActivityEfficiency.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52923259967/job/163848191205",
+        "scope": "Exact combined verifier 4968eb29c8945803ada0efcb57f1713abdf2e371: 2,375 native jobs, both warning-fatal leaves, 14 named standard-only audits and two independent fresh replays. Exact production/test blobs 4ad50f7477253408cbc75eaf29786095f55d15d7 and 394e2b3c992fff85382395a8100833cdc34e99de; individual source 4f2ccc046c7115f761411b233294f0f85287cba8. Strict positive support uses finite polyhedral structure, not mere convexity. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 49,
@@ -927,9 +943,17 @@
     {
       "id": 66,
       "title": "Arrow × Blackwell",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "With fixed cardinal score, a feasible optimal decision on each refined posterior weakly dominates a shared action on its mixture. Pooled ordinal robustness across all positive statewise rescalings and all ordinal representations holds iff the incumbent maximizes on each positive-mass state across the menu; null states require no such condition. Two equivalent statewise rankings reverse pooled choices, and a reported-score example admits profitable ordinal-preserving overstatement.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "082f437626f150ff78070b01b5535b000e79bf53",
+        "commit": "https://github.com/Svyable/matheconlib/commit/082f437626f150ff78070b01b5535b000e79bf53",
+        "source": "https://github.com/Svyable/matheconlib/blob/082f437626f150ff78070b01b5535b000e79bf53/MathEconLib/Welfare/OrdinalInformation.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/082f437626f150ff78070b01b5535b000e79bf53/MathEconLibTest/Welfare/OrdinalInformation.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52923259967/job/163848191205",
+        "scope": "Exact combined verifier 4968eb29c8945803ada0efcb57f1713abdf2e371: 3,405 native jobs, both warning-fatal leaves, 19 named standard-only audits and two independent fresh replays. Exact production/test blobs 1390d6f3fe9380b4f5a8e9e2344d5092b39999dd and d188367f38988021980968a693ee12ec62cbd36b; individual source 08cb7f2dcd386410bfc0637e6ed01e6992dbebd2. Uses native FinDist, preference representation and finite mixture; no interpersonal cardinal welfare or Arrow-impossibility claim. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 67,
@@ -1115,9 +1139,17 @@
     {
       "id": 79,
       "title": "Merton × Bellman",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Finite wealth-dependent affordable investment menus and monotone consumption utility, with next-state rows independent of the current quote: native stochastic Bellman value is monotone in purchase prices, giving exact interval endpoints and high-price optimal rules feasible at every lower quote. With stable menus, Lipschitz utility gives a finite-horizon price-error tariff; arbitrarily small price increases can delete a profitable investment and cause a value cliff.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "942a539ccd3d01fdd518983f27d75b021093538a",
+        "commit": "https://github.com/Svyable/matheconlib/commit/942a539ccd3d01fdd518983f27d75b021093538a",
+        "source": "https://github.com/Svyable/matheconlib/blob/942a539ccd3d01fdd518983f27d75b021093538a/MathEconLibExamples/AssetPricing/DiscreteInvestmentPrice.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/942a539ccd3d01fdd518983f27d75b021093538a/MathEconLibTest/Decision/DiscreteInvestmentPrice.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52923746582/job/163849817528",
+        "scope": "Exact combined verifier e4ec9f7341096e2c523407f18774ec2b8efa6f4c: 3,683 native jobs, both warning-fatal leaves, 35 named standard-only audits and two independent fresh replays. Production/test blobs d2e7fa615cd2d75fc831f61dec331fceb6cd6223 and 36281e8298f859ddec0de92be9ef7af9dd3455a1; individual 42ddb747a4f9b6a237640f97f0a9acdf5714325d. Finite discrete model, not continuous-time Merton or quote-dependent returns. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 80,
