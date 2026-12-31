@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T07:48:12Z",
+  "snapshot": "2026-12-31T08:00:56Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -936,9 +936,17 @@
     {
       "id": 65,
       "title": "Arrow × Condorcet",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Absolute strict-majority triangles on ordinal domains exist iff all three cyclic rankings on some ordered triple are admitted; each triangle forces the three patterns through intersecting majority supporter sets, and three voters attain the minimum. On strict domains, absence of these patterns excludes majority cycles; odd strict electorates yield tournament transitivity. Ties and abstentions use absolute majority, not an unqualified transitivity claim. This card independently passed native build, strict audits and fresh replay; shared job is red solely because separate proposed #86 failed lint.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "8808269ee261524ad4e0ef9546a769112abe3025",
+        "commit": "https://github.com/Svyable/matheconlib/commit/8808269ee261524ad4e0ef9546a769112abe3025",
+        "source": "https://github.com/Svyable/matheconlib/blob/8808269ee261524ad4e0ef9546a769112abe3025/MathEconLibExamples/Choice/MajorityDomain.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52925837524/job/163856612049",
+        "scope": "Exact combined verifier cd844213b87b070177be899dc85d726fd3c60774: ID65 raw outcome success, independent strict/audit/fresh PASS. 1,563 native jobs, warning-fatal single leaf, 20 named standard-only audits and one independent fresh replay. Exact source blob 5304fafeed6b5b762dd0b588425b0ecf809df3b4; individual 76c3a9aadff66ffe4c0754d98d4cb7b16b79dd7b. Native preference profile and classical Condorcet/Arrow; not a new impossibility theorem. This card independently passed native build, strict audits and fresh replay; shared job is red solely because separate proposed #86 failed lint. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 66,
@@ -1439,9 +1447,17 @@
     {
       "id": 100,
       "title": "Pólya × Edmonds",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Native finite matroid trial selection: a supplied greedy rejection trace certifies optimal additive weight over bases by layer-wise rank, with common offset and nonnegative layer increments. For strictly positive diagonal Gram matrices the log determinant is the additive log-diagonal objective, so the certificate also proves optimal determinant selection in that orthogonal setting. A nonorthogonal three-measurement example has greedy Gram determinant 9 versus 36 for another independent pair, even using log row norms. This card independently passed native build, strict audits and fresh replay; shared job is red solely because separate proposed #86 failed lint.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "8808269ee261524ad4e0ef9546a769112abe3025",
+        "commit": "https://github.com/Svyable/matheconlib/commit/8808269ee261524ad4e0ef9546a769112abe3025",
+        "source": "https://github.com/Svyable/matheconlib/blob/8808269ee261524ad4e0ef9546a769112abe3025/MathEconLib/ForMathlib/TrialSelection.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/8808269ee261524ad4e0ef9546a769112abe3025/MathEconLibExamples/Econometrics/TrialSelection.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52925837524/job/163856612049",
+        "scope": "Exact combined verifier cd844213b87b070177be899dc85d726fd3c60774: ID100 raw outcome success, independent strict/audit/fresh PASS. 4,139 native jobs, both warning-fatal leaves, 30 named standard-only audits and two independent fresh replays. Exact core/client blobs 873c8b4fe19b389d9a6d124269f2133e583af7f9 and dd09db92496f425950aef0fa4070b2d2b4e59456; individual fc9dd6a954622a13f29549c7968e7162b6dcce25. Classical Edmonds matroid greedy mechanism; supplied certificate, not greedy implementation or unrestricted determinant optimality. This card independently passed native build, strict audits and fresh replay; shared job is red solely because separate proposed #86 failed lint. Held, no upstream disposition yet."
+      }
     }
   ]
 }
