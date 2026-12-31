@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T17:32:58Z",
+  "snapshot": "2026-12-31T17:57:26Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -397,7 +397,7 @@
     {
       "id": 27,
       "title": "Bellman × Kolmogorov",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Law-dependent mixing aggregates a fine randomized policy while preserving projected next-state law and expected Bellman score. One common coarse policy need not work for all initial laws.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -405,8 +405,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/298a339615f26495a6573fe4462917b31051074a",
         "source": "https://github.com/Svyable/matheconlib/blob/298a339615f26495a6573fe4462917b31051074a/MathEconLib/DynamicProgramming/AggregationMixedPolicy.lean",
         "receipt": null,
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53009405690/job/164135152983",
+        "scope": "Earlier local evidence: Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed. New shared hosted verifier 260427b386c36ca2de1d79584a4e8db7bb947704, exact original revision and 19 native/audit files verified: 3,693 native jobs, both leaves warning-fatal, 17 named standard-only audits and both independent fresh kernel replays. Actual MOLECULE 27 raw outcome success, aggregate workflow success. Production blob bc2ad34870bedfc0a2185e1e28f98af3e17e1719; test MathEconLibTest/DynamicProgramming/AggregationMixedPolicy.lean blob 60887b2831a11c3e31138e8e49cc6462aee675a8. Original source and earlier local evidence preserved; evidence-tier promotion only, not new result or upstream mapping."
       }
     },
     {
@@ -592,7 +592,7 @@
     {
       "id": 40,
       "title": "Coase × Hotelling",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Bargained resource retiming: physical surplus and transferable compensation under explicit transaction losses and finite constraints.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -600,8 +600,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/4548e2b7b4ae34faa5214c33307d1f5f0632c876",
         "source": "https://github.com/Svyable/matheconlib/blob/4548e2b7b4ae34faa5214c33307d1f5f0632c876/MathEconLibExamples/Resources/BargainedRetiming.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/4548e2b7b4ae34faa5214c33307d1f5f0632c876/docs/research/bargained-retiming.md",
-        "hostedRun": null,
-        "scope": "Local warning-fatal source, standard-only audit and independent target replay, documentation-only source-identical receipt where linked; no hosted/full fresh claim."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53009405690/job/164135152983",
+        "scope": "Earlier local evidence: Local warning-fatal source, standard-only audit and independent target replay, documentation-only source-identical receipt where linked; no hosted/full fresh claim. New shared hosted verifier 260427b386c36ca2de1d79584a4e8db7bb947704, exact original revision and 13 native/audit files verified: 2,131 native jobs, both leaves warning-fatal, 15 named standard-only audits and both independent fresh kernel replays. Actual MOLECULE 40 raw outcome success, aggregate workflow success. Production blob ebe9583e70fcceb011a5f26b6b4129da48f22800; test MathEconLibTest/Resources/BargainedRetiming.lean blob d34e347e5e1f049bd3997c15f56311c1c3ff6ca7. Original source and earlier local evidence preserved; evidence-tier promotion only, not new result or upstream mapping."
       }
     },
     {
@@ -659,7 +659,7 @@
     {
       "id": 45,
       "title": "Samuelson × Farkas",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Native finite LP for nonrival public-good provision: attaining primal and dual, exact welfare loss and sum of marginal access prices plus capacity premium.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -667,8 +667,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/7b6540a3c3adb2b741c218ce91af2c43e391f01f",
         "source": "https://github.com/Svyable/matheconlib/blob/7b6540a3c3adb2b741c218ce91af2c43e391f01f/MathEconLibExamples/Choice/SharedPublicGood.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/7b6540a3c3adb2b741c218ce91af2c43e391f01f/docs/research/Molecule45Verification.md",
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53009405690/job/164135152983",
+        "scope": "Earlier local evidence: Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed. New shared hosted verifier 260427b386c36ca2de1d79584a4e8db7bb947704, exact original revision and 5 native/audit files verified: 2,373 native jobs, both leaves warning-fatal, 40 named standard-only audits and both independent fresh kernel replays. Actual MOLECULE 45 raw outcome success, aggregate workflow success. Production blob cc1136df15d91cdf43a6b49a51685810ec097165; test MathEconLibTest/Optimization/SharedPublicGood.lean blob 1fc67d5662064b25b659c0fd1fe16f9f5f9a0e68. Original source and earlier local evidence preserved; evidence-tier promotion only, not new result or upstream mapping."
       }
     },
     {
