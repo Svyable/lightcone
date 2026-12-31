@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T19:56:45Z",
+  "snapshot": "2026-12-31T21:15:48Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -900,7 +900,7 @@
     {
       "id": 61,
       "title": "Gale–Shapley × Hall",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Hall conditions after terminal stable-matching rejections characterize left coverage. Initial acceptable-graph Hall can hold while no stable full cover exists.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -908,8 +908,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/23f071e0328d45b77ebaf9458f33595018fe4ebd",
         "source": "https://github.com/Svyable/matheconlib/blob/23f071e0328d45b77ebaf9458f33595018fe4ebd/MathEconLib/Matching/Classical/Marriage/Hall.lean",
         "receipt": null,
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53037615034/job/164228999487",
+        "scope": "Exact original pin rechecked by verifier f8004adc67ff9e288b96327f5a78a3e989446d93: MOLECULE 61 EXACT PASS, 32 native/config/receipt pins, 2481 native jobs, warning-fatal production/example, 27 named standard-only audits and both independent fresh kernel replays. Exact production/example blobs 0e3da67b88d3a617dd8210a14a2279666ae71c88 and a111115e71a9d6d743033a309a46f99ef5e7b68e. Earlier local evidence retained as historical; hosted evidence tier strengthened, not a new molecule or upstream disposition."
       }
     },
     {
@@ -990,7 +990,7 @@
     {
       "id": 67,
       "title": "Nash × Monderer–Shapley",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Strict gain above one-sided potential error prevents repeated profiles, bounds improvement length, and gives restricted-menu regret ε+δ; sharp finite controls.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -998,8 +998,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/25c6850e2e05dfb12161ed8aba2c49e4ad737347",
         "source": "https://github.com/Svyable/matheconlib/blob/25c6850e2e05dfb12161ed8aba2c49e4ad737347/MathEconLib/GameTheory/Strategic/PotentialImprovement.lean",
         "receipt": null,
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53037615034/job/164228999487",
+        "scope": "Exact original pin rechecked by verifier f8004adc67ff9e288b96327f5a78a3e989446d93: MOLECULE 67 EXACT PASS, 9 native/config/receipt pins, 2089 native jobs, warning-fatal production/test, 15 named standard-only audits and both independent fresh kernel replays. Exact production/test blobs 9fdcd4c3f83190852e2f34673643c0c49a412576 and 4e9dd219489e7695d45c8f7329a13c67d2eb1dba. Earlier local evidence retained as historical; hosted evidence tier strengthened, not a new molecule or upstream disposition."
       }
     },
     {
