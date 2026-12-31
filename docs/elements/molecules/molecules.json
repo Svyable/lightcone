@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T08:42:19Z",
+  "snapshot": "2026-12-31T09:00:08Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -1427,9 +1427,17 @@
     {
       "id": 96,
       "title": "Markov × Maxwell",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "For a finite Markov chain, detailed balance is equivalent to weighted self-adjointness and implies stationarity. Under balance the bilinear Dirichlet form equals expected continuation drift; its diagonal is half the expected squared edge increment. Zero energy is exactly constancy along positive-flow paths, and under balance exactly harmonicity on positive-mass states. Disconnected reversible pairs need not share one constant; a stationary directed three-cycle need not be reversible; zero-mass states need not be harmonic. Classical reversible-chain network mathematics, not a physical Maxwell law or a new discovery.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "9e575026bb7fccbb562e4a667c158c8eb0120c07",
+        "commit": "https://github.com/Svyable/matheconlib/commit/9e575026bb7fccbb562e4a667c158c8eb0120c07",
+        "source": "https://github.com/Svyable/matheconlib/blob/9e575026bb7fccbb562e4a667c158c8eb0120c07/MathEconLibExamples/DynamicProgramming/ReversibleNetwork.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/9e575026bb7fccbb562e4a667c158c8eb0120c07/MathEconLibTest/DynamicProgramming/ReversibleNetwork.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52934412634/job/163884886762",
+        "scope": "Exact verifier 5343bf5b048137a5cddc2d12f708fbfc559310a8: 3,401 native jobs, both leaves warning-fatal, 19 named standard-only audits and two independent fresh replays. Production blob bff8cbae687deb296aa2a6d0f157c287601eccca preserved from the original owner's source; independently corrected regression fixture only, test blob 14b0c496a1ef869ecefae1c0ddea01228ebe8aac. Recovered existing theorem, no duplicate credit or upstream disposition inferred."
+      }
     },
     {
       "id": 97,
