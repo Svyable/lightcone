@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T06:42:51Z",
+  "snapshot": "2026-12-31T07:03:29Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -441,9 +441,17 @@
     {
       "id": 31,
       "title": "Farkas × Leontief",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Finite capped input-output targets with nonnegative capacities: a phase-I LP scales prescribed material deliveries by a common factor between zero and one. Native mixed LP duality gives either an attaining feasible plan or a strict resource/material price obstruction, including singular technology matrices. Material prices are signed because balance constraints are equalities. A two-sector target requires exactly six external resource units; capacity five is infeasible, with a strict supporting price certificate.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "1327e4209b1eb466f87366a98db291bd09677ee2",
+        "commit": "https://github.com/Svyable/matheconlib/commit/1327e4209b1eb466f87366a98db291bd09677ee2",
+        "source": "https://github.com/Svyable/matheconlib/blob/1327e4209b1eb466f87366a98db291bd09677ee2/MathEconLibExamples/Macroeconomics/LeontiefTarget.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/1327e4209b1eb466f87366a98db291bd09677ee2/MathEconLibTest/Macroeconomics/LeontiefTarget.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52917682134/job/163830047147",
+        "scope": "Exact combined semantic head 1327e4209b1eb466f87366a98db291bd09677ee2 checked by workflow-only verifier a186228413762fdd0a3f9878b16c8b913022d97d: 4,151 native build jobs, both warning-fatal leaves, 24 named standard-only audits and two independent fresh replays. Exact source/test blobs a01a23c35aa6fd513f4b7298a2014c51b23adb36 and 1535302592bb251b936dd9a479da68ede02420a0, individual semantic donor d728d9675476c1fc90f74bcab9be32f13a3e54d9. Classical phase-I construction using Toda's Farkas infrastructure and native mixed LP; no novelty or upstream merge claim. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 32,
@@ -1225,9 +1233,17 @@
     {
       "id": 89,
       "title": "Hansen × Farkas",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Exact compatibility of finite latent population moment bands: one native probability law must satisfy all exact moments, interval bounds and total mass one. Mixed LP feasibility holds iff every valid supporting-price bill is nonnegative; a strictly negative bill certifies infeasibility. Three latent scores 0,1,2 with mean one admit distinct target masses 0 and 1/2, whereas imposing mean one and mean at least two is incompatible. Distinguishes infeasibility from underidentification.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "1327e4209b1eb466f87366a98db291bd09677ee2",
+        "commit": "https://github.com/Svyable/matheconlib/commit/1327e4209b1eb466f87366a98db291bd09677ee2",
+        "source": "https://github.com/Svyable/matheconlib/blob/1327e4209b1eb466f87366a98db291bd09677ee2/MathEconLib/Identification/MomentBands.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/1327e4209b1eb466f87366a98db291bd09677ee2/MathEconLibTest/Identification/MomentBands.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52917682134/job/163830047147",
+        "scope": "Exact combined semantic head 1327e4209b1eb466f87366a98db291bd09677ee2 checked by workflow-only verifier a186228413762fdd0a3f9878b16c8b913022d97d: 3,411 native build jobs, both warning-fatal leaves, 18 named standard-only audits plus an exact private helper audit and two independent fresh replays. Source/test blobs 70632ccf3eaaa907c6fece0968efa11f942290b8 and c0beb32b874692eef2340961c7f1b73744e70aee, individual semantic donor e2e71695931e8365b5738ec6b2761d7d722da5b8. Finite population moments, not asymptotic inference or sampling; uses Toda's Farkas and mixed LP APIs. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 90,
