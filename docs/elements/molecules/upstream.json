@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T21:15:48Z",
-  "scope": "The 2026-12-31 source/status recheck records 35 positive MEL source matches: 32 exact module-source matches and three adapted-source matches; 30 drafts, four open non-drafts, one merged. All 35 recorded PR heads/merge pins and dispositions rechecked unchanged at 21:15 UTC. #2086, #2087 and #2088 documentation jobs and overall workflows now successful; all 35 recorded exact native builds and overall workflows succeeded. The five recently mapped #2084–#2088 are distinct original molecule cards with byte-identical production and test/example leaves; no duplicate activity or new molecule inferred. Earlier review observations remain historical; no new review counts inferred. Three drafts (#1687, #1846, #1847) report not mergeable, not a diagnosed conflict. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 is historical and does not establish absence of renamed/private submissions. 65 verified targets are unclassified, not necessarily unsubmitted. Original 100 target statements and source pins remain unchanged; hosted evidence strengthened separately. Source match, prior proof receipt, current CI and review/merge are separate.",
+  "snapshot": "2026-12-31T22:00:21Z",
+  "scope": "The 2026-12-31 source/status recheck records 51 positive MEL source matches: 47 exact module-source matches and four adapted-source matches; 46 drafts, four open non-drafts, one merged. All previous 35 recorded PR heads/merge pins and dispositions rechecked unchanged at 21:57 UTC; all 35 recorded workflows pass. Fourteen additional full original-card matches #2089–#2104 have byte-identical focal source and carried tests/examples, including three relocated byte-identical causal-inference tests. All 14 exact native builds succeeded; five overall workflows successful (docs passed or skipped), nine docs/overall workflows pending at observation. #2097 (card #77) omits the original threshold-attainment source and regression and remains uncounted. #2102 (card #98) repaired docstring-only source adaptation and restored byte-identical full original regression; exact repaired native build succeeded, docs and overall workflow pending at observation. Independent replacement of historical unpublished #44 now has hosted proof evidence and exact byte-identical replacement source in draft #2105; upstream native build pending at observation, not recovered historical original proof or a new molecule. Earlier review observations remain historical; no new review counts inferred. Three drafts (#1687, #1846, #1847) reported not mergeable, not a diagnosed conflict. The bounded prior census of 494 authored changed-file lists, ten later PRs, and 74 unclassified public MEL-backed source paths on main 22e5498540 is historical and does not establish absence of renamed/private submissions. 49 verified targets are unclassified, not necessarily unsubmitted. Other original statements, source pins and evidence remain unchanged. Source match, prior proof receipt, current CI and review/merge are separate.",
   "rows": [
     {
       "id": 3,
@@ -298,6 +298,20 @@
       "note": "Exact production and regression 85fa5c4eb5b568109d1981b73268b2dd794e11ff match original card b98d6c6c43731d235a97ccd853aa458e7ef1e7c3. Original hosted focused receipt 52338641029/job/161875895716 successful. The original registry pin is unchanged. Current exact PR-head native build 53033972563/job/164216986224 successful; docs job 164220344520 and overall workflow successful at 21:15 UTC observation. Finite nonempty feasible allocations and finite nonempty agents, preference represented as utility: maximize minimum welfare, then total welfare among tied floor maximizers. Weak Pareto and Pareto-undominated refined choices; floor-only tied dominated control. No unrestricted Rawls welfare theorem or global existence. Open draft, not merged."
     },
     {
+      "id": 44,
+      "repo": "matheconlib/matheconlib",
+      "number": 2105,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2105",
+      "source": "https://github.com/Svyable/matheconlib/blob/63407008fd083690b908e5ab331e1a7e27f7113a/MathEconLibExamples/Choice/SenRights.lean",
+      "revision": "63407008fd083690b908e5ab331e1a7e27f7113a",
+      "sourceBlob": "526660310301dc84b50cf0ab9c2b7cc102871b30",
+      "auditedBlob": "526660310301dc84b50cf0ab9c2b7cc102871b30",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact primary source and regression blob 4c4db5402fc2ed2ea1a10e2b75616cfa32ebed8a match the independently rebuilt replacement card source pin 01be2cd189d6c92994c4bf3834707285b4db58e4, not the historical unpublished original. Original replacement hosted receipt 53042030947/job/164243524747 successful, 6381 native jobs, strict source/test, 25 named standard-only audits and both independent fresh replays. Current exact upstream PR-head native workflow 53044696343/job/164252350818 in progress at observation. Source match independent of upstream native CI; draft, not merged. Fixed profile only; no historical novelty claim."
+    },
+    {
       "id": 46,
       "repo": "matheconlib/matheconlib",
       "number": 1846,
@@ -310,6 +324,48 @@
       "match": "adapted-source",
       "mergedAt": null,
       "note": "All four original declaration signatures unchanged. Three proof bodies unchanged; reversal proof invokes newly factored corner_weight_threshold instead of inline algebra. Source changed, so the prior hosted receipt is not an exact receipt for this head. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52394974893 succeeded. GitHub currently reports not mergeable; rebase/conflict assessment is separate from the historical green run. CI was inspected, not rerun."
+    },
+    {
+      "id": 47,
+      "repo": "matheconlib/matheconlib",
+      "number": 2089,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2089",
+      "source": "https://github.com/Svyable/matheconlib/blob/6868a45b8df7f64f3591f944039890a6d0d0e88d/MathEconLib/Competition/PigouCompensation.lean",
+      "revision": "6868a45b8df7f64f3591f944039890a6d0d0e88d",
+      "sourceBlob": "87bb9b284cf2235c17a3ab2fcafefe37176ef116",
+      "auditedBlob": "87bb9b284cf2235c17a3ab2fcafefe37176ef116",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source and MathEconLibExamples/Competition/PigouCompensation.lean blob 7e9abd91e90881e29b258980af859b4d46494664 at 00fea5c49b7d4667c7a8ab591a996fc89d23e2e7. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/53023329048/job/164181641440. Current exact PR-head native build 53041634248/job/164242242603 successful; docs job 164245458568 successful; overall workflow successful. Original card scope: Balanced transfers require exactly the sum of positive deficits when the aggregate floor is affordable. A finite compensation cap can exclude a welfare-improving expansion; at the exact threshold a strict Pareto improvement is feasible. Open draft, not merged."
+    },
+    {
+      "id": 51,
+      "repo": "matheconlib/matheconlib",
+      "number": 2090,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2090",
+      "source": "https://github.com/Svyable/matheconlib/blob/0a21740f3c4c06c754491c2e93e0007c1aae1332/MathEconLib/Competition/Cournot/Pigou.lean",
+      "revision": "0a21740f3c4c06c754491c2e93e0007c1aae1332",
+      "sourceBlob": "6fbcf363d3b9f0d53aa711ac5410859a51ab205a",
+      "auditedBlob": "6fbcf363d3b9f0d53aa711ac5410859a51ab205a",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source and MathEconLibExamples/Competition/CournotPigou.lean blob b30dcd7bf45ac1316fa6131ffdb1969e846cb45f at 3d3c554c74024c5de74d5eb62deb9439442f35a2. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/52407108242. Current exact PR-head native build 53041903948/job/164243111351 successful; docs job 164246295537 in progress; overall workflow in progress at observation. Original card scope: Joint correction for market power and pollution τ*=d−bq*; exact welfare loss under pollution-only correction and numerical subsidy boundary. Open draft, not merged."
+    },
+    {
+      "id": 52,
+      "repo": "matheconlib/matheconlib",
+      "number": 2091,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2091",
+      "source": "https://github.com/Svyable/matheconlib/blob/fb6ed5474cdc97e5e81423ea5dd4be1761641995/MathEconLib/Competition/Cournot/Stackelberg.lean",
+      "revision": "fb6ed5474cdc97e5e81423ea5dd4be1761641995",
+      "sourceBlob": "d30a08003078fde57d7e3264ea2155532a68134b",
+      "auditedBlob": "d30a08003078fde57d7e3264ea2155532a68134b",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source and MathEconLibTest/Competition/Stackelberg.lean blob e4c35b38c0156341de3305b6fd9dfb58195f2bd4 at d11d1e9429e9420e5127bd4fb38ef7de207c448a. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/52418710547. Current exact PR-head native build 53041981216/job/164243373296 successful; docs job 164246578980 in progress; overall workflow in progress at observation. Original card scope: Global clipped follower reaction and leader commitment for continuous nonnegative output under native untruncated affine inverse demand; exact Cournot-relative gain d²/(72b), follower loss 7d²/(144b), welfare gain 7d²/(288b), with shutdown and off-path price truncation falsifier. Open draft, not merged."
     },
     {
       "id": 53,
@@ -340,6 +396,48 @@
       "note": "Exact audited module bytes at source head, style-clean native focused run 52879252890 passed 14 named audits and both fresh replays. Upstream draft; full CI run 52880471478 separate, no merger or maintainer approval claim. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52880471478 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
+      "id": 55,
+      "repo": "matheconlib/matheconlib",
+      "number": 2092,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2092",
+      "source": "https://github.com/Svyable/matheconlib/blob/275dfe8e9621f67fa5f5c40d6718ce335e729f86/MathEconLib/RevealedPreference/RochetBridge.lean",
+      "revision": "275dfe8e9621f67fa5f5c40d6718ce335e729f86",
+      "sourceBlob": "59a7f9b8beed7338ba468ee6220aebb73d19559b",
+      "auditedBlob": "59a7f9b8beed7338ba468ee6220aebb73d19559b",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source and MathEconLibExamples/Mechanism/AfriatRochet.lean blob 5ad7a104cafe8523abfd90b5cacc2e102f819673 at 0d44634ef820a791f58f10ca92cc63ca622d7ba0. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/53026248463/job/164191358082. Current exact PR-head native build 53042048119/job/164243577766 successful; docs job 164246434634 in progress; overall workflow in progress at observation. Original card scope: Fixed positive observation multipliers align Afriat inequalities to native Rochet report costs; concave envelope and explicit unscaled-cost mismatch. Open draft, not merged."
+    },
+    {
+      "id": 58,
+      "repo": "matheconlib/matheconlib",
+      "number": 2093,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2093",
+      "source": "https://github.com/Svyable/matheconlib/blob/a7362cdad370e09c6f29a8b8fe28d07150149e29/MathEconLib/ContractTheory/SignalRefinement.lean",
+      "revision": "a7362cdad370e09c6f29a8b8fe28d07150149e29",
+      "sourceBlob": "7ae2728d55319c5ed6c34c1deba4ec7bf858b1c4",
+      "auditedBlob": "7ae2728d55319c5ed6c34c1deba4ec7bf858b1c4",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source and MathEconLibExamples/ContractTheory/SignalRefinement.lean blob 72b6897cadb674b62d065bd0aaadf2ddc36e9576 at eeb8fdcd463f82f0d056687d6127ab2aae1f8585. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/53026248463/job/164191358082. Current exact PR-head native build 53042161413/job/164243948423 successful; docs job 164247235669 in progress; overall workflow in progress at observation. Original card scope: Refined performance reports preserve wage feasibility, incentive and participation constraints under a lift; rare-diagnostic bonus yields sharp implementability caps. Open draft, not merged."
+    },
+    {
+      "id": 60,
+      "repo": "matheconlib/matheconlib",
+      "number": 2094,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2094",
+      "source": "https://github.com/Svyable/matheconlib/blob/54075c62efb804519ca80eb178a2a17b4a718acd/MathEconLibExamples/Mechanism/SecondPriceNash.lean",
+      "revision": "54075c62efb804519ca80eb178a2a17b4a718acd",
+      "sourceBlob": "c21897850c97e030c0774d339c7401f742efbaa3",
+      "auditedBlob": "c21897850c97e030c0774d339c7401f742efbaa3",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source at 5a4a981f8964df9fcda0d9ee04d7e5d5240f32ab. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/53023329048/job/164181641440. Current exact PR-head native build 53042200977/job/164244135558 successful; docs job 164246094988 skipped; overall workflow successful. Original card scope: Native second-price pure Nash conditions via exact unilateral regret; a bounded integer menu containing truthful bids has no extra equilibria, but inefficient equilibria exist. Open draft, not merged."
+    },
+    {
       "id": 62,
       "repo": "matheconlib/matheconlib",
       "number": 2080,
@@ -352,6 +450,20 @@
       "match": "exact-source",
       "mergedAt": null,
       "note": "Exact original source and test blobs at new draft head, test 0b4456962254addc8727a5907f1a858704f409d7. Prior focused run 52904261843/job/163786161491: 6,389 native jobs, both warning-fatal leaves, 27 named standard-only audits, both independent fresh replays. Exact current PR-head Lean Action CI 53014390892/job/164151854774 successful (native build; docs skipped). Native comparative availability operator under opposed rejection changes, not matching-outcome inclusion or a generic preference improvement claim. Draft; no submitted review, merge, or current-head independent fresh replay claim."
+    },
+    {
+      "id": 63,
+      "repo": "matheconlib/matheconlib",
+      "number": 2095,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2095",
+      "source": "https://github.com/Svyable/matheconlib/blob/649dc257affe13b6ee6ab37fe20a3a1abae275ff/MathEconLibExamples/Matching/MarriageGainLoss.lean",
+      "revision": "649dc257affe13b6ee6ab37fe20a3a1abae275ff",
+      "sourceBlob": "a2dccf6d7d22ac96009f0bdb25d0f569ba8e94b6",
+      "auditedBlob": "a2dccf6d7d22ac96009f0bdb25d0f569ba8e94b6",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source and MathEconLibTest/Matching/MarriageGainLoss.lean blob 155224a5de68d8f7b5bda1677252ace4e561f2f4 at 1b674c3d249cb9262ee6b485ffb0deff31be5820. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/52911280357/job/163809086847. Current exact PR-head native build 53042287447/job/164244369675 successful; docs job 164246411316 skipped; overall workflow successful. Original card scope: In a finite strict marriage market, if all men weakly prefer an alternative to a stable incumbent, each strictly gaining man's proposed partner strictly loses, giving an injective map and a participant-count bound. If the alternative is individually rational for women, each strictly losing woman's old partner strictly gains; the two injections yield equal counts, even when the alternative is unstable. Dropping women's individual rationality permits one strict male gainer and two strict female losers. Open draft, not merged."
     },
     {
       "id": 65,
@@ -410,6 +522,20 @@
       "note": "Exact audited stationary covariance module at the recorded open non-draft head. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52160868060 succeeded. GitHub reports mergeable; no approval or acceptance inferred. CI was inspected, not rerun."
     },
     {
+      "id": 74,
+      "repo": "matheconlib/matheconlib",
+      "number": 2096,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2096",
+      "source": "https://github.com/Svyable/matheconlib/blob/aa5242154648fa8eae6cb8c0c64aa6e0c091db72/MathEconLib/AssetPricing/CashStatePrices.lean",
+      "revision": "aa5242154648fa8eae6cb8c0c64aa6e0c091db72",
+      "sourceBlob": "58e45d299f4e831a1f8ad076cbf6949ed4d7c2c0",
+      "auditedBlob": "58e45d299f4e831a1f8ad076cbf6949ed4d7c2c0",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source and MathEconLibTest/AssetPricing/CashStatePrices.lean blob c195985a53ab37bb39b8af7d803251b5fa3f514a at 6e68b49178a66608c09ca92ab3c2c26967afff09. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/52908094244/job/163798672039. Current exact PR-head native build 53042352724/job/164244589591 successful; docs job 164247596674 in progress; overall workflow in progress at observation. Original card scope: Finite linear state-price criteria with a traded normalized cash asset delivering one in every state for price one. Nonnegative normalized state prices exist iff no nonpositive-cost portfolio has strictly positive delivery in every state; strictly positive normalized prices characterize ordinary no-arbitrage. The weaker criterion also excludes strictly negative-cost, nonnegative delivery. A two-state boundary price (0,1) admits a free positive first-state claim and thus ordinary arbitrage, but no uniformly positive gain. Open draft, not merged."
+    },
+    {
       "id": 79,
       "repo": "matheconlib/matheconlib",
       "number": 2074,
@@ -436,6 +562,34 @@
       "match": "adapted-source",
       "mergedAt": null,
       "note": "All three original declaration statements and proof bodies unchanged. Added identifiedSet_coprod_eq_residual_iff between existing declarations. Source changed, so prior hosted receipt is not an exact receipt for this head. 2026-12-31 recheck: pinned source unchanged, exact PR-head Lean Action CI 52394978536 succeeded. GitHub currently reports not mergeable; rebase/conflict assessment is separate from the historical green run. CI was inspected, not rerun."
+    },
+    {
+      "id": 84,
+      "repo": "matheconlib/matheconlib",
+      "number": 2098,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2098",
+      "source": "https://github.com/Svyable/matheconlib/blob/717164791f7546880aa4e35a6f92f9baebc08e65/MathEconLib/CausalInference/BinaryBenefitCoupling.lean",
+      "revision": "717164791f7546880aa4e35a6f92f9baebc08e65",
+      "sourceBlob": "bca2a57f2fc9d08e5f73209d6f25ff2db8c4c71f",
+      "auditedBlob": "bca2a57f2fc9d08e5f73209d6f25ff2db8c4c71f",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source and MathEconLibTest/Econometrics/CausalInference/BinaryBenefitCoupling.lean blob 092c3cc5c8f214538b1f4a390c20174b6626a7ed (byte-identical test relocated from MathEconLibTest/CausalInference/BinaryBenefitCoupling.lean) at ec3df13b9a0368f9ddf6abe271f65cc531a5a0c0. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/53012828596/job/164146662495. Current exact PR-head native build 53042461834/job/164244956427 successful; docs job 164247414561 successful; overall workflow successful. Original card scope: Fixed binary potential-outcome marginals give sharp attaining beneficiary interval and squared individual-effect bounds; equal arm marginals need not determine dependence. Open draft, not merged."
+    },
+    {
+      "id": 85,
+      "repo": "matheconlib/matheconlib",
+      "number": 2099,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2099",
+      "source": "https://github.com/Svyable/matheconlib/blob/4fdf96a5c95abfd701fc514df91a94795eeb79d3/MathEconLib/CausalInference/PropensityPooling.lean",
+      "revision": "4fdf96a5c95abfd701fc514df91a94795eeb79d3",
+      "sourceBlob": "2a78b840590374a42fce4d6c4fa41e28c0feb149",
+      "auditedBlob": "2a78b840590374a42fce4d6c4fa41e28c0feb149",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source and MathEconLibTest/Econometrics/CausalInference/PropensityPooling.lean blob b6a7674d84a9f4cf4631d72e0b99642b305dbf1a (byte-identical test relocated from MathEconLibTest/CausalInference/PropensityPooling.lean) at 0d30a9fddba4fd5369e90b144d27e00350e61905. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/53012828596/job/164146662495. Current exact PR-head native build 53042505544/job/164245107496 successful; docs job 164248244414 successful; overall workflow successful. Original card scope: Exact propensity-weighted confounding bias and standardization recover average effect on supported strata. Both stratum effects can be positive while pooled observed contrast is negative. Open draft, not merged."
     },
     {
       "id": 86,
@@ -466,6 +620,34 @@
       "note": "Exact source and regression a82fd9032c8e6c31c7d3e657f4fef50e6ec093f2 match original card pin 2f0bc86ac657d814de3c04e170e1cd1f94dcb1b4. Original focused run 52422742888/job/162162489141 verified 6,387 native jobs, warning-fatal source/test, 14 named standard-only audits and both independent fresh replays. Exact PR-head native build 53025632504/job/164189347324 successful; documentation job 164192215732 and overall workflow now successful at the 20:48 UTC observation. Earlier pending snapshots superseded. Positive event masses required; no estimation, KL, or null-event claim. Open draft, not merged."
     },
     {
+      "id": 88,
+      "repo": "matheconlib/matheconlib",
+      "number": 2100,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2100",
+      "source": "https://github.com/Svyable/matheconlib/blob/d959feece39e9283e6ef43a12a109525459619a6/MathEconLib/CausalInference/RandomizedAdjustment.lean",
+      "revision": "d959feece39e9283e6ef43a12a109525459619a6",
+      "sourceBlob": "d315923d32ceff00ebca104f2b98b6012a7f1268",
+      "auditedBlob": "d315923d32ceff00ebca104f2b98b6012a7f1268",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source and MathEconLibTest/Econometrics/CausalInference/RandomizedAdjustment.lean blob 06e9fb5d40e3b93793ef048dff35ef05ed14fa7f (byte-identical test relocated from MathEconLibTest/CausalInference/RandomizedAdjustment.lean) at 05e6f5c1fb936a3411f57511d76849ffe870f188. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/53012828596/job/164146662495. Current exact PR-head native build 53042546338/job/164245244828 successful; docs job 164248060080 in progress; overall workflow in progress at observation. Original card scope: Finite fair treatment assignment: fixed signed adjustment remains unbiased, and finer conditional-mean oracle adjustment reduces MSE by the exact squared mean difference, with null support handled. Open draft, not merged."
+    },
+    {
+      "id": 90,
+      "repo": "matheconlib/matheconlib",
+      "number": 2101,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2101",
+      "source": "https://github.com/Svyable/matheconlib/blob/85fed6141e33057fca0539d37a38d8eb1e83daed/MathEconLib/RevealedPreference/GapTransport.lean",
+      "revision": "85fed6141e33057fca0539d37a38d8eb1e83daed",
+      "sourceBlob": "df27bb6064c0609386041e201993b7dcda5f9fd2",
+      "auditedBlob": "df27bb6064c0609386041e201993b7dcda5f9fd2",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source and MathEconLibTest/RevealedPreference/GapTransport.lean blob 7bc43042a36322cdedc32b9eb2fc53590fea539c at f431f6aee433935882a06c0def5d4ad8c93cb492. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/52426842729/job/162176361021. Current exact PR-head native build 53042610752/job/164245463712 successful; docs job 164247920113 in progress; overall workflow in progress at observation. Original card scope: Fixed-price revealed expenditure gap changes are bounded by expected absolute coupled whole-table perturbations; strict closing margin preserves the GARP violation, shared calibration shifts cancel. Open draft, not merged."
+    },
+    {
       "id": 92,
       "repo": "matheconlib/matheconlib",
       "number": 2069,
@@ -492,6 +674,48 @@
       "match": "exact-source",
       "mergedAt": null,
       "note": "Exact native reversible-network example and regression source blobs match verified semantic source 9e575026; test 14b0c496a1ef869ecefae1c0ddea01228ebe8aac. Prior focused run 52934412634/job/163884886762: 3,401 native jobs, both leaves warning-fatal, 19 named standard-only audits and two independent fresh replays. Current exact-head upstream Lean Action CI 53000946205/job/164106701671 succeeded (native build, environment linters and proof integrity; docs skipped). Weighted one-step detailed balance/self-adjointness, stationary Dirichlet identity and positive-flow path/harmonic zero boundary; classical reversible Markov-chain mathematics, not a Maxwell physics law or a novelty claim. Draft, GitHub mergeable, no submitted review, merge, or current-head fresh replay claim."
+    },
+    {
+      "id": 98,
+      "repo": "matheconlib/matheconlib",
+      "number": 2102,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2102",
+      "source": "https://github.com/Svyable/matheconlib/blob/69a6faf5d854ac93a9eda037ea6c8eca9ce1b808/MathEconLib/DynamicProgramming/ActionFiberTransport.lean",
+      "revision": "69a6faf5d854ac93a9eda037ea6c8eca9ce1b808",
+      "sourceBlob": "8b3a720d5446a154b8e70074e59aabdd1edaccb5",
+      "auditedBlob": "5a9b739c5fe849a1c0d5b0c3a53b797852084645",
+      "match": "adapted-source",
+      "mergedAt": null,
+      "note": "Docstring-only adapted source: exact removal of the one added documentation comment for ActionFiberTransport.action reconstructs original source blob 5a9b739c5fe849a1c0d5b0c3a53b797852084645 without any proof or declaration change. Restored original exact regression blob 4ebef8218df4ceb7cfa975b19ee313d42b03bc37 at MathEconLibTest/DynamicProgramming/ActionFiberTransport.lean, including both missing action-lift and invariant deterministic selector counterexamples. Original card e0cde3ed78e84151ea9da347719d2b10ed3c72d9 verified at hosted run 52353067609. Previous incomplete head failed native documentation lint; repaired exact head native build 53043804158/job/164249425330 successful; docs job 164252479939 and overall workflow in progress at observation. Finite state-dependent feasible-action bijections, Bellman transport, no general invariant selector guarantee. Open draft, not merged."
+    },
+    {
+      "id": 99,
+      "repo": "matheconlib/matheconlib",
+      "number": 2103,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2103",
+      "source": "https://github.com/Svyable/matheconlib/blob/d4b8f6454c8db401160926ab724bd2287b8ad8f1/MathEconLib/GameTheory/Strategic/Mixed/SymmetryCertificate.lean",
+      "revision": "d4b8f6454c8db401160926ab724bd2287b8ad8f1",
+      "sourceBlob": "3e84d7e0c25c3b16e7daf5fa993a3ecf71e94799",
+      "auditedBlob": "3e84d7e0c25c3b16e7daf5fa993a3ecf71e94799",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source and MathEconLibTest/GameTheory/MixedSymmetryCertificate.lean blob 9827eae616e4dc690d9c4bc6682cb95e8aeb5f62 at b2f5ca6ba2afc68476fac379a8d6a30da2cb8a01. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/52903390732/job/163783303899. Current exact PR-head native build 53042749768/job/164245913264 successful; docs job 164248316225 in progress; overall workflow in progress at observation. Original card scope: Finite homogeneous-action mixed Nash: payoff-preserving player and player-specific action permutations preserve independent expected payoffs and pure deviation gains. At an invariant incumbent, Nash is equivalent to nonpositive gains on any supplied representative set covering every player-action deviation orbit. Symmetric two-player anti-coordination has both asymmetric Nash equilibria and an invariant mixed Nash, but independently averaging the two asymmetric equilibrium marginals creates positive deviation gain 1/4. Open draft, not merged."
+    },
+    {
+      "id": 100,
+      "repo": "matheconlib/matheconlib",
+      "number": 2104,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/2104",
+      "source": "https://github.com/Svyable/matheconlib/blob/c8f3afa0e1d8d1ad8a27c29b8550571b10e02f70/MathEconLib/ForMathlib/TrialSelection.lean",
+      "revision": "c8f3afa0e1d8d1ad8a27c29b8550571b10e02f70",
+      "sourceBlob": "873c8b4fe19b389d9a6d124269f2133e583af7f9",
+      "auditedBlob": "873c8b4fe19b389d9a6d124269f2133e583af7f9",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Exact original primary source and MathEconLibExamples/Econometrics/TrialSelection.lean blob dd09db92496f425950aef0fa4070b2d2b4e59456 at 8808269ee261524ad4e0ef9546a769112abe3025. Original card's independent hosted proof evidence https://github.com/Svyable/matheconlib/actions/runs/52925837524/job/163856612049. Current exact PR-head native build 53042790730/job/164246047275 successful; docs job 164248669879 in progress; overall workflow in progress at observation. Original card scope: Native finite matroid trial selection: a supplied greedy rejection trace certifies optimal additive weight over bases by layer-wise rank, with common offset and nonnegative layer increments. For strictly positive diagonal Gram matrices the log determinant is the additive log-diagonal objective, so the certificate also proves optimal determinant selection in that orthogonal setting. A nonorthogonal three-measurement example has greedy Gram determinant 9 versus 36 for another independent pair, even using log row norms. This card independently passed native build, strict audits and fresh replay; shared job is red solely because the separate #86 leaf failed lint in that run; #86 has a later independent receipt. Open draft, not merged."
     }
   ]
 }

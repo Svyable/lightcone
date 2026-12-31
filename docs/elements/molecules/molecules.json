@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T21:35:16Z",
+  "snapshot": "2026-12-31T21:57:03Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -652,9 +652,17 @@
     {
       "id": 44,
       "title": "Arrow × Sen",
-      "status": "local-unpublished",
-      "result": "Locally checked finite three-cycle obstruction from two decisive pairs and Pareto; proper subsets of the assumptions have strict-ranking witnesses. Public source not independently confirmed.",
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Independent public replacement proof of the same finite Arrow–Sen card: two stipulated pair-rights and strict unanimous Pareto force a three-alternative cycle even without social completeness; every proper subset admits a complete tie-free social ranking. Historical unpublished record (not recovered): “Locally checked finite three-cycle obstruction from two decisive pairs and Pareto; proper subsets of the assumptions have strict-ranking witnesses. Public source not independently confirmed.” The new source is independently rebuilt, not the original historical proof. Classical Sen (1970), DOI 10.1086/259614; no historical novelty claim.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "01be2cd189d6c92994c4bf3834707285b4db58e4",
+        "commit": "https://github.com/Svyable/matheconlib/commit/01be2cd189d6c92994c4bf3834707285b4db58e4",
+        "source": "https://github.com/Svyable/matheconlib/blob/01be2cd189d6c92994c4bf3834707285b4db58e4/MathEconLibExamples/Choice/SenRights.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/01be2cd189d6c92994c4bf3834707285b4db58e4/MathEconLibTest/Choice/SenRights.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53042030947/job/164243524747",
+        "scope": "Independently rebuilt replacement matching the original #44 card statement (not recovered original unpublished source). Exact semantic pin 01be2cd189d6c92994c4bf3834707285b4db58e4, verification-only child c90841fa9908b5274577745443c38ea5f54db2e2, 6381 native jobs, strict source/test, 25 named standard-only audits, both independent fresh kernel replays. Source blob 526660310301dc84b50cf0ab9c2b7cc102871b30 and replacement regression blob 4c4db5402fc2ed2ea1a10e2b75616cfa32ebed8a. The linked regression belongs to the replacement, not an original local receipt. Native fixed-profile preference transitivity, two individual rights and one unanimous comparison; exact complete tie-free rankings witness all proper subsets. Historical original local record had no public source confirmed. Classical Sen (1970), The Impossibility of a Paretian Liberal, DOI 10.1086/259614. One original card, no duplicate count or novelty claim; upstream disposition is recorded separately."
+      }
     },
     {
       "id": 45,
