@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T01:01:35Z",
+  "snapshot": "2026-12-31T01:41:49Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -727,12 +727,12 @@
       "result": "Two risk-neutral bidders with only coherent common public reports: refinement weakly raises expected allocated value, and seller revenue falls by exactly the welfare gain. Equal-probability values (10,0) and (0,10) give coarse welfare/revenue 5/5, fully revealed 10/0. Three bidders reverse revenue monotonicity (5 to 10), so the identity is specifically two-bidder.",
       "evidence": {
         "repo": "Svyable/matheconlib",
-        "revision": "3aa87bb2df6a1d6771a1f2bd3883e1a1b1c146d6",
-        "commit": "https://github.com/Svyable/matheconlib/commit/3aa87bb2df6a1d6771a1f2bd3883e1a1b1c146d6",
-        "source": "https://github.com/Svyable/matheconlib/blob/3aa87bb2df6a1d6771a1f2bd3883e1a1b1c146d6/MathEconLibExamples/Mechanism/PublicReportAuction.lean",
+        "revision": "7c62b6b530efed6ad6fde8bd6841a91e9667a143",
+        "commit": "https://github.com/Svyable/matheconlib/commit/7c62b6b530efed6ad6fde8bd6841a91e9667a143",
+        "source": "https://github.com/Svyable/matheconlib/blob/7c62b6b530efed6ad6fde8bd6841a91e9667a143/MathEconLibExamples/Mechanism/PublicReportAuction.lean",
         "receipt": null,
-        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52873862265/job/163685732998",
-        "scope": "Held native MEL example reuses Arthur Freitas Ramos's SecondPricePivot; source blob dee9169600c6d1c2ce85aaf0d54c8b6765157d3f and regression blob c1ea6b388203adcbdca0d3f7b1caa6e3fb42d14f pinned by exact verifier c5542a3c1659d0d7d709085c9d70ee0ddb55e4d4. Focused build 3,431 jobs, warning-fatal direct source/test, 14 named standard-only axiom audits and independent fresh replays of both leaves passed; two Lake style warnings remain (line length, test module documentation). 5,625 exact finite controls reported. Public common information only; conditional means and coherent prior mixture, no general private-information truthfulness or revenue monotonicity. Nested coarse labels included. Vickrey (1961), DOI 10.1111/j.1540-6261.1961.tb02789.x; Blackwell (1953), DOI 10.1214/aoms/1177729032. Held; no upstream mapping."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52879252890/job/163703648323",
+        "scope": "Native MEL example reuses Arthur Freitas Ramos's SecondPricePivot; style-clean source blob 099f4804f0c6e29f921efba282d2449aa3e0392c and regression blob e09d182f1f773abf8997788b53a165f6245a159a pinned by exact verifier 071da107e29e7d7ff078632006642d8cf05d9533. Focused build 3,431 jobs, no changed-leaf Lake style warnings, warning-fatal direct source/test, 14 named standard-only axiom audits and independent fresh replays of both leaves passed. Nineteen native donor files and toolchain/manifest/config byte-identical to prior proof at 3aa87bb2df6a1d6771a1f2bd3883e1a1b1c146d6 (prior receipt https://github.com/Svyable/matheconlib/actions/runs/52873862265/job/163685732998); 5,625 exact finite controls reported. Public common information only; conditional means and coherent prior mixture, no general private-information truthfulness or revenue monotonicity. Nested coarse labels included. Vickrey (1961), DOI 10.1111/j.1540-6261.1961.tb02789.x; Blackwell (1953), DOI 10.1214/aoms/1177729032. Exact-source draft MEL #2055, full upstream CI separate; no acceptance or merger claim."
       }
     },
     {
