@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T07:03:29Z",
+  "snapshot": "2026-12-31T07:25:29Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -538,9 +538,17 @@
     {
       "id": 38,
       "title": "Leontief × Birkhoff",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Positive homogeneous interindustry price feedback: with a supplied positive fixed ray and admissible Birkhoff cross-ratio, every normalized price orbit contracts geometrically by κ^N in log-spread, which also controls the normalized coordinate log error. The separate static Leontief inverse-price balance gives a relative price certificate from implied primary-charge residuals when the inverse is strictly positive. Nonpositive matrices and fixed-charge affine feedback are outside the homogeneous claim; no fixed-ray existence asserted.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "5bfe48dda534e6fc312307b5a5515a9130923704",
+        "commit": "https://github.com/Svyable/matheconlib/commit/5bfe48dda534e6fc312307b5a5515a9130923704",
+        "source": "https://github.com/Svyable/matheconlib/blob/5bfe48dda534e6fc312307b5a5515a9130923704/MathEconLibExamples/Macroeconomics/LeontiefRelativePrice.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/5bfe48dda534e6fc312307b5a5515a9130923704/MathEconLibTest/Competition/LeontiefRelativePrice.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52921721808/job/163843186922",
+        "scope": "Exact verifier dbad7524cef59129b54df86ca7dc586acabc0b3c: 5,507 native jobs, both warning-fatal leaves, 62 named standard-only audits and two independent fresh replays. Exact production/test blobs d8af4c3fecc23dcb7787d4c9615a9e60c0b57c08 and c5b2002ad3676873bbf663bbfcebc8cd977a45c4. Uses Feng Lin's native Birkhoff–Hopf; static inverse and homogeneous iteration are distinct. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 39,
@@ -1002,9 +1010,17 @@
     {
       "id": 72,
       "title": "Markowitz × Farkas",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "Finite long-only unit-budget mean–variance portfolios with exposure caps: exact feasible exposure/mean fit iff every valid supporting bill is nonnegative, with a strictly negative bill certifying infeasibility. At a supplied attained minimum-variance optimum, the negative covariance gradient gives native mixed LP supporting prices and signed budget/mean multipliers. Exact variance gap is residual risk plus nonnegative price/slack contributions. Two opposite assets with a one-quarter cap attain variance one-quarter and cap price two; rank-deficient and infeasible target controls included.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "16919e75aaadf34ca32fede609a9c6e34943639d",
+        "commit": "https://github.com/Svyable/matheconlib/commit/16919e75aaadf34ca32fede609a9c6e34943639d",
+        "source": "https://github.com/Svyable/matheconlib/blob/16919e75aaadf34ca32fede609a9c6e34943639d/MathEconLibExamples/AssetPricing/ConstrainedVariancePrices.lean",
+        "receipt": "https://github.com/Svyable/matheconlib/blob/16919e75aaadf34ca32fede609a9c6e34943639d/MathEconLibTest/AssetPricing/ConstrainedVariancePrices.lean",
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52921321910/job/163841864775",
+        "scope": "Exact verifier f019b327339374ebcabf52cc4254d5ec4f479079: 3,431 native jobs, three warning-fatal leaves, 35 named standard-only audits and three independent fresh replays. Client/generic/regression blobs 77e7f08ef059b329f5dfbabc0f0123be24165df5, 34c82970443208be00d0022d4e8b1cde5cd20316 and 34c00f576be9d85c2589a2d27f2e961bb866ed8d. Reuses native covariance and LP APIs; generic feasibility extraction is not an extra molecule. No optimizer existence, uniqueness, sampling or novelty claim. Held, no upstream disposition yet."
+      }
     },
     {
       "id": 73,
