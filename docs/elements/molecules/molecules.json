@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T17:57:26Z",
+  "snapshot": "2026-12-31T18:22:59Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -1246,7 +1246,7 @@
     {
       "id": 84,
       "title": "Rubin × Kantorovich",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Fixed binary potential-outcome marginals give sharp attaining beneficiary interval and squared individual-effect bounds; equal arm marginals need not determine dependence.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -1254,14 +1254,14 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/ec3df13b9a0368f9ddf6abe271f65cc531a5a0c0",
         "source": "https://github.com/Svyable/matheconlib/blob/ec3df13b9a0368f9ddf6abe271f65cc531a5a0c0/MathEconLib/CausalInference/BinaryBenefitCoupling.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/ec3df13b9a0368f9ddf6abe271f65cc531a5a0c0/docs/research/Molecule84Verification.md",
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53012828596/job/164146662495",
+        "scope": "Earlier local evidence: Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed. New shared hosted verifier 44dee9244497be932020f463a632883bc2ac8a76, exact original revision and 8 native/audit files verified: 3,403 native jobs, both leaves warning-fatal, 20 named standard-only audits and both independent fresh kernel replays. Actual MOLECULE 84 raw outcome success, aggregate workflow success. Production blob bca2a57f2fc9d08e5f73209d6f25ff2db8c4c71f; test MathEconLibTest/CausalInference/BinaryBenefitCoupling.lean blob 092c3cc5c8f214538b1f4a390c20174b6626a7ed. Original source and earlier local evidence preserved; evidence-tier promotion only, not new result or upstream mapping."
       }
     },
     {
       "id": 85,
       "title": "Pearl × Blackwell",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Exact propensity-weighted confounding bias and standardization recover average effect on supported strata. Both stratum effects can be positive while pooled observed contrast is negative.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -1269,8 +1269,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/0d30a9fddba4fd5369e90b144d27e00350e61905",
         "source": "https://github.com/Svyable/matheconlib/blob/0d30a9fddba4fd5369e90b144d27e00350e61905/MathEconLib/CausalInference/PropensityPooling.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/0d30a9fddba4fd5369e90b144d27e00350e61905/docs/research/Molecule85Verification.md",
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53012828596/job/164146662495",
+        "scope": "Earlier local evidence: Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed. New shared hosted verifier 44dee9244497be932020f463a632883bc2ac8a76, exact original revision and 11 native/audit files verified: 3,411 native jobs, both leaves warning-fatal, 23 named standard-only audits and both independent fresh kernel replays. Actual MOLECULE 85 raw outcome success, aggregate workflow success. Production blob 2a78b840590374a42fce4d6c4fa41e28c0feb149; test MathEconLibTest/CausalInference/PropensityPooling.lean blob b6a7674d84a9f4cf4631d72e0b99642b305dbf1a. Original source and earlier local evidence preserved; evidence-tier promotion only, not new result or upstream mapping."
       }
     },
     {
@@ -1306,7 +1306,7 @@
     {
       "id": 88,
       "title": "Neyman × Blackwell",
-      "status": "local-verified",
+      "status": "hosted-verified",
       "result": "Finite fair treatment assignment: fixed signed adjustment remains unbiased, and finer conditional-mean oracle adjustment reduces MSE by the exact squared mean difference, with null support handled.",
       "evidence": {
         "repo": "Svyable/matheconlib",
@@ -1314,8 +1314,8 @@
         "commit": "https://github.com/Svyable/matheconlib/commit/05e6f5c1fb936a3411f57511d76849ffe870f188",
         "source": "https://github.com/Svyable/matheconlib/blob/05e6f5c1fb936a3411f57511d76849ffe870f188/MathEconLib/CausalInference/RandomizedAdjustment.lean",
         "receipt": "https://github.com/Svyable/matheconlib/blob/05e6f5c1fb936a3411f57511d76849ffe870f188/docs/research/Molecule88Verification.md",
-        "hostedRun": null,
-        "scope": "Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed."
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/53012828596/job/164146662495",
+        "scope": "Earlier local evidence: Local warning-fatal Lean, named standard-only audits and independent target replay; no hosted or full fresh dependency replay claimed. New shared hosted verifier 44dee9244497be932020f463a632883bc2ac8a76, exact original revision and 11 native/audit files verified: 3,411 native jobs, both leaves warning-fatal, 17 named standard-only audits and both independent fresh kernel replays. Actual MOLECULE 88 raw outcome success, aggregate workflow success. Production blob d315923d32ceff00ebca104f2b98b6012a7f1268; test MathEconLibTest/CausalInference/RandomizedAdjustment.lean blob 06e9fb5d40e3b93793ef048dff35ef05ed14fa7f. Original source and earlier local evidence preserved; evidence-tier promotion only, not new result or upstream mapping."
       }
     },
     {
