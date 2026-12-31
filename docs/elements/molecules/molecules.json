@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T06:25:06Z",
+  "snapshot": "2026-12-31T06:32:59Z",
   "title": "Economic Molecules — evidence index",
   "disclaimer": "Held proof source is not an upstream merge, a novelty claim, an empirical result, or an independent endorsement. Proposed labels are research titles only.",
   "rows": [
@@ -485,9 +485,17 @@
     {
       "id": 35,
       "title": "Leontief × Perron–Frobenius",
-      "status": "proposed",
-      "result": null,
-      "evidence": null
+      "status": "hosted-verified",
+      "result": "For finite technology matrices in an entrywise interval, every technology is productive iff the upper corner is productive; its positive witness certifies every lower technology. A common positive weight vector with upper-technology contraction factor 0≤q<1 gives a geometric finite-tier error envelope for every nonnegative technology below it; the actual omitted-demand residual is exact. The weighted error bound Dq^k/(1−q) is attained along a supplied positive eigenray, not an unconditional Perron–Frobenius existence claim.",
+      "evidence": {
+        "repo": "Svyable/matheconlib",
+        "revision": "3d14ff00988ae7d2e64dbb7242cb4a76b4b63cb4",
+        "commit": "https://github.com/Svyable/matheconlib/commit/3d14ff00988ae7d2e64dbb7242cb4a76b4b63cb4",
+        "source": "https://github.com/Svyable/matheconlib/blob/3d14ff00988ae7d2e64dbb7242cb4a76b4b63cb4/MathEconLibExamples/Macroeconomics/LeontiefTiers.lean",
+        "receipt": null,
+        "hostedRun": "https://github.com/Svyable/matheconlib/actions/runs/52915702617/job/163823570587",
+        "scope": "Recovered existing MEL #1454 proof (not new discovery), exact verifier a581a4825ebc7b4834146ad1030ed139c811c4e6: 3,631 native build jobs, warning-fatal leaf, 7 named standard-only audits and independent fresh replay of the single leaf. Exact source blob f65f32041b01f2a86d8d52c26005f77c2122db2b. Prior exact upstream native build/proof-integrity and docs green (52054396421/job/160952674913); draft remains open. No separate test leaf; native theorems include eigenray equality. Distinct from #1412's spectral theorem; supplied positive weight/eigenvector is essential."
+      }
     },
     {
       "id": 36,

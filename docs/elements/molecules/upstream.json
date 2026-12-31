@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T04:22:23Z",
-  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus ten later PRs, with eighteen source-inspected positive matches. Previous seventeen dispositions retained from the earlier snapshot; #2069 added as an exact-source draft. #2045, #2051 and #2052 remain open non-draft on unchanged exact source heads after successful upstream CI. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay.",
+  "snapshot": "2026-12-31T06:32:59Z",
+  "scope": "Bounded reconciliation of 494 Svyable-authored upstream MEL PR changed-file lists (458 open, 36 merged since December 1, 2026), plus ten later PRs, with eighteen source-inspected positive matches. Previous seventeen dispositions retained from the earlier snapshot; #2069 added as an exact-source draft. #2045, #2051 and #2052 remain open non-draft on unchanged exact source heads after successful upstream CI. Other verified targets are unclassified, not necessarily never submitted. Source equivalence is not acceptance or proof replay. On 2026-12-31T06:32:59Z, recovered #1454 as the nineteenth exact-source positive match, open draft; all eighteen earlier source/status observations remain their previous dated receipts, not rechecked by this update.",
   "rows": [
     {
       "id": 4,
@@ -142,6 +142,20 @@
       "match": "exact-source",
       "mergedAt": null,
       "note": "Exact audited module bytes at unchanged head; prior focused proof receipt and full upstream native CI run 52853716553 passed. Marked ready for review after successful exact-head CI. Open non-draft, no merger or maintainer approval claim."
+    },
+    {
+      "id": 35,
+      "repo": "matheconlib/matheconlib",
+      "number": 1454,
+      "status": "draft",
+      "pr": "https://github.com/matheconlib/matheconlib/pull/1454",
+      "source": "https://github.com/Svyable/matheconlib/blob/3d14ff00988ae7d2e64dbb7242cb4a76b4b63cb4/MathEconLibExamples/Macroeconomics/LeontiefTiers.lean",
+      "revision": "3d14ff00988ae7d2e64dbb7242cb4a76b4b63cb4",
+      "sourceBlob": "f65f32041b01f2a86d8d52c26005f77c2122db2b",
+      "auditedBlob": "f65f32041b01f2a86d8d52c26005f77c2122db2b",
+      "match": "exact-source",
+      "mergedAt": null,
+      "note": "Existing exact-source draft, same current head and source blob as independently checked focused verifier 52915702617/job/163823570587 (7 named standard-only audits and fresh replay). Prior exact upstream build/proof-integrity and docs succeeded in 52054396421; this is recovered existing work, not a new submission or merge."
     },
     {
       "id": 36,
