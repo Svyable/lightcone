@@ -1,0 +1,986 @@
+{
+  "schemaVersion": 1,
+  "snapshot": "2026-12-31T15:37:01Z",
+  "title": "Chemistry Molecules — first research cohort",
+  "sourceSnapshots": [
+    {
+      "repo": "FormalChem/FormalChem",
+      "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44"
+    },
+    {
+      "repo": "FormalChem/chemlib",
+      "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084"
+    },
+    {
+      "repo": "Svyable/WaveLib",
+      "revision": "13031d2eba67ec6b6e348e7ae48918126acedb89"
+    }
+  ],
+  "groups": [
+    "NMR & spectroscopy",
+    "Analytical inverse problems",
+    "Film & transport",
+    "Process systems & kinetics",
+    "Equilibria & electrochemistry"
+  ],
+  "calibrationQueue": [
+    "CHEM-006",
+    "CHEM-002",
+    "CHEM-004",
+    "CHEM-015",
+    "CHEM-007",
+    "CHEM-010",
+    "CHEM-022",
+    "CHEM-017",
+    "CHEM-023",
+    "CHEM-025"
+  ],
+  "disclaimer": "Research targets are not proofs. Verified rows require linked source and verification receipt; registered upstream adoption, held native proof and empirical validity are separate. No claim of historical novelty. Queue for future calibration is not a proof count.",
+  "rows": [
+    {
+      "id": "CHEM-001",
+      "group": "NMR & spectroscopy",
+      "title": "Balanced CPMG timing × convexity",
+      "atoms": [
+        "CPMG",
+        "Weighted cubes",
+        "Stability"
+      ],
+      "status": "verified",
+      "target": "Exact timing cost gap = cube defect/12 + interior penalty; ideal equal intervals with half-end segments attain the lower bound, with quantitative squared-displacement stability.",
+      "hypotheses": "Balanced alternating phase, finite pulse count n>0, nonnegative durations; fixed duration and ideal pulses in the constant-gradient model.",
+      "falsifier": "Verified asymmetric two-pulse schedule of duration 4 has cost 7/3 versus optimum 4/3.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/SpectroscopyAndPhotochemistry/SpinEcho.lean",
+          "label": "Forward CPMG exponent",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/SpectroscopyAndPhotochemistry/SpinEcho.lean",
+          "blob": "5e76651174e70475f0683acbd4aec1452262e63d"
+        }
+      ],
+      "destination": "WaveLib.Refocusing; FormalChem companion only after maintainer scope",
+      "consumer": "NMR pulse schedule and timing error design",
+      "attribution": "Carr–Purcell–Meiboom–Gill; existing equal-spacing optimum prior art DOI 10.1002/mrm.24340.",
+      "overlap": "Recovered existing WaveLib result; no second timing theorem or unconditional clinical claim.",
+      "proof": {
+        "repo": "Svyable/WaveLib",
+        "revision": "ca969660997f0f2ec77cc4fa9cef455674879dfc",
+        "path": "WaveLib/Research/Refocusing.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/Svyable/WaveLib/blob/ca969660997f0f2ec77cc4fa9cef455674879dfc/WaveLib/Research/Refocusing.lean",
+        "blob": "5e2f8405c280c33c90a611aa9a88b85670876216",
+        "run": "https://github.com/Svyable/WaveLib/actions/runs/52630866407/job/162868615596",
+        "scope": "Exact source checkout; strict native build, 12 named standard-only audits, independent fresh kernel replay. Semantic source distinct from verifier commit 8ce9201d.",
+        "adoption": "Verified hosted, historical held source; current upstream FormalChem inclusion is not asserted."
+      },
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-002",
+      "group": "NMR & spectroscopy",
+      "title": "Positive FID × Vandermonde moment identification",
+      "atoms": [
+        "FID",
+        "Positive moments",
+        "Vandermonde"
+      ],
+      "status": "written",
+      "target": "For a finite positive measure on unit complex phases supported on k distinct phases, complex moments m0..mk determine it uniquely among all finite positive measures on the circle; k samples can fail.",
+      "hypotheses": "Known relaxation correction, coherent complex samples at uniform cadence, positive weights, distinct sampled phases; identify them only modulo cadence aliases.",
+      "falsifier": "Two different rotations of the uniform k-gon have the same moments m0..m(k−1). No claim for signed weights or continuous frequency without alias control.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/SpectroscopyAndPhotochemistry/SpinEcho.lean",
+          "label": "fidEnsemble_eq_phasorSum",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/SpectroscopyAndPhotochemistry/SpinEcho.lean",
+          "blob": "5e76651174e70475f0683acbd4aec1452262e63d"
+        },
+        {
+          "repo": "Svyable/WaveLib",
+          "revision": "13031d2eba67ec6b6e348e7ae48918126acedb89",
+          "path": "WaveLib/Seed/NativeFourier.lean",
+          "label": "Native finite Fourier identities",
+          "source": "https://github.com/Svyable/WaveLib/blob/13031d2eba67ec6b6e348e7ae48918126acedb89/WaveLib/Seed/NativeFourier.lean",
+          "blob": "48b774666aa874b75db95590d79ffe3dd6bde775"
+        }
+      ],
+      "destination": "FormalChem spectroscopy companion using Mathlib polynomial/Vandermonde; WaveLib application, no dependency on unmerged chemistry source",
+      "consumer": "Positive-component spectral reconstruction from FID",
+      "attribution": "Classical positive trigonometric moment problem / Carathéodory–Fejér and Vandermonde.",
+      "overlap": "Existing written research direction, not a new proof; coordinate any active NMR inversion owner before implementation.",
+      "proof": null,
+      "proposal": null,
+      "sketch": "Let p(z)=∏(z−z_i). Moments through order k and their conjugates determine ∫|p|²; it is zero for the k-atom law. Positivity forces every alternative atom into the zeros. Vandermonde moments determine the weights."
+    },
+    {
+      "id": "CHEM-003",
+      "group": "NMR & spectroscopy",
+      "title": "Chemical shift × two sampling clocks",
+      "atoms": [
+        "Chemical shift",
+        "Aliasing",
+        "Integer lattice"
+      ],
+      "status": "proposed",
+      "target": "Two coherent phase increments at periods Δt1,Δt2 identify a single constant angular frequency iff their common alias lattice is trivial; for Δt1/Δt2 irrational it is {0}; rational p/q has spacing 2πp/Δt1=2πq/Δt2.",
+      "hypotheses": "Positive clock intervals, known coherent reference and one fixed frequency; exact complex samples, no noise.",
+      "falsifier": "For Δt2=2Δt1, frequencies differing by 2π/Δt1 give identical two-clock samples.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/SpectroscopyAndPhotochemistry/ChemicalShift.lean",
+          "label": "larmorFreq and shiftPPM",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/SpectroscopyAndPhotochemistry/ChemicalShift.lean",
+          "blob": "bff5183ea5b83ea3ae6b0a08143548ec973a7610"
+        },
+        {
+          "repo": "Svyable/WaveLib",
+          "revision": "13031d2eba67ec6b6e348e7ae48918126acedb89",
+          "path": "WaveLib/Seed/NativeFourier.lean",
+          "label": "Periodic phase conventions",
+          "source": "https://github.com/Svyable/WaveLib/blob/13031d2eba67ec6b6e348e7ae48918126acedb89/WaveLib/Seed/NativeFourier.lean",
+          "blob": "48b774666aa874b75db95590d79ffe3dd6bde775"
+        }
+      ],
+      "destination": "FormalChem spectroscopy companion; generic alias lattice in WaveLib if useful",
+      "consumer": "Unambiguous single-line chemical shift acquisition",
+      "attribution": "Nyquist/Shannon sampling; exact phase congruences.",
+      "overlap": "Distinct from positive multi-line FID and CPMG timing; no arbitrary multicomponent claim.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-004",
+      "group": "NMR & spectroscopy",
+      "title": "Kubo relaxation × parameter identification",
+      "atoms": [
+        "Correlation",
+        "Differentiation",
+        "Inverse problem"
+      ],
+      "status": "proposed",
+      "target": "Recover Δ²=g″(0) and τ=−g″(0)/g‴(0+) from the native Kubo phase g for Δ,τ>0; two distinct positive parameter pairs cannot produce the same relaxation curve.",
+      "hypotheses": "Stationary exponential frequency modulation, single correlation time, no population relaxation, positive Δ and τ.",
+      "falsifier": "Δ=0 gives g≡0 for all τ; third derivative of even extension at 0 must be one-sided.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/SpectroscopyAndPhotochemistry/LineShapeTheory.lean",
+          "label": "Kubo phase and derivative lemmas",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/SpectroscopyAndPhotochemistry/LineShapeTheory.lean",
+          "blob": "56570a9bf601c8813c97e0f73f1d39b986a27733"
+        }
+      ],
+      "destination": "FormalChem.SpectroscopyAndPhotochemistry.LineShapeIdentification",
+      "consumer": "Distinguish fast and slow fluctuation models from ideal short-time data",
+      "attribution": "Kubo, J. Phys. Soc. Japan 9 (1954), 935–944.",
+      "overlap": "Forward derivatives/limits already native; new endpoint is exact parameter recovery, not numerical stability.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-005",
+      "group": "NMR & spectroscopy",
+      "title": "Signal averaging × correlated noise",
+      "atoms": [
+        "Covariance",
+        "Quadratic minimization",
+        "Normalization"
+      ],
+      "status": "proposed",
+      "target": "Positive-definite covariance Σ and nonzero all-ones vector: minimum variance unbiased linear DC estimator has w=Σ⁻¹1/(1ᵀΣ⁻¹1), variance 1/(1ᵀΣ⁻¹1); exact orthogonal loss decomposition.",
+      "hypotheses": "Finite samples, same true signal, centered errors with SPD covariance; unconstrained real weights.",
+      "falsifier": "Σ=diag(0,1) admits zero variance with w=(1,0); inverse formula fails for singular covariance.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/AnalyticalChemistry/SignalAveragingAndFiltering.lean",
+          "label": "White-noise boxcar optimum",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/AnalyticalChemistry/SignalAveragingAndFiltering.lean",
+          "blob": "583d4eca97d1da4c90e5c75cc8000734867d81a6"
+        },
+        {
+          "repo": "FormalChem/chemlib",
+          "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+          "path": "Chemlib/AnalyticalChemistry/WeightedCalibrationRegression.lean",
+          "label": "Weighted quadratic algebra",
+          "source": "https://github.com/FormalChem/chemlib/blob/2ffd31331d6537e9400c9fcba73ebf379c160084/Chemlib/AnalyticalChemistry/WeightedCalibrationRegression.lean",
+          "blob": "a2ed0cbab44d87dacc6454a53aa171caac933419"
+        }
+      ],
+      "destination": "FormalChem analytical companion with native covariance matrix; WaveLib correlated sensor client",
+      "consumer": "NMR/spectroscopy acquisition combining correlated scans",
+      "attribution": "Gauss–Markov generalized least squares.",
+      "overlap": "Native white-noise theorem is donor, not counted again; check current MEL GLS before extracting generic matrix lemma.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-006",
+      "group": "Analytical inverse problems",
+      "title": "Beer–Lambert × dimensional quantities",
+      "atoms": [
+        "Beer–Lambert",
+        "Units",
+        "Rank"
+      ],
+      "status": "proposed",
+      "target": "Typed path length × concentration × molar absorptivity produces dimensionless absorbance; under coherent units recover scalar optical-depth additivity and full-column-rank inversion unchanged.",
+      "hypotheses": "Homogeneous dilute non-scattering monochromatic model, positive path length, coherent unit scales, full rank only for full concentration recovery. Distinguish natural optical depth from base-10 absorbance by the ln(10) conversion.",
+      "falsifier": "Zero path length or identical absorptivity columns makes inverse nonunique; reject dimension-incompatible inputs.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/AnalyticalChemistry/BeerLambert.lean",
+          "label": "absorbance, identifiable_tfae, leftInvOLS",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/AnalyticalChemistry/BeerLambert.lean",
+          "blob": "259e5e7179a02bfe4801c5244881f09adfa9707f"
+        },
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Foundations/DimensionalChains.lean",
+          "label": "Existing quantity chains",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Foundations/DimensionalChains.lean",
+          "blob": "31c5a9bab1de14ed387bc7201caa1299b794ffbd"
+        },
+        {
+          "repo": "FormalChem/chemlib",
+          "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+          "path": "Chemlib/Foundations/QuantityBridge.lean",
+          "label": "Reading.si and dimension bridges",
+          "source": "https://github.com/FormalChem/chemlib/blob/2ffd31331d6537e9400c9fcba73ebf379c160084/Chemlib/Foundations/QuantityBridge.lean",
+          "blob": "5d81e9b05cb21e39251e207a23366866fddb7338"
+        }
+      ],
+      "destination": "FormalChem.AnalyticalChemistry.BeerLambert companion, reusable chains per maintainer design",
+      "consumer": "Unit-safe spectrometer calibration and multi-component absorbance",
+      "attribution": "Beer–Lambert law and native quantity conventions.",
+      "overlap": "Roadmap TASK-44; no public claim was found in issue search; maintainer scope required before proof.",
+      "proof": null,
+      "proposal": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/roadmap/open_tasks.yaml",
+      "sketch": null
+    },
+    {
+      "id": "CHEM-007",
+      "group": "Analytical inverse problems",
+      "title": "Photometry × exact bounded-error inversion",
+      "atoms": [
+        "Log transmittance",
+        "Intervals",
+        "Minimax"
+      ],
+      "status": "proposed",
+      "target": "For measured T with |Ttrue−T|≤ε, true T∈(0,1], known εmol·length>0, exact compatible concentration interval comes from monotone −log10 Ttrue/(εmol·length); finite upper bound iff feasible lower transmittance is positive.",
+      "hypotheses": "Deterministic absolute transmittance error, nonempty compatible interval, known positive absorptivity and path length.",
+      "falsifier": "If T−ε≤0<T+ε, arbitrarily small positive true transmittance yields unbounded concentration; differential error bars alone miss this.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/AnalyticalChemistry/PhotometricErrorPropagation.lean",
+          "label": "concentration and differential_relative_error",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/AnalyticalChemistry/PhotometricErrorPropagation.lean",
+          "blob": "f045e3c78d84f273433827ef6b82d1b7cba4d682"
+        },
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/AnalyticalChemistry/BeerLambert.lean",
+          "label": "Forward attenuation relation",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/AnalyticalChemistry/BeerLambert.lean",
+          "blob": "259e5e7179a02bfe4801c5244881f09adfa9707f"
+        }
+      ],
+      "destination": "FormalChem.AnalyticalChemistry.PhotometricInterval",
+      "consumer": "Instrument reports exact concentration range, no division by near-zero reading",
+      "attribution": "Beer–Lambert inverse and interval monotonicity.",
+      "overlap": "Distinct from existing first-order error curve minima and film #198 raw-noise model.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-008",
+      "group": "Analytical inverse problems",
+      "title": "Absorbance × target-only observability",
+      "atoms": [
+        "Beer–Lambert",
+        "Kernel",
+        "Row span"
+      ],
+      "status": "proposed",
+      "target": "With known nonzero path length, scalar target a·c is identified by absorbance E c over all nonnegative concentration vectors iff a annihilates ker E, equivalently lies in row span of E. Full component recovery may be unnecessary.",
+      "hypotheses": "Finite channels/species, no nonlinear mixing, no extra prior concentration restriction; nonnegative cone has interior.",
+      "falsifier": "E=[1,1] identifies total concentration but not difference; nonnegative feasible witnesses (1,0),(0,1).",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/AnalyticalChemistry/BeerLambert.lean",
+          "label": "identifiable_tfae and NNLS API",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/AnalyticalChemistry/BeerLambert.lean",
+          "blob": "259e5e7179a02bfe4801c5244881f09adfa9707f"
+        },
+        {
+          "repo": "Svyable/WaveLib",
+          "revision": "13031d2eba67ec6b6e348e7ae48918126acedb89",
+          "path": "WaveLib/Seed/DecisionCompression.lean",
+          "label": "Factor-through-target semantics",
+          "source": "https://github.com/Svyable/WaveLib/blob/13031d2eba67ec6b6e348e7ae48918126acedb89/WaveLib/Seed/DecisionCompression.lean",
+          "blob": "2eaf019aa86a65a8e40843e1a7cb1bb880ed77c5"
+        }
+      ],
+      "destination": "FormalChem analytical client; reuse generic linear-completion proof only if native dependency compatible",
+      "consumer": "Select wavelengths to estimate a total class of species",
+      "attribution": "Classical linear algebra estimability; MEL #2035 generic identification is related.",
+      "overlap": "Native full-rank inverse already exists; scalar-only chemistry client, not a second generic theorem.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-009",
+      "group": "Analytical inverse problems",
+      "title": "Standard addition × blank ambiguity",
+      "atoms": [
+        "Spike calibration",
+        "Affine symmetry",
+        "Partial identification"
+      ],
+      "status": "proposed",
+      "target": "For y(s)=g(c+s)+b with unknown g>0,c≥0,b, two distinct spikes determine g and intercept z=b+gc but all spikes leave c in an equivalence class. If b∈[bL,bU], exact nonnegative c interval is [(z−bU)/g,(z−bL)/g]∩[0,∞).",
+      "hypotheses": "Known spike amounts, fixed gain and blank across observations; exact measured signals; nonempty feasible interval.",
+      "falsifier": "g=1,c=1,b=0 versus c=0,b=1 give identical readings at every spike.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/AnalyticalChemistry/StandardAdditionAndInternalStandard.lean",
+          "label": "Blank bias and known-blank recovery",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/AnalyticalChemistry/StandardAdditionAndInternalStandard.lean",
+          "blob": "c0c32c66a3cbe3cea27596de731ee08cd253629b"
+        }
+      ],
+      "destination": "FormalChem.AnalyticalChemistry.StandardAdditionPartialIdentification",
+      "consumer": "Calibration report separates analyte uncertainty from unknown background",
+      "attribution": "Standard addition, linear calibration.",
+      "overlap": "Existing blank correction is donor; new endpoint is full observational equivalence and exact bounded-blank interval.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-010",
+      "group": "Analytical inverse problems",
+      "title": "Weighted regression × optimal calibration design",
+      "atoms": [
+        "Weighted least squares",
+        "Popoviciu variance",
+        "Design"
+      ],
+      "status": "proposed",
+      "target": "For x_i∈[L,U], weights w_i≥0 with fixed total W>0, weighted Gram determinant ≤W²(U−L)²/4; equality for L<U iff positive weight only at endpoints with equal total endpoint weights.",
+      "hypotheses": "Finite levels, fixed total precision weight, freely selectable levels and allocation; not assuming weights are independent of concentration in an actual instrument.",
+      "falsifier": "All weight at one concentration yields zero determinant even with many replicates.",
+      "sources": [
+        {
+          "repo": "FormalChem/chemlib",
+          "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+          "path": "Chemlib/AnalyticalChemistry/WeightedCalibrationRegression.lean",
+          "label": "determinant and weighted centered moments",
+          "source": "https://github.com/FormalChem/chemlib/blob/2ffd31331d6537e9400c9fcba73ebf379c160084/Chemlib/AnalyticalChemistry/WeightedCalibrationRegression.lean",
+          "blob": "a2ed0cbab44d87dacc6454a53aa171caac933419"
+        },
+        {
+          "repo": "Svyable/WaveLib",
+          "revision": "13031d2eba67ec6b6e348e7ae48918126acedb89",
+          "path": "WaveLib/Seed/AffineRecovery.lean",
+          "label": "Gain/offset singularity",
+          "source": "https://github.com/Svyable/WaveLib/blob/13031d2eba67ec6b6e348e7ae48918126acedb89/WaveLib/Seed/AffineRecovery.lean",
+          "blob": "88f6729b62a7ae0718ff3d630a8dcd063af1ab23"
+        }
+      ],
+      "destination": "Chemlib calibration-design companion or generic Mathlib lemma plus chemistry client",
+      "consumer": "Choose standards under a fixed total precision budget",
+      "attribution": "Popoviciu's variance inequality; classical two-parameter optimal design.",
+      "overlap": "No overlap with existing weighted fit itself; no claim optimal under nonlinear response.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-011",
+      "group": "Film & transport",
+      "title": "Two-film mass transfer × series resistance",
+      "atoms": [
+        "Fick",
+        "Henry",
+        "Series resistance"
+      ],
+      "status": "verified",
+      "target": "Positive film coefficients and passive interfacial resistance yield unique pressure-basis interface balance and series flux; exact zero-resistance reduction and monotonicity.",
+      "hypotheses": "Steady planar passive two-film model, finite linear kinetic jump, no reaction enhancement, known positive Henry slope.",
+      "falsifier": "Nonzero interfacial resistance lowers the flux compared with the ideal-interface model for positive driving force.",
+      "sources": [
+        {
+          "repo": "FormalChem/chemlib",
+          "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+          "path": "Chemlib/ChemicalEngineering/FickDiffusion.lean",
+          "label": "SteadySlabProfile and typed mobility bridge",
+          "source": "https://github.com/FormalChem/chemlib/blob/2ffd31331d6537e9400c9fcba73ebf379c160084/Chemlib/ChemicalEngineering/FickDiffusion.lean",
+          "blob": "3a58a96fc227160af33c6dc90f7deccedd772519"
+        }
+      ],
+      "destination": "FormalChem.ChemicalEngineering.FilmInterfacialResistance",
+      "consumer": "Gas-liquid mass transfer and resistance decomposition",
+      "attribution": "Treybal, Mass-Transfer Operations, 3rd ed., Ch. 3.",
+      "overlap": "Existing registered TASK-43a only; reaction enhancement is separate.",
+      "proof": {
+        "repo": "FormalChem/FormalChem",
+        "revision": "f0443acc4a758041d05677f74671838794d794bf",
+        "path": "FormalChem/ChemicalEngineering/FilmInterfacialResistance.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/FormalChem/FormalChem/blob/f0443acc4a758041d05677f74671838794d794bf/FormalChem/ChemicalEngineering/FilmInterfacialResistance.lean",
+        "blob": "1c4a7cbbc7e439627f75078376f36cf11de87491",
+        "run": "https://github.com/FormalChem/FormalChem/actions/runs/52862790950/job/163648300339",
+        "scope": "Registered merge #194; maintainer native build/strict repository check, semantic audits and review gate. Original proof authorship preserved; no independent fresh replay of this exact merge claimed.",
+        "adoption": "Merged and registered in FormalChem #194."
+      },
+      "proposal": "https://github.com/FormalChem/FormalChem/pull/194",
+      "sketch": null
+    },
+    {
+      "id": "CHEM-012",
+      "group": "Film & transport",
+      "title": "Axial dispersion × outlet moment balance",
+      "atoms": [
+        "Advection-diffusion",
+        "Boundary value problem",
+        "Moments"
+      ],
+      "status": "verified",
+      "target": "Derive open-open concentration outlet moments from the conservative BVP, openVariance=2/p+8/p²; distinguish concentration from net-flux moments and prove strict closed/open comparisons.",
+      "hypotheses": "Positive Péclet p, infinite-half-line geometry and explicit moment boundary conditions; do not identify all outlet conventions.",
+      "falsifier": "Closed-closed and open-open variance differ strictly; using a single boundary convention for both gives false comparison.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ChemicalEngineering/AxialDispersion.lean",
+          "label": "Existing closed/open formulas",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ChemicalEngineering/AxialDispersion.lean",
+          "blob": "7bf2cf739f61ecd0d7728d2d0680234292109fc1"
+        }
+      ],
+      "destination": "FormalChem.ChemicalEngineering.AxialDispersionOpenMoments",
+      "consumer": "Tracer experiments and boundary-condition-aware dispersion estimation",
+      "attribution": "Classical axial-dispersion model, native moment BVP.",
+      "overlap": "Registered TASK-42; separate from #193 tanks-in-series equivalence.",
+      "proof": {
+        "repo": "FormalChem/FormalChem",
+        "revision": "f0443acc4a758041d05677f74671838794d794bf",
+        "path": "FormalChem/ChemicalEngineering/AxialDispersionOpenMoments.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/FormalChem/FormalChem/blob/f0443acc4a758041d05677f74671838794d794bf/FormalChem/ChemicalEngineering/AxialDispersionOpenMoments.lean",
+        "blob": "df6122ac34baec8d5eca792b3b4c30501452a774",
+        "run": "https://github.com/FormalChem/FormalChem/actions/runs/52862790950/job/163648300339",
+        "scope": "Registered merge #194; exact source preserved from author commit with doc migration, native repository and semantic review passed; no independent fresh replay of this exact merge claimed.",
+        "adoption": "Merged and registered in FormalChem #194."
+      },
+      "proposal": "https://github.com/FormalChem/FormalChem/pull/194",
+      "sketch": null
+    },
+    {
+      "id": "CHEM-013",
+      "group": "Film & transport",
+      "title": "Two-film transfer × signed raw noise",
+      "atoms": [
+        "Resistance",
+        "Interval witnesses",
+        "Boundedness"
+      ],
+      "status": "verified",
+      "target": "For T>0 and independently bounded signed drive/flux observations, compatibility iff (y−ε)T≤d+δ and d−δ≤(y+ε)T; under stated nonnegative coefficient model, feasible parameter set for finitely many observations is bounded iff at least one flux interval excludes zero.",
+      "hypotheses": "Known positive Henry slope, positive film thicknesses, feasible nonempty observation system, rectangular deterministic noise, no coefficient upper bounds.",
+      "falsifier": "If all flux intervals include zero, feasible coefficient triples have upward rays; do not divide by a measured flux that may vanish.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ChemicalEngineering/FilmInterfacialResistance.lean",
+          "label": "Native interface resistance",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ChemicalEngineering/FilmInterfacialResistance.lean",
+          "blob": "1c4a7cbbc7e439627f75078376f36cf11de87491"
+        }
+      ],
+      "destination": "FormalChem.ChemicalEngineering.FilmRawNoiseIdentifiability",
+      "consumer": "Resistance parameter estimation with signed noisy flows",
+      "attribution": "Treybal model; interval feasibility.",
+      "overlap": "Separate #197 scope; #198 focused verified draft, not merged.",
+      "proof": {
+        "repo": "Svyable/FormalChem",
+        "revision": "c3bb587de266b86c4084c3b11e641d3342563c3b",
+        "path": "FormalChem/ChemicalEngineering/FilmRawNoiseIdentifiability.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/Svyable/FormalChem/blob/c3bb587de266b86c4084c3b11e641d3342563c3b/FormalChem/ChemicalEngineering/FilmRawNoiseIdentifiability.lean",
+        "blob": "5837cf21f62abc86891adc7303d3190db6ab542b",
+        "run": "https://github.com/Svyable/FormalChem/actions/runs/52988278083/job/164064130604",
+        "scope": "6,008 jobs, warning-fatal leaf, 22 named standard-only audits, fresh kernel replay and scoped lint passed; full catalog and independent semantic review pending.",
+        "adoption": "Open draft #198."
+      },
+      "proposal": "https://github.com/FormalChem/FormalChem/pull/198",
+      "sketch": null
+    },
+    {
+      "id": "CHEM-014",
+      "group": "Film & transport",
+      "title": "Two-film transfer × constant sensor bias",
+      "atoms": [
+        "Affine geometry",
+        "Inverse calibration",
+        "Adaptive information"
+      ],
+      "status": "verified",
+      "target": "Four carefully arranged experiments recover two film coefficients, interface resistance and constant additive flux offset; at most three fixed or deterministic adaptive observations cannot identify the four parameters on the stated positive interior domain.",
+      "hypotheses": "Known geometry/drives, exact readings, positive coefficients/interior resistance, constant sensor offset, specified admissible experiments.",
+      "falsifier": "Verified arbitrary three-experiment and adaptive-three ambiguity witnesses; explicit four-observation attaining example.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ChemicalEngineering/FilmInterfacialResistance.lean",
+          "label": "Native passive balance",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ChemicalEngineering/FilmInterfacialResistance.lean",
+          "blob": "1c4a7cbbc7e439627f75078376f36cf11de87491"
+        }
+      ],
+      "destination": "FormalChem.ChemicalEngineering.FilmBiasedFluxCalibration",
+      "consumer": "Self-calibrating flux sensor and experimental design",
+      "attribution": "Treybal model and finite identifiability.",
+      "overlap": "Separate active #197 bias companion. Verified held source; do not duplicate or imply #198 includes bias.",
+      "proof": {
+        "repo": "Svyable/FormalChem",
+        "revision": "c9988c38c0257610ecd7ceeca0fd9b45bf5456a3",
+        "path": "FormalChem/ChemicalEngineering/FilmBiasedFluxCalibration.lean",
+        "label": "Exact result source",
+        "source": "https://github.com/Svyable/FormalChem/blob/c9988c38c0257610ecd7ceeca0fd9b45bf5456a3/FormalChem/ChemicalEngineering/FilmBiasedFluxCalibration.lean",
+        "blob": "0b66760fcbfedd0efdf8f253021b9c7c7812e2e1",
+        "run": "https://github.com/Svyable/FormalChem/actions/runs/52990378576/job/164071170460",
+        "scope": "6,008 native jobs, strict leaf, 24 named standard-only audits, independent fresh kernel replay and lint passed. Full maintainer registration and independent semantic review pending.",
+        "adoption": "Held source under shared proposal #197; not submitted as #198."
+      },
+      "proposal": "https://github.com/FormalChem/FormalChem/issues/197",
+      "sketch": null
+    },
+    {
+      "id": "CHEM-015",
+      "group": "Film & transport",
+      "title": "Film diffusion × first-order chemical reaction",
+      "atoms": [
+        "Fick",
+        "Reaction",
+        "Hatta number"
+      ],
+      "status": "proposed",
+      "target": "For stagnant liquid film D C″=k C, C(0)=Cs>0,C(L)=0, D,L,k>0, derive J=DCs/L·H coth(H) for H=L√(k/D); enhancement→1 as H↓0 and enhancement/H→1 as H→∞.",
+      "hypotheses": "First-order irreversible reaction, constant D, planar stagnant film, specified zero bulk boundary; no general reacting-fluid claim.",
+      "falsifier": "k=0 reduces exactly to passive film; nonzero bulk concentration changes formula.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ChemicalEngineering/FilmTheory.lean",
+          "label": "Native two-film balance",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ChemicalEngineering/FilmTheory.lean",
+          "blob": "d029abd66fd514946f5fe7f4314618bb205dc247"
+        },
+        {
+          "repo": "FormalChem/chemlib",
+          "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+          "path": "Chemlib/ChemicalEngineering/FickDiffusion.lean",
+          "label": "Steady diffusion profile",
+          "source": "https://github.com/FormalChem/chemlib/blob/2ffd31331d6537e9400c9fcba73ebf379c160084/Chemlib/ChemicalEngineering/FickDiffusion.lean",
+          "blob": "3a58a96fc227160af33c6dc90f7deccedd772519"
+        }
+      ],
+      "destination": "FormalChem.ChemicalEngineering.FilmReactionEnhancement",
+      "consumer": "Reaction-enhanced gas absorption, design of liquid-film uptake",
+      "attribution": "Classical Hatta enhancement; TASK-43b maintainers' scope.",
+      "overlap": "#180 remains open after completed linear #194; claim before proof, no public current claim located.",
+      "proof": null,
+      "proposal": "https://github.com/FormalChem/FormalChem/issues/180",
+      "sketch": null
+    },
+    {
+      "id": "CHEM-016",
+      "group": "Process systems & kinetics",
+      "title": "Nonlinear interface × tangent resistance",
+      "atoms": [
+        "Kinetic jump",
+        "Monotonicity",
+        "Linearization"
+      ],
+      "status": "proposed",
+      "target": "For a monotone bidirectional model J=k sinh(βΔ) with k,β>0, prove exact inverse Δ=asinh(J/k)/β and small-flux resistance limit Δ/J→1/(kβ); combine with fixed positive series resistance for unique flux.",
+      "hypotheses": "Chosen symmetric reversible kinetic model only, no empirical universal interface law; real scalar drive, fixed isothermal parameters.",
+      "falsifier": "k=0 produces no positive response, and exact linear law fails for nonzero drive.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ChemicalEngineering/FilmInterfacialResistance.lean",
+          "label": "Linear passive resistance",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ChemicalEngineering/FilmInterfacialResistance.lean",
+          "blob": "1c4a7cbbc7e439627f75078376f36cf11de87491"
+        }
+      ],
+      "destination": "FormalChem chemical engineering nonlinear interface companion",
+      "consumer": "Check when linear film resistance approximates nonlinear flux",
+      "attribution": "Classical linear-response limit; model chosen explicitly.",
+      "overlap": "Distinct second half of #180 TASK-43b; claim jointly but independent endpoint from C015.",
+      "proof": null,
+      "proposal": "https://github.com/FormalChem/FormalChem/issues/180",
+      "sketch": null
+    },
+    {
+      "id": "CHEM-017",
+      "group": "Process systems & kinetics",
+      "title": "Heat exchanger × inverse NTU calibration",
+      "atoms": [
+        "Energy balance",
+        "Exponential response",
+        "Inverse"
+      ],
+      "status": "proposed",
+      "target": "Known Cmin>0, capacity ratio 0≤r<1 and counterflow effectiveness 0≤η<1: recover NTU n=−log((1−η)/(1−rη))/(1−r); balanced r=1 gives η/(1−η). Only UA=Cmin n is identified from temperatures.",
+      "hypotheses": "Constant capacity rates, no outside heat loss, native counterflow model and known inlet temperatures; positive U,A for physical design.",
+      "falsifier": "U=1,A=2 and U=2,A=1 have identical NTU and temperatures.",
+      "sources": [
+        {
+          "repo": "FormalChem/chemlib",
+          "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+          "path": "Chemlib/ChemicalEngineering/EffectivenessNTU.lean",
+          "label": "Counterflow balances and monotonicity",
+          "source": "https://github.com/FormalChem/chemlib/blob/2ffd31331d6537e9400c9fcba73ebf379c160084/Chemlib/ChemicalEngineering/EffectivenessNTU.lean",
+          "blob": "31a2001d7be9b066790d401d4aab80f95942fba2"
+        },
+        {
+          "repo": "FormalChem/chemlib",
+          "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+          "path": "Chemlib/ChemicalEngineering/HeatExchangerLMTD.lean",
+          "label": "Heat duty and area",
+          "source": "https://github.com/FormalChem/chemlib/blob/2ffd31331d6537e9400c9fcba73ebf379c160084/Chemlib/ChemicalEngineering/HeatExchangerLMTD.lean",
+          "blob": "c9e9fbd428b7986d40c5de5314315626a9df68c1"
+        }
+      ],
+      "destination": "Chemlib heat-exchanger identification companion",
+      "consumer": "Calibrate effective heat-transfer surface, distinguish U and A",
+      "attribution": "Incropera–DeWitt heat exchanger effectiveness–NTU.",
+      "overlap": "Existing inverse-area bounds checked; target explicit inverse and equivalence of parameter pairs.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-018",
+      "group": "Process systems & kinetics",
+      "title": "Residence time × first-order conversion",
+      "atoms": [
+        "RTD",
+        "Laplace transform",
+        "Jensen"
+      ],
+      "status": "proposed",
+      "target": "At fixed mean residence time τ and k>0, survival E[e^(−kT)]≥e^(−kτ), with equality only for deterministic T under ordinary probability/integrability hypotheses; plug flow maximizes first-order conversion in this model.",
+      "hypotheses": "Nonnegative residence time with finite mean, irreversible first-order isothermal reaction, no age-dependent rates or mixing-induced nonlinear kinetics.",
+      "falsifier": "Equal mean/variance do not determine conversion: masses (1/2,1/2) at 0,2 versus (1/3,1/2,1/6) at 0,1,3 both have mean1,var1 but different Laplace transforms.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ChemicalEngineering/ResidenceTimeDistribution.lean",
+          "label": "CSTR/PFR and tanks-in-series laws",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ChemicalEngineering/ResidenceTimeDistribution.lean",
+          "blob": "78c7024acc1c6b28e5925b8e84abd7ba24be7242"
+        },
+        {
+          "repo": "FormalChem/chemlib",
+          "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+          "path": "Chemlib/Kinetics/FirstOrderRateLaws.lean",
+          "label": "Integrated rate law",
+          "source": "https://github.com/FormalChem/chemlib/blob/2ffd31331d6537e9400c9fcba73ebf379c160084/Chemlib/Kinetics/FirstOrderRateLaws.lean",
+          "blob": "40fa087030a0e1e2651da5ddb9776506f38b88ca"
+        }
+      ],
+      "destination": "FormalChem.ChemicalEngineering.ResidenceConversion",
+      "consumer": "Tracer-to-reactor conversion design",
+      "attribution": "Danckwerts residence-time distributions and Jensen inequality.",
+      "overlap": "#193 variance equivalence active; this is a nonlinear Laplace response, not that variance work.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-019",
+      "group": "Process systems & kinetics",
+      "title": "Ergun packed beds × convex flow allocation",
+      "atoms": [
+        "Pressure drop",
+        "Convex potential",
+        "Network flow"
+      ],
+      "status": "proposed",
+      "target": "For parallel branches Δp_i(q)=a_i q+b_i q² with a_i>0,b_i≥0, fixed Q>0 and q_i≥0, equal pressure drop is the unique minimizer of Σ(a_i q_i²/2+b_i q_i³/3) subject to Σq_i=Q.",
+      "hypotheses": "Common pressure endpoints, fixed coefficients and positive total flow; convex potential is integral of pressure drop, not generally physical pumped power.",
+      "falsifier": "Do not minimize Σq_i Δp_i instead: differing linear/quadratic coefficients yield different marginal conditions.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ChemicalEngineering/ErgunPackedBed.lean",
+          "label": "Linear/convex velocity pressure law",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ChemicalEngineering/ErgunPackedBed.lean",
+          "blob": "21a84b7565dc06a1c8a447a35460e3fb725e34e3"
+        },
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Composition/PassiveNetworks/Dirichlet.lean",
+          "label": "Passive network potential",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Composition/PassiveNetworks/Dirichlet.lean",
+          "blob": "d119a61f7c0d066337f96edb785735026c52df37"
+        }
+      ],
+      "destination": "FormalChem chemical engineering or passive-network nonlinear companion",
+      "consumer": "Parallel packed-bed hydraulic balancing",
+      "attribution": "Ergun (1952); convex network energy principle.",
+      "overlap": "Existing single-bed convexity and linear network donor; no claim about unrestricted nonlinear network cycles.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-020",
+      "group": "Process systems & kinetics",
+      "title": "Arrhenius kinetics × interval experiment design",
+      "atoms": [
+        "Arrhenius",
+        "Log slope",
+        "Bounded error"
+      ],
+      "status": "proposed",
+      "target": "With positive rates and known R>0, log k=log A−Ea/(RT). Two distinct reciprocal temperatures with |log-rate error|≤ε imply exact activation-energy interval of half-width 2Rε/|1/T1−1/T2|, assuming Ea unrestricted or intersecting Ea≥0.",
+      "hypotheses": "Fixed A,Ea across temperatures, positive T, deterministic log error; no arbitrary absolute-error transformation.",
+      "falsifier": "Equal reciprocal temperatures leave slope undetermined; temperature-varying prefactor defeats two-point recovery.",
+      "sources": [
+        {
+          "repo": "FormalChem/chemlib",
+          "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+          "path": "Chemlib/Kinetics/ArrheniusLaw.lean",
+          "label": "log_arrhenius",
+          "source": "https://github.com/FormalChem/chemlib/blob/2ffd31331d6537e9400c9fcba73ebf379c160084/Chemlib/Kinetics/ArrheniusLaw.lean",
+          "blob": "19a4c1d8a2321039e9843b2ea7ae41b567018c2f"
+        },
+        {
+          "repo": "Svyable/WaveLib",
+          "revision": "13031d2eba67ec6b6e348e7ae48918126acedb89",
+          "path": "WaveLib/Seed/AffineRecovery.lean",
+          "label": "Affine parameter singularity",
+          "source": "https://github.com/Svyable/WaveLib/blob/13031d2eba67ec6b6e348e7ae48918126acedb89/WaveLib/Seed/AffineRecovery.lean",
+          "blob": "88f6729b62a7ae0718ff3d630a8dcd063af1ab23"
+        }
+      ],
+      "destination": "Chemlib or FormalChem activation-energy calibration client",
+      "consumer": "Choose temperature span to control worst-case Ea resolution",
+      "attribution": "Arrhenius law and deterministic interval regression.",
+      "overlap": "#192 temperature-dependent deactivation is unrelated; existing generic slope calibration should be reused, not duplicated.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-021",
+      "group": "Equilibria & electrochemistry",
+      "title": "Detailed balance × minimum cycle repair",
+      "atoms": [
+        "Wegscheider cycles",
+        "Projection",
+        "Calibration"
+      ],
+      "status": "proposed",
+      "target": "For measured log equilibrium constants ℓ and finite stoichiometric columns S, unique nearest consistent log-ratio vector is Euclidean projection onto im Sᵀ; residual lies in ker S. Every nonzero cycle v gives lower bound |v·ℓ|/‖v‖ on repair norm.",
+      "hypotheses": "Reversible reaction pairs, positive equilibrium constants, unweighted Euclidean log-error metric, finite network.",
+      "falsifier": "For a triangle, log ratios (0,0,1) violate the cycle sum and cannot arise from a common species potential.",
+      "sources": [
+        {
+          "repo": "FormalChem/chemlib",
+          "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+          "path": "Chemlib/Kinetics/DetailedBalance.lean",
+          "label": "logCycle_iff_potential_matrix, triangle_inconsistent",
+          "source": "https://github.com/FormalChem/chemlib/blob/2ffd31331d6537e9400c9fcba73ebf379c160084/Chemlib/Kinetics/DetailedBalance.lean",
+          "blob": "36a4b9e411ab235ec8563c33de6be7542a7ce223"
+        }
+      ],
+      "destination": "Chemlib.Kinetics.DetailedBalance calibration companion",
+      "consumer": "Reconcile inconsistent laboratory equilibrium ratios",
+      "attribution": "Wegscheider conditions and orthogonal projection.",
+      "overlap": "Native exact consistency criterion retained; new endpoint is least correction and certificate.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-022",
+      "group": "Equilibria & electrochemistry",
+      "title": "Reversible first-order reaction × relaxation inverse",
+      "atoms": [
+        "Equilibrium",
+        "Exponential decay",
+        "Identifiability"
+      ],
+      "status": "proposed",
+      "target": "For A⇌B with kf,kr>0, known total C>0 and equilibrium Aeq∈(0,C), one non-equilibrium initial A0 and one t>0 exact sample identify λ=−log((A(t)−Aeq)/(A0−Aeq))/t, then kr=λAeq/C and kf=λ(1−Aeq/C).",
+      "hypotheses": "Closed homogeneous two-species first-order system, positive rates, fixed temperature, known equilibrium and nonzero initial deviation.",
+      "falsifier": "Starting at equilibrium reveals ratio but not λ; simultaneously scaling both rates leaves equilibrium trajectory unchanged.",
+      "sources": [
+        {
+          "repo": "FormalChem/chemlib",
+          "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+          "path": "Chemlib/Kinetics/ReversibleFirstOrder.lean",
+          "label": "equilibrium_ratio and deviation_decay",
+          "source": "https://github.com/FormalChem/chemlib/blob/2ffd31331d6537e9400c9fcba73ebf379c160084/Chemlib/Kinetics/ReversibleFirstOrder.lean",
+          "blob": "fa24c8fc0de78906f0c624913666efdae6b01c83"
+        }
+      ],
+      "destination": "Chemlib reversible kinetics inverse companion",
+      "consumer": "Determine both directions of a reaction from equilibrium and transient data",
+      "attribution": "Classical reversible first-order kinetics.",
+      "overlap": "Forward solution already native; new inverse endpoint, no arbitrary network identifiability claim.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-023",
+      "group": "Equilibria & electrochemistry",
+      "title": "Gibbs phase hull × certified perturbation",
+      "atoms": [
+        "Convex envelope",
+        "Uniform error",
+        "Stability"
+      ],
+      "status": "proposed",
+      "target": "On the closed composition simplex, two continuous homogeneous energy surfaces differing pointwise by at most ε have lower convex envelopes differing by at most ε; any fixed feasible split's regret changes by at most 2ε.",
+      "hypotheses": "Fixed temperature/pressure and composition domain, continuous finite real energy surfaces, uniform error; no assertion phase labels vary continuously.",
+      "falsifier": "A constant ε energy shift attains envelope error; near tied phase splits may reverse under arbitrarily small errors.",
+      "sources": [
+        {
+          "repo": "FormalChem/chemlib",
+          "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+          "path": "Chemlib/Thermodynamics/GibbsConvexHull.lean",
+          "label": "Attained lower convex envelope and common tangent",
+          "source": "https://github.com/FormalChem/chemlib/blob/2ffd31331d6537e9400c9fcba73ebf379c160084/Chemlib/Thermodynamics/GibbsConvexHull.lean",
+          "blob": "30f83aac836896a1755873811a2cfa6f661e0753"
+        },
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Thermodynamics/MaxwellConstruction.lean",
+          "label": "Equal Gibbs and tangent",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Thermodynamics/MaxwellConstruction.lean",
+          "blob": "2a26aea5a1b760b446f6a51fc601226a03e660ad"
+        }
+      ],
+      "destination": "Chemlib thermodynamic hull companion",
+      "consumer": "Robust phase equilibrium under uncertain thermochemical energy model",
+      "attribution": "Gibbs convex hull / Maxwell common tangent.",
+      "overlap": "Native hull existence/phase bound not counted again; new quantitative perturbation endpoint.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-024",
+      "group": "Equilibria & electrochemistry",
+      "title": "Onsager transport × Schur complement",
+      "atoms": [
+        "Entropy production",
+        "Blocked flux",
+        "Schur complement"
+      ],
+      "status": "proposed",
+      "target": "For symmetric PSD two-channel transport matrix [[a,b],[b,c]] with c>0, imposing zero second flux gives effective coefficient a−b²/c≥0; equality iff determinant zero. Entropy production is the minimized quadratic at fixed first force.",
+      "hypotheses": "Linear reciprocal response, symmetric positive-semidefinite matrix, nondegenerate blocked channel, explicit force/flux convention.",
+      "falsifier": "If c=0, formula divides by zero; for nonsymmetric or indefinite matrix, stated minimization can fail.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Thermodynamics/OnsagerReciprocity.lean",
+          "label": "second_law_iff, cross_coupling_bounds",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Thermodynamics/OnsagerReciprocity.lean",
+          "blob": "4b3a0c8c679e8f151fe5416f93cd9309876ab64f"
+        },
+        {
+          "repo": "FormalChem/chemlib",
+          "revision": "2ffd31331d6537e9400c9fcba73ebf379c160084",
+          "path": "Chemlib/Thermodynamics/EntropyProduction.lean",
+          "label": "Native entropy flux law",
+          "source": "https://github.com/FormalChem/chemlib/blob/2ffd31331d6537e9400c9fcba73ebf379c160084/Chemlib/Thermodynamics/EntropyProduction.lean",
+          "blob": "d8ed1bd6c9259fbc61ce934ef7ca663f190e3d40"
+        }
+      ],
+      "destination": "FormalChem thermodynamic reduced transport companion with shared Schur complement",
+      "consumer": "Effective conduction under a blocked mass or heat flux",
+      "attribution": "Onsager reciprocity; Schur complement reduction.",
+      "overlap": "Existing entropy positivity/PSD criterion donor; no general nonlinear thermodynamics claim.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    },
+    {
+      "id": "CHEM-025",
+      "group": "Equilibria & electrochemistry",
+      "title": "Warburg impedance × selective concentration probes",
+      "atoms": [
+        "Diffusion",
+        "Impedance",
+        "Rank"
+      ],
+      "status": "proposed",
+      "target": "The ideal Warburg spectrum across frequencies identifies only the positive combination of 1/(cO√DO) and 1/(cR√DR) (with known common prefactor); two experiments with linearly independent reciprocal-concentration pairs determine both reciprocal square-root diffusivities.",
+      "hypotheses": "Positive known concentrations, positive constant diffusivities unchanged across experiments, known Nernst/Faradaic prefactor, semi-infinite planar ideal model.",
+      "falsifier": "At fixed cO=cR=1, reciprocal square-root pairs (1,2),(2,1) produce identical entire frequency response.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Electrochemistry/WarburgImpedance.lean",
+          "label": "coefficient, impedance, components",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Electrochemistry/WarburgImpedance.lean",
+          "blob": "ea20edd46878e0641dd467c0a280036cefcb205d"
+        }
+      ],
+      "destination": "FormalChem.Electrochemistry.WarburgIdentification",
+      "consumer": "Distinguish oxidized/reduced species transport from impedance data",
+      "attribution": "Classical Warburg semi-infinite diffusion.",
+      "overlap": "Existing forward impedance law donor; no claim of finite-length, electrode kinetics, or equivalent-circuit identification.",
+      "proof": null,
+      "proposal": null,
+      "sketch": null
+    }
+  ]
+}
