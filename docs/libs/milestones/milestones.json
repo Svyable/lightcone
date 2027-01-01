@@ -1,8 +1,32 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2026-12-29T01:12:18Z",
+  "observedAt": "2027-01-01T18:05:00Z",
   "scope": "Selected own-ecosystem milestone evidence, not an exhaustive score, proof catalogue or new attribution.",
   "records": [
+    {
+      "id": "M-FIN-CONVEX-DECAY",
+      "library": "MathFinLib",
+      "kind": "proof",
+      "state": "merged",
+      "date": "2027-01-01",
+      "title": "Convex price-impact decay and least-cost trade schedules",
+      "detail": "Merged to the fork main, not upstream. If impact decay is convex, nonincreasing and not constant, a least-cost schedule exists, its trades all have one sign and no round trip has negative cost. Impact 3, 2, 0 breaks convexity and the cheapest schedule is 1, -1, 1. The positivity theorem is due to Alfonsi, Schied and Slynko (2012).",
+      "source": "https://github.com/Svyable/mathfinlib/blob/0ef759c6a76d3834e63a58325be62cf27251284f/MathFinLib/Markets/Execution/PropagatorConvexDecay.lean",
+      "head": "0ef759c6a76d3834e63a58325be62cf27251284f",
+      "ci": "https://github.com/Svyable/WaveLib/actions/runs/53174342426"
+    },
+    {
+      "id": "M-WAVE-CORRELATED-NOISE",
+      "library": "WaveLib",
+      "kind": "bridge",
+      "state": "merged",
+      "date": "2027-01-01",
+      "title": "Averages of correlated readings on MathFinLib's theorem",
+      "detail": "The unchanged bridge fails when either MathFinLib theorem is withdrawn and passes when it is restored. Convex noise autocorrelation gives one best unit-gain average, with nonnegative taps and tap budget one. Both libraries belong to one account, so this is not independent adoption.",
+      "source": "https://github.com/Svyable/WaveLib/blob/f58a21f3984daf93dd559b18bb5fddda3b937816/integration/CorrelatedNoise.lean",
+      "head": "f58a21f3984daf93dd559b18bb5fddda3b937816",
+      "ci": "https://github.com/Svyable/WaveLib/actions/runs/53172747655"
+    },
     {
       "id": "M-TOKENLIB-POSITIONAL",
       "library": "TokenLib",
