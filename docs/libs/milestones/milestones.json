@@ -1,8 +1,32 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2027-01-01T20:00:00Z",
+  "observedAt": "2027-01-01T20:25:00Z",
   "scope": "Selected own-ecosystem milestone evidence, not an exhaustive score, proof catalogue or new attribution.",
   "records": [
+    {
+      "id": "M-ENERGY-PRICE-CERTIFICATE",
+      "library": "EnergyLib",
+      "kind": "proof",
+      "state": "merged",
+      "date": "2027-01-01",
+      "title": "Price certificates for indivisible projects under several budgets",
+      "detail": "With m budgets, nonnegative costs and no project worth more than V, some affordable set of whole projects and some prices prove a loss below m V against every plan that may fund fractions, however many projects there are. The constant m is exact. One negative cost removes every such bound. The rounding step is classical (Dantzig; Pritchard, arXiv:1005.3324, Lemma 3). Values and costs are known and additive.",
+      "source": "https://github.com/Svyable/EnergyLib/blob/a39ca4a73ca9b8eaa97ad9dd4adef1a1e736044f/EnergyLib/Planning/PriceCertificate.lean",
+      "head": "a39ca4a73ca9b8eaa97ad9dd4adef1a1e736044f",
+      "ci": "https://github.com/Svyable/EnergyLib/actions/runs/53192484727"
+    },
+    {
+      "id": "M-AGRI-WHOLE-FIELDS",
+      "library": "AgriLib",
+      "kind": "bridge",
+      "state": "merged",
+      "date": "2027-01-01",
+      "title": "Whole-field plans on EnergyLib's price certificate",
+      "detail": "With m limited resources and no field earning more than V, some plan of whole fields earns within m V of every plan that may split fields, and resource prices prove it. The unchanged bridge fails when either of two EnergyLib theorems is withdrawn and passes when it is restored. Both libraries belong to one account, so this is not independent adoption.",
+      "source": "https://github.com/Svyable/AgriLib/blob/cc120e08b663eb69ea187556c5da6eb1644146ac/Bridges/WholeFields.lean",
+      "head": "cc120e08b663eb69ea187556c5da6eb1644146ac",
+      "ci": "https://github.com/Svyable/AgriLib/actions/runs/53193007872"
+    },
     {
       "id": "M-WAVE-PHASE-LIMIT",
       "library": "WaveLib",
