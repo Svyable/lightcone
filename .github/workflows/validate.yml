@@ -28,6 +28,7 @@ jobs:
           node --test docs/elements/chemistry/registry.test.mjs
           node scripts/publish-docs.mjs --out "$RUNNER_TEMP/lightcone-chemistry-site"
           node scripts/publish-docs.mjs --check --out "$RUNNER_TEMP/lightcone-chemistry-site"
+          python3 scripts/check-social-preview.py "$RUNNER_TEMP/lightcone-chemistry-site"
           for f in index.html chemistry.css registry.mjs chemistry.json; do cmp "docs/elements/chemistry/$f" "$RUNNER_TEMP/lightcone-chemistry-site/elements/chemistry/$f"; done
           node --test docs/elements/inventory/inventory.test.mjs
           node --check docs/elements/inventory/app.mjs

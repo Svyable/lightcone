@@ -14,6 +14,7 @@ const files = [
   "app.mjs",
   "model.mjs",
   "index.html",
+  "assets/lightcone-social-v1.jpg",
   "style.css",
   "lightcone.json",
   "data/ledger.json",
