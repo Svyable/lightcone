@@ -36,3 +36,47 @@ Before promoting a survey row, check for stronger merged work. [Lightcone #34](h
 [AgriLib.Risk.report_spread_iff](https://github.com/Svyable/AgriLib/blob/513ea93e4a279fbca2b6036d8bca17eb53d57dc7/AgriLib/ReportSpread.lean) extends the interval test to a uniform additive error over all real targets and all nonnegative weights. For unit mass, the worst error is one quarter of the largest within-label spread on a nonempty scenario set. Grouping yields 0 and 4 loses one unit at the midpoint with equal weights. Isolating the endpoints of the full sample still fails if an interior label groups 1 and 3, which alone can lose half a unit.
 
 Keep a separate record for the donor partition idea, the imported AgriLib cancellation identity and the two-point lower-bound witness. The proof uses no Langlands assumption. For the next client, ask how many labels enforce error ε. On sorted real yields, test a greedy cover by intervals of width 4ε against a packing of points more than 4ε apart. Recheck the argument before imposing forbidden pairings or label costs.
+
+## Attribution follow-up (2027-01-01)
+
+This survey records the immediate sources actually inspected, not a claim that
+the GLn release originated every proof. The public [GLn issue #262](https://github.com/constantterm/gln/issues/262)
+reports broader overlap with [Luke Sernau's abc-lean](https://github.com/lsernau/abc-lean/tree/6b1a33c1a32933e35fb9584b09ac00f74f4eea16).
+Its reported global counts have not been independently reproduced here. The
+abc-lean [NOTICE](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/NOTICE)
+identifies Copyright 2026 Anthropic, PBC, describes the Alpöge et al. public
+release as the basis of the rewrite, and refers to the
+[declaration-level attribution list](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/ATTRIBUTION.md)
+for Mathlib-derived material. Both pinned repositories supply Apache-2.0
+licenses. These are source observations, not determinations of authorship,
+license compliance or the direction of reuse.
+
+For a reproducible bounded check, compare consecutive exact source lines in
+the pinned release files (including whitespace, without changing identifiers).
+The longest matching runs in the checked pairs are:
+
+| Immediate GLn source at 9924a353 | Related abc-lean source at 6b1a33c1 | Exact lines | Svyable consumer disposition |
+|---|---|---:|---|
+| [Family/Basic](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/GaussianModel/AbcAndZeta/ModuloPrime/Family/Basic.lean) | [Family/Basic](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/New/ModP/Family/Basic.lean) | 21 | Representative comparison; no corresponding port identified here |
+| [MarkovKakutani](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Analysis/Normed/MarkovKakutani.lean) | [MarkovKakutani](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/Analysis/Normed/MarkovKakutani.lean) | 6 | [MEL #2037](https://github.com/matheconlib/matheconlib/pull/2037), direct adaptation with existing immediate-source credit and modification notice; related-source credit review outstanding |
+| [PositiveForm/Basic](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/LinearAlgebra/PositiveForm/Basic.lean) | [PositiveForm/Basic](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/LinearAlgebra/PositiveForm/Basic.lean) | 10 | [MEL #2033](https://github.com/matheconlib/matheconlib/pull/2033), adaptation with existing immediate-source credit and modification notice; related-source credit review outstanding |
+| [CardBound](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Combinatorics/CardBound.lean) | [CardBound](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/Combinatorics/CardBound.lean) | 16 | [LibLib #30](https://github.com/Svyable/LibLib/pull/30), [#31](https://github.com/Svyable/LibLib/pull/31), [MEL #1982](https://github.com/matheconlib/matheconlib/pull/1982): credited counting inspiration, not a demonstrated code import |
+| [Setoid](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Combinatorics/Setoid.lean) | [Setoid](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/Combinatorics/Setoid.lean) | 7 | [LibLib #29](https://github.com/Svyable/LibLib/pull/29): credited independent Std implementation |
+| [Convex/Bounded](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Convex/Bounded.lean) | [Convex/Bounded](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/Convex/Bounded.lean) | 5 | Proposed survey transfer, not adopted or verified by this record |
+| [Probability/Uniform](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/ForMathlib/Probability/Uniform.lean) | [Probability/Uniform](https://github.com/lsernau/abc-lean/blob/6b1a33c1a32933e35fb9584b09ac00f74f4eea16/src/Lib/Probability/Uniform.lean) | 11 | Proposed survey transfer, not adopted or verified by this record |
+
+In the two direct MEL adaptations, the reviewed source blobs observed in the
+open PRs are respectively `0aad87f351d0f50b364227b8444002c72ab09d35` and
+`08ff57d42a836a060d3b104436ce784ce1660e82`. Preserve their immediate GLn
+credit; separately review applicable upstream notices and identify related
+abc-lean source rather than attributing the complete mathematical mechanism
+to a single party. This note does not modify either reviewed proof.
+Existing adaptations such as the [affine sensor experiment](../../experiments/probes/README.md)
+already identify their immediate donor, license and changes. The AgriLib
+A053 proof remains an independent implementation; matching partition ideas
+do not create a code-copy or compiled-dependency receipt.
+
+An exact textual match is not, by itself, proof of copying or priority.
+A missing equal-path counterpart is not proof of independence. No global
+overlap count, author identity or independent adoption claim is added to
+the contribution or verification ledgers.
