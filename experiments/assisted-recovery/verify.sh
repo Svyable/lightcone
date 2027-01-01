@@ -71,6 +71,8 @@ negative() {
   local module=$1 client=$2 symbol=$3 action=$4
   local alt="$tmp/negative-$symbol"
   mkdir -p "$alt/$(dirname "$module")"
+  # Lean picks a search root for an entire top-level namespace. Keep every sibling.
+  cp -R "$out/${module%%/*}/." "$alt/${module%%/*}/"
   python3 - "$module.lean" "$alt/$module.lean" "$symbol" "$action" <<'PY'
 from pathlib import Path
 import sys
@@ -98,4 +100,5 @@ PY
   echo "PASS $action $symbol, $client rejected then restored"
 }
 negative "$mel" AssistedRecovery exists_refined_estimator_iff_of_ordConnected hide
+negative "$mel" Examples isLeast_refined_error_of_identifiedSet_eq_Icc delete
 negative "$chem" Examples clean_iff_runs delete
