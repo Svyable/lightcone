@@ -1,6 +1,6 @@
 import CurveTests
 import RankDecoder
-import Contingent
+import Interactive
 
 /-! Joint replay root. Compare three information structures on the same record. -/
 
@@ -32,6 +32,18 @@ example (L M : ℕ) : (0 : ℝ) ∈ reportError (n := 2) (atMost 1) 0 1 ∧
     feedbackError (corrupted (repeated 2 0) (atMost 1)) L M = ∅ :=
   ⟨repeated_upper le_rfl le_rfl (by decide), feedback_empty_atMost le_rfl (by decide) L M⟩
 
+-- Four terminal transcripts allow 1/3 even when the speaker can change at each node.
+example : IsLeast (Interactive.interactiveError (corrupted (repeated 3 1) (atMost 1)) 4)
+    (1/3) := by
+  have h := Interactive.isLeast_interactive_atMost (n := 3) (k := 1) (m := 3)
+    (by decide) zero_le_one (by decide)
+  norm_num at h ⊢
+  exact h
+
+-- No bound on the number of turns is needed for the negative result.
+example (T : ℕ) : Interactive.interactiveError (corrupted (repeated 2 0) (atMost 1)) T = ∅ :=
+  Interactive.interactive_empty_atMost le_rfl (by decide) T
+
 -- Audited public statements of the sender-information extension.
 #print axioms AssistedRecovery.StateOnly.mem_blindError_iff
 #print axioms AssistedRecovery.StateOnly.palette_bound
@@ -61,3 +73,10 @@ example (L M : ℕ) : (0 : ℝ) ∈ reportError (n := 2) (atMost 1) 0 1 ∧
 #print axioms AssistedRecovery.StateOnly.feedback_empty_atMost
 #print axioms AssistedRecovery.StateOnly.interval_capacity
 #print axioms AssistedRecovery.StateOnly.reallocate_hints
+#print axioms AssistedRecovery.StateOnly.windows_of_intersection
+#print axioms AssistedRecovery.Interactive.slots_bounds
+#print axioms AssistedRecovery.Interactive.interactive_lower
+#print axioms AssistedRecovery.Interactive.isLeast_interactive
+#print axioms AssistedRecovery.Interactive.isLeast_interactive_atMost
+#print axioms AssistedRecovery.Interactive.interactive_empty
+#print axioms AssistedRecovery.Interactive.interactive_empty_atMost

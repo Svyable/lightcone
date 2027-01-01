@@ -261,13 +261,12 @@ theorem isLeast_feedbackError (hm : 0 < m) (hl : 0 < l) (he : 0 ≤ ε)
 
 variable {n k : ℕ} {F : Finset (Fin n) → Prop}
 
-/-- The exact feedback formula holds for every nonempty family of
-pairwise-intersecting good supports, with no symmetry requirement. -/
-theorem isLeast_feedback_of_intersection (hm : 0 < m) (hl : 0 < l) (he : 0 ≤ ε)
-    (hF : ∃ E, F E) (hp : ¬ Packs F 2) :
-    IsLeast (feedbackError (corrupted (repeated n ε) F) (l + 1) (m + 1))
-      (((l : ℝ) + 1) * ε / (((l : ℝ) + 1) * ((m : ℝ) + 1) - 1)) := by
-  apply isLeast_feedbackError hm hl he
+/-- The array model gives the two premises needed for both feedback and
+arbitrary interactive conversations. -/
+theorem windows_of_intersection (he : 0 ≤ ε) (hF : ∃ E, F E) (hp : ¬ Packs F 2) :
+    ε ∈ recoveryError (corrupted (repeated n ε) F) id ∧
+      richWindows (corrupted (repeated n ε) F) ε := by
+  constructor
   · rw [mem_recoveryError_iff]
     intro x y z hx hy
     rcases (shared_iff he hF x y).mp ⟨z, hx, hy⟩ with h | h
@@ -280,6 +279,15 @@ theorem isLeast_feedback_of_intersection (hm : 0 < m) (hl : 0 < l) (he : 0 ≤ �
     intro i
     dsimp only [z]
     exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+/-- The exact feedback formula holds for every nonempty family of
+pairwise-intersecting good supports, with no symmetry requirement. -/
+theorem isLeast_feedback_of_intersection (hm : 0 < m) (hl : 0 < l) (he : 0 ≤ ε)
+    (hF : ∃ E, F E) (hp : ¬ Packs F 2) :
+    IsLeast (feedbackError (corrupted (repeated n ε) F) (l + 1) (m + 1))
+      (((l : ℝ) + 1) * ε / (((l : ℝ) + 1) * ((m : ℝ) + 1) - 1)) := by
+  obtain ⟨hr, hw⟩ := windows_of_intersection he hF hp
+  exact isLeast_feedbackError hm hl he hr hw
 
 /-- The number of replacements does not affect the price below half. -/
 theorem isLeast_feedback_atMost (hm : 0 < m) (hl : 0 < l) (he : 0 ≤ ε)

@@ -34,6 +34,18 @@ The scalar feedback theorem applies beyond arrays. Its two premises are an estim
 3. **Attainment.** Start with a record-only estimate u and let B = Lε/(ML−1). Quantize u−ε down to the nearest multiple of 2B/L and send the grid index modulo L. This aligns the sender's periodic quantizer so that the entire uncertainty interval fits in M consecutive cells. The open right endpoints handle exact ties. Zero noise is handled separately.
 4. **Disjoint supports.** Every two targets can share some record. A sender could list its replies to every possible hint in one finite table. The estimator knows which entry it needs. Since even a state-only message of arbitrary finite size fails, so does every such two-way protocol on the unbounded real line.
 
+## Can more turns help?
+
+With two hints and two replies there are four possible transcripts. If the sender can instead use all four labels, the error falls from 2/3 to 1/3 at ε = 1. More generally, assigning all LM labels to the sender divides the one-round feedback error by L. The theorem `reallocate_hints` compares those two budgets.
+
+[Interactive.lean](Interactive.lean) allows any finite binary tree. The speaker may depend on the history. Sender nodes test the true level, decoder nodes test the record, and leaves compute a real estimate from the record. Charge one unit for each leaf of the entire tree, including unused branches. For a budget of T ≥ 2 leaves and the same scalar window premises as above, the minimum error is **ε/(T−1)**.
+
+To see the obstruction, fix the record. At a sender node, the slot counts for the two branches add. At a decoder node, they can be reused, so take the maximum. Any decoder node in the tree therefore saves at least one slot relative to the leaf count. This leaves at most T−1 estimates on a single window of length 2ε. If the tree saves no slot, the labels depend only on the truth and the no-hint lower bound applies. A binary tree that sends a T-valued forward label attains the result.
+
+When disjoint supports are possible, a sender can precompute all of its decisions throughout any finite tree. The same table argument rules out every finite bound. These results place a budget on terminal transcripts. They do not establish an optimal depth for the particular encoding tree, or a bound on the expected length of a random conversation.
+
+The independent [finite solver](interactive.py) searches both parties’ binary partitions recursively, allowing the speaker to change at every step. It checks 20 finite grid problems. Their optimal values at a fixed radius can differ from the continuous limit.
+
 ## Check the results
 
 * [StateOnly.lean](StateOnly.lean) proves the coloring lemma, constructs the periodic labels and characterizes shared records.
