@@ -37,7 +37,7 @@ The sender is fully informed and can condition on the realized record. The resul
 * [SupportPacking.lean](SupportPacking.lean) proves the sharp family theorem in `isLeast_reportError`, with `report_empty`, `packs_atMost`, `isLeast_repeated` and `all_corrupt`.
 * [CurveTests.lean](CurveTests.lean) includes the eight-instrument example and the failure of double erasure equivalence with extra information. Two exact readings, one possible replacement and one informed bit permit exact recovery. With both readings erased, no finite number of labels guarantees finite error.
 * [support_recovery.py](support_recovery.py) independently covers unions of real intervals using exact rational arithmetic. Run `python3 support_recovery.py` for the finite controls. These include every nonempty family of nonempty good supports through four instruments, specified reading grids and one to nine labels. The script checks additional cyclic and Fano configurations. Finite controls cannot establish unboundedness.
-* Run `bash verify.sh` with elan, Git, curl, Python 3.10+ and GNU coreutils. It downloads six source leaves into a temporary directory, checks SHA-256, elaborates them on the common Lean 4.36.0 and Mathlib revision, checks all 43 named theorems in the proposed modules, runs 14 Lean examples and replays the environment from an empty kernel. A local mirror of the six source files may be selected by setting DONOR_DIR to its absolute path. The optional `--prepared` flag requires the pinned Lean and Mathlib environment already on PATH and LEAN_PATH.
+* Run `bash verify.sh` with elan, Git, curl, Python 3.10+ and GNU coreutils. It downloads six source leaves into a temporary directory, checks SHA-256, elaborates them on the common Lean 4.36.0 and Mathlib revision, checks all 45 named theorems in the proposed modules, runs 14 Lean examples and replays the environment from an empty kernel. A local mirror of the six source files may be selected by setting DONOR_DIR to its absolute path. The optional `--prepared` flag requires the pinned Lean and Mathlib environment already on PATH and LEAN_PATH.
 * Three temporary controls check source dependence. Making the MEL interval theorem private should break the unchanged interval client. Deleting the final MEL interval optimum should break the single-interval test. Deleting FormalChem's final `clean_iff_runs` theorem should break the unchanged endpoint regression tests. Each original client must pass again when restored. The first control hides an export while retaining internal use. These checks do not establish mathematical indispensability, outside adoption or independent authorship.
 
 ## Provenance and limits
@@ -45,3 +45,17 @@ The sender is fully informed and can condition on the realized record. The resul
 The exact source revisions and byte hashes are in [donors.tsv](donors.tsv). The [MathEconLib fork](https://github.com/Svyable/matheconlib/pull/388) supplies Tetsuya Kaji's identification interface and the new finite-message criterion. The [FormalChem fork](https://github.com/Svyable/FormalChem/pull/3) supplies scalar recovery, corruption and slope design. Both are Apache-2.0. Their original files, licenses and credits stay in their repositories. Chemical sources are re-elaborated here under the economics toolchain. Their [native 4.37.1 check](https://github.com/Svyable/FormalChem/actions/runs/53090655070) is separate. Neither library takes a dependency on the other.
 
 The related [integer report experiment](https://github.com/Svyable/lightcone/tree/873ef8549fbf31536d9ca2cea56da706e480a244/experiments/report-recovery) treats exact decoding and integer bands. This client studies arbitrary bad masks, a real target and finite supplemental information. It is an AI-assisted same-owner experiment. No claim of publication priority, independent adoption, upstream acceptance or ranking credit is made. No Lightcone ledger entry is added.
+
+
+## Explicit estimates from a sorted record
+
+[RankDecoder.lean](RankDecoder.lean) constructs the candidate list for a sender who knows the record and the true value. With d = n−k guaranteed good readings and M ≥ r, retain one-based ranks d, 2d, …, rd from the sorted readings. At least d values lie in the closed interval centered at the truth with radius ε. These occupy consecutive positions in the sorted list, including ties. One of the retained readings must therefore fall in that interval.
+
+Split each retained reading's uncertainty interval into floor(M/r) equal cells. Their midpoints form an explicit list of at most M estimates. The theorem `AssistedRecovery.RankDecoder.codebook` proves its size bound and coverage at the minimax radius. Sorting is a hypothesis in Lean. The [rational implementation](rank_decoder.py) handles sorting explicitly.
+
+```sh
+python3 rank_decoder.py --bad 5 --labels 4 --truth 3 -- -9 -9 -9 2 2 2 30 43
+python3 rank_decoder.py --test
+```
+
+Here labels 1–4 select −19/2, −17/2, 3/2 and 5/2. Label 4 attains an error of 1/2. The finite tests cover entire compatible intervals including shared endpoints. They check the implementation separately from the mathematical proof.
