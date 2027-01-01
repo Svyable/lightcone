@@ -1,8 +1,32 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2027-01-01T18:05:00Z",
+  "observedAt": "2027-01-01T20:00:00Z",
   "scope": "Selected own-ecosystem milestone evidence, not an exhaustive score, proof catalogue or new attribution.",
   "records": [
+    {
+      "id": "M-WAVE-PHASE-LIMIT",
+      "library": "WaveLib",
+      "kind": "proof",
+      "state": "merged",
+      "date": "2027-01-01",
+      "title": "Exact noise limit for recovering a wrapped phase",
+      "detail": "Readings modulo a period P, steps at most S, errors at most e. Some decoder keeps the error bounded for ever exactly when 2S + 4e < P; at equality none does. Below the limit the least worst-case error after n steps is min(2e, nS), and nearest-step unwrapping attains 2e. Sufficiency is classical (Itoh 1982; Fanuel and Tyagi, arXiv:2009.04850). Worst-case errors only.",
+      "source": "https://github.com/Svyable/WaveLib/blob/5f2eadcaa382ab8aa1cb0ca9bf1a33bdf39ec54c/WaveLib/Sampling/Unwrap.lean",
+      "head": "5f2eadcaa382ab8aa1cb0ca9bf1a33bdf39ec54c",
+      "ci": "https://github.com/Svyable/WaveLib/actions/runs/53184930143"
+    },
+    {
+      "id": "M-ENERGY-PHASOR-ANGLE",
+      "library": "EnergyLib",
+      "kind": "bridge",
+      "state": "merged",
+      "date": "2027-01-01",
+      "title": "Line flow from two wrapped bus angles on WaveLib's theorem",
+      "detail": "In the linearized lossless proxy the change in flow can be followed for ever exactly when 2S + 4e < 2 pi at each end. Subtracting the raw readings first halves the limit. The unchanged bridge fails when any of three WaveLib theorems is withdrawn and passes when it is restored. Both libraries belong to one account, so this is not independent adoption.",
+      "source": "https://github.com/Svyable/EnergyLib/blob/1c35896ba1499b21c7221faaeb7f87cc7dc6d335/Bridges/PhasorAngle.lean",
+      "head": "1c35896ba1499b21c7221faaeb7f87cc7dc6d335",
+      "ci": "https://github.com/Svyable/EnergyLib/actions/runs/53186960279"
+    },
     {
       "id": "M-FIN-CONVEX-DECAY",
       "library": "MathFinLib",
