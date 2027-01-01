@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshot": "2026-12-31T22:03:55Z",
-  "title": "Chemistry Molecules — two research cohorts",
+  "snapshot": "2027-01-01T00:02:42Z",
+  "title": "Chemistry Molecules — 100 research targets",
   "sourceSnapshots": [
     {
       "repo": "FormalChem/FormalChem",
@@ -1801,6 +1801,1456 @@
       "proof": null,
       "proposal": null,
       "sketch": null
+    },
+    {
+      "id": "CHEM-051",
+      "group": "NMR & spectroscopy",
+      "title": "Scattering × finite phase ensemble",
+      "atoms": [
+        "Scattering",
+        "finite phase ensemble"
+      ],
+      "status": "proposed",
+      "target": "For N>0, S=|Σzᵢ|²/N=1+(1/N)Σᵢ≠ⱼ Re(zᵢ conj zⱼ); independent uniform fourth-root phases satisfy E[S]=1 exactly.",
+      "hypotheses": "Unit complex phases; equal weights; finite probability law; no continuum approximation.",
+      "falsifier": "N=2, phases 0 and π gives S=0, so 1 is not a deterministic floor.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/StatisticalMechanics/StructureFactor2D.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/StatisticalMechanics/StructureFactor2D.lean",
+          "blob": "3e88206ad8f17319b0dd4c8065118771a764ce17"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Scattering calibration",
+      "attribution": "Debye decomposition; independent finite phase average; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Existing nonnegativity/upper bound reused; #188 collaboration, no task claim.",
+      "proof": null,
+      "proposal": "https://github.com/FormalChem/FormalChem/issues/188"
+    },
+    {
+      "id": "CHEM-052",
+      "group": "NMR & spectroscopy",
+      "title": "Zeeman multiplet × variance fingerprint",
+      "atoms": [
+        "Zeeman multiplet",
+        "variance fingerprint"
+      ],
+      "status": "proposed",
+      "target": "For equally weighted magnetic sublevels m=−J,…,J, offsets a m have mean zero and variance a²J(J+1)/3. Recover |a| for J>0, not sign from the unordered spectrum.",
+      "hypotheses": "Known J>0, equal intensity, linear Zeeman regime, no splitting overlap.",
+      "falsifier": "J=0 gives a zero spectrum for all a; a and −a give the same unordered offsets.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/SpectroscopyAndPhotochemistry/ZeemanEffect.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/SpectroscopyAndPhotochemistry/ZeemanEffect.lean",
+          "blob": "d179617252d3b252eee0bc88b13f59c44501365f"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Spectral scale and sign ambiguity",
+      "attribution": "Zeeman effect; uniform finite moment; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Different from clock aliasing; no field-strength optimization.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-053",
+      "group": "NMR & spectroscopy",
+      "title": "Raman tensor × isotropic projection",
+      "atoms": [
+        "Raman tensor",
+        "isotropic projection"
+      ],
+      "status": "proposed",
+      "target": "For symmetric real 3×3 tensor A, the unique scalar tensor cI minimizing Frobenius error has c=trace(A)/3; minimum equals the centered trace norm. Relate to native anisotropy.",
+      "hypotheses": "Symmetric Raman tensor, Frobenius squared loss, real coordinates.",
+      "falsifier": "diag(1,2,3): c=2 beats c=1; anisotropy is not solely mean.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/SpectroscopyAndPhotochemistry/RamanDepolarization.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/SpectroscopyAndPhotochemistry/RamanDepolarization.lean",
+          "blob": "ae1f63dbb25d134863ce3fcd54c0a00e5fa29e2c"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Orientation-invariant tensor fitting",
+      "attribution": "Placzek invariant; orthogonal projection; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Native rotation invariance reused, propose least-squares interpretation.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-054",
+      "group": "NMR & spectroscopy",
+      "title": "Circular dichroism × enantiomeric mixture",
+      "atoms": [
+        "Circular dichroism",
+        "enantiomeric mixture"
+      ],
+      "status": "proposed",
+      "target": "If mirror components have channels (L,R) and (R,L), mixture mole fraction x has asymmetry (2x−1)(L−R)/(L+R); recover x iff L≠R.",
+      "hypotheses": "Linear additive response, known pure channel standards, L+R>0.",
+      "falsifier": "L=R gives identical mixture asymmetry for every x.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/SpectroscopyAndPhotochemistry/CircularDichroism.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/SpectroscopyAndPhotochemistry/CircularDichroism.lean",
+          "blob": "f884c8f01f18aadd9a02f7087264f2dd1f49f7a4"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Chiral composition calibration",
+      "attribution": "Kuhn asymmetry; linear mixture; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No molecular chirality determination from uncalibrated mixture.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-055",
+      "group": "NMR & spectroscopy",
+      "title": "Hyperfine splitting × trace-free centroid",
+      "atoms": [
+        "Hyperfine splitting",
+        "trace-free centroid"
+      ],
+      "status": "proposed",
+      "target": "For allowed coupled F and degeneracy 2F+1, show weighted sum of dipole shifts (A/2)(F(F+1)−I(I+1)−J(J+1)) is zero, giving unresolved multiplet centroid.",
+      "hypotheses": "First-order dipole model, complete coupled multiplets and equal weight per magnetic state.",
+      "falsifier": "For I=J=1/2, unweighted mean of singlet/triplet shifts is −A/4, not zero.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/SpectroscopyAndPhotochemistry/HyperfineStructure.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/SpectroscopyAndPhotochemistry/HyperfineStructure.lean",
+          "blob": "f1ff7a8ace51c83c6c368407f94d79e3d7813cb9"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Centroid calibration",
+      "attribution": "Angular-momentum Casimir identity; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Check existing centroid declarations; exclude quadrupole and unequal intensity.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-056",
+      "group": "NMR & spectroscopy",
+      "title": "Raman paired Stokes × center invariant",
+      "atoms": [
+        "Raman paired Stokes",
+        "center invariant"
+      ],
+      "status": "proposed",
+      "target": "If same mode at ω>0 yields Stokes L−ω and anti-Stokes L+ω, their midpoint recovers L and half-spacing recovers ω; exact box-error extrema for both.",
+      "hypotheses": "Both lines resolved and assigned to same mode; linear energy conservation; independent interval noise.",
+      "falsifier": "One sideband alone leaves continuum of (L,ω).",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/SpectroscopyAndPhotochemistry/RamanScattering.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/SpectroscopyAndPhotochemistry/RamanScattering.lean",
+          "blob": "e2479fc73547ac15b6a3b1b0d93feb449e260191"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Raman calibration without absolute laser reference",
+      "attribution": "Raman frequency conservation; affine inverse; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No temperature or intensity formula assumed.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-057",
+      "group": "NMR & spectroscopy",
+      "title": "Fluorescence lifetime × channel decomposition",
+      "atoms": [
+        "Fluorescence lifetime",
+        "channel decomposition"
+      ],
+      "status": "proposed",
+      "target": "At fixed known quencher level, measured positive lifetime τ and all four branching yields φᵢ identify nonnegative channel rates rᵢ=φᵢ/τ, with sum 1/τ; if Q>0, kq=rq/Q.",
+      "hypotheses": "Four known normalized yields, τ>0, nonnegative rates; dynamic quenching model.",
+      "falsifier": "With only τ and φR, redistribute nonradiative rates freely.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/SpectroscopyAndPhotochemistry/Photophysics.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/SpectroscopyAndPhotochemistry/Photophysics.lean",
+          "blob": "34c36b911bc9053a72403f89e8baea947f4092b2"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Spectrometric rate-budget diagnosis",
+      "attribution": "Lifetime; branching fractions; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Distinct from power broadening and CPMG.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-058",
+      "group": "NMR & spectroscopy",
+      "title": "Lorentzian lineshape × quantile aperture",
+      "atoms": [
+        "Lorentzian lineshape",
+        "quantile aperture"
+      ],
+      "status": "proposed",
+      "target": "For normalized Lorentzian Γ/(π(ω²+Γ²)), Γ>0, fraction within symmetric aperture h≥0 is 2 arctan(h/Γ)/π; h=Γ captures one half; exact inverse aperture for fraction in (0,1).",
+      "hypotheses": "Centered ideal Lorentzian; complete normalization; no baseline or mixtures.",
+      "falsifier": "h=0 yields zero; a Gaussian FWHM does not have the same enclosed half-area.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/SpectroscopyAndPhotochemistry/LineShapeTheory.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/SpectroscopyAndPhotochemistry/LineShapeTheory.lean",
+          "blob": "56570a9bf601c8813c97e0f73f1d39b986a27733"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Spectral aperture choice",
+      "attribution": "Cauchy line; arctangent integral; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Different from Kubo and Gaussian deconvolution.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-059",
+      "group": "NMR & spectroscopy",
+      "title": "Golden-rule spectral density × identifiability ridge",
+      "atoms": [
+        "Golden-rule spectral density",
+        "identifiability ridge"
+      ],
+      "status": "proposed",
+      "target": "For positive known ℏ and rates g=2πv²ρ/ℏ, show positive parameter pairs with same rate are exactly (tv,ρ/t²); calibrated v or independently known ρ resolves one factor.",
+      "hypotheses": "Golden-rule rate regime only; v>0, ρ>0, ℏ>0.",
+      "falsifier": "(v,ρ)=(1,4) and (2,1) produce the same rate.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/SpectroscopyAndPhotochemistry/FermiGoldenRule.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/SpectroscopyAndPhotochemistry/FermiGoldenRule.lean",
+          "blob": "16cdacb9c7f9de21458858baba43c2ab93b5f01f"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Spectroscopy model fit diagnostics",
+      "attribution": "Fermi golden rule; multiplicative invariance; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No transition dynamics claim outside the rate regime.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-060",
+      "group": "NMR & spectroscopy",
+      "title": "Gaussian overlap × distance certificate",
+      "atoms": [
+        "Gaussian overlap",
+        "distance certificate"
+      ],
+      "status": "proposed",
+      "target": "For positive exponents a,b, normalize overlap by its coincident-center value to get exp(−ab/(a+b)‖A−B‖²); exact distance squared identified by −log ratio times (a+b)/(ab).",
+      "hypotheses": "Unnormalized primitive s Gaussians, known a,b, all centers finite, ratio in (0,1].",
+      "falsifier": "Same distance along different axes yields same overlap; unknown exponent breaks distance identification.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ComputationalChemistry/GaussianIntegrals.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ComputationalChemistry/GaussianIntegrals.lean",
+          "blob": "9ec385c22585ff89124e98a7d0db7d26eb28430f"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Electronic basis overlap diagnostic",
+      "attribution": "Gaussian product theorem; distance geometry; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No orbital geometry uniqueness.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-061",
+      "group": "Analytical inverse problems",
+      "title": "PCA calibration × target retention",
+      "atoms": [
+        "PCA calibration",
+        "target retention"
+      ],
+      "status": "proposed",
+      "target": "For truncated singular-subspace projection Pk, a linear target a·x is invariant under Pk iff a is in retained subspace; exact worst-case loss on unit input ball is ‖(I−Pk)a‖.",
+      "hypotheses": "Finite real Euclidean native loadings, orthogonal projection, linear target.",
+      "falsifier": "Discarded low-variance coordinate can carry all of target information.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/AnalyticalChemistry/PrincipalComponentCalibration.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/AnalyticalChemistry/PrincipalComponentCalibration.lean",
+          "blob": "5e90a770c2ec5c54f642303c1424659210a07061"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Analytical dimensional reduction",
+      "attribution": "PCA; decision-target compression; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Different from CHEM-008 measurement kernel and variance rank.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-062",
+      "group": "Analytical inverse problems",
+      "title": "Coulometry × efficiency ambiguity",
+      "atoms": [
+        "Coulometry",
+        "efficiency ambiguity"
+      ],
+      "status": "proposed",
+      "target": "Given measured positive total charge Q, known z,F>0 and efficiency η∈[l,u]⊆[0,1], exact analyte amount interval [lQ/(zF),uQ/(zF)] with both endpoints realized by target/side-charge split.",
+      "hypotheses": "Finite charge accounting; nonnegative target and side charge; unknown constant efficiency.",
+      "falsifier": "Q fixed, η=1/2 and η=1 produce different amounts.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/AnalyticalChemistry/CoulometricAnalysis.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/AnalyticalChemistry/CoulometricAnalysis.lean",
+          "blob": "32dbf126300fe4ba390b7fa73208b547c2afbc8f"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Coulometric uncertainty",
+      "attribution": "Faraday law; efficiency interval; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No current path or reaction optimization.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-063",
+      "group": "Analytical inverse problems",
+      "title": "Ion-selective electrode × interference budget",
+      "atoms": [
+        "Ion-selective electrode",
+        "interference budget"
+      ],
+      "status": "proposed",
+      "target": "In ideal equal-valence response E=E0+s log(a_i+K a_j), with s≠0 and known K≥0, measured E and interference interval imply exact target a_i interval after subtracting K a_j and intersecting a_i≥0.",
+      "hypotheses": "Fixed calibrated equal-valence model; effective activity >0; known E0,s,K.",
+      "falsifier": "K>0 and two positive interference values yield same E with distinct target.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/AnalyticalChemistry/IonSelectiveElectrodeSelectivity.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/AnalyticalChemistry/IonSelectiveElectrodeSelectivity.lean",
+          "blob": "cb6290d63f321be2c2c152b6b02fcad8f173d7a3"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Ion sensor selectivity",
+      "attribution": "Nikolsky–Eisenman ideal response; linear strip; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No claim mixed-valence formula identical.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-064",
+      "group": "Analytical inverse problems",
+      "title": "Redox indicator × sharp fraction sensitivity",
+      "atoms": [
+        "Redox indicator",
+        "sharp fraction sensitivity"
+      ],
+      "status": "proposed",
+      "target": "For logistic oxidized fraction p(E)=1/(1+exp(−a(E−E0))), a>0, prove global Lipschitz a/4 by derivative a p(1−p), sharp at E0.",
+      "hypotheses": "Ideal reversible indicator; positive temperature, n,F; known E0.",
+      "falsifier": "At half-oxidation slope a/4, a smaller uniform bound fails.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/AnalyticalChemistry/RedoxIndicatorTransition.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/AnalyticalChemistry/RedoxIndicatorTransition.lean",
+          "blob": "22f45388a035fdff979c22142194e2d99b7fdb61"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Indicator error propagation",
+      "attribution": "Nernst; logistic sensitivity; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Distinct from polyprotic protonation variance.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-065",
+      "group": "Analytical inverse problems",
+      "title": "Debye–Hückel × finite concentration correction",
+      "atoms": [
+        "Debye–Hückel",
+        "finite concentration correction"
+      ],
+      "status": "proposed",
+      "target": "For x=√I≥0 and B a≥0, compare limiting log activity −Cx with extended −Cx/(1+Ba x): discrepancy C Ba x²/(1+Ba x), nonnegative and at most C Ba I.",
+      "hypotheses": "C≥0, positive ion-size parameters and ideal extended Debye–Hückel relation.",
+      "falsifier": "For I>0 and Ba>0 limiting and extended expressions differ; never equate them.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/AnalyticalChemistry/ActivityCoefficientsDebyeHuckel.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/AnalyticalChemistry/ActivityCoefficientsDebyeHuckel.lean",
+          "blob": "3fd87d0bd3bf44c7a9cda016ab2475c9c4d3e8de"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Dilute-solution approximation",
+      "attribution": "Debye–Hückel; rational remainder; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Explicit model comparison, not empirical validity.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-066",
+      "group": "Analytical inverse problems",
+      "title": "Mixed enzyme inhibition × reciprocal design rank",
+      "atoms": [
+        "Mixed enzyme inhibition",
+        "reciprocal design rank"
+      ],
+      "status": "proposed",
+      "target": "For fixed V,K known positive, 1/v=(K/S+1)/V+(I/V)(Ka/S+b), two distinct S and positive I recover a,b; same S only identifies Ka/S+b.",
+      "hypotheses": "Mixed Michaelis–Menten model with finite rates, nonzero inhibitor level and substrate.",
+      "falsifier": "At S=K, (a,b)=(1,2),(2,1) give same slope.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Biochemistry/EnzymeInhibitionKinetics.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Biochemistry/EnzymeInhibitionKinetics.lean",
+          "blob": "c73dddcdd26ae5e61ddb11730a256594e263efed"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Benign enzyme assay calibration",
+      "attribution": "Mixed inhibition; two-contrast inverse; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No biochemical agent enhancement or practical harmful optimization.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-067",
+      "group": "Analytical inverse problems",
+      "title": "Scatchard binding × noisy line geometry",
+      "atoms": [
+        "Scatchard binding",
+        "noisy line geometry"
+      ],
+      "status": "proposed",
+      "target": "Using B/f=(c−B)/K for K>0, feasible observed (B,B/f) interval strips in intercept/slope parameterization identify binding capacity and dissociation when two distinct B exact; sharp slope error under fixed B.",
+      "hypotheses": "Single independent binding site class, f>0, B measured exactly, ordinate interval noise.",
+      "falsifier": "Repeated B leaves a family of intercept/slopes; error in B would invalidate fixed-design bound.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Biochemistry/ScatchardAnalysis.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Biochemistry/ScatchardAnalysis.lean",
+          "blob": "8552cc07642badce50230cd678ca8cbb44ed4efd"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Binding assay calibration",
+      "attribution": "Scatchard linearization; interval slope; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Not CHEM-043 BET surface or general heterogeneous sites.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-068",
+      "group": "Analytical inverse problems",
+      "title": "Bisubstrate kinetics × corner determinant",
+      "atoms": [
+        "Bisubstrate kinetics",
+        "corner determinant"
+      ],
+      "status": "proposed",
+      "target": "For reciprocal rate affine-bilinear in x=1/A,y=1/B, identify four normalized coefficients by a 2×2 full-factorial design; determinant nonzero iff both levels differ; mixed finite difference isolates interaction.",
+      "hypotheses": "Positive substrates, positive denominator and numerator; normalized coefficients only.",
+      "falsifier": "Duplicate x leaves two degrees of freedom, even with many y.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Biochemistry/BisubstrateKinetics.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Biochemistry/BisubstrateKinetics.lean",
+          "blob": "9743b23d9cea0f3084474d4aa3f6d71f023b56d0"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Elementary kinetics model discrimination",
+      "attribution": "Reciprocal bisubstrate line; tensor design; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Do not claim microscopic mechanism unique from four coefficients.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-069",
+      "group": "Analytical inverse problems",
+      "title": "Goldman zero-current × permeability scale class",
+      "atoms": [
+        "Goldman zero-current",
+        "permeability scale class"
+      ],
+      "status": "proposed",
+      "target": "For known positive concentrations in a monovalent mixture, zero-current potential is invariant under multiplying all permeabilities by t>0; two-ion fixed composition determines ratio only when coefficient contrast is nonzero.",
+      "hypotheses": "Constant-field monovalent model, nonzero denominator, measured reversal voltage; no biological intervention.",
+      "falsifier": "Equal concentration ratios make every positive permeability ratio fit same voltage.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Biochemistry/MembranePotentialGHK.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Biochemistry/MembranePotentialGHK.lean",
+          "blob": "39f9180746d9c5f6390ce950a27cbd612c55d24a"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Membrane measurement identifiability",
+      "attribution": "Goldman equation; projective invariance; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Benign theoretical membrane model, no physiological advice.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-070",
+      "group": "Analytical inverse problems",
+      "title": "Mark–Houwink × mixture moment",
+      "atoms": [
+        "Mark–Houwink",
+        "mixture moment"
+      ],
+      "status": "proposed",
+      "target": "With fixed total mass fraction distribution and viscosity η=K Σwᵢ Mᵢ^a under explicitly assumed additivity, Jensen compares this to K(mean M)^a, direction determined by a∈(0,1) or a>1.",
+      "hypotheses": "Positive molar masses, fixed simplex weights, stipulated mixture rule.",
+      "falsifier": "M=(1,4), weights half, a=1/2 shows strict inequality.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/PolymerAndSoftMatter/MarkHouwink.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/PolymerAndSoftMatter/MarkHouwink.lean",
+          "blob": "4e397945bf6a495a3e1806f3fb3ffaf6bb786700"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Polymer calibration mixture bias",
+      "attribution": "Mark–Houwink; Jensen; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Additivity is a named model assumption, not a native physical derivation.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-071",
+      "group": "Film & transport",
+      "title": "Membrane permeance × factor ambiguity",
+      "atoms": [
+        "Membrane permeance",
+        "factor ambiguity"
+      ],
+      "status": "proposed",
+      "target": "For constant film thickness L>0, positive D,S, measured permeance DS/L determines product DS at any number of known thicknesses only; characterize scaling equivalence (tD,S/t).",
+      "hypotheses": "Ideal single membrane solution-diffusion law; fixed D,S across thickness.",
+      "falsifier": "D=1,S=2 and D=2,S=1 match every L.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ChemicalEngineering/MembraneSeparation.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ChemicalEngineering/MembraneSeparation.lean",
+          "blob": "d7bfea44a174e7df9d8d55c7f5db327748cd84e4"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Membrane material identification",
+      "attribution": "Solution-diffusion; multiplicative identifiability; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No model for changing morphology.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-072",
+      "group": "Film & transport",
+      "title": "Adiabatic calorimetry × inverse heat capacity",
+      "atoms": [
+        "Adiabatic calorimetry",
+        "inverse heat capacity"
+      ],
+      "status": "proposed",
+      "target": "For benign constant-capacity model ΔT=−ΔH/C, given nonzero exact ΔH and consistent ΔT sign, unique positive C; bounded heat-capacity interval maps exactly to temperature-rise interval by reciprocal monotonicity.",
+      "hypotheses": "Constant positive effective heat capacity; fixed heat input; ideal adiabatic measurement.",
+      "falsifier": "ΔH=0 gives ΔT=0 for every C, invalidating unrestricted inverse.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ChemicalEngineering/AdiabaticReactor.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ChemicalEngineering/AdiabaticReactor.lean",
+          "blob": "1e3b4fbbf81987a18104b408a49ac2f14ea1719f"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Model calibration for benign heat balance",
+      "attribution": "Adiabatic enthalpy balance; monotone bounds; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No runaway or hazardous operation advice.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-073",
+      "group": "Film & transport",
+      "title": "Reaction enthalpy × certified heat-capacity interpolation",
+      "atoms": [
+        "Reaction enthalpy",
+        "certified heat-capacity interpolation"
+      ],
+      "status": "proposed",
+      "target": "If continuous ΔCp lies between L and U on [T0,T], bound ΔH(T)−ΔH(T0) in [L(T−T0),U(T−T0)] with constant endpoint profiles attaining bounds.",
+      "hypotheses": "T≥T0, continuous bounded heat capacity difference, known reference.",
+      "falsifier": "T<T0 reverses oriented integral inequality.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ChemicalEngineering/ReactionEnthalpy.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ChemicalEngineering/ReactionEnthalpy.lean",
+          "blob": "a95ca31877d8b52771372d28d5f3b61656d2153b"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Thermochemical uncertainty certificate",
+      "attribution": "Kirchhoff integral; order; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Separate from adsorption heat-capacity proposal #189.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-074",
+      "group": "Film & transport",
+      "title": "Fenske odds × log uncertainty ceiling",
+      "atoms": [
+        "Fenske odds",
+        "log uncertainty ceiling"
+      ],
+      "status": "proposed",
+      "target": "At fixed α>1 and xB,xD interior, log-odds contrast B gives theoretical stages ceil(B/log α); if B∈[L,U] nonnegative, bound integer stage count by corresponding ceilings, with endpoint attainment under feasible contrast.",
+      "hypotheses": "Ideal total-reflux binary model; stated calibrated contrast and fixed α.",
+      "falsifier": "Near integer boundary, arbitrarily small continuous perturbation changes ceiling by one.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ChemicalEngineering/Separations.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ChemicalEngineering/Separations.lean",
+          "blob": "1c0063511b1e4bbf5560c551d9796590c239ab88"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Benign separation calculation evidence",
+      "attribution": "Fenske relation; rounding stability; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Only abstract mathematical uncertainty; no hazardous compound separation.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-075",
+      "group": "Film & transport",
+      "title": "Underwood sum × inverse conditioning on a bracket",
+      "atoms": [
+        "Underwood sum",
+        "inverse conditioning on a bracket"
+      ],
+      "status": "proposed",
+      "target": "On a compact root bracket excluding poles, bound derivative of Σ aᵢxᵢ/(aᵢ−t) below by positive μ; monotonicity then gives inverse root perturbation ≤|δ|/μ for roots in bracket.",
+      "hypotheses": "Positive volatilities, nonnegative fractions with nonzero mass, same pole-free interval, roots exist.",
+      "falsifier": "If weight mass vanishes μ=0 and inverse no longer controlled.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ChemicalEngineering/UnderwoodReflux.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ChemicalEngineering/UnderwoodReflux.lean",
+          "blob": "36d31276d840882ad64bf99d9919b5c92d41a662"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Abstract root solver certificate",
+      "attribution": "Underwood root; strong monotonicity; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No process operating recommendation.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-076",
+      "group": "Film & transport",
+      "title": "McCabe odds × iterated map certificate",
+      "atoms": [
+        "McCabe odds",
+        "iterated map certificate"
+      ],
+      "status": "proposed",
+      "target": "For n iterations of ideal equilibrium map yStar(α,x), show odds after n steps =αⁿ odds(x), yielding exact closed form and endpoint assertions.",
+      "hypotheses": "α>0, 0<x<1 and maps repeated unchanged; not operating-line staircase.",
+      "falsifier": "Varying α across steps breaks fixed-power formula.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ChemicalEngineering/McCabeThiele.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ChemicalEngineering/McCabeThiele.lean",
+          "blob": "4ca3b5a5f5f852f0ded33d6697bc68989e6a3671"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Abstract separation model composition",
+      "attribution": "Odds conjugacy; iteration; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Distinguish equilibrium-map iteration from real stage simulation.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-077",
+      "group": "Film & transport",
+      "title": "Voigt–Reuss × exact dispersion gap",
+      "atoms": [
+        "Voigt–Reuss",
+        "exact dispersion gap"
+      ],
+      "status": "proposed",
+      "target": "For positive moduli a,b and fraction w∈[0,1], arithmetic minus harmonic mean = w(1−w)(a−b)²/(w b+(1−w)a); equality iff w endpoint or a=b.",
+      "hypotheses": "Two isotropic scalar phases; positive moduli; no full tensor homogenization.",
+      "falsifier": "a=1,b=4,w=1/2 produces strict gap.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/MaterialsAndSolidState/VoigtReussBounds.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/MaterialsAndSolidState/VoigtReussBounds.lean",
+          "blob": "c8dda4516a28289177f1ad1c34b3ae485288916e"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Composite bounds diagnostic",
+      "attribution": "Voigt–Reuss; arithmetic-harmonic gap; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No new global homogenization result.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-078",
+      "group": "Film & transport",
+      "title": "Diffusion snapshot × variance transport",
+      "atoms": [
+        "Diffusion snapshot",
+        "variance transport"
+      ],
+      "status": "proposed",
+      "target": "With ideal Gaussian diffusion and independent blur of fixed known/unknown variance B, observed normalized variance V(t)=B+2Dt; two distinct positive times recover D and B and detect negative fitted parameters.",
+      "hypotheses": "Whole-line normalized Gaussian diffusion, same convolution blur, positive mass and D.",
+      "falsifier": "One time leaves B/D continuum.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/EnvironmentalAndGeochemistry/TransientDiffusion.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/EnvironmentalAndGeochemistry/TransientDiffusion.lean",
+          "blob": "c9acf3371eccf4f03f9b1736730a3e2093bc4175"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Benign diffusion image calibration",
+      "attribution": "Diffusion variance growth; convolution variance; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Different from Doppler single-width correction and Cottrell cross-protocol.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-079",
+      "group": "Film & transport",
+      "title": "Layer resistance × uniform coefficient error",
+      "atoms": [
+        "Layer resistance",
+        "uniform coefficient error"
+      ],
+      "status": "proposed",
+      "target": "If continuous positive K,K′ on [a,b] are both ≥m>0 and |K−K′|≤ε, |∫1/K−∫1/K′|≤(b−a)ε/m².",
+      "hypotheses": "Finite ordered layer, bounded positive profiles; scalar diffusion model.",
+      "falsifier": "K approaching zero removes uniform reciprocal sensitivity.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/EnvironmentalAndGeochemistry/DepositionVelocity.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/EnvironmentalAndGeochemistry/DepositionVelocity.lean",
+          "blob": "fc3870d5f04ad9d2bb06f2c5bce980cc033b5683"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Environmental measurement uncertainty",
+      "attribution": "Diffusive resistance integral; reciprocal Lipschitz; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Not film-geometry inverse or field dispersal optimization.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-080",
+      "group": "Film & transport",
+      "title": "Sedimentation profile × log-ratio affine fit",
+      "atoms": [
+        "Sedimentation profile",
+        "log-ratio affine fit"
+      ],
+      "status": "proposed",
+      "target": "For n(z)=n0 exp(−λz), two distinct heights recover λ and n0; for paired bounded log-density errors exact λ error radius (ε1+ε2)/|z2−z1|.",
+      "hypotheses": "Dilute equilibrium, positive densities, same temperature/gravity and coefficients.",
+      "falsifier": "Repeated height cannot distinguish λ from n0.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/PolymerAndSoftMatter/SedimentationEquilibrium.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/PolymerAndSoftMatter/SedimentationEquilibrium.lean",
+          "blob": "10a1dad17548b372075ab691c433af445e35b51c"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Soft matter sedimentation calibration",
+      "attribution": "Boltzmann profile; log slope; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Different physical observation than Arrhenius; no duplicate generic inverse proof.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-081",
+      "group": "Process systems & kinetics",
+      "title": "Ethane torsion × exact near-minimum barrier gap",
+      "atoms": [
+        "Ethane torsion",
+        "exact near-minimum barrier gap"
+      ],
+      "status": "proposed",
+      "target": "For v>0, V(x)=v(1−cos3x)/2=v sin²(3x/2). Energy sublevel [0,ε] exactly bounds |sin(3x/2)|≤√(ε/v); sinusoidal distance certificate periodic modulo 2π/3.",
+      "hypotheses": "Ideal single-mode torsion model; 0≤ε≤v.",
+      "falsifier": "A distant equivalent periodic minimum falsifies unwrapped |x|≤bound.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/OrganicAndInorganic/AlkaneConformationalAnalysis.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/OrganicAndInorganic/AlkaneConformationalAnalysis.lean",
+          "blob": "fc418b035ccea33f3895c01afa88da8c15131637"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Conformer resolution",
+      "attribution": "Ethane torsion; trigonometric sublevels; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Not a computational molecular dynamics force field.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-082",
+      "group": "Process systems & kinetics",
+      "title": "Chelate entropy × state-count threshold",
+      "atoms": [
+        "Chelate entropy",
+        "state-count threshold"
+      ],
+      "status": "proposed",
+      "target": "For finite uniform bound/free state counts B,F>0, ΔS=R log(B/F), positive iff B>F; with ΔH known and T>0 derive exact sign criterion ΔH< TΔS for negative ΔG.",
+      "hypotheses": "Uniform discrete model, positive counts and R,T; fixed enthalpy difference.",
+      "falsifier": "B=F has zero entropy advantage, enthalpy dominates.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/OrganicAndInorganic/ChelateEffect.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/OrganicAndInorganic/ChelateEffect.lean",
+          "blob": "f00a1cc3a8104f18c007db6a5fcdee28ac9345b3"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Coordination thermodynamic accounting",
+      "attribution": "Finite state entropy; free energy; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No biological or hazardous ligand optimization.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-083",
+      "group": "Process systems & kinetics",
+      "title": "Hammett series × additivity residual",
+      "atoms": [
+        "Hammett series",
+        "additivity residual"
+      ],
+      "status": "proposed",
+      "target": "In fixed-temperature affine log10 rate versus substituent constant, any three distinct ordered points have equal secant slopes; exact midpoint test and a residual bound under independent ordinate errors.",
+      "hypotheses": "Assumed linear free-energy relation; positive rates; known σ coordinates; benign abstract model.",
+      "falsifier": "Three rates with logarithms 0,1,3 at σ=0,1,2 fail affine hypothesis.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/OrganicAndInorganic/HammettMicroscopic.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/OrganicAndInorganic/HammettMicroscopic.lean",
+          "blob": "139d1c4e9492748518db8a752a1f68fc9e51e73b"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Model specification test",
+      "attribution": "Hammett relation; secant compatibility; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No reaction design; not Arrhenius temperature inverse.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-084",
+      "group": "Process systems & kinetics",
+      "title": "Second-order decay × half-life ratios",
+      "atoms": [
+        "Second-order decay",
+        "half-life ratios"
+      ],
+      "status": "proposed",
+      "target": "For native positive second-order depletion c(t)=c0/(1+kc0t), times to fractions q of original are (1/q−1)/(kc0), so t(1/4)/t(1/2)=3 versus 2 for first order.",
+      "hypotheses": "Benign single-species ideal model k,c0>0, q∈(0,1).",
+      "falsifier": "First-order curve gives 2, hence wrong model fails ratio.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Kinetics/SecondOrderRateLaws.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Kinetics/SecondOrderRateLaws.lean",
+          "blob": "afea9dd23a03feaa88a5df78f8ae694117cc087f"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Mechanism diagnostic",
+      "attribution": "Integrated rate laws; time ratios; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Existing halving results reused; comparison/falsification only.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-085",
+      "group": "Process systems & kinetics",
+      "title": "Acid/base buffer × mixture convexity",
+      "atoms": [
+        "Acid/base buffer",
+        "mixture convexity"
+      ],
+      "status": "proposed",
+      "target": "For fixed total buffer C and equilibrium partition fractions a,b≥0 summing to one, per-total catalytic contribution a kA+b kB lies in [min,max]; endpoint equality iff support on corresponding extremum.",
+      "hypotheses": "Benign simple buffer law, positive total, known nonnegative component coefficients.",
+      "falsifier": "kA≠kB, interior fractions gives strict interior.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Kinetics/AcidBaseCatalysis.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Kinetics/AcidBaseCatalysis.lean",
+          "blob": "843c00dfac08280b761331ffbff060edf3dd54ff"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Rate-law consistency",
+      "attribution": "Buffer fraction convex combination; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No chemical synthesis or reaction acceleration advice.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-086",
+      "group": "Process systems & kinetics",
+      "title": "QSSA × finite relative error in rate parameter",
+      "atoms": [
+        "QSSA",
+        "finite relative error in rate parameter"
+      ],
+      "status": "proposed",
+      "target": "For native cQSS=e0 s/(K+s) and positive K,K′≥m, exact difference e0 s(K′−K)/((K+s)(K′+s)); derive bound e0ε/(4m) for s≥0 using (m+s)²≥4ms.",
+      "hypotheses": "Benign quasi-steady approximation at fixed e0≥0, K,K′≥m>0; |ΔK|≤ε.",
+      "falsifier": "m→0 and s near K loses uniform sensitivity.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Biochemistry/QSSA.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Biochemistry/QSSA.lean",
+          "blob": "8a56409805ada043a03a32e3a8f401cf2ddaf593"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "QSSA parameter robustness",
+      "attribution": "Michaelis–Menten rational sensitivity; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Not a proof of QSSA validity or enzyme design.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-087",
+      "group": "Process systems & kinetics",
+      "title": "Markov lumping × one-step defect telescoping",
+      "atoms": [
+        "Markov lumping",
+        "one-step defect telescoping"
+      ],
+      "status": "proposed",
+      "target": "For stochastic P,Q and partition pushforward B (row distributions, B is the state-to-block indicator), let δ=max row TV between P B and B Q. Then every initial distribution μ has TV(μPⁿB,μB Qⁿ)≤min(1,nδ) by telescoping and TV contraction.",
+      "hypotheses": "Finite row-stochastic kernels, deterministic surjective partition, TV over block distributions.",
+      "falsifier": "Two states with unequal outgoing block masses show exact lumpability fails when δ>0.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Composition/Lumpability.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Composition/Lumpability.lean",
+          "blob": "de2c86922790ae8b622a458f0c50198becb3aa10"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Coarse chemical-state models",
+      "attribution": "Markov lumpability; TV telescoping; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Reuse native exact intertwining; bound only marginals, not path laws.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-088",
+      "group": "Process systems & kinetics",
+      "title": "Stochastic Petri × conserved linear observable",
+      "atoms": [
+        "Stochastic Petri",
+        "conserved linear observable"
+      ],
+      "status": "proposed",
+      "target": "For any weights w annihilating each reaction net stoichiometric column, generator acting on linear count observable w·x is zero; each enabled jump preserves it.",
+      "hypotheses": "Finite Petri net, enabled jumps and exact natural marking arithmetic.",
+      "falsifier": "A column with w·Δ≠0 and positive propensity changes observable.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Composition/StochasticPetri.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Composition/StochasticPetri.lean",
+          "blob": "5021773d746263032d4697a2c75ee31c35620e6b"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Conservation auditing",
+      "attribution": "Stoichiometric kernel; generator; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Not a statement about stationary distribution uniqueness.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-089",
+      "group": "Process systems & kinetics",
+      "title": "Geometry optimization × robust Morse index",
+      "atoms": [
+        "Geometry optimization",
+        "robust Morse index"
+      ],
+      "status": "proposed",
+      "target": "For symmetric Hessians H,H′ with operator-norm difference < spectral gap min|λᵢ(H)|, signs and Morse index agree, via Weyl bound.",
+      "hypotheses": "Finite real symmetric Hessians, nonzero spectral gap, perturbation operator norm.",
+      "falsifier": "diag(−ε,1) perturbation of 2ε changes index.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ComputationalChemistry/GeometryOptimization.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ComputationalChemistry/GeometryOptimization.lean",
+          "blob": "43be11615bb466b00c0c9142958f5905776868e4"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Stationary point certification",
+      "attribution": "Weyl inequalities; inertia; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Check native GeometryOptimization and Weyl API before building.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-090",
+      "group": "Process systems & kinetics",
+      "title": "Alchemical free energy × uniform perturbation",
+      "atoms": [
+        "Alchemical free energy",
+        "uniform perturbation"
+      ],
+      "status": "proposed",
+      "target": "For finite nonempty states, positive β and |Eᵢ−E′ᵢ|≤ε, free energy −β⁻¹ logΣexp(−βEᵢ) changes by ≤ε; equality attained by common shift.",
+      "hypotheses": "Fixed finite state set, positive inverse temperature, exact energies.",
+      "falsifier": "Uniform energy shifts attain bound, so constant <1 fails.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/ComputationalChemistry/AlchemicalFreeEnergy.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/ComputationalChemistry/AlchemicalFreeEnergy.lean",
+          "blob": "cbe3448fd9e65185462acc1e5bbe08319f2136d5"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Finite simulation uncertainty",
+      "attribution": "Log-sum-exp; partition function; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Different from CHEM-045 work distribution fixed mean/support.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-091",
+      "group": "Equilibria & electrochemistry",
+      "title": "Maxwell coexistence × pressure residual bracket",
+      "atoms": [
+        "Maxwell coexistence",
+        "pressure residual bracket"
+      ],
+      "status": "proposed",
+      "target": "For native continuous strictly decreasing equal-area residual with known two signs, every certified pressure bracket containing sign change contains unique coexistence pressure; nested brackets give explicit enclosure.",
+      "hypotheses": "Native Loop assumptions and pressure interval; inequalities evaluated with rigorous error allowance.",
+      "falsifier": "If monotonicity removed, multiple zeros possible.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Thermodynamics/MaxwellConstruction.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Thermodynamics/MaxwellConstruction.lean",
+          "blob": "2a26aea5a1b760b446f6a51fc601226a03e660ad"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Phase calculation certificate",
+      "attribution": "Maxwell area; interval bisection; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Does not claim new coexistence existence theorem.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-092",
+      "group": "Equilibria & electrochemistry",
+      "title": "Lever rule × endpoint uncertainty",
+      "atoms": [
+        "Lever rule",
+        "endpoint uncertainty"
+      ],
+      "status": "proposed",
+      "target": "For fixed phase endpoint concentrations a<b and measured bulk x∈[a,b] with bounded error ε, feasible fraction of upper phase is exact clipped interval [(x−ε−a)/(b−a),(x+ε−a)/(b−a)]∩[0,1].",
+      "hypotheses": "Binary coexistence, known phase endpoint compositions, mass-balance mixture.",
+      "falsifier": "When a=b fraction unidentifiable; ignoring clipping permits negative fraction.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/MaterialsAndSolidState/LeverRule.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/MaterialsAndSolidState/LeverRule.lean",
+          "blob": "864d188c7569c70c9f1305fb10ac8362f309482f"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Materials phase fraction calibration",
+      "attribution": "Lever rule; affine interval; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Distinct physical client; reuse generic affine bounds.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-093",
+      "group": "Equilibria & electrochemistry",
+      "title": "Crystal packing × nearest-neighbor scaling",
+      "atoms": [
+        "Crystal packing",
+        "nearest-neighbor scaling"
+      ],
+      "status": "proposed",
+      "target": "For explicitly defined SC/BCC/FCC lattice difference sets, show shortest nonzero distances scale linearly with lattice constant and nearest-neighbor multiplicities 6,8,12 using finite parity cases.",
+      "hypotheses": "Ideal monoatomic conventional cubic lattices, positive lattice scale, all integer shifts.",
+      "falsifier": "Counting only within one conventional cell misses boundary neighbors.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/MaterialsAndSolidState/CrystalPacking.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/MaterialsAndSolidState/CrystalPacking.lean",
+          "blob": "71ff2e403521d36dc7f2321d6b0e15eff38d2d91"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Crystallography geometry audit",
+      "attribution": "Cubic lattice shells; finite parity; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Companion to #190, no claim/work competing with accepted owner.",
+      "proof": null,
+      "proposal": "https://github.com/FormalChem/FormalChem/issues/190"
+    },
+    {
+      "id": "CHEM-094",
+      "group": "Equilibria & electrochemistry",
+      "title": "Scheil profile × two-point partition inverse",
+      "atoms": [
+        "Scheil profile",
+        "two-point partition inverse"
+      ],
+      "status": "proposed",
+      "target": "For positive liquid concentration L(f)=c0(1−f)^(k−1) with known f∈[0,1), two distinct f give k=1+log(L2/L1)/log((1−f2)/(1−f1)) and recover c0.",
+      "hypotheses": "Ideal Scheil law; fixed k,c0>0 and f1≠f2, no diffusion correction.",
+      "falsifier": "One nonzero f allows many k,c0.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/MaterialsAndSolidState/ScheilSolidification.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/MaterialsAndSolidState/ScheilSolidification.lean",
+          "blob": "f16063fe4ddc0f91567b672dea537d9e4565a7ce"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Solidification model calibration",
+      "attribution": "Scheil power law; log contrast; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No claim beyond ideal model.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-095",
+      "group": "Equilibria & electrochemistry",
+      "title": "Randles–Ševčík peak × scan scaling residual",
+      "atoms": [
+        "Randles–Ševčík peak",
+        "scan scaling residual"
+      ],
+      "status": "proposed",
+      "target": "For a fixed reversible native similarity profile, amplitude peak ∝√v; normalized peak Ipeak/√v constant across positive scan rates and peak ratio²=v2/v1; compare truncated-scan control.",
+      "hypotheses": "Identical geometry/composition and full peak observation; positive scan rates; ideal reversible model.",
+      "falsifier": "Truncated scan may not attain peak; cannot infer full peak from max over finite window.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Electrochemistry/RandlesSevcik.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Electrochemistry/RandlesSevcik.lean",
+          "blob": "9eae1e18c98016a76707a55774bc108ae9458ef3"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Electrochemical model check",
+      "attribution": "Randles–Ševčík similarity; scale invariant; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No actual process tuning or material formulation.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-096",
+      "group": "Equilibria & electrochemistry",
+      "title": "Ohmic profile × sharp harmonic averaging",
+      "atoms": [
+        "Ohmic profile",
+        "sharp harmonic averaging"
+      ],
+      "status": "proposed",
+      "target": "If conductivity κ(z)>0 on length L, harmonic effective κeff=L/(∫1/κ), then κeff≤mean κ by integral Cauchy–Schwarz or Jensen; equality for constant κ a.e.",
+      "hypotheses": "Continuous positive scalar conductivity, finite interval, uniform current model.",
+      "falsifier": "Equal-length layers κ=1,4 gives eff=1.6 not arithmetic 2.5.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Electrochemistry/OverpotentialDecomposition.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Electrochemistry/OverpotentialDecomposition.lean",
+          "blob": "29505d728af745580ef37dadde4bec903ddd4cb4"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Passive impedance accounting",
+      "attribution": "Ohmic integral; harmonic mean; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Not Onsager cross-channel or mass-film resistance inverse.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-097",
+      "group": "Equilibria & electrochemistry",
+      "title": "Cell efficiency × loss-budget composition",
+      "atoms": [
+        "Cell efficiency",
+        "loss-budget composition"
+      ],
+      "status": "proposed",
+      "target": "For measured voltage efficiency ηV and Faradaic ηF∈[0,1], combined η=ηVηF; independent interval bounds map to sharp product interval, loss 1−η=(1−ηV)+ηV(1−ηF).",
+      "hypotheses": "Dimensionless efficiencies on [0,1], independent feasible interval model.",
+      "falsifier": "Adding the raw losses double-counts their product: ηV=ηF=1/2.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Electrochemistry/CellEfficiency.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Electrochemistry/CellEfficiency.lean",
+          "blob": "cac1bcfa9ed75a9d4f1fb752ab2e446801cf02c9"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Energy accounting",
+      "attribution": "Efficiency products; exact interval; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No cell chemistry design or operational parameters.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-098",
+      "group": "Equilibria & electrochemistry",
+      "title": "Mixed potential × exchange-rate gauge",
+      "atoms": [
+        "Mixed potential",
+        "exchange-rate gauge"
+      ],
+      "status": "proposed",
+      "target": "For native opposite exponential partial currents with positive exchange coefficients, simultaneous multiplication ia,ic by t>0 leaves mixed potential unchanged and scales common current by t; absolute current needed for scale.",
+      "hypotheses": "Ideal mixed-potential algebra, fixed slopes/reference energies, benign corrosion measurement.",
+      "falsifier": "Pair (ia,ic) and doubled pair share potential, different current.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/Electrochemistry/CorrosionMixedPotential.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/Electrochemistry/CorrosionMixedPotential.lean",
+          "blob": "0eb15f81645122184118a9587cb13f7a4c3265fd"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Corrosion measurement identifiability",
+      "attribution": "Tafel current balance; scale invariance; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No material damage acceleration or practical abuse.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-099",
+      "group": "Equilibria & electrochemistry",
+      "title": "Rubber elasticity × modulus interval",
+      "atoms": [
+        "Rubber elasticity",
+        "modulus interval"
+      ],
+      "status": "proposed",
+      "target": "For ideal shear modulus G=ρRT/Mc with calibrated positive ρ,R,T, observed G∈[L,U]⊂(0,∞) identifies Mc interval [ρRT/U,ρRT/L]; if lower G tends zero, upper bound unbounded.",
+      "hypotheses": "Ideal network model; fixed density-temperature product; positive strands.",
+      "falsifier": "Rescale ρ and Mc together with unknown ρ and same G.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/PolymerAndSoftMatter/RubberElasticity.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/PolymerAndSoftMatter/RubberElasticity.lean",
+          "blob": "bcf38cae27bc63378bc9d98b283dcf19085be59c"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Polymer measurement uncertainty",
+      "attribution": "Gaussian network; reciprocal interval; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "No material formulation recommendation.",
+      "proof": null,
+      "proposal": null
+    },
+    {
+      "id": "CHEM-100",
+      "group": "Equilibria & electrochemistry",
+      "title": "Adsorption van’t Hoff × finite curvature calibration",
+      "atoms": [
+        "Adsorption van’t Hoff",
+        "finite curvature calibration"
+      ],
+      "status": "proposed",
+      "target": "For constant ΔCp model at T0>0, log K(T)=S0/R−H0/(RT)+(ΔCp/R)(log(T/T0)−1+T0/T); in u=1/T curvature equals ΔCp/(R u²), so nonzero heat capacity changes slope.",
+      "hypotheses": "Constant ΔCp, positive R,T,T0; specified thermodynamic model.",
+      "falsifier": "ΔCp=0 gives affine-in-u; nonzero curvature is counterexample.",
+      "sources": [
+        {
+          "repo": "FormalChem/FormalChem",
+          "revision": "0f47d9e3f78fde66016814cc2162f1d185449d44",
+          "path": "FormalChem/SurfaceAndCatalysis/AdsorptionVanHoff.lean",
+          "label": "Native model / source lead",
+          "source": "https://github.com/FormalChem/FormalChem/blob/0f47d9e3f78fde66016814cc2162f1d185449d44/FormalChem/SurfaceAndCatalysis/AdsorptionVanHoff.lean",
+          "blob": "ca34816fd95562b72e53052779a3eedf44df5bcd"
+        }
+      ],
+      "destination": "FormalChem companion after source-overlap review and maintainer scope; generic lemma reused where available.",
+      "consumer": "Thermodynamic model distinction",
+      "attribution": "Van’t Hoff; heat-capacity correction; classical model or mathematical mechanism, no novelty assertion.",
+      "overlap": "Existing issue #189 owns requested core; proposal is compatible witness only, no parallel claim.",
+      "proof": null,
+      "proposal": "https://github.com/FormalChem/FormalChem/issues/189"
     }
   ]
 }
