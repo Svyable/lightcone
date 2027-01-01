@@ -79,25 +79,25 @@ private theorem same_tag (p : Protocol Z) (z : Z) (x y : ℝ)
     simp only [tag] at h
     simp only [estimate]
     by_cases h₁ : f x = true
-    · rw [if_pos h₁] at h ⊢
+    · rw [ite_eq_left h₁] at h ⊢
       by_cases h₂ : f y = true
-      · rw [if_pos h₂] at h ⊢
+      · rw [ite_eq_left h₂] at h ⊢
         exact ih h
-      · rw [if_neg h₂] at h
+      · rw [ite_eq_right h₂] at h
         omega
-    · rw [if_neg h₁] at h ⊢
+    · rw [ite_eq_right h₁] at h ⊢
       by_cases h₂ : f y = true
-      · rw [if_pos h₂] at h
+      · rw [ite_eq_left h₂] at h
         omega
-      · rw [if_neg h₂] at h ⊢
+      · rw [ite_eq_right h₂] at h ⊢
         exact ik (by omega)
   | ask f a b ih ik =>
     simp only [tag] at h
     simp only [estimate]
     by_cases ht : f z = true
-    · rw [if_pos ht, if_pos ht] at h ⊢
+    · rw [ite_eq_left ht, ite_eq_left ht] at h ⊢
       exact ih h
-    · rw [if_neg ht, if_neg ht] at h ⊢
+    · rw [ite_eq_right ht, ite_eq_right ht] at h ⊢
       exact ik h
 
 /-- If no slot was saved, every tag depends only on the sender's input.
