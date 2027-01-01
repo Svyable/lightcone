@@ -1,6 +1,24 @@
-# Lightcone Studio
+# Lightcone
 
-A portable, static, evidence-backed research graph. The first fixture records the evolution of Sven's Erdős #650 work: an archival threshold theorem, an abstract sharp bound, an actual-window transport and a CRT attaining witness, with the shorter structural proof explicitly still a target.
+**See what a research result depends on, what evidence supports it, and who can use it next.**
+
+Lightcone is an open evidence map for formal mathematics. It links claims to exact sources and
+verification receipts, and it hosts working calculators built on verified models. Everything is
+a static page. You need no account and no Lean.
+
+| Explore | What you will find |
+| --- | --- |
+| [Field Desk](https://svyable.github.io/lightcone/libs/field/) | Calculators for practitioners, with stated units and limits |
+| [Library hub](https://svyable.github.io/lightcone/libs/) | AgriLib, WaveLib, EnergyLib and how they connect |
+| [Economic Elements](https://svyable.github.io/lightcone/elements/) | A map of MathEconLib modules and candidate pairings |
+| [Evidence viewer](https://svyable.github.io/lightcone/) | A dated claim graph for work on Erdős #650 |
+| [Contribute](https://svyable.github.io/lightcone/libs/contribute/) | Tasks for people with and without Lean |
+
+[Run locally](#run-locally) · [Use it for your own research](#use-it-for-your-own-research) · [Contributing](CONTRIBUTING.md)
+
+The first fixture records the evolution of the Erdős #650 work: an archival threshold theorem,
+an abstract sharp bound, an actual-window transport and a CRT attaining witness. The shorter
+structural proof is explicitly still a target.
 
 ## Run locally
 
