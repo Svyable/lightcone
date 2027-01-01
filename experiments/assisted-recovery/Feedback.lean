@@ -107,7 +107,7 @@ theorem interval_capacity {a : ℝ} {c : ℝ → Fin (m + 1)}
 /-- Two nearby windows with the same hint must use the same coloring. -/
 private theorem shared_hint {a b : ℝ} {c : ℝ → Fin (m + 1)}
     (hm : 0 < m) (hB : 0 ≤ B) (ha : Fits c B a (a + 2 * ε))
-    (hb : Fits c B b (b + 2 * ε)) (hab : a ≤ b)
+    (hb : Fits c B b (b + 2 * ε))
     (hnear : b - a < 2 * (ε - (m : ℝ) * B)) :
     b - a ≤ 2 * ((m + 1 : ℝ) * B - ε) := by
   by_contra! hfar
@@ -165,10 +165,10 @@ theorem feedback_lower (hm : 0 < m) (hl : 0 < l) (he : 0 ≤ ε)
     linarith only [hdef, hn]
   have hp : t ≤ (l : ℝ) * w := by
     refine palette_bound hl hw' f ?_
-    intro a b hab hnear heq
+    intro a b _ hnear heq
     have hb := fit b
     rw [← heq] at hb
-    exact shared_hint hm hB (fit a) hb hab (by linarith only [ht, hnear])
+    exact shared_hint hm hB (fit a) hb (by linarith only [ht, hnear])
   unfold t at hp
   linarith only [hp, hn]
 
