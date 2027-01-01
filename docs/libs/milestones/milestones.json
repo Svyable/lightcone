@@ -1,8 +1,32 @@
 {
   "schemaVersion": 1,
-  "observedAt": "2027-01-01T20:25:00Z",
+  "observedAt": "2027-01-01T22:53:20Z",
   "scope": "Selected own-ecosystem milestone evidence, not an exhaustive score, proof catalogue or new attribution.",
   "records": [
+    {
+      "id": "M-FIN-FLAT-DECAY",
+      "library": "MathFinLib",
+      "kind": "proof",
+      "state": "merged",
+      "date": "2027-01-01",
+      "title": "Flat price-impact decay and transaction costs",
+      "detail": "Merged to the fork main, not upstream. If impact starts to decay flat, every transaction cost leaves an order of the wrong sign on some set of trading dates. This answers Question 4.3 of Deep and Rachev (arXiv:2612.01403). On evenly spaced dates the cost that is needed grows in proportion to their number, as the authors had seen in numerical tests. The title of a removed note by Zixuan He (Zenodo 25131375) announces a result of the first kind. Risk-averse traders and the best constants stay open.",
+      "source": "https://github.com/Svyable/mathfinlib/blob/7b86282d94008efe585bd6c307e99a2851432231/MathFinLib/Markets/Execution/CriticalTransactionCostFineGrid.lean",
+      "head": "7b86282d94008efe585bd6c307e99a2851432231",
+      "ci": "https://github.com/Svyable/WaveLib/actions/runs/53206567023"
+    },
+    {
+      "id": "M-WAVE-SMOOTH-NOISE",
+      "library": "WaveLib",
+      "kind": "bridge",
+      "state": "merged",
+      "date": "2027-01-01",
+      "title": "Averages of smooth noise on MathFinLib's theorem",
+      "detail": "The unchanged bridge fails when either MathFinLib theorem is withdrawn and passes when it is restored. When noise is smooth in time, independent reading error never stops the best unit-gain average from subtracting some reading. Both libraries belong to one account, so this is not independent adoption.",
+      "source": "https://github.com/Svyable/WaveLib/blob/e10f7ececb772a255ace631cd08f80b2ec0118c4/integration/SmoothNoise.lean",
+      "head": "e10f7ececb772a255ace631cd08f80b2ec0118c4",
+      "ci": "https://github.com/Svyable/WaveLib/actions/runs/53207536508"
+    },
     {
       "id": "M-ENERGY-PRICE-CERTIFICATE",
       "library": "EnergyLib",
