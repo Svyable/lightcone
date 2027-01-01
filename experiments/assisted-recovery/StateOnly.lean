@@ -92,7 +92,7 @@ theorem palette_bound (hm : 0 < m) (hB : 0 ≤ B) (c : ℝ → Fin (m + 1))
       · exact (diff x i j h hij).elim
       · exact h
       · exact (diff x j i h hij.symm).elim
-    letI : Finite (Fin (m + 1)) := Finite.intro (Equiv.refl _)
+    let : Finite (Fin (m + 1)) := Finite.intro (Equiv.refl _)
     obtain ⟨i, heq⟩ := Finite.surjective_of_injective hi (c (x + s))
     change c (pt x i) = c (x + s) at heq
     by_cases h0 : i = 0
@@ -245,7 +245,8 @@ theorem packs_two_iff :
     exact ⟨E 0, E 1, hE 0, hE 1, hd 0 1 (by decide)⟩
   · rintro ⟨S, T, hS, hT, h⟩
     refine ⟨fun i => if i.val = 0 then S else T, fun i => ?_, ?_⟩
-    · split <;> assumption
+    · change F (if i.val = 0 then S else T)
+      split <;> assumption
     · intro i j hij
       have hi : i.val = 0 := by omega
       have hj : j.val ≠ 0 := by omega
@@ -289,8 +290,10 @@ theorem shared_iff (he : 0 ≤ ε) (hF : ∃ E, F E) (x y : ℝ) :
 /-- Two disjoint good supports destroy every finite guarantee with a state-only sender. -/
 theorem blind_empty_of_packs (he : 0 ≤ ε) (hp : Packs F 2) (m : ℕ) :
     blindError (corrupted (repeated n ε) F) (m + 1) = ∅ := by
-  obtain ⟨E, hE, _⟩ := hp
-  exact blind_empty (fun x y => (shared_iff he ⟨E 0, hE 0⟩ x y).mpr (Or.inr hp)) m
+  have hf : ∃ S, F S := by
+    obtain ⟨E, hE, _⟩ := hp
+    exact ⟨E 0, hE 0⟩
+  exact blind_empty (fun x y => (shared_iff he hf x y).mpr (Or.inr hp)) m
 
 /-- A pairwise-intersecting family of possible good supports has a sharp finite radius.
 This includes the no-message case m=0, where the single available label is constant. -/

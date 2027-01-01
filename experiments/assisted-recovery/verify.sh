@@ -61,10 +61,10 @@ for path in [*Path("FormalChem").rglob("*.lean"), *Path("MathEconLib").rglob("*.
     ns = re.search(r"^namespace (\S+)", src, re.M)[1]
     names.update(ns+"."+n for n in re.findall(r"^theorem (\S+)", src, re.M))
 rows = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", Path("build.log").read_text())
-assert len(names) == len(rows) == 71 and {n for n, _ in rows} == names
+assert len(names) == len(rows) == 73 and {n for n, _ in rows} == names
 for n, axioms in rows:
     assert set(map(str.strip, axioms.split(","))) <= {"propext","Classical.choice","Quot.sound"}, n
-print("All 71 named theorem audits passed")
+print("All 73 named theorem audits passed")
 PY
 leanchecker --fresh -v ReportAudit
 echo 'Fresh kernel replay passed'

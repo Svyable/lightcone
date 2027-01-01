@@ -50,7 +50,8 @@ theorem mem_feedback_iff :
     obtain ⟨g, hg⟩ := ht
     exact ⟨h, c, fun z i => g (z, i), fun x z hz => hg x (z, c (h z) x) ⟨hz, rfl⟩⟩
 
-private def Fits (c : ℝ → Fin M) (B a b : ℝ) : Prop :=
+/-- Equal labels within the given interval have distance at most twice the radius. -/
+def Fits (c : ℝ → Fin M) (B a b : ℝ) : Prop :=
   ∀ x y, a ≤ x → x ≤ y → y ≤ b → c x = c y → y - x ≤ 2 * B
 
 /-- An arithmetic progression using all labels, with the first point isolated. -/
@@ -80,7 +81,7 @@ private theorem exhaustive_grid {a b s : ℝ} {c : ℝ → Fin (m + 1)}
     · exact (hn i j h hij).elim
     · exact h
     · exact (hn j i h hij.symm).elim
-  letI : Finite (Fin (m + 1)) := Finite.intro (Equiv.refl _)
+  let : Finite (Fin (m + 1)) := Finite.intro (Equiv.refl _)
   obtain ⟨i, hi'⟩ := Finite.surjective_of_injective hi color
   refine ⟨p i, hlo i, hhi i, ?_, hi'⟩
   by_cases h : i.val = 0
@@ -90,7 +91,8 @@ private theorem exhaustive_grid {a b s : ℝ} {c : ℝ → Fin (m + 1)}
     unfold p
     linarith [mul_le_mul_of_nonneg_right ht hp.le]
 
-private theorem interval_capacity {a : ℝ} {c : ℝ → Fin (m + 1)}
+/-- A single window already requires enough labels to cover its length. -/
+theorem interval_capacity {a : ℝ} {c : ℝ → Fin (m + 1)}
     (hc : Fits c B a (a + 2 * ε)) (hb : 0 ≤ B) : ε ≤ (m + 1 : ℝ) * B := by
   by_contra! h
   let s := 2 * ε / (m + 1 : ℝ)

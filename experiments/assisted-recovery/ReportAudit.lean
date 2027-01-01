@@ -59,3 +59,5 @@ example (L M : ℕ) : (0 : ℝ) ∈ reportError (n := 2) (atMost 1) 0 1 ∧
 #print axioms AssistedRecovery.StateOnly.table_simulation
 #print axioms AssistedRecovery.StateOnly.feedback_empty_of_packs
 #print axioms AssistedRecovery.StateOnly.feedback_empty_atMost
+#print axioms AssistedRecovery.StateOnly.interval_capacity
+#print axioms AssistedRecovery.StateOnly.reallocate_hints

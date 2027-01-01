@@ -60,4 +60,31 @@ theorem feedback_empty_atMost (he : 0 ≤ ε) (hk : n ≤ 2 * k) (L M : ℕ) :
     feedbackError (corrupted (repeated n ε) (atMost k)) L M = ∅ :=
   feedback_empty_of_packs he (packs_two_atMost.mpr hk) L M
 
+
+/-- At a fixed number of possible transcripts, sending all symbols forward
+has exactly 1/L times the sharp error of an L-hint protocol. The protocols
+compared have L·M and M forward labels respectively. -/
+theorem reallocate_hints {l m : ℕ} (hm : 0 < m) (hl : 0 < l)
+    (he : 0 ≤ ε) (hF : ∃ E, F E) (hp : ¬ Packs F 2) :
+    ∃ b, IsLeast (blindError (corrupted (repeated n ε) F) ((l + 1) * (m + 1))) b ∧
+      IsLeast (feedbackError (corrupted (repeated n ε) F) (l + 1) (m + 1))
+        (((l : ℝ) + 1) * b) := by
+  let t := (l + 1) * m + l
+  have ht : 1 ≤ t := by unfold t; omega
+  have hcount : (l + 1) * (m + 1) = t + 1 := by
+    rw [Nat.mul_succ]
+    exact (Nat.add_assoc _ _ _).symm
+  have hcast : ((l : ℝ) + 1) * ((m : ℝ) + 1) - 1 = (t : ℝ) := by
+    unfold t
+    rw [Nat.cast_add, Nat.cast_mul, Nat.cast_add, Nat.cast_one]
+    ring
+  refine ⟨ε / (t : ℝ), ?_, ?_⟩
+  · rw [hcount]
+    have h := isLeast_blind_of_intersection he hF hp t
+    rw [max_eq_right ht] at h
+    exact h
+  · have h := isLeast_feedback_of_intersection hm hl he hF hp
+    rw [hcast, mul_div_assoc] at h
+    exact h
+
 end AssistedRecovery.StateOnly
