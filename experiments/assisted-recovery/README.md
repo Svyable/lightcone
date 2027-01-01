@@ -11,9 +11,13 @@ Eight instruments measure the same unknown real value. At least three readings a
 | 5 | 1/2 |
 | 6 | 1/3 |
 
-The third label can be useless even though the fourth halves the error. In contrast, when every compatible target set is an interval, a fully informed report divides the best finite error by M.
+The third label can be useless even though the fourth halves the error. When every compatible target set is an interval, a fully informed report divides the best finite error by M.
 
-## General result
+## What if the sender can only see a hint?
+
+With three readings and at most one replacement, one unit of tolerance and two reply labels, the optimal errors are **1** with no hint, **2/3** with a binary hint and **1/2** with full access to the record. [The feedback theorem](Feedback.md) covers arbitrary finite alphabet sizes and gives the impossibility result at the majority boundary.
+
+## General result for a fully informed sender
 
 Specify any family of allowed bad masks on a finite set of instruments. A *good support* is the complement of an allowed mask. Write r for the largest number of pairwise disjoint good supports. Assume a nonempty family of nonempty supports. Each good reading differs from the unknown real level by at most ε ≥ 0.
 
@@ -37,7 +41,7 @@ The sender is fully informed and can condition on the realized record. The resul
 * [SupportPacking.lean](SupportPacking.lean) proves the sharp family theorem in `isLeast_reportError`, with `report_empty`, `packs_atMost`, `isLeast_repeated` and `all_corrupt`.
 * [CurveTests.lean](CurveTests.lean) includes the eight-instrument example and the failure of double erasure equivalence with extra information. Two exact readings, one possible replacement and one informed bit permit exact recovery. With both readings erased, no finite number of labels guarantees finite error.
 * [support_recovery.py](support_recovery.py) independently covers unions of real intervals using exact rational arithmetic. Run `python3 support_recovery.py` for the finite controls. These include every nonempty family of nonempty good supports through four instruments, specified reading grids and one to nine labels. The script checks additional cyclic and Fano configurations. Finite controls cannot establish unboundedness.
-* Run `bash verify.sh` with elan, Git, curl, Python 3.10+ and GNU coreutils. It downloads six source leaves into a temporary directory, checks SHA-256, elaborates them on the common Lean 4.36.0 and Mathlib revision, checks all 45 named theorems in the proposed modules, runs 14 Lean examples and replays the environment from an empty kernel. A local mirror of the six source files may be selected by setting DONOR_DIR to its absolute path. The optional `--prepared` flag requires the pinned Lean and Mathlib environment already on PATH and LEAN_PATH.
+* Run `bash verify.sh` with elan, Git, curl, Python 3.10+ and GNU coreutils. It downloads six source leaves into a temporary directory, checks SHA-256, elaborates them on the common Lean 4.36.0 and Mathlib revision, checks all 71 named theorems in the proposed modules, runs 18 Lean examples and replays the environment from an empty kernel. A local mirror of the six source files may be selected by setting DONOR_DIR to its absolute path. The optional `--prepared` flag requires the pinned Lean and Mathlib environment already on PATH and LEAN_PATH.
 * Three temporary controls check source dependence. Making the MEL interval theorem private should break the unchanged interval client. Deleting the final MEL interval optimum should break the single-interval test. Deleting FormalChem's final `clean_iff_runs` theorem should break the unchanged endpoint regression tests. Each original client must pass again when restored. The first control hides an export while retaining internal use. These checks do not establish mathematical indispensability, outside adoption or independent authorship.
 
 ## Provenance and limits

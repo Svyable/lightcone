@@ -3,6 +3,8 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 python3 "$here/rank_decoder.py" --test
+python3 "$here/blind_recovery.py"
+python3 "$here/feedback.py"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
@@ -42,7 +44,7 @@ chem=FormalChem/Foundations/RobustSlope
   for name in WorstCaseRecovery OutlierRecovery RobustSpacing RobustSlope; do
     build "FormalChem/Foundations/$name"
   done
-  for name in CoreAudit AssistedRecovery Examples SupportPacking CurveTests RankDecoder ReportAudit; do
+  for name in CoreAudit AssistedRecovery Examples SupportPacking CurveTests RankDecoder StateOnly Feedback Contingent ReportAudit; do
     build "$name"
   done
 } | tee build.log
@@ -51,17 +53,18 @@ import re
 from pathlib import Path
 names = set()
 for path in [*Path("FormalChem").rglob("*.lean"), *Path("MathEconLib").rglob("*.lean"),
-             Path("AssistedRecovery.lean"), Path("SupportPacking.lean"), Path("RankDecoder.lean")]:
+             Path("AssistedRecovery.lean"), Path("SupportPacking.lean"), Path("RankDecoder.lean"),
+             Path("StateOnly.lean"), Path("Feedback.lean"), Path("Contingent.lean")]:
     if path.stem in {"Identification", "WorstCaseRecovery"}:
         continue
     src = path.read_text()
     ns = re.search(r"^namespace (\S+)", src, re.M)[1]
     names.update(ns+"."+n for n in re.findall(r"^theorem (\S+)", src, re.M))
 rows = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", Path("build.log").read_text())
-assert len(names) == len(rows) == 45 and {n for n, _ in rows} == names
+assert len(names) == len(rows) == 71 and {n for n, _ in rows} == names
 for n, axioms in rows:
     assert set(map(str.strip, axioms.split(","))) <= {"propext","Classical.choice","Quot.sound"}, n
-print("All 45 named theorem audits passed")
+print("All 71 named theorem audits passed")
 PY
 leanchecker --fresh -v ReportAudit
 echo 'Fresh kernel replay passed'
