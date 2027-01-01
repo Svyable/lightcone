@@ -8,6 +8,33 @@ async function checkFooter(page){
   assert.ok(await link.isVisible(),'Visible footer link '+url);
  }
 }
+async function checkHero(page,reduced,width){
+ const visual=page.locator('.causal-cone');
+ assert.ok(await visual.isVisible(),'Causal cone is visible');
+ assert.equal(await visual.getAttribute('aria-hidden'),'true');
+ assert.equal(await page.locator('.cone-mark').getAttribute('aria-hidden'),'true');
+ const measure=()=>page.locator('.mast-brand').boundingBox();
+ const motion=()=>page.locator('.mast-brand .cone-motion').evaluateAll(nodes=>nodes.map(n=>{
+  const s=getComputedStyle(n);return [s.animationName,s.animationPlayState];
+ }));
+ const before=await motion(),start=await measure();
+ assert.equal(before.length,4);
+ if(reduced){
+  assert.ok(before.every(([name])=>name==='none'),'Reduced motion disables cone');
+  assert.equal(await page.locator('.cone-toggle').isVisible(),false);
+ }else{
+  assert.ok(before.every(([name,play])=>name!=='none'&&play==='running'));
+  await page.getByLabel('Pause motion').check();
+  assert.ok((await motion()).every(([,play])=>play==='paused'),'Manual motion pause');
+  await page.getByLabel('Pause motion').uncheck();
+  assert.ok((await motion()).every(([,play])=>play==='running'),'Manual motion resume');
+ }
+ await page.waitForTimeout(700);
+ const end=await measure();
+ for(const key of ['x','y','width','height'])assert.ok(Math.abs(start[key]-end[key])<=1,'Hero geometry shifted '+key);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Hero overflow at '+width);
+ await page.locator('.mast').screenshot({path:'artifacts/cone-hero-'+width+'-'+(reduced?'reduced':'normal')+'.png'});
+}
 const browser=await chromium.launch({headless:true});
 try{
  for(const viewport of [{width:1400,height:900},{width:390,height:844}]){
@@ -15,6 +42,7 @@ try{
   page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',route=>{if(!route.request().url().startsWith('http://127.0.0.1:4173/')){external.push(route.request().url());return route.abort()}return route.continue()});
   await page.goto('http://127.0.0.1:4173/');await page.waitForFunction(()=>document.getElementById('count-verified').textContent==='5');
   await checkFooter(page);
+  await checkHero(page,false,viewport.width);
   assert.equal(await page.locator('.node').count(),6);assert.equal(await page.locator('#count-local').textContent(),'3');assert.equal(await page.locator('#count-drafts').textContent(),'2');assert.equal(await page.locator('#count-open').textContent(),'1');
   await page.locator('#n-window13').click();assert.match(await page.locator('#inspector').textContent(),/window_456_at_most13/);assert.match(await page.locator('#inspector').textContent(),/VERIFIED THEOREM/);
   await page.locator('#time').evaluate(e=>{e.value='-1';e.dispatchEvent(new Event('input',{bubbles:true}))});assert.equal(await page.locator('.node').count(),0);assert.equal(await page.locator('#count-verified').textContent(),'0');
@@ -86,5 +114,12 @@ try{
   }
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await page.close();
   console.log('Browser entrypoint and starter pass at',viewport.width);
+ }
+ for(const [width,reducedMotion] of [[320,'no-preference'],[320,'reduce'],[390,'reduce'],[1400,'reduce']]){
+  const page=await browser.newPage({viewport:{width,height:844},reducedMotion});
+  await page.goto('http://127.0.0.1:4173/');
+  await page.waitForFunction(()=>document.getElementById('count-verified').textContent==='5');
+  await checkHero(page,reducedMotion==='reduce',width);
+  await page.close();
  }
 } finally{await browser.close()}
