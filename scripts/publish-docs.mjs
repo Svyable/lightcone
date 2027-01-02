@@ -49,6 +49,7 @@ authored.push('elements/cohort/index.html','elements/cohort/cohort.css','element
 authored.push('libs/contribute/index.html');
 authored.push('libs/lookup/index.html','libs/lookup/app.mjs','libs/lookup/core.mjs','libs/lookup/contract.json','libs/lookup/README.md');
 authored.push('elements/chemistry/index.html','elements/chemistry/chemistry.css','elements/chemistry/registry.mjs','elements/chemistry/chemistry.json');
+authored.push('elements/portfolio/index.html','elements/portfolio/portfolio.css','elements/portfolio/portfolio.mjs','elements/portfolio/app.mjs','elements/portfolio/portfolio.json');
 const separate = outIndex >= 0;
 const publication = [...files,...(separate?authored:[])];
 for (const name of publication) {
