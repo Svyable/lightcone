@@ -1,0 +1,32 @@
+import FormalChem.Foundations.RobustSlope
+import MathEconLib.Econometrics.Identification.RobustIdentification
+#print axioms FormalChem.Foundations.OutlierRecovery.mem_corrupted_iff
+#print axioms FormalChem.Foundations.OutlierRecovery.mem_atMost_iff
+#print axioms FormalChem.Foundations.OutlierRecovery.mem_atMost_iff_forall_erased
+#print axioms FormalChem.Foundations.RobustSlope.mem_of_spaced
+#print axioms FormalChem.Foundations.RobustSlope.nonneg_of_mem
+#print axioms FormalChem.Foundations.RobustSlope.tilt_le
+#print axioms FormalChem.Foundations.RobustSlope.width_bound
+#print axioms FormalChem.Foundations.RobustSlope.mem_slopeError_iff
+#print axioms FormalChem.Foundations.RobustSlope.slopeError_eq_empty
+#print axioms FormalChem.Foundations.RobustSlope.isLeast_designError
+#print axioms FormalChem.Foundations.RobustSlope.clean_iff_endpoints
+#print axioms FormalChem.Foundations.RobustSlope.clean_iff_runs
+#print axioms FormalChem.Foundations.RobustSpacing.Spaced.lt_runs
+#print axioms FormalChem.Foundations.RobustSpacing.spaced_full_iff
+#print axioms FormalChem.Foundations.RobustSpacing.steps_pos
+#print axioms FormalChem.Foundations.RobustSpacing.steps_eq_one_iff
+#print axioms FormalChem.Foundations.RobustSpacing.Spaced.card_le
+#print axioms FormalChem.Foundations.RobustSpacing.Spaced.count_lt
+#print axioms FormalChem.Foundations.RobustSpacing.Spaced.bound
+#print axioms FormalChem.Foundations.RobustSpacing.replicated_bounds
+#print axioms FormalChem.Foundations.RobustSpacing.exists_block_pair
+#print axioms FormalChem.Foundations.RobustSpacing.replicated_spaced
+#print axioms FormalChem.Foundations.RobustSpacing.exists_spaced_iff
+#print axioms FormalChem.Foundations.RobustSpacing.isGreatest_spacing
+#print axioms FormalChem.Foundations.RobustSpacing.exists_full_iff
+#print axioms MathEconLib.Identification.exists_estimator_iff
+#print axioms MathEconLib.Identification.exists_refined_estimator_iff
+#print axioms MathEconLib.Identification.exists_refined_estimator_iff_identifiedSet
+#print axioms MathEconLib.Identification.exists_refined_estimator_iff_of_ordConnected
+#print axioms MathEconLib.Identification.isLeast_refined_error_of_identifiedSet_eq_Icc

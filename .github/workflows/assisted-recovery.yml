@@ -1,0 +1,30 @@
+name: Check assisted recovery
+on:
+  pull_request:
+    paths: ['experiments/assisted-recovery/**', '.github/workflows/assisted-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Confirm revision and run exact interval controls
+        env:
+          HEAD_REV: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$HEAD_REV"
+          python3 experiments/assisted-recovery/support_recovery.py
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build, replay, remove donors and restore
+        run: bash experiments/assisted-recovery/verify.sh
